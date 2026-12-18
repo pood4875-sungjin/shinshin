@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결과표 플로우 설계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--p:#0f6cf8;--ink:#15181c;--g:#666d76;--g2:#858c96;--ln:#eceef2;--bg:#f6f7f9;--e:cubic-bezier(.2,.7,.1,1);
+ --pad:clamp(28px,5vw,120px);--fs:clamp(15px,.95vw,19px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-size:var(--fs);line-height:1.55}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e),transform 1s var(--e)}
+.rv.on{opacity:1;transform:none}
+
+/* 여는 면 */
+#hero{min-height:88vh;padding:var(--pad);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+ background:linear-gradient(168deg,#1471ff,#2b8dff 55%,#5cbcff);position:relative;overflow:hidden}
+#hero small{font-size:clamp(14px,1vw,18px);opacity:.85}
+#hero h1{margin-top:18px;font-size:clamp(48px,5.4vw,118px);line-height:1.12;font-weight:600;letter-spacing:-.04em}
+#hero h1 u{text-decoration:none;border-bottom:.07em solid rgba(255,255,255,.9);padding:0 .05em}
+#hero p{margin-top:28px;font-size:clamp(17px,1.25vw,24px);max-width:44em;opacity:.92}
+#nums{position:absolute;right:var(--pad);top:var(--pad);display:flex;gap:clamp(10px,1vw,20px);align-items:flex-end}
+#nums b{display:block;font-size:clamp(28px,2.6vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1}
+#nums span{font-size:clamp(12px,.8vw,15px);opacity:.8}
+#nums i{font-style:normal;opacity:.6;font-size:clamp(20px,1.6vw,32px);padding-bottom:.4em}
+
+section{padding:clamp(70px,9vw,170px) var(--pad) 0}
+.sh{display:grid;grid-template-columns:minmax(220px,22%) 1fr;gap:clamp(20px,3vw,64px);align-items:start;margin-bottom:clamp(28px,3vw,56px)}
+.sh em{grid-row:span 2;align-self:start;padding-top:.6em;font-style:normal;font-size:clamp(13px,.85vw,16px);color:var(--p);font-weight:600}
+.sh h2{font-size:clamp(30px,2.6vw,54px);line-height:1.2;font-weight:600;letter-spacing:-.035em}
+.sh p{grid-column:2;color:var(--g);max-width:46em;margin-top:-10px}
+
+/* 원칙 */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.2vw,24px)}
+.pr div{background:var(--bg);border-radius:28px;padding:clamp(26px,2.2vw,44px)}
+.pr b{display:block;font-size:clamp(22px,1.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.3}
+.pr span{display:block;margin-top:12px;color:var(--g)}
+
+/* 지도 */
+.map{display:grid;grid-template-columns:minmax(120px,9%) repeat(6,1fr);border-top:1px solid var(--ln)}
+.map>div{border-bottom:1px solid var(--ln);padding:clamp(14px,1.1vw,22px) clamp(10px,.8vw,16px);min-height:110px}
+.map .hd{min-height:0;font-weight:600;font-size:clamp(14px,.9vw,17px);color:var(--g);padding-top:18px;padding-bottom:18px}
+.map .hd b{display:block;color:var(--ink);font-size:clamp(17px,1.15vw,22px);letter-spacing:-.02em}
+.map .ps{font-weight:600;font-size:clamp(16px,1.05vw,20px)}
+.map .ps small{display:block;font-weight:400;color:var(--g2);font-size:.78em}
+.map .c{border-left:1px solid var(--ln)}
+.map .c q{display:block;font-weight:600;letter-spacing:-.02em;quotes:"“" "”"}
+.map .c span{display:block;margin-top:6px;color:var(--g);font-size:.9em}
+.map .c i{display:inline-block;margin-top:10px;font-style:normal;font-size:.8em;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.map .c.k{background:linear-gradient(180deg,#f2f7ff,#fff)}
+.map .c.k i{background:var(--p)}
+.map .c.n{color:#c7ccd3}
+.map .c.n::after{content:'—'}
+
+/* 동선 */
+.flow{display:flex;gap:clamp(12px,1vw,20px);overflow-x:auto;padding:6px var(--pad) 30px;margin:0 calc(var(--pad)*-1);scroll-snap-type:x mandatory;scrollbar-width:thin}
+.sc{flex:none;width:clamp(300px,21vw,420px);scroll-snap-align:start;border:1px solid var(--ln);border-radius:28px;padding:clamp(20px,1.5vw,30px);display:flex;flex-direction:column;background:#fff;position:relative;transition:transform .4s var(--e),box-shadow .4s}
+.sc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -36px rgba(15,40,90,.35)}
+.sc .tp{display:flex;align-items:center;gap:8px;font-size:.82em;color:var(--g)}
+.sc .tp b{font-size:1.25em;color:var(--p);font-weight:700;margin-right:4px}
+.sc .tp span{padding:3px 9px;border-radius:99px;background:var(--bg)}
+.sc h3{margin-top:14px;font-size:clamp(21px,1.45vw,28px);line-height:1.3;font-weight:600;letter-spacing:-.03em}
+.sc .q{margin-top:6px;color:var(--p);font-weight:500}
+.wf{margin:18px 0;height:clamp(140px,9.5vw,190px);border-radius:18px;background:var(--bg);position:relative;overflow:hidden}
+.wf *{position:absolute;border-radius:8px}
+.sc ul{list-style:none;display:grid;gap:8px;font-size:.92em}
+.sc li{display:grid;grid-template-columns:22px 1fr;color:#3b4148}
+.sc li::before{content:counter(l);counter-increment:l;font-size:.8em;font-weight:700;color:var(--g2);padding-top:.2em}
+.sc ul{counter-reset:l}
+.sc .ex{margin-top:16px;font-size:.84em;color:var(--g)}
+.sc .ex a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid #cfd3d9}
+.sc .ac{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between}
+.sc .ac b{display:inline-block;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;font-size:.88em;font-weight:600}
+.sc .ac span{font-size:.8em;color:var(--g2)}
+.sc.side{background:var(--bg);border-color:transparent}
+
+/* 3층 */
+.ly{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.2vw,24px);perspective:1400px}
+.ly>div{border-radius:28px;padding:clamp(26px,2.2vw,44px);min-height:clamp(300px,20vw,400px);display:flex;flex-direction:column}
+.ly>div:nth-child(1){background:linear-gradient(160deg,#1471ff,#5cbcff);color:#fff}
+.ly>div:nth-child(2){background:#eaf2ff}
+.ly>div:nth-child(3){background:var(--bg)}
+.ly small{font-size:.85em;opacity:.8;font-weight:600}
+.ly b{display:block;margin-top:8px;font-size:clamp(26px,2vw,40px);font-weight:600;letter-spacing:-.03em}
+.ly p{margin-top:10px;opacity:.85}
+.ly ul{margin-top:auto;list-style:none;display:grid;gap:8px}
+.ly li{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:.92em;color:var(--ink)}
+.ly>div:nth-child(1) li{background:rgba(255,255,255,.18);color:#fff}
+
+/* 넘겨주기 */
+.ho{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.ho::before{content:'';position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,#cfd3d9 0 8px,transparent 8px 16px)}
+.ho div{position:relative;padding-right:16px}
+.ho i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-style:normal;font-weight:700;font-size:.9em;position:relative}
+.ho div.k i{background:var(--p);border-color:var(--p);color:#fff}
+.ho b{display:block;margin-top:16px;font-weight:600;letter-spacing:-.02em;font-size:1.05em}
+.ho span{display:block;margin-top:4px;color:var(--g);font-size:.88em}
+.ho em{display:inline-block;margin-top:10px;font-style:normal;font-size:.78em;color:var(--p);font-weight:600}
+
+/* 정할 것 */
+.dc{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.2vw,24px)}
+.dc div{border:1px solid var(--ln);border-radius:28px;padding:clamp(24px,2vw,40px)}
+.dc small{color:var(--g2);font-weight:600;font-size:.82em}
+.dc b{display:block;margin-top:8px;font-size:clamp(20px,1.4vw,27px);font-weight:600;letter-spacing:-.03em;line-height:1.35}
+.dc p{margin-top:14px;color:var(--g)}
+.dc p strong{color:var(--p);font-weight:600}
+footer{padding:clamp(70px,9vw,170px) var(--pad) 60px;color:var(--g2);font-size:.85em;display:flex;justify-content:space-between}
+@media (max-width:1100px){.map{grid-template-columns:110px repeat(6,minmax(150px,1fr));overflow-x:auto}.pr,.ly{grid-template-columns:1fr}.ho{grid-template-columns:repeat(4,1fr);row-gap:30px}.dc{grid-template-columns:1fr}.sh{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="hero">
+  <div id="nums"><div><b>48</b><span>지원자</span></div><i>→</i><div><b>10</b><span>1차 애매</span></div><i>→</i><div><b>5</b><span>2차 면접</span></div><i>→</i><div><b>3</b><span>최종</span></div><i>→</i><div><b>1</b><span>확정</span></div></div>
+  <small>신신역검 결과표 · 플로우 설계 · 2026.12.18</small>
+  <h1>48명이 <u>1명</u>이 되기까지,<br>누가 무엇을 보나</h1>
+  <p>결과표는 한 장이 아니에요. 단계마다 보는 사람이 바뀌고, 그 사람이 내릴 결정에 맞춰 같은 데이터를 다르게 보여 줘요.</p>
+</header>
+
+<section>
+  <div class="sh rv"><em>원칙</em><h2>모든 화면이 지키는 세 가지</h2></div>
+  <div class="pr">
+    <div class="rv"><b>화면마다<br>할 일 하나</b><span>주 버튼은 검정 알약 하나, 정보 덩어리는 3개까지예요.</span></div>
+    <div class="rv"><b>사람이 판단하고,<br>AI는 판정하지 않아요</b><span>AI 점수와 다른 사람 의견은 내 판정을 남긴 뒤에 열려요.</span></div>
+    <div class="rv"><b>앞면 → 뒷면 →<br>깊이 보기</b><span>첫 화면은 가볍게 두고, 필요하면 세 층까지 들어가요.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rv"><em>전체 지도</em><h2>단계 × 보는 사람</h2><p>칸마다 그 사람이 묻는 질문, 첫 화면, 기본 동작이에요. 파랑 칸은 그 단계의 주인공이에요.</p></div>
+  <div class="map rv">
+    <div class="hd"></div>
+    <div class="hd c">00<b>진입</b></div><div class="hd c">01<b>1차 거르기</b></div><div class="hd c">02<b>2차 면접</b></div><div class="hd c">03<b>최종</b></div><div class="hd c">04<b>확정</b></div><div class="hd c">05<b>보고</b></div>
+
+    <div class="ps">HR<small>전형 담당</small></div>
+    <div class="c"><q>결과가 다 왔나?</q><span>C 홈 할 일 카드</span><i>확인</i></div>
+    <div class="c k"><q>몇 명, 어디가 애매해?</q><span>48명 묶음: 통과 2 · 애매 10 · 탈락 36, 경계 4명</span><i>면접관에게 보내기</i></div>
+    <div class="c"><q>잘 돌아가?</q><span>배정·남은 판정·의견 갈림</span><i>리마인드</i></div>
+    <div class="c"><q>결정이 단단해?</q><span>"여기까지 3명" 선, 비중을 바꿔도 같은지</span><i>판단 정리</i></div>
+    <div class="c k"><q>놓친 게 없나?</q><span>한 줄 점검</span><i>길게 눌러 확정</i></div>
+    <div class="c"><q>위에 어떻게 전하지?</q><span>세 줄 요약, 이름 가림</span><i>내보내기</i></div>
+
+    <div class="ps">면접관<small>1·2차 판단</small></div>
+    <div class="c"><q>누구를 보면 돼?</q><span>구 인트로 (처음 도착했을 때만)</span><i>보러 가기</i></div>
+    <div class="c k"><q>볼 만해?</q><span>목록+상세: 결과 한 문장, 확실한 것·확인할 것</span><i>통과 · 보류 · 탈락</i></div>
+    <div class="c k"><q>뭘 묻고 뭘 확인해?</q><span>오늘 만날 5명 + 꼭 확인할 것 1개씩</span><i>질문 담기 → 체크</i></div>
+    <div class="c"><q>내가 본 게 맞았나?</q><span>내 판정과 다른 판단 대조</span><i>질문 남기기</i></div>
+    <div class="c n"></div><div class="c n"></div>
+
+    <div class="ps">실무 리더<small>함께 일할 사람</small></div>
+    <div class="c n"></div>
+    <div class="c"><q>무엇을 볼까?</q><span>직무 적합 기준만 미리 정해요</span><i>기준 정하기</i></div>
+    <div class="c"><q>바로 일할 수 있어?</q><span>면접관 화면 + 업무 장면 질문</span><i>체크</i></div>
+    <div class="c k"><q>누가 우리 팀에 맞아?</q><span>차이만 비교 + 팀 궁합(예측)</span><i>이 분으로</i></div>
+    <div class="c n"></div>
+    <div class="c"><q>누가 오지?</q><span>(선택) 합류자 요약</span><i>읽기</i></div>
+
+    <div class="ps">경영진<small>승인</small></div>
+    <div class="c n"></div><div class="c n"></div><div class="c n"></div><div class="c n"></div><div class="c n"></div>
+    <div class="c k"><q>누구를, 왜, 리스크는?</q><span>스크롤 리캡 48 → 1 + PDF</span><i>승인</i></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rv"><em>기본 동선</em><h2>화면 열한 장, 순서대로</h2><p>옆으로 넘겨 보세요. 화면마다 보여 줄 것은 3개까지이고, 주 행동은 하나예요. 회색 카드는 갈래 화면이에요.</p></div>
+  <div class="flow" id="flow"></div>
+</section>
+
+<section>
+  <div class="sh rv"><em>깊이</em><h2>어느 화면에서든 한 사람은 세 층으로 열려요</h2><p>목록, 카드, 비교 어디서 눌러도 같은 '지원자 시트'가 열려요. 층이 깊어질수록 근거가 늘어나요.</p></div>
+  <div class="ly">
+    <div class="rv"><small>1층 · 앞면</small><b>3초 안에 감 잡기</b><p>판정하기 전에 보는 것만 둬요.</p>
+      <ul><li>사진 + 성향 색</li><li>결과 한 문장</li><li>확실한 것 1 · 확인할 것 1</li></ul></div>
+    <div class="rv"><small>2층 · 뒷면</small><b>왜 그렇게 봤나</b><p>카드를 뒤집거나 '자세히'를 누르면 나와요.</p>
+      <ul><li>등급 막대와 점수 범위</li><li>근거 20초 영상</li><li>내 판정 뒤에 열리는 AI 점수·다른 의견</li></ul></div>
+    <div class="rv"><small>3층 · 깊이 보기</small><b>전부 확인하기</b><p>옆 패널로 열리는 위젯형 결과표예요.</p>
+      <ul><li>역량별 위젯 (기존 역검 위젯)</li><li>답변 원문 · 이력서 검증 포인트</li><li>추천 질문 Q1~Q7</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rv"><em>넘겨주기</em><h2>단계가 바뀔 때 누가 누구에게 넘기나</h2><p>다음 사람에게는 알림 한 줄과 C 홈 할 일 카드로 넘어가요.</p></div>
+  <div class="ho rv">
+    <div class="k"><i>HR</i><b>결과 도착</b><span>48명 묶음 확인</span><em>→ 면접관 배정</em></div>
+    <div class="k"><i>면</i><b>1차 판정</b><span>애매 10명</span><em>→ 판정 완료 알림</em></div>
+    <div><i>HR</i><b>2차 일정</b><span>5명 · 면접관 배정</span><em>→ 면접 전날 알림</em></div>
+    <div class="k"><i>면</i><b>2차 면접</b><span>질문 담기 → 체크</span><em>→ 판정 완료</em></div>
+    <div class="k"><i>리</i><b>최종 비교</b><span>3명 중 1명</span><em>→ 추천 이유 한 문장</em></div>
+    <div class="k"><i>HR</i><b>확정</b><span>길게 눌러 확정</span><em>→ 보고 생성</em></div>
+    <div><i>경</i><b>보고</b><span>리캡 · PDF</span><em>→ 승인</em></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rv"><em>정한 것</em><h2>네 가지를 이렇게 정했어요</h2><p>12/18 확정이에요.</p></div>
+  <div class="dc">
+    <div class="rv"><small>01 · 진입</small><b>구 인트로는 결과가 처음 도착했을 때만</b><p>그 뒤로는 <strong>바로 목록</strong>으로 들어가요.</p></div>
+    <div class="rv"><small>02 · 1차 판정</small><b>1차 판정의 기본은 목록+상세</b><p>C 업무처리와 같은 배치예요. 카드 넘기기는 <strong>'몰입해서 보기' 모드</strong>로 둬요.</p></div>
+    <div class="rv"><small>03 · 실무 리더</small><b>실무 리더는 2차부터</b><p>1차는 면접관과 HR만 봐요. 리더는 <strong>직무 적합 기준만 미리</strong> 정해요.</p></div>
+    <div class="rv"><small>04 · 보고</small><b>경영진에게는 웹 리캡 링크 하나</b><p>리캡 안에 <strong>PDF 받기</strong>를 둬요.</p></div>
+  </div>
+</section>
+
+<footer><span>@신신역검 결과표</span><span>참고: 제품형-설계.md 10·11장, C연장-결과표-플로우.md</span></footer>
+
+<script>
+// 화면 카드: [번호, 단계, 보는 사람, 제목, 묻는 질문, 보여 줄 것 3, 표현(링크), 주 행동, 다음, 와이어 종류, 갈래 여부]
+const S=[
+ ['S0','진입','HR · 면접관','C 홈에서 시작','결과가 왔어요',['할 일 카드 "1차 결과가 도착했어요"','남은 일 수','사이드바 결과 메뉴에 새 표시'],null,'확인','S1','home'],
+ ['S1','진입','면접관','48명을 만나러 가기','누구를 보면 돼?',['사진 타일이 흐르는 구','"48명을 만나러 가요" 한 문장','결과가 처음 도착했을 때만 나와요'],['구 인트로','https://claude.ai/artifact/SQdSrWVhdZTsXMgq6FLNtZ'],'지원자 보러 가기','S3','globe'],
+ ['S2','1차 거르기','HR','48명을 세 묶음으로','몇 명, 어디가 애매해?',['분포 막대: 통과 2 · 애매 10 · 탈락 36','경계에 걸친 4명과 애매로 옮기기','면접관 배정 진행률'],null,'면접관에게 보내기','S3','bar'],
+ ['S3','1차 거르기','면접관','애매한 10명을 한 명씩','볼 만해?',['왼쪽 10명 목록 · 오른쪽 상세 (성향 색)','결과 한 문장 · 확실한 것 · 확인할 것','근거 20초 영상 · 몰입 모드로 카드 넘기기'],['몰입 모드: 한 명씩 보기 · 흩어진 카드','https://claude.ai/artifact/Lmb3ysDaqZH1ctDwFnw167'],'통과 · 보류 · 탈락','S4','card'],
+ ['S4','2차 면접','면접관','오늘 만날 사람과 내 질문','뭘 묻고 뭘 확인해?',['만날 5명, 사람마다 꼭 확인할 것 1개','추천 질문에서 담기','담은 질문 수'],['핀 보드','https://claude.ai/artifact/LUE5cRFZtieNeAbHdGwqEE'],'질문 담기','S5','pin'],
+ ['S5','2차 면접','면접관 · 실무 리더','면접 중 한 손 화면','지금 뭘 물어볼까?',['질문 하나 (크게)','좋은 답 · 걱정되는 답 신호 한 줄씩','확인 체크'],null,'확인했어요','S6','one'],
+ ['S5b','2차 면접','HR','면접 진행 현황','잘 돌아가?',['누가 누구를 봤나','남은 판정','면접관 의견 갈림'],null,'리마인드','—','bar',1],
+ ['S6','2차 면접','면접관','면접 뒤 판정','어땠어?',['내 판정 먼저 (다른 의견 가림)','이유 한 문장','판정 뒤 열리는 AI 점수·다른 의견'],null,'판정 남기기','S7','card'],
+ ['S7','최종','실무 리더','셋은 어디서 갈리나','누가 우리 팀에 맞아?',['차이 요약 한 줄 ("셋은 분석력에서 갈려요")','갈리는 역량 2~3개 + 확신도','얻는 것 / 감수할 것'],null,'이 분으로','S9','cols'],
+ ['S8','최종','실무 리더','우리 팀의 빈자리','이 사람이 채워?',['팀 퍼즐과 빈자리 하나','닮음 · 보완 (예측 표시)','성향 카드로 본 팀 구성'],['퍼즐 궁합 · 성향 카드','https://claude.ai/artifact/HkYSWShLEAPvBwpV4FMKRn'],'넣어 보기','S7','puzzle',1],
+ ['S9','확정','HR','한 줄 점검 후 확정','놓친 게 없나?',['"판정이 갈린 1명은 회의에서 정리됐어요"','확정할 사람 1명','되돌리기 안내'],null,'길게 눌러 확정','S10','confirm'],
+ ['S10','보고','경영진','48명에서 1명까지','누구를, 왜, 리스크는?',['링크 하나로 받는 스크롤 리캡 48 → 10 → 3 → 1','믿을 수 있는 이유 · 줄어든 시간','리캡 안에서 PDF 받기'],null,'승인','끝','recap'],
+];
+// 간단한 와이어
+const WF={
+ home:'<i style="left:0;top:0;bottom:0;width:22%;background:#0f6cf8;border-radius:0"></i><i style="left:30%;top:16%;width:40%;height:12%;background:#15181c"></i><i style="left:30%;top:40%;right:8%;height:20%;background:#fff;box-shadow:0 0 0 2px #0f6cf8"></i><i style="left:30%;top:68%;right:8%;height:14%;background:#fff"></i>',
+ globe:'<i style="inset:0;background:#15181c;border-radius:0"></i>'+Array.from({length:15},(_,k)=>`<i style="left:${8+(k%5)*18}%;top:${8+Math.floor(k/5)*28}%;width:15%;height:23%;background:#4a5058;transform:scale(${1-Math.abs(2-k%5)*.14})"></i>`).join('')+'<i style="left:34%;bottom:10%;width:32%;height:12%;background:#fff;border-radius:99px"></i>',
+ bar:'<i style="left:8%;top:14%;width:50%;height:10%;background:#15181c"></i><i style="left:8%;top:34%;width:6%;height:14%;background:#0f6cf8"></i><i style="left:15%;top:34%;width:24%;height:14%;background:#9cc3ff"></i><i style="left:40%;top:34%;width:52%;height:14%;background:#d5d9df"></i><i style="left:8%;top:58%;width:40%;height:28%;background:#fff"></i><i style="left:52%;top:58%;width:40%;height:28%;background:#fff"></i>',
+ card:'<i style="left:8%;top:12%;width:26%;bottom:12%;background:#fff"></i><i style="left:40%;top:10%;width:30%;bottom:10%;background:linear-gradient(160deg,#8b5cf6,#c4b5fd)"></i><i style="left:76%;top:20%;width:16%;height:12%;background:#15181c;border-radius:99px"></i><i style="left:76%;top:38%;width:16%;height:12%;background:#fff;border-radius:99px"></i><i style="left:76%;top:56%;width:16%;height:12%;background:#fff;border-radius:99px"></i>',
+ pin:Array.from({length:6},(_,k)=>`<i style="left:${8+(k%3)*30}%;top:${(k%3==1?22:12)+Math.floor(k/3)*42}%;width:24%;height:32%;background:#fff;box-shadow:0 -4px 0 ${['#2f5bea','#e3262f','#3fbf1b','#e5268a','#1fbf8f','#1bb3c6'][k]} inset"></i>`).join(''),
+ one:'<i style="left:30%;top:6%;width:40%;bottom:6%;background:#fff"></i><i style="left:36%;top:16%;width:28%;height:20%;background:#15181c"></i><i style="left:36%;top:46%;width:28%;height:8%;background:#bfe3c9"></i><i style="left:36%;top:58%;width:28%;height:8%;background:#f6d2d2"></i><i style="left:36%;top:76%;width:28%;height:12%;background:#0f6cf8;border-radius:99px"></i>',
+ cols:[0,1,2].map(k=>`<i style="left:${7+k*30}%;top:10%;width:26%;bottom:10%;background:#fff"></i><i style="left:${10+k*30}%;top:18%;width:${[14,10,12][k]}%;height:16%;background:${['#3b82f6','#22c55e','#f97316'][k]}"></i><i style="left:${10+k*30}%;top:44%;width:20%;height:6%;background:#d5d9df"></i><i style="left:${10+k*30}%;top:56%;width:${[18,12,15][k]}%;height:6%;background:#15181c"></i>`).join(''),
+ puzzle:Array.from({length:9},(_,k)=>k===4?'<i style="left:39%;top:33%;width:20%;height:30%;border:2px dashed #9fc3d8;background:transparent"></i>':`<i style="left:${19+(k%3)*20}%;top:${3+Math.floor(k/3)*30}%;width:20%;height:30%;background:${['#dcf0fc','#fdf3ee','#eef4ea','#f1eefb'][k%4]};border:2px solid #fff"></i>`).join('')+'<i style="left:80%;top:40%;width:14%;height:22%;background:#9aa4ae;transform:rotate(8deg)"></i>',
+ confirm:'<i style="left:20%;top:22%;width:60%;height:12%;background:#15181c"></i><i style="left:30%;top:44%;width:40%;height:8%;background:#d5d9df"></i><i style="left:34%;top:66%;width:32%;height:16%;background:#0f6cf8;border-radius:99px"></i>',
+ recap:'<i style="inset:0;background:linear-gradient(168deg,#1471ff,#5cbcff);border-radius:0"></i><i style="left:8%;top:18%;width:20%;height:30%;background:rgba(255,255,255,.9)"></i><i style="left:31%;top:24%;width:14%;height:24%;background:rgba(255,255,255,.7)"></i><i style="left:48%;top:30%;width:10%;height:18%;background:rgba(255,255,255,.55)"></i><i style="left:61%;top:34%;width:6%;height:14%;background:rgba(255,255,255,.45)"></i><i style="left:8%;top:64%;width:60%;height:10%;background:rgba(255,255,255,.9)"></i>',
+};
+document.getElementById('flow').innerHTML=S.map(s=>`<article class="sc rv${s[10]?' side':''}">
+ <div class="tp"><b>${s[0]}</b><span>${s[1]}</span><span>${s[2]}</span></div>
+ <h3>${s[3]}</h3><div class="q">“${s[4]}”</div>
+ <div class="wf">${WF[s[9]]}</div>
+ <ul>${s[5].map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${s[6]?`<div class="ex">표현: <a href="${s[6][1]}" target="_blank" rel="noopener">${s[6][0]}</a></div>`:''}
+ <div class="ac"><b>${s[7]}</b><span>다음 ${s[8]}</span></div></article>`).join('');
+// 스크롤로 나타나기
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.rv').forEach((e,i)=>{ e.style.transitionDelay=((i%4)*.07)+'s'; io.observe(e); });
+// 가로 휠로 동선 넘기기
+const fl=document.getElementById('flow');
+fl.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&fl.scrollWidth>fl.clientWidth){ const atEnd=(e.deltaY>0&&fl.scrollLeft+fl.clientWidth>=fl.scrollWidth-2)||(e.deltaY<0&&fl.scrollLeft<=0); if(!atEnd){ e.preventDefault(); fl.scrollLeft+=e.deltaY; } } },{passive:false});
+</script>
+</body>
+</html>

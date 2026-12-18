@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 팀의 마지막 한 조각</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fff}
+body{font-family:Pretendard,system-ui,sans-serif;color:#555;-webkit-font-smoothing:antialiased;user-select:none}
+#world{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.ab{position:absolute}
+.fade{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.on .fade,.fade.on{opacity:1;transform:none;filter:none}
+.q{font-family:Georgia,serif;font-weight:700;color:#1d5a7a;line-height:1}
+#intro{left:70px;top:110px;width:440px;height:330px;background:#fdf3ee;border-radius:40px;padding:46px 50px}
+#intro .q{font-size:50px}
+#intro h1{margin-top:14px;font-size:36px;line-height:1.3;font-weight:500;color:#5a5a5a;letter-spacing:-.01em}
+#intro p{margin-top:16px;font-size:17px;line-height:1.55;color:#7a7a7a}
+#intro .dt{position:absolute;left:50px;bottom:40px;font-size:14px;color:#9a9a9a}
+#res{left:70px;top:470px;width:440px;height:330px;background:#dcf0fc;border-radius:40px;padding:42px 50px;color:#1d5a7a}
+#res small{display:block;font-size:15px;color:#5b8aa3}
+#res h2{margin-top:10px;font-size:34px;font-weight:500;letter-spacing:-.01em;white-space:pre-line;line-height:1.3}
+#res .pc{font-size:60px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#res .pc span{font-size:24px;font-weight:500;margin-left:4px}
+#res ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:18px}
+#res li{font-size:15px;display:flex;align-items:center;gap:8px;color:#1d5a7a;opacity:0;transform:translateY(8px);transition:.5s}
+#res li.v{opacity:1;transform:none}
+#res li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:#1d5a7a;color:#fff;flex:none}
+#res li.x i{background:#fff;color:#e0485c;border:1px solid #f2b6be}
+#res li.x{color:#8aa5b4}
+.sw{transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.sw.out{opacity:0;transform:translateY(10px)}
+
+.pz{position:absolute;overflow:visible;will-change:transform}
+.pz svg{display:block;overflow:visible}
+.tm{transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.tm text{font-family:Pretendard,sans-serif}
+.slot{pointer-events:none}
+.slot path{fill:none;stroke:#9fc3d8;stroke-width:2;stroke-dasharray:7 7;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.slot text{fill:#7aa8c2;font-size:15px;text-anchor:middle}
+#board.done .slot{opacity:0;transition:opacity .4s}
+.cd{cursor:pointer;transition:transform .95s cubic-bezier(.3,1.25,.4,1),filter .4s}
+.cd .shp{filter:drop-shadow(0 18px 26px rgba(20,60,90,.18))}
+.cd:hover .shp{filter:drop-shadow(0 26px 34px rgba(20,60,90,.28))}
+.cd .lab{position:absolute;left:50%;top:84%;transform:translate(-50%,0) scale(1.3);transform-origin:50% 0;white-space:nowrap;font-size:15px;color:#555;text-align:center;transition:opacity .3s}
+.cd .lab b{display:block;font-size:17px;color:#1d5a7a;font-weight:600}
+.cd.inslot .lab{opacity:0}
+.cd.shake .shp{animation:shake .5s cubic-bezier(.36,.07,.19,.97) .85s}
+@keyframes shake{20%,60%{transform:translateX(-7px) rotate(-2deg)}40%,80%{transform:translateX(7px) rotate(2deg)}}
+#glow{position:absolute;left:600px;top:150px;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(220,240,252,.95),rgba(220,240,252,0) 65%);opacity:0;transform:scale(.6);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#glow.on{opacity:1;transform:scale(1.25)}
+.mk{width:46px;height:40px}
+.mk svg{width:100%;height:100%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(14deg) scale(1.08)}}
+#hint{left:1240px;top:840px;font-size:16px;color:#a8a8a8}
+.ft{position:fixed;bottom:clamp(22px,3.4vh,44px);font-size:clamp(20px,1.5vw,30px);color:#b2b2b2;z-index:5}
+#fl{left:clamp(28px,4vw,72px)}
+#fr{right:clamp(28px,4vw,72px);cursor:pointer;display:flex;align-items:center;gap:14px;transition:color .3s}
+#fr:hover{color:#1d5a7a}
+#fr svg{width:.7em;height:.7em}
+</style>
+</head>
+<body>
+<div id="world">
+  <div id="glow"></div>
+  <div id="intro" class="ab fade"><span class="q">“</span><h1>우리 팀의<br>마지막 한 조각</h1><p>팀에 비어 있는 자리에 꼭 맞는 사람을 찾아요.</p><div class="dt">마케팅팀 · 8명 · 빈자리 1</div></div>
+  <div id="res" class="ab fade"><div class="sw" id="resin"><small>빈자리에 필요한 것</small><h2>고객과 직접 말하고,\n데이터로 설득할 사람</h2><ul id="need"></ul></div></div>
+  <div id="board" class="ab" style="left:0;top:0"></div>
+  <div class="ab mk fade" id="mk" style="left:545px;top:760px"></div>
+  <div id="hint" class="ab fade">조각을 눌러 빈자리에 맞춰 보세요</div>
+</div>
+<div class="ft" id="fl">@신신역검 결과표</div>
+<div class="ft" id="fr">처음부터<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1.5 8.5 8 2 14.5"/></svg></div>
+
+<script>
+const LOTUS='<svg viewBox="0 0 48 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f7d"/><stop offset="1" stop-color="#d81f4a"/></linearGradient></defs><path d="M24 4c5 6 6 14 0 24-6-10-5-18 0-24z" fill="url(#lg)"/><path d="M8 12c8 1 13 7 16 16C14 27 9 21 8 12z" fill="url(#lg)" opacity=".9"/><path d="M40 12c-8 1-13 7-16 16 10-1 15-7 16-16z" fill="url(#lg)" opacity=".9"/><path d="M2 22c8-1 15 2 22 7-9 3-17 1-22-7z" fill="#e8344f" opacity=".8"/><path d="M46 22c-8-1-15 2-22 7 9 3 17 1 22-7z" fill="#e8344f" opacity=".8"/><ellipse cx="24" cy="31" rx="7" ry="2.6" fill="#f5b731"/></svg>';
+document.getElementById('mk').innerHTML=LOTUS;
+
+const S=172, P=S*.3, BX=620, BY=170;   // 조각 크기, 여백, 판 위치
+// 조각 테두리: [위, 오른쪽, 아래, 왼쪽] · 1 볼록, -1 오목, 0 평평
+function path(e){
+  const pts=[[0,0],[S,0],[S,S],[0,S]], nrm=[[0,-1],[1,0],[0,1],[-1,0]];
+  let d=`M${P},${P}`;
+  for(let k=0;k<4;k++){
+    const [ax,ay]=pts[k],[bx,by]=pts[(k+1)%4],[nx,ny]=nrm[k],v=e[k]*S*.24;
+    const at=(u,w)=>`${(P+ax+(bx-ax)*u+nx*w).toFixed(1)},${(P+ay+(by-ay)*u+ny*w).toFixed(1)}`;
+    if(!e[k]){d+=` L${at(1,0)}`;continue;}
+    d+=` L${at(.36,0)} C${at(.40,v*.32)} ${at(.27,v)} ${at(.5,v)} C${at(.73,v)} ${at(.60,v*.32)} ${at(.64,0)} L${at(1,0)}`;
+  }
+  return d+'Z';
+}
+// 판의 이음새 (가로 H, 세로 V)
+const H=[[1,-1],[-1,1],[1,-1]], V=[[-1,1,-1],[1,-1,1]];
+const edges=(r,c)=>[r>0?-V[r-1][c]:0, c<2?H[r][c]:0, r<2?V[r][c]:0, c>0?-H[r][c-1]:0];
+const NEED=edges(1,1);                       // 빈자리 모양
+const SIDE=['데이터 분석','고객 소통','실행력','협업'];  // 빈자리 네 변이 뜻하는 것
+const COL=['#dcf0fc','#fdf3ee','#eef4ea','#f1eefb'];
+const TEAM=[['리더','박지민'],['콘텐츠','송하은'],['퍼포먼스','문태오'],['브랜드','한소율'],null,['CRM','배준서'],['디자인','유가람'],['카피','노은재'],['리서치','차민아']];
+
+const board=document.getElementById('board'), W=S+2*P;
+const mkSvg=(e,inner,cls='')=>`<svg class="${cls}" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${inner(path(e))}</svg>`;
+// 팀 조각
+const teamEls=[];
+TEAM.forEach((m,i)=>{
+  const r=Math.floor(i/3),c=i%3,e=edges(r,c),x=BX+c*S-P,y=BY+r*S-P;
+  const d=document.createElement('div'); d.className='pz '+(m?'tm':'slot'); d.style.left=x+'px'; d.style.top=y+'px';
+  if(m){
+    const col=COL[(r+c)%4];
+    d.innerHTML=mkSvg(e,p=>`<path d="${p}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${W/2}" y="${W/2-6}" text-anchor="middle" font-size="14" fill="#5b8aa3">${m[0]}</text><text x="${W/2}" y="${W/2+20}" text-anchor="middle" font-size="20" font-weight="600" fill="#1d5a7a">${m[1]}</text>`);
+    const a=(i*2.399)%6.283, R=520+i*20;
+    d.dataset.from=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R*.6}px) rotate(${(i%2?1:-1)*(25+i*6)}deg) scale(.7)`;
+    d.style.transform=d.dataset.from; d.style.opacity=0; teamEls.push(d);
+  } else d.innerHTML=mkSvg(e,p=>`<path d="${p}"/><text x="${W/2}" y="${W/2+6}">빈자리</text>`);
+  board.appendChild(d);
+});
+
+// 지원자 조각 (가상 데이터) · 맞는 변 수가 곧 궁합
+const flip=(e,ks)=>e.map((v,k)=>ks.includes(k)?-v:v);
+const CANDS=[
+ {c:7,n:'윤서아',r:'고객 경험',e:flip(NEED,[0]),x:1300,y:175,rot:-8,why:'고객 소통은 꼭 맞지만\n데이터 쪽이 비어요'},
+ {c:3,n:'박서연',r:'데이터 분석',e:flip(NEED,[1,3]),x:1475,y:345,rot:7,why:'분석은 강하지만\n고객 앞에 선 경험이 적어요'},
+ {c:0,n:'김하린',r:'마케팅',e:NEED.slice(),x:1300,y:525,rot:-5,why:'네 변이 모두 맞아요.\n팀이 완성돼요'},
+ {c:8,n:'한승민',r:'재무',e:flip(NEED,[1,2,3]),x:1475,y:690,rot:9,why:'숫자는 강하지만\n팀과 맞는 곳이 적어요'},
+];
+const PCT=[22,41,63,79,96];
+const world=document.getElementById('world');
+CANDS.forEach((o,i)=>{
+  const d=document.createElement('div'); d.className='pz cd';
+  const home=`translate(${o.x-W/2}px,${o.y-W/2}px) rotate(${o.rot}deg) scale(.74)`;
+  o.home=home; d.style.transform=home; d.style.left=0; d.style.top=0;
+  d.innerHTML=`<div class="shp">${mkSvg(o.e,p=>`<defs><clipPath id="cp${i}"><path d="${p}"/></clipPath></defs><image href="img/c${o.c}.jpg" x="${P-S*.05}" y="${P-S*.02}" width="${S*1.1}" height="${S*1.1}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp${i})"/><path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`)}</div><div class="lab"><b>${o.n}</b>${o.r}</div>`;
+  d.style.opacity=0; d.style.transition='opacity .8s, transform .95s cubic-bezier(.3,1.25,.4,1)';
+  d.onclick=()=>pick(i); o.el=d; world.appendChild(d);
+});
+
+// 필요 조건 목록
+const need=document.getElementById('need');
+function list(e){ need.innerHTML=SIDE.map((s,k)=>`<li class="${e&&e[k]!==NEED[k]?'x':''}"><i>${e?(e[k]===NEED[k]?'✓':'✕'):'?'}</i>${s}</li>`).join('');
+  [...need.children].forEach((li,k)=>setTimeout(()=>li.classList.add('v'),90*k+60)); }
+list(null);
+
+let sel=-1;
+function pick(i){
+  const o=CANDS[i];
+  CANDS.forEach((q,j)=>{ if(j!==i){ q.el.classList.remove('inslot','shake'); q.el.style.transform=q.home; q.el.style.zIndex=1; }});
+  document.getElementById('board').classList.remove('done'); document.getElementById('glow').classList.remove('on');
+  if(sel===i){ sel=-1; o.el.classList.remove('inslot','shake'); o.el.style.transform=o.home; resText(null); return; }
+  sel=i; const ok=o.e.every((v,k)=>v===NEED[k]), miss=o.e.filter((v,k)=>v!==NEED[k]).length;
+  const sx=BX+S-P, sy=BY+S-P;
+  o.el.style.zIndex=5; o.el.classList.add('inslot');
+  o.el.classList.remove('shake'); void o.el.offsetWidth;
+  o.el.style.transform= ok ? `translate(${sx}px,${sy}px)` : `translate(${sx+10+miss*6}px,${sy-16-miss*8}px) rotate(${(i%2?1:-1)*(5+miss*3)}deg)`;
+  if(!ok) o.el.classList.add('shake');
+  else setTimeout(()=>{ document.getElementById('board').classList.add('done'); document.getElementById('glow').classList.add('on');
+    teamEls.forEach((t,k)=>{ t.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)'; setTimeout(()=>{t.style.transform='scale(1.04)'; setTimeout(()=>t.style.transform='none',260);},k*45); });
+  },850);
+  resText(o,ok);
+}
+function resText(o,ok){
+  const box=document.getElementById('resin'); box.classList.add('out');
+  setTimeout(()=>{
+    if(!o){ box.innerHTML='<small>빈자리에 필요한 것</small><h2>고객과 직접 말하고,\n데이터로 설득할 사람</h2><ul id="need"></ul>'; }
+    else box.innerHTML=`<small>${o.n} · ${o.r} · 우리 팀과 궁합</small><div class="pc">${PCT[o.e.filter((v,k)=>v===NEED[k]).length]}<span>%</span></div><h2 style="font-size:22px;margin-top:4px">${o.why}</h2><ul id="need"></ul>`;
+    window.need=document.getElementById('need'); list(o?o.e:null); box.classList.remove('out');
+  },300);
+}
+list=function(e){ const n=document.getElementById('need'); n.innerHTML=SIDE.map((s,k)=>`<li class="${e&&e[k]!==NEED[k]?'x':''}"><i>${e?(e[k]===NEED[k]?'✓':'✕'):'?'}</i>${s}</li>`).join(''); [...n.children].forEach((li,k)=>setTimeout(()=>li.classList.add('v'),90*k+60)); };
+
+// 등장: 팀 조각이 흩어진 데서 모여 판이 됨
+function intro(){
+  sel=-1; document.getElementById('board').classList.remove('done'); document.getElementById('glow').classList.remove('on');
+  document.querySelectorAll('.fade').forEach(e=>e.classList.remove('on'));
+  teamEls.forEach(t=>{ t.style.transition='none'; t.style.transform=t.dataset.from; t.style.opacity=0; });
+  CANDS.forEach(o=>{ o.el.classList.remove('inslot','shake'); o.el.style.opacity=0; o.el.style.transform=o.home+' translateY(60px)'; });
+  resText(null);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll('.fade').forEach((e,k)=>setTimeout(()=>e.classList.add('on'),100+k*120));
+    teamEls.forEach((t,k)=>setTimeout(()=>{ t.style.transition=''; t.style.opacity=1; t.style.transform='none'; },350+k*110));
+    CANDS.forEach((o,k)=>setTimeout(()=>{ o.el.style.opacity=1; o.el.style.transform=o.home; },1500+k*140));
+  }));
+}
+document.getElementById('fr').onclick=intro;
+
+// 화면 맞춤 + 지원자 조각이 살짝 떠다님
+function fit(){ const vw=innerWidth,vh=innerHeight-Math.min(110,innerHeight*.1), s=Math.min(vw/1600,vh/900);
+  world.style.transform=`translate(${(vw-1600*s)/2}px,${Math.max(0,(vh-900*s)/2)*.7}px) scale(${s})`; }
+addEventListener('resize',fit); fit();
+function bob(t){ CANDS.forEach((o,k)=>{ const sh=o.el.querySelector('.shp'); if(!o.el.classList.contains('inslot')&&!o.el.classList.contains('shake')) sh.style.transform=`translateY(${Math.sin(t/900+k*1.7)*7}px)`; else if(!o.el.classList.contains('shake')) sh.style.transform=''; }); requestAnimationFrame(bob); }
+requestAnimationFrame(bob);
+intro();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+- [신신역검 관리자 페이지](sinsin-admin-page.md) — 1차 시안 성격, 12/14 리뷰 결론, 온보딩·홈 우선
+- [결과표 회의 12/17](result-report-meeting-1217.md) — 이해관계자×단계, 커스텀은 HR만, 기획 12월 말
+- [컨셉추얼·하이파이 이상](feedback-conceptual-hifi.md) — 일반적 구조 금지, 새 경험+하이파이 이상, PC 결과표 전체 플로우
+- [블렌더 3D 시험](blender-3d-test.md) — 목적은 블렌더 단독 품질·모션 가치, GA 70~80%, 폴더·설치 위치
+- [너비 고정 금지](feedback-full-viewport.md) — 1280~2560+ 꽉 차게, 4개 해상도 검수
+- [군더더기 금지](feedback-no-filler-info.md) — 안내 캡션·부가 통계·반복 문장 빼기, 화면당 제목+설명+보조 2줄
+- [영어 금지](feedback-korean-only.md) — 답변·에이전트 지시·메시지·문서 전부 한국어
+- [결과표는 C 연장](feedback-result-report-c-extension.md) — C 디자인 그대로, T5는 정보 정리만 참고
+- [레퍼런스 그대로 구현](feedback-exact-replica.md) — 이미지만 교체, 나머지 전부 원본과 동일, 에셋은 프로젝트 먼저
+- [결과표 플로우 확정 12/18](result-report-flow-1218.md) — 인트로 첫 도착만, 1차 목록+상세, 리더 2차부터, 경영진 웹 리캡

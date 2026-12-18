@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지원자 만나러 가기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.drag{cursor:grabbing}
+#ui::before{content:'';position:fixed;left:-50vw;right:-50vw;bottom:-10vh;height:55vh;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);z-index:-1}
+#ui{position:fixed;left:50%;bottom:clamp(40px,7vh,90px);transform:translateX(-50%);text-align:center;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#ui small{display:block;font-size:clamp(13px,.9vw,17px);color:rgba(255,255,255,.7);letter-spacing:.02em}
+#ui h1{margin-top:10px;font-size:clamp(40px,3.6vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1.08;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#go{pointer-events:auto;margin-top:26px;display:inline-flex;align-items:center;gap:12px;padding:16px 26px 16px 30px;border-radius:99px;border:0;background:#fff;color:#111;font:inherit;font-size:clamp(15px,1vw,19px);font-weight:600;cursor:pointer;transition:transform .3s,box-shadow .3s}
+#go:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(255,255,255,.5)}
+#go svg{width:16px;height:16px;transition:transform .3s}
+#go:hover svg{transform:translateX(4px)}
+#ui.hide{opacity:0;transform:translate(-50%,30px)}
+#hd{position:fixed;left:clamp(28px,4vw,72px);top:clamp(24px,4vh,48px);font-size:clamp(16px,1.1vw,22px);font-weight:600;color:rgba(255,255,255,.85)}
+#dt{position:fixed;inset:0;display:flex;align-items:flex-end;padding:0 clamp(40px,6vw,120px) clamp(60px,10vh,130px);pointer-events:none;opacity:0;transition:opacity .7s .15s;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)}
+#dt.on{opacity:1;pointer-events:auto}
+#dt small{font-size:clamp(14px,1vw,18px);color:rgba(255,255,255,.75)}
+#dt h2{font-size:clamp(56px,5.6vw,120px);font-weight:600;letter-spacing:-.04em;line-height:1;margin:12px 0 18px}
+#dt p{font-size:clamp(16px,1.2vw,22px);color:rgba(255,255,255,.85);max-width:560px;line-height:1.5}
+#dt .bt{margin-top:28px;display:flex;gap:10px}
+#dt button{font:inherit;font-size:clamp(14px,.95vw,17px);padding:13px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+#dt button.pr{background:#fff;color:#111;border-color:#fff;font-weight:600}
+#dt button:hover{border-color:#fff}
+#hint{position:fixed;right:clamp(28px,4vw,72px);top:clamp(24px,4vh,48px);font-size:clamp(13px,.9vw,16px);color:rgba(255,255,255,.55);transition:opacity .5s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hd">@신신역검 결과표</div>
+<div id="hint">끌어서 둘러보고, 사진을 누르면 그 지원자로 들어가요</div>
+<div id="ui"><small>2026 하반기 공채 · 1차 결과</small><h1>48명을 만나러 가요</h1><button id="go">지원자 보러 가기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button></div>
+<div id="dt"><div><small id="dr"></small><h2 id="dn"></h2><p id="dq"></p><div class="bt"><button class="pr" id="dres">결과표 보기</button><button id="dback">다시 둘러보기</button></div></div></div>
+<script>
+const C=[['김하린','마케팅','광고 성과가 낮을 때, 먼저 고객 후기를 다시 읽었어요.'],['이도윤','서비스 기획','끝까지 듣고 나서 제 생각을 말하는 편이에요.'],['최민준','백엔드 개발','장애가 났을 때 원인부터 기록하고 공유했어요.'],['박서연','데이터 분석','숫자가 이상하면 수집 과정부터 다시 봐요.'],['강지호','영업','거절당한 고객에게 한 달 뒤 다시 연락했어요.'],['정유나','인사','모르면 먼저 물어보고, 들은 걸 정리해서 다시 확인해요.'],['장현우','프론트엔드 개발','사용자가 헷갈린 지점을 직접 따라가 봤어요.'],['윤서아','고객 경험','고객 입장에서 한 번 더 생각하고 답해요.'],['한승민','재무','예산이 줄었을 때 우선순위부터 다시 세웠어요.'],['임채원','경영 지원','팀이 바쁠 때 일정표를 먼저 만들어 나눴어요.'],['신재윤','전략 기획','시장 규모를 세 가지 방법으로 따로 계산해 봤어요.'],['오다인','콘텐츠 기획','반응이 없던 글은 첫 문장만 바꿔서 다시 올렸어요.']];
+const cv=document.getElementById('c'), gl=cv.getContext('webgl',{antialias:true});
+const VS=`attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
+const FS=`precision highp float;
+uniform vec2 R;uniform vec2 O;uniform float N,K,M,H;uniform vec2 HV;uniform sampler2D T;
+float cidx(vec2 id){return mod(id.x*5.+id.y*7.+id.x*id.y*3.+40.,12.);}
+float colH(float cx){float v=mod(cx,3.);return v<.5?1.25:(v<1.5?.95:1.12);}
+float colS(float cx){return fract(cx*.618)*2.;}
+float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){
+  float m=min(R.x,R.y);
+  vec2 p=(gl_FragCoord.xy-.5*R)/m*2.;
+  vec2 ax=vec2(R.x/m,R.y/m*1.08)*M;
+  vec2 q=p/ax; float r=length(q);
+  float edge=smoothstep(1.,.985,r);
+  float rr=min(r,.9999);
+  vec2 sp=q*(asin(rr)/max(rr,1e-4))/1.5708;
+  vec2 s=mix(q,sp,K)*ax;
+  vec2 w=s*N+O;
+  float cx=floor(w.x); float h=colH(cx);
+  float yy=w.y+colS(cx);
+  float row=floor(yy/h); vec2 f=vec2(fract(w.x),fract(yy/h));
+  vec2 id=vec2(cx,row);
+  float g=.045*N/3.2+.02;
+  vec2 lp=(f-.5)*vec2(1.,h);
+  float d=rbox(lp,vec2(.5,.5*h)-g,.13);
+  float aa=fwidth(d)*1.2+.002;
+  float tile=smoothstep(aa,-aa,d);
+  float k=cidx(id);
+  vec2 cuv=vec2(f.x,(1.-f.y)); float asp=h;
+  cuv.x=.5+(cuv.x-.5)/max(asp,1.)*1.; cuv.y=.5+(cuv.y-.5)*min(asp,1.);
+  cuv=.08+cuv*.84;
+  vec2 auv=(vec2(mod(k,4.),floor(k/4.))+cuv)/vec2(4.,3.);
+  vec3 col=texture2D(T,auv).rgb;
+  float hv=step(length(id-HV),.1)*H;
+  col*=1.+hv*.18;
+  col=mix(col,col*vec3(1.02,.98,.95),.3);
+  float shade=mix(1.,.28,pow(clamp(r,0.,1.),2.6)*K);
+  gl_FragColor=vec4(col*tile*shade*edge,1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
+gl.getExtension('OES_standard_derivatives');
+const FS2='#extension GL_OES_standard_derivatives : enable\n'+FS;
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS2));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const U={};['R','O','N','K','M','H','HV','T'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+// 사진 12장을 한 장(4×3)으로 묶기
+const A=document.createElement('canvas');A.width=2048;A.height=1536;const ag=A.getContext('2d');ag.fillStyle='#222';ag.fillRect(0,0,2048,1536);
+const tex=gl.createTexture();
+function upload(){gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,A);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
+upload();
+let loaded=0;
+for(let i=0;i<12;i++){const im=new Image();im.onload=()=>{const sx=(im.width-im.height*.95)/2;ag.drawImage(im,sx,im.height*.0,im.height*.95,im.height*.95,(i%4)*512,Math.floor(i/4)*512,512,512);if(++loaded===12)upload();else upload();};im.src=`img/c${i}.jpg`;}
+
+// 상태
+let O=[0,0],V=[.0025,.0012],N=3.2,K=1,M=1,mode='idle',drag=null,hov=[999,999],hovA=0,anim=null;
+function resize(){const d=Math.min(devicePixelRatio,2);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height);}
+addEventListener('resize',resize);resize();
+// 화면 좌표 → 타일 번호 (셰이더와 같은 계산)
+const colH=cx=>{const v=((cx%3)+3)%3;return v<.5?1.25:(v<1.5?.95:1.12)};
+const colS=cx=>{const x=cx*.618;return (x-Math.floor(x))*2};
+function pick(cx_,cy_){
+  const Rx=innerWidth,Ry=innerHeight,m=Math.min(Rx,Ry);
+  let px=(cx_-.5*Rx)/m*2, py=((Ry-cy_)-.5*Ry)/m*2;
+  const ax=[Rx/m*M,Ry/m*1.08*M]; const qx=px/ax[0],qy=py/ax[1]; const r=Math.hypot(qx,qy); if(r>=1) return null;
+  const f=Math.asin(r)/Math.max(r,1e-4)/1.5708; const sx=(qx+(qx*f-qx)*K)*ax[0], sy=(qy+(qy*f-qy)*K)*ax[1];
+  const wx=sx*N+O[0], wy=sy*N+O[1]; const cx=Math.floor(wx),h=colH(cx),yy=wy+colS(cx),row=Math.floor(yy/h);
+  return {id:[cx,row],k:(((cx*5+row*7+cx*row*3+40)%12)+12)%12,center:[cx+.5,(row+.5)*h-colS(cx)]};
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function zoomTo(t){ // t: pick 결과
+  mode='zoom'; document.getElementById('ui').classList.add('hide'); document.getElementById('hint').style.opacity=0;
+  const s={O:[...O],N,K,M},e={O:t.center,N:.42,K:0,M:1.6}; const t0=performance.now(),dur=1600;
+  anim=now=>{const u=Math.min(1,(now-t0)/dur),k=ease(u);
+    O=[s.O[0]+(e.O[0]-s.O[0])*k,s.O[1]+(e.O[1]-s.O[1])*k];N=s.N+(e.N-s.N)*k;K=s.K+(e.K-s.K)*Math.min(1,k*1.3);M=s.M+(e.M-s.M)*k;
+    if(u>=1){anim=null;mode='detail';show(t.k);}};
+}
+function back(){
+  document.getElementById('dt').classList.remove('on');
+  const s={N,K,M},t0=performance.now(),dur=1300; mode='zoom';
+  anim=now=>{const u=Math.min(1,(now-t0)/dur),k=ease(u);N=s.N+(3.2-s.N)*k;K=s.K+(1-s.K)*k;M=s.M+(1-s.M)*k;
+    if(u>=1){anim=null;mode='idle';document.getElementById('ui').classList.remove('hide');document.getElementById('hint').style.opacity=1;}};
+}
+function show(k){const c=C[k];document.getElementById('dr').textContent=c[1]+' 지원자';document.getElementById('dn').textContent=c[0];document.getElementById('dq').textContent='“'+c[2]+'”';document.getElementById('dt').classList.add('on');}
+document.getElementById('go').onclick=()=>{const t=pick(innerWidth/2,innerHeight/2); if(t) zoomTo(t);};
+document.getElementById('dback').onclick=back;
+document.getElementById('dres').onclick=back;
+cv.addEventListener('pointerdown',e=>{ if(mode!=='idle')return; drag={x:e.clientX,y:e.clientY,o:[...O],t:performance.now(),moved:0}; cv.classList.add('drag'); });
+addEventListener('pointermove',e=>{
+  if(mode==='idle'){const t=pick(e.clientX,e.clientY); hov=t?t.id:[999,999];}
+  if(!drag)return; const m=Math.min(innerWidth,innerHeight); const dx=(e.clientX-drag.x)/m*2*N*.5, dy=(e.clientY-drag.y)/m*2*N*.5;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5) drag.moved=1;
+  const nO=[drag.o[0]-dx,drag.o[1]+dy]; V=[(nO[0]-O[0])*.6,(nO[1]-O[1])*.6]; O=nO; });
+addEventListener('pointerup',e=>{ if(!drag)return; cv.classList.remove('drag'); const d=drag; drag=null;
+  if(!d.moved){const t=pick(e.clientX,e.clientY); if(t) zoomTo(t);} });
+addEventListener('wheel',e=>{ if(mode!=='idle')return; V=[V[0]+e.deltaX*.00012,V[1]-e.deltaY*.00012]; },{passive:true});
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&mode==='detail') back(); });
+
+// 들어올 때: 멀리서 다가오며 구가 부풀어요
+let intro=performance.now();
+function frame(now){
+  const it=Math.min(1,(now-intro)/1800), ie=1-Math.pow(1-it,3);
+  if(anim) anim(now);
+  else if(mode==='idle'&&!drag){ V[0]+=(.0025-V[0])*.02; V[1]+=(.0012-V[1])*.02; O[0]+=V[0]; O[1]+=V[1]; }
+  hovA+=((mode==='idle'?1:0)-hovA)*.15;
+  const Mi=mode==='idle'&&it<1? .25+.75*ie : M;
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.O,O[0],O[1]);gl.uniform1f(U.N,N);gl.uniform1f(U.K,K);gl.uniform1f(U.M,Mi);
+  gl.uniform1f(U.H,hovA);gl.uniform2f(U.HV,hov[0],hov[1]);gl.uniform1i(U.T,0);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

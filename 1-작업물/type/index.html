@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인재 성향 카드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;
+ background:radial-gradient(1200px 700px at 20% 10%,#eef3f6,transparent),radial-gradient(1000px 700px at 85% 90%,#f3ece6,transparent),#e9eef1}
+#bgblur{position:fixed;inset:-10%;background:radial-gradient(500px 300px at 15% 85%,rgba(255,255,255,.9),transparent),radial-gradient(600px 300px at 80% 15%,rgba(255,255,255,.7),transparent);filter:blur(30px)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(18px,1.8vw,40px);perspective:1400px;padding:0 4vw 6vh}
+.cd{--c1:#ffd7bd;--c2:#ff4a1c;--ink:#e2491f;position:relative;width:clamp(220px,15.5vw,340px);aspect-ratio:.43;border-radius:clamp(18px,1.4vw,28px);cursor:pointer;
+ transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);opacity:0;translate:0 60px;filter:blur(10px)}
+.cd.on{opacity:1;translate:0 0;filter:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity 1s,translate 1.2s cubic-bezier(.2,.8,.2,1),filter 1s}
+.cd .f,.cd .b{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;background:var(--c1);box-shadow:0 30px 60px -30px rgba(40,60,80,.35)}
+.cd .b{transform:rotateY(180deg)}
+.cd.flip{transform:rotateY(180deg)}
+.blob{position:absolute;width:115%;aspect-ratio:1;left:var(--bx,0%);top:var(--by,2%);border-radius:50%;background:radial-gradient(circle,var(--c2) 0%,color-mix(in srgb,var(--c2) 55%,transparent) 28%,transparent 62%);filter:blur(14px);transition:left 1.2s cubic-bezier(.2,.8,.2,1),top 1.2s cubic-bezier(.2,.8,.2,1)}
+.grain{position:absolute;inset:0;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.in{position:absolute;inset:0;padding:12% 10% 9%;display:flex;flex-direction:column;color:var(--ink)}
+.in h2{font-size:clamp(36px,3vw,64px);line-height:1.02;font-weight:600;color:#fff;letter-spacing:-.03em;white-space:pre-line}
+.orb{position:absolute;left:-14%;top:30%;width:118%;height:15%;border:1.2px solid var(--ink);border-radius:50%;opacity:.7;transform:rotate(-4deg)}
+.orb i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ink);top:50%;left:50%;offset-path:ellipse(50% 50% at 50% 50%);animation:orb 9s linear infinite}
+@keyframes orb{from{offset-distance:0%}to{offset-distance:100%}}
+.ls{margin-top:auto;display:grid;gap:clamp(14px,1.3vw,24px);list-style:none}
+.ls li{display:grid;grid-template-columns:2.2em 1fr;font-size:clamp(12px,.82vw,16px);line-height:1.4;font-weight:500}
+.ls li b{font-size:1.25em;font-weight:700}
+.ft{margin-top:clamp(18px,2vw,40px);display:flex;align-items:flex-end;justify-content:space-between}
+.ft small{display:block;font-size:clamp(11px,.7vw,13px);line-height:1.45;opacity:.85}
+.ft small strong{display:block;font-size:1.1em;margin:.4em 0 .2em}
+.dq{width:clamp(26px,2vw,40px);flex:none}
+.cd:not(.flip):hover .blob{top:var(--hy,10%);left:var(--hx,0%)}
+/* 뒷면 */
+.b .in h3{font-size:clamp(22px,1.7vw,34px);font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.b .in p{margin-top:8px;font-size:clamp(12px,.8vw,15px);opacity:.85}
+.pp{margin-top:auto;display:grid;gap:12px}
+.pp div{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.pp img{width:clamp(40px,3vw,56px);aspect-ratio:1;border-radius:12px;object-fit:cover;object-position:50% 30%}
+.pp b{display:block;font-size:clamp(14px,.95vw,18px);color:#333}
+.pp span{font-size:clamp(11px,.75vw,13px);color:#777}
+.pp em{margin-left:auto;margin-right:6px;font-style:normal;font-weight:700;color:var(--ink);font-size:clamp(14px,1vw,19px)}
+#cap{position:fixed;left:clamp(28px,4vw,72px);bottom:clamp(22px,3.4vh,44px);font-size:clamp(20px,1.5vw,30px);color:#9aa5ab}
+#cap2{position:fixed;right:clamp(28px,4vw,72px);bottom:clamp(22px,3.4vh,44px);font-size:clamp(14px,1vw,18px);color:#9aa5ab}
+</style>
+</head>
+<body>
+<div id="bgblur"></div>
+<div id="wrap"></div>
+<div id="cap">@신신역검 결과표</div>
+<div id="cap2">카드를 누르면 이 성향의 지원자가 보여요</div>
+<script>
+const DQ=c=>`<svg class="dq" viewBox="0 0 40 30"><path d="M2 2h8a12 13 0 0 1 0 26H2zM22 2h8a12 13 0 0 1 0 26h-8z" fill="${c}"/></svg>`;
+const T=[
+ {n:'앞장서는\n사람',c1:'#ffd9c2',c2:'#ff3d12',ink:'#df4a22',l:['결정이 빠르고, 먼저 손을 들어요.','막히면 방법을 바꿔서라도 끝내요.','회의를 짧게 정리해요.'],who:'이런 팀에 잘 맞아요',sub:'새 사업 · 영업 · 런칭 팀',p:[[4,'강지호','영업',92],[10,'신재윤','전략 기획',88],[0,'김하린','마케팅',81]]},
+ {n:'파고드는\n사람',c1:'#c9f0fb',c2:'#0a8fd6',ink:'#1b86b8',l:['숫자가 이상하면 끝까지 확인해요.','근거 없이 결정하지 않아요.','혼자 깊게 일할 때 강해요.'],who:'이런 팀에 잘 맞아요',sub:'데이터 · 재무 · 연구 팀',p:[[3,'박서연','데이터 분석',95],[8,'한승민','재무',87],[2,'최민준','백엔드 개발',84]]},
+ {n:'함께 가는\n사람',c1:'#c6f2cf',c2:'#0fbf4a',ink:'#18a046',l:['다른 사람 말을 끝까지 들어요.','갈등이 생기면 먼저 다리를 놓아요.','팀이 바쁠 때 빈칸을 채워요.'],who:'이런 팀에 잘 맞아요',sub:'인사 · 운영 · 고객 경험 팀',p:[[9,'임채원','경영 지원',93],[5,'정유나','인사',90],[7,'윤서아','고객 경험',86]]},
+ {n:'새로 짓는\n사람',c1:'#f1d6fb',c2:'#b43cf0',ink:'#9a3fc9',l:['익숙한 방식을 한 번 더 의심해요.','아이디어를 빨리 그려서 보여줘요.','실패를 다음 시도의 재료로 써요.'],who:'이런 팀에 잘 맞아요',sub:'기획 · 디자인 · 콘텐츠 팀',p:[[11,'오다인','콘텐츠 기획',91],[1,'이도윤','서비스 기획',85],[6,'장현우','프론트엔드',80]]},
+];
+const wrap=document.getElementById('wrap');
+T.forEach((t,i)=>{
+  const d=document.createElement('div'); d.className='cd';
+  d.style.cssText+=`--c1:${t.c1};--c2:${t.c2};--ink:${t.ink};--bx:${-10+i*3}%`;
+  d.innerHTML=`<div class="f"><div class="blob"></div><div class="grain"></div><div class="orb"><i></i></div>
+   <div class="in"><h2>${t.n}</h2><ul class="ls">${t.l.map((x,k)=>`<li><b>0${k+1}.</b>${x}</li>`).join('')}</ul>
+   <div class="ft"><small>↓<strong>${t.who}</strong>${t.sub}</small>${DQ(t.ink)}</div></div></div>
+   <div class="b"><div class="blob" style="top:55%"></div><div class="grain"></div>
+   <div class="in"><h3>${t.n.replace('\n',' ')}</h3><p>48명 중 ${8+i*3}명이 이 성향이에요.</p>
+   <div class="pp">${t.p.map(p=>`<div><img src="img/c${p[0]}.jpg" alt=""><div><b>${p[1]}</b><span>${p[2]}</span></div><em>${p[3]}</em></div>`).join('')}</div>
+   <div class="ft"><small>성향 일치도</small>${DQ(t.ink)}</div></div></div>`;
+  d.onclick=()=>{ const f=d.classList.toggle('flip'); d.style.transform=f?'rotateY(180deg)':''; };
+  d.onmousemove=e=>{ if(d.classList.contains('flip')) return; const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    d.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg) translateZ(20px)`; d.style.setProperty('--hx',(x*60-8)+'%'); d.style.setProperty('--hy',(y*70+5)+'%'); };
+  d.onmouseleave=()=>{ d.style.transform=d.classList.contains('flip')?'rotateY(180deg)':''; };
+  wrap.appendChild(d); setTimeout(()=>d.classList.add('on'),200+i*160);
+});
+// 덩어리 색이 천천히 숨쉬듯 움직임
+function drift(t){ document.querySelectorAll('.f .blob').forEach((b,i)=>{ if(!b.closest('.cd').matches(':hover')) b.style.translate=`${Math.sin(t/2400+i)*6}% ${Math.cos(t/2900+i*1.3)*5}%`; }); requestAnimationFrame(drift); }
+requestAnimationFrame(drift);
+</script>
+</body>
+</html>

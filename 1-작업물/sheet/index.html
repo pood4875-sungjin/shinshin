@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 명 결과표 · 컨셉 5</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+:root{--e:cubic-bezier(.2,.7,.1,1);--a:#22c55e;--a2:#86efac;--grad:linear-gradient(180deg,var(--a2),var(--a));
+ --gap:clamp(10px,.9vw,18px);--row:clamp(96px,7.4vw,150px);--pad:clamp(18px,2.2vw,44px);--r:28px;--fs:clamp(14px,.88vw,18px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Pretendard,system-ui,sans-serif;font-size:var(--fs);-webkit-font-smoothing:antialiased;word-break:keep-all;background:var(--bg);color:var(--ink);transition:background .6s,color .6s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 테마 */
+[data-c=bento]{--bg:#f2f3f5;--ink:#15181c;--sub:#6b727b;--pn:#fff;--ln:#e8eaee;--track:#eef0f3;--mute:#cfd4da;--chip:#f2f3f5;--sh:0 1px 2px rgba(0,0,0,.03)}
+[data-c=glow]{--bg:#0b0c0f;--ink:#f2f3f5;--sub:#8a8f98;--pn:#16171b;--ln:#24262b;--track:#1d1f24;--mute:#2b2e34;--chip:#202227;--sh:0 30px 60px -40px rgba(0,0,0,.8)}
+[data-c=edit]{--bg:#f4f0e8;--ink:#1b1a17;--sub:#7a746a;--pn:transparent;--ln:#d9d2c4;--track:#e6dfd2;--mute:#c9c0af;--chip:#ebe5d9;--sh:none;--r:0px}
+[data-c=aura]{--bg:#eef1ee;--ink:#121513;--sub:#5f6762;--pn:rgba(255,255,255,.52);--ln:rgba(255,255,255,.6);--track:rgba(255,255,255,.55);--mute:rgba(20,30,25,.16);--chip:rgba(255,255,255,.6);--sh:0 20px 50px -30px rgba(20,40,30,.25)}
+[data-c=poster]{--bg:#fff;--ink:#111;--sub:#777;--pn:#f6f6f4;--ln:#ececea;--track:#e9e9e6;--mute:#cfcfca;--chip:#ececea;--sh:none;--r:22px}
+
+#auraBg{position:fixed;inset:-20%;pointer-events:none;opacity:0;transition:opacity .8s;z-index:0}
+[data-c=aura] #auraBg{opacity:1}
+#auraBg i{position:absolute;border-radius:50%;filter:blur(80px);background:var(--a);opacity:.55;animation:drift 18s ease-in-out infinite}
+#auraBg i:nth-child(2){background:var(--a2);animation-duration:23s;animation-direction:reverse;opacity:.7}
+#auraBg i:nth-child(3){background:#fff;opacity:.6;animation-duration:27s}
+#auraBg::after{content:'';position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{50%{transform:translate(8%,6%) scale(1.15)}}
+
+/* 상단 */
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px var(--pad);backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent)}
+#top .lg{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+#tabs{margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--chip)}
+#tabs button{padding:9px 18px;border-radius:99px;color:var(--sub);font-weight:500;white-space:nowrap;transition:.25s}
+#tabs button.on{background:var(--pn);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-c=edit] #tabs button.on,[data-c=aura] #tabs button.on{background:var(--ink);color:var(--bg)}
+#who{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#who button{width:34px;height:34px;border-radius:50%;background:var(--chip)}
+#who span{min-width:84px;text-align:center;font-weight:600}
+#who span i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--a);margin-right:6px;vertical-align:1px;box-shadow:0 0 10px var(--a)}
+#edit{padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}
+body.editing #edit{background:var(--a);color:#fff}
+
+/* 판 */
+#grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:var(--row);grid-auto-flow:dense;gap:var(--gap);padding:6px var(--pad) 130px}
+.pn{position:relative;background:var(--pn);border-radius:var(--r);padding:clamp(16px,1.4vw,28px);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;
+ opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s var(--e),transform .9s var(--e),box-shadow .3s,background .6s}
+.pn.in{opacity:1;transform:none}
+[data-c=aura] .pn{backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--ln)}
+[data-c=edit] .pn{border-top:1.5px solid var(--ink);padding-left:0;padding-right:0}
+.lb{display:flex;justify-content:space-between;align-items:baseline;font-size:.82em;color:var(--sub);font-weight:600;letter-spacing:.01em;margin-bottom:12px}
+.lb b{color:var(--ink);font-weight:600}
+[data-c=edit] .lb{font-family:'Noto Serif KR',serif;font-size:.9em;color:var(--ink);font-weight:600}
+[data-c=glow] .lb{color:#9aa0a8}
+.big{font-size:clamp(34px,3vw,62px);font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:.36em;font-weight:500;letter-spacing:0;margin-left:4px;color:var(--sub)}
+
+/* 켜짐 문법: 평소엔 차분, 가리킨 것 하나만 성향 색 */
+.hv{cursor:pointer;outline:none;transition:color .2s}
+.fill{background:var(--mute);transition:background .22s,box-shadow .22s,filter .22s}
+.hv:hover .fill,.hv.lit .fill,.hv:focus-visible .fill{background:var(--grad);box-shadow:0 0 22px -2px color-mix(in srgb,var(--a) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.5);animation:shim 1.6s ease-in-out infinite}
+@keyframes shim{50%{filter:brightness(1.12) saturate(1.15)}}
+.hv.lit{color:var(--ink)}
+
+/* 말풍선 */
+#tip{position:fixed;z-index:50;pointer-events:none;padding:10px 14px;border-radius:14px;background:#15171b;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);
+ opacity:0;transform:translate(-50%,calc(-100% - 6px)) scale(.92);transform-origin:50% 100%;transition:opacity .18s,transform .28s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+#tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1)}
+#tip b{font-size:17px;font-weight:600;margin-right:6px}
+#tip i{font-style:normal;color:#9aa0a8}
+#tip u{text-decoration:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-right:6px;box-shadow:0 0 8px var(--a)}
+
+[data-c=glow] .fill{background:color-mix(in srgb,var(--a) 30%,#24272d)}
+[data-c=glow] .dist path.band{fill:color-mix(in srgb,var(--a) 35%,#24272d)}
+[data-c=glow] .pred path.f{stroke:color-mix(in srgb,var(--a) 40%,#2b2e34)}
+[data-c=aura] .fill{background:color-mix(in srgb,var(--a) 22%,rgba(255,255,255,.7))}
+.trust .hv .fill{opacity:.35}
+.trust .hv:hover .fill,.trust .hv.lit .fill{opacity:1}
+/* 머리 */
+.hero{padding:0!important;flex-direction:row}
+.hero .ph{position:relative;flex:0 0 44%;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform:scale(1.08);transition:transform 1.4s var(--e)}
+.hero.in .ph img{transform:scale(1)}
+.hero .ph::after{content:'';position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,color-mix(in srgb,var(--a) 55%,transparent),transparent);mix-blend-mode:multiply;opacity:.7}
+.hero .bd{flex:1;padding:clamp(18px,1.8vw,34px);display:flex;flex-direction:column;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:6px 12px;border-radius:99px;background:var(--chip);font-size:.82em;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a)}
+.hero h1{margin-top:14px;font-size:clamp(28px,2.3vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.hero h1 small{font-size:.42em;font-weight:500;color:var(--sub);letter-spacing:0;margin-left:10px}
+.hero .sn{margin-top:14px;font-size:clamp(17px,1.25vw,26px);line-height:1.42;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.hero .sn em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--a) 35%,transparent) 62%)}
+.grd{margin-top:auto;padding-top:16px}
+.grd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.grd .seg .hv{height:10px;border-radius:5px;overflow:hidden;background:var(--track)}
+.grd .seg .fill{height:100%}
+.grd .seg .on .fill{background:color-mix(in srgb,var(--ink) 70%,transparent)}
+.grd p{display:flex;justify-content:space-between;margin-top:8px;font-size:.82em;color:var(--sub)}
+.grd p b{color:var(--ink)}
+.jd{display:flex;gap:6px;margin-top:14px}
+.jd button{flex:1;padding:11px 0;border-radius:99px;border:1px solid var(--ln);font-weight:600;font-size:.9em;transition:.2s}
+.jd button:hover{border-color:var(--ink)}
+.jd button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jd kbd{font:inherit;font-size:.75em;opacity:.5;margin-left:4px}
+
+/* 확실·확인 */
+.sure{gap:10px}
+.sure .it{flex:1;display:grid;grid-template-columns:4px 1fr;gap:14px;padding:4px 0}
+.sure .it .fill{border-radius:4px}
+.sure .it small{font-size:.8em;color:var(--sub);font-weight:600}
+.sure .it p{margin-top:4px;font-size:1.05em;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.sure .it span{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:.78em;color:var(--sub)}
+.sure .it span::before{content:'▶';font-size:.7em}
+
+/* AI 점수 */
+.ai{align-items:center;justify-content:center;text-align:center}
+.ai .lb{align-self:stretch}
+.ring{position:relative;width:min(70%,170px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:var(--track)}
+.ring .fg{stroke:url(#rg);transition:stroke-dashoffset 1.6s var(--e)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,2.4vw,46px);font-weight:300;letter-spacing:-.03em}
+.ai .lock{position:absolute;inset:44px 0 0;display:grid;place-items:center;align-content:center;gap:8px;font-size:.85em;color:var(--sub);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--pn) 40%,transparent);transition:opacity .6s}
+.ai .lock svg{width:22px;height:22px}
+.ai.open .lock{opacity:0;pointer-events:none}
+.ai .op{margin-top:10px;font-size:.82em;color:var(--sub)}
+
+/* 역량 가로 */
+.comp .rw{display:grid;grid-template-columns:5.2em 1fr 2.4em;align-items:center;gap:12px;padding:5px 0;font-size:.92em}
+.comp .rw .tk{position:relative;height:10px;border-radius:6px;background:var(--track)}
+.comp .rw .fill{height:100%;border-radius:6px;width:0;transition:width 1.3s var(--e),background .22s,box-shadow .22s}
+.comp .rw .rq{position:absolute;top:-6px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--ink);transform:translate(-50%,12px)}
+.comp .rw b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.comp .rw span{color:var(--sub)}
+.comp .rw.lit span,.comp .rw:hover span{color:var(--ink);font-weight:600}
+
+/* 역량 세로 (레퍼런스) */
+.compv .ch{flex:1;display:flex;align-items:flex-end;gap:clamp(8px,1vw,20px);padding:10px 4px 0;position:relative}
+.compv .ch::before{content:'';position:absolute;left:0;right:0;bottom:26px;border-top:1px dashed var(--ln)}
+.compv .col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.compv .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+.compv .bars .fill{width:min(34%,26px);border-radius:8px;height:0;transition:height 1.3s var(--e),background .22s,box-shadow .22s}
+.compv .bars .fill.q{opacity:.55}
+.compv .col:hover .fill.q,.compv .col.lit .fill.q{background:linear-gradient(180deg,#bfe6ff,#3b9bff);opacity:1}
+.compv .col span{margin-top:10px;font-size:.78em;color:var(--sub);white-space:nowrap}
+.compv .lg2{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.75em;color:var(--sub)}
+.compv .lg2 i{display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--grad);margin-right:6px}
+.compv .lg2 i.q{background:linear-gradient(180deg,#bfe6ff,#3b9bff)}
+
+/* 분포 */
+.dist svg{width:100%;flex:1}
+.dist path.band{fill:var(--mute);opacity:.55;transition:fill .22s,opacity .22s}
+.dist .hv:hover path.band,.dist .hv.lit path.band{fill:var(--a);opacity:1;filter:drop-shadow(0 0 12px var(--a))}
+.dist .mk line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.dist .mk circle{fill:var(--ink)}
+.dist .mk text{font-size:12px;fill:var(--ink);font-weight:600;text-anchor:middle}
+.dist .ax{display:flex;justify-content:space-between;font-size:.75em;color:var(--sub);margin-top:4px}
+
+/* 성향 */
+.aura{position:relative}
+.aura .blob{position:absolute;right:-10%;top:-30%;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--a) 0,color-mix(in srgb,var(--a) 40%,transparent) 35%,transparent 68%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12) translate(-4%,4%)}}
+.aura .tn{position:relative;font-size:clamp(22px,1.8vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.15;max-width:60%}
+.aura .kw{position:relative;margin-top:auto;display:grid;gap:8px}
+.aura .kw .hv{display:grid;grid-template-columns:5em 1fr 2em;align-items:center;gap:10px;font-size:.88em}
+.aura .kw .hv i{height:2px;border-radius:2px}
+.aura .kw .hv b{text-align:right;font-weight:600}
+
+/* 근거 영상 */
+.clips{padding:0!important;flex-direction:row}
+.clips .tv{position:relative;flex:0 0 46%;background:#000;overflow:hidden}
+.clips .tv img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:.88;transition:transform 4s linear}
+.clips .tv.play img{transform:scale(1.08)}
+.clips .tv .pl{position:absolute;left:16px;bottom:14px;right:16px;display:flex;align-items:center;gap:10px;color:#fff;font-size:.82em}
+.clips .tv .pl i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#111;font-style:normal;font-size:11px}
+.clips .tv .pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--a);box-shadow:0 0 10px var(--a)}
+.clips .tv.play .pg{width:100%;transition:width 4s linear}
+.clips .bd{flex:1;padding:clamp(16px,1.4vw,28px);display:flex;flex-direction:column;min-width:0}
+.clips .tl{position:relative;height:44px;margin-top:auto}
+.clips .tl::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:var(--track)}
+.clips .tl .hv{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.clips .tl .hv .fill{width:100%;height:100%;border-radius:50%;border:3px solid var(--pn)}
+.clips .ls{display:grid;gap:6px;font-size:.9em}
+.clips .ls .hv{display:flex;gap:10px;align-items:baseline;padding:4px 0;color:var(--sub)}
+.clips .ls .hv time{font-variant-numeric:tabular-nums;font-size:.85em;min-width:3.2em}
+.clips .ls .hv:hover,.clips .ls .hv.lit{color:var(--ink)}
+
+/* 질문 */
+.qs .hv{display:grid;grid-template-columns:4px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.qs .hv:last-child{border:0}
+.qs .hv .fill{border-radius:4px}
+.qs .hv small{font-size:.76em;font-weight:600;color:var(--sub)}
+.qs .hv p{margin-top:2px;font-weight:500;line-height:1.4}
+
+/* 응시 신뢰 */
+.trust .cs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trust .hv{border-radius:22px;background:var(--track);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;overflow:hidden}
+.trust .hv .fill{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s var(--e),background .22s,box-shadow .22s;height:0}
+.trust .hv b,.trust .hv span{position:relative}
+.trust .hv b{font-size:1.15em;font-weight:600}
+.trust .hv span{font-size:.75em;color:var(--sub)}
+
+/* 예측 */
+.pred .gs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
+.pred .hv{text-align:center}
+.pred svg{width:100%}
+.pred path.t{fill:none;stroke:var(--track);stroke-width:10;stroke-linecap:round}
+.pred path.f{fill:none;stroke:var(--mute);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.4s var(--e),stroke .22s,filter .22s}
+.pred .hv:hover path.f,.pred .hv.lit path.f{stroke:var(--a);filter:drop-shadow(0 0 8px var(--a))}
+.pred .hv b{display:block;margin-top:-18px;font-size:1.5em;font-weight:300}
+.pred .hv span{font-size:.78em;color:var(--sub)}
+
+/* 이력서 */
+.res .cl{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res h4{font-size:.8em;color:var(--sub);font-weight:600;margin-bottom:6px}
+.res h4 b{font-size:1.8em;color:var(--ink);font-weight:300;margin-right:4px}
+.res .hv{display:flex;gap:8px;padding:6px 0;font-size:.9em;line-height:1.4;border-top:1px solid var(--ln)}
+.res .hv i{flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%}
+
+/* 팀 */
+.team svg{flex:1;width:100%}
+.team circle.m{fill:var(--mute);transition:.22s}
+.team .hv:hover circle.m,.team .hv.lit circle.m{fill:var(--a);filter:drop-shadow(0 0 8px var(--a))}
+.team .nm{display:flex;gap:20px;font-size:.82em;color:var(--sub)}
+.team .nm b{display:block;font-size:1.9em;font-weight:300;color:var(--ink)}
+.team .pr{font-size:.7em;padding:2px 8px;border-radius:99px;background:var(--chip);margin-left:6px}
+
+/* 컨셉별 머리 변형 */
+[data-c=glow] .hero .ph::after{background:linear-gradient(0deg,#16171b,transparent);mix-blend-mode:normal;opacity:1;height:55%}
+[data-c=glow] .hero{flex-direction:column}
+[data-c=glow] .hero .ph{flex:0 0 48%}
+[data-c=glow] .hero .bd{margin-top:-60px;position:relative}
+[data-c=glow] .jd button.on{background:var(--grad);color:#0b0c0f;border-color:transparent}
+[data-c=edit] .hero{flex-direction:row-reverse;border-top:3px solid var(--ink)}
+[data-c=edit] .hero .ph{flex:0 0 30%;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+[data-c=edit] .hero:hover .ph{filter:none}
+[data-c=edit] .hero .ph::after{display:none}
+[data-c=edit] .hero .bd{padding-left:0}
+[data-c=edit] .hero h1{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(44px,4.6vw,96px)}
+[data-c=edit] .hero .sn{font-family:'Noto Serif KR',serif;font-size:clamp(22px,1.9vw,40px);font-weight:400;max-width:22em}
+[data-c=edit] .chip{background:transparent;border:1px solid var(--ink);border-radius:0}
+[data-c=edit] .jd button{border-radius:0;border-color:var(--ink)}
+[data-c=edit] .big,[data-c=edit] .ring .v{font-family:'Noto Serif KR',serif}
+[data-c=aura] .hero{background:transparent;backdrop-filter:none;border:0;box-shadow:none}
+[data-c=aura] .hero .ph{border-radius:var(--r);flex:0 0 52%}
+[data-c=aura] .hero .ph::after{display:none}
+[data-c=aura] .hero h1{font-size:clamp(34px,3vw,64px)}
+[data-c=poster] .hero{flex-direction:column;background:#111;color:#fff}
+[data-c=poster] .hero .ph{flex:1 1 auto}
+[data-c=poster] .hero .ph::after{background:linear-gradient(0deg,#111 5%,transparent 60%);mix-blend-mode:normal;opacity:1;height:70%}
+[data-c=poster] .hero .bd{flex:0 0 auto;margin-top:-34%;position:relative}
+[data-c=poster] .hero h1{font-size:clamp(44px,4.4vw,92px);line-height:.95}
+[data-c=poster] .hero .sn{color:#fff}
+[data-c=poster] .hero .chip{background:rgba(255,255,255,.14);color:#fff}
+[data-c=poster] .hero .grd p,[data-c=poster] .hero h1 small{color:rgba(255,255,255,.65)}
+[data-c=poster] .hero .grd p b{color:#fff}
+[data-c=poster] .hero .grd .seg .hv{background:rgba(255,255,255,.14)}
+[data-c=poster] .hero .grd .seg .on .fill{background:#fff}
+[data-c=poster] .hero .jd button{border-color:rgba(255,255,255,.3)}
+[data-c=poster] .hero .jd button.on{background:#fff;color:#111}
+
+/* 조작 독 */
+#dock{position:fixed;left:50%;bottom:18px;z-index:30;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:26px;
+ background:color-mix(in srgb,var(--ink) 90%,transparent);color:var(--bg);backdrop-filter:blur(20px);box-shadow:0 24px 50px -20px rgba(0,0,0,.45);transition:border-radius .4s var(--e),box-shadow .3s,background .6s;max-width:calc(100vw - 40px)}
+#dock .lens{display:flex;align-items:center;gap:2px}
+#dock .lens>span{padding:0 10px 0 12px;font-size:12px;opacity:.55;font-weight:600;white-space:nowrap}
+#dock button{color:inherit;padding:10px 15px;border-radius:20px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .25s,color .25s,opacity .25s}
+#dock .lens button{opacity:.62}
+#dock .lens button:hover{opacity:1}
+#dock .lens button.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+#dock .lens button.on::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a);margin-right:7px;vertical-align:1px}
+#dock .sep{width:1px;height:22px;background:color-mix(in srgb,var(--bg) 22%,transparent);margin:0 4px}
+#edit{background:var(--bg)!important;color:var(--ink)!important}
+body.editing #edit{background:var(--a)!important;color:#fff!important}
+#tray{display:flex;gap:6px;max-width:0;overflow:hidden;opacity:0;transition:max-width .6s var(--e),opacity .3s}
+body.editing #tray{max-width:70vw;opacity:1;overflow-x:auto;scrollbar-width:none}
+body.editing #dock .lens{display:none}
+#tray .ck{flex:none;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:18px;background:color-mix(in srgb,var(--bg) 12%,transparent);cursor:grab;user-select:none;font-size:13px;font-weight:600;touch-action:none;transition:transform .25s var(--e),background .2s}
+#tray .ck:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--bg) 22%,transparent)}
+#tray .ck svg{width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--bg) 14%,transparent);padding:6px}
+#tray .ck svg *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#tray .em{padding:10px 14px;font-size:13px;opacity:.55;white-space:nowrap}
+#tray .rs{opacity:.6;font-size:13px}
+#dock.drop{background:#e5484d;border-radius:30px;box-shadow:0 0 0 8px rgba(229,72,77,.22),0 24px 50px -20px rgba(0,0,0,.45)}
+#dock.drop #tray{opacity:.25}
+#dock .bin{display:none;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+#dock.drop .bin{display:block}
+#dock.drop #edit{display:none}
+
+/* 편집 중 판 */
+body.editing #grid{background-image:linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:calc((100% - 2*var(--pad))/12) 100%;background-position:var(--pad) 0;background-origin:content-box}
+body.editing .pn{cursor:grab;user-select:none;touch-action:none;outline:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);outline-offset:-1px}
+body.editing .pn>*:not(.rm):not(.rz):not(.sz){pointer-events:none}
+body.editing .pn:hover{outline:2px solid var(--a)}
+.pn .rm,.pn .rz,.pn .sz{display:none}
+body.editing .pn .rm,body.editing .pn .rz,body.editing .pn .sz{display:grid}
+.pn .rm{position:absolute;top:10px;right:10px;z-index:6;width:28px;height:28px;border-radius:50%;place-items:center;background:var(--ink);color:var(--bg);font-size:12px;opacity:0;transition:opacity .2s}
+body.editing .pn:hover .rm{opacity:1}
+.pn .rz{position:absolute;right:0;bottom:0;z-index:6;width:34px;height:34px;cursor:nwse-resize}
+.pn .rz::after{content:'';position:absolute;right:9px;bottom:9px;width:12px;height:12px;border-right:2.5px solid var(--a);border-bottom:2.5px solid var(--a);border-radius:0 0 4px 0}
+.pn .sz{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%) scale(.8);place-items:center;padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s,transform .3s var(--e);pointer-events:none}
+.pn.sizing .sz{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pn.sizing{outline:2px solid var(--a)!important}
+.pn.lift{z-index:40;cursor:grabbing;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 2px var(--a)!important;outline:none!important}
+.pn.gone{transition:transform .38s cubic-bezier(.5,0,.75,0),opacity .38s!important;opacity:0!important}
+@media (max-width:1100px){#grid{grid-template-columns:repeat(6,1fr)}.pn{grid-column:span 6!important}}
+</style>
+</head>
+<body data-c="bento">
+<div id="auraBg"><i style="left:5%;top:10%;width:55vw;height:55vw"></i><i style="right:0;top:30%;width:45vw;height:45vw"></i><i style="left:30%;bottom:0;width:40vw;height:40vw"></i></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs></svg>
+<header id="top">
+  <div class="lg">신신역검 결과표</div>
+  <nav id="tabs"></nav>
+  <div id="who"><button id="pv" aria-label="이전 지원자">‹</button><span id="wn"></span><button id="nx" aria-label="다음 지원자">›</button></div>
+</header>
+<main id="grid"></main>
+<div id="tip"></div>
+<div id="dock"><div class="lens" id="lens"><span>먼저 볼 것</span></div><div id="tray"></div><span class="bin">놓으면 빠져요</span><span class="sep"></span><button id="edit">패널 편집</button></div>
+
+<script>
+// ───── 데이터 (가상) ─────
+const P=[
+ {n:'박서연',r:'데이터 분석',img:3,a:'#16b364',a2:'#8ef0b4',type:'끝까지 파고드는 분석가',sn:'숫자 근거는 가장 <em>단단한데</em>, 협업 답변만 결이 달라요.',g:4,gl:'추천',ai:86,op:'다른 면접관 2명 · 통과 1 · 보류 1',
+  sure:['수치가 이상하면 수집 과정부터 다시 확인해요.','여러 번 확인 · 3회','04:12'],chk:['팀원과 의견이 갈릴 때 혼자 결론을 내려요.','한 번 나옴','11:40'],
+  comp:[['분석력',92,75,3],['문제해결',88,70,3],['실행력',71,70,2],['협업',58,70,1],['소통',66,65,2],['책임감',84,70,3]],
+  pct:8,kw:[['꼼꼼함',91],['근거 중시',88],['독립성',79]],pred:[82,61,74],trust:[['안정','응답 신뢰'],['0회','화면 이탈'],['일치','본인 확인']],
+  clips:[['04:12','수집 과정부터 다시 봤어요',22],['09:05','예외를 먼저 찾아요',48],['11:40','결론은 제가 냈어요',62]],
+  q:[['약점 보완','의견이 갈렸을 때 팀원 의견을 바꾼 경험이 있나요?'],['강점 검증','가장 오래 붙잡은 데이터 문제는 무엇이었나요?'],['이력서 검증','A/B 테스트 설계를 직접 맡은 범위는 어디까지였나요?']],
+  res:[['확인됐어요',['통계 자격증','인턴 6개월']],['확인 필요',['프로젝트 리드 역할']]],team:[64,82]},
+ {n:'강지호',r:'영업',img:4,a:'#f9731a',a2:'#ffc08a',type:'먼저 움직이는 개척자',sn:'실행은 빠르고 설득력 있는데, 갈등 장면에서 <em>말이 세져요</em>.',g:3,gl:'검토',ai:74,op:'다른 면접관 2명 · 통과 2',
+  sure:['거절한 고객에게 한 달 뒤 다시 연락해 계약했어요.','여러 번 확인 · 2회','03:30'],chk:['동료와 부딪힌 장면에서 상대 탓이 먼저 나와요.','한 번 나옴','13:02'],
+  comp:[['분석력',62,70,2],['문제해결',74,70,2],['실행력',93,70,3],['협업',61,70,1],['소통',89,65,3],['책임감',77,70,2]],
+  pct:24,kw:[['추진력',94],['설득',89],['주도',86]],pred:[88,63,70],trust:[['안정','응답 신뢰'],['1회','화면 이탈'],['일치','본인 확인']],
+  clips:[['03:30','한 달 뒤 다시 연락했어요',18],['07:48','목표를 먼저 쪼갰어요',40],['13:02','그 팀이 늦었어요',70]],
+  q:[['약점 보완','동료와 크게 부딪힌 뒤 관계를 어떻게 되돌렸나요?'],['강점 검증','가장 어려웠던 설득은 무엇이었나요?'],['추가 확인','혼자 정한 목표가 틀렸던 적이 있나요?']],
+  res:[['확인됐어요',['영업 실적 1위 2회']],['확인 필요',['팀장 대행 기간','퇴사 사유']]],team:[48,71]},
+ {n:'오다인',r:'콘텐츠 기획',img:11,a:'#8b5cf6',a2:'#d3c2ff',type:'낯선 걸 즐기는 탐색가',sn:'아이디어는 가장 많은데, 마무리 근거가 <em>한 번만</em> 나왔어요.',g:4,gl:'추천',ai:81,op:'다른 면접관 2명 · 통과 1 · 보류 1',
+  sure:['반응 없는 글은 첫 문장만 바꿔 다시 올렸어요.','여러 번 확인 · 3회','05:21'],chk:['마감 직전에 방향을 크게 바꾼 적이 있어요.','한 번 나옴','10:15'],
+  comp:[['분석력',72,70,2],['문제해결',81,70,3],['실행력',68,70,1],['협업',83,70,3],['소통',85,65,3],['책임감',70,70,2]],
+  pct:15,kw:[['호기심',95],['아이디어',91],['유연함',84]],pred:[76,84,80],trust:[['안정','응답 신뢰'],['0회','화면 이탈'],['일치','본인 확인']],
+  clips:[['05:21','첫 문장만 바꿨어요',26],['08:40','반응을 먼저 모았어요',44],['10:15','전날 방향을 바꿨어요',55]],
+  q:[['약점 보완','마감 전에 방향을 바꾼 결정을 어떻게 정리했나요?'],['강점 검증','가장 크게 반응이 바뀐 콘텐츠는 무엇이었나요?'],['이력서 검증','채널 성장 수치 중 본인 기여는 어디까지인가요?']],
+  res:[['확인됐어요',['채널 운영 2년','공모전 수상']],['확인 필요',['구독자 성장 기여']]],team:[71,66]},
+];
+const EV=['','확인 안 됨','한 번 나옴','여러 번 확인'];
+
+// ───── 패널 정의 ─────
+const PANELS={
+ hero:{n:'결과 머리',d:'사진 · 결과 한 문장 · 등급 · 판정',g:'요약'},
+ sure:{n:'확실한 것 / 확인할 것',d:'근거 단계와 영상 구간',g:'요약'},
+ ai:{n:'AI 종합 점수',d:'내 판정 뒤에 열려요',g:'요약'},
+ comp:{n:'역량 · 기준선 대비',d:'가로 막대와 ▲ 요구 수준',g:'역량'},
+ compv:{n:'역량 · 세로 막대',d:'지원자와 기준을 나란히',g:'역량'},
+ pred:{n:'업무 예측',d:'성과 · 관계 · 적응 (예측)',g:'역량'},
+ dist:{n:'분포에서 위치',d:'48명 중 어디쯤인지',g:'비교'},
+ team:{n:'우리 팀과 궁합',d:'닮음 · 보완 (예측)',g:'비교'},
+ aura:{n:'성향',d:'성향 색과 키워드',g:'성향'},
+ clips:{n:'근거 영상',d:'면접 장면 3곳',g:'근거'},
+ trust:{n:'응시 신뢰',d:'응답 신뢰 · 이탈 · 본인 확인',g:'근거'},
+ res:{n:'이력서 검증',d:'확인됨 / 확인 필요',g:'근거'},
+ qs:{n:'면접 질문',d:'강점 검증 · 약점 보완',g:'면접'},
+};
+// ───── 컨셉별 기본 배치 [패널, 폭(12칸), 높이(줄)] ─────
+const CON={
+ bento:{n:'벤토 위젯',L:[['hero',6,4],['sure',3,2],['ai',3,2],['comp',3,2],['trust',3,2],['compv',6,3],['dist',3,2],['pred',3,2],['clips',6,2],['qs',6,2]]},
+ glow:{n:'다크 글로우',L:[['hero',3,5],['compv',6,3],['ai',3,3],['pred',3,2],['dist',3,2],['comp',3,2],['clips',5,2],['trust',4,2]]},
+ edit:{n:'에디토리얼',L:[['hero',12,4],['sure',4,3],['comp',4,3],['qs',4,3],['clips',8,2],['res',4,2]]},
+ aura:{n:'성향 오라',L:[['hero',5,5],['aura',4,3],['ai',3,3],['comp',4,2],['team',3,2],['pred',4,2],['trust',3,2]]},
+ poster:{n:'포스터',L:[['hero',4,6],['sure',5,2],['ai',3,2],['comp',4,2],['dist',4,2],['clips',8,2],['qs',4,2],['res',4,2]]},
+};
+let C=localStorage.getItem('rs-c')||'bento', pi=0, judged={}, editing=false;
+const lay=c=>JSON.parse(localStorage.getItem('rs-L-'+c)||'null')||CON[c].L.map(x=>x.slice());
+const save=(c,L)=>localStorage.setItem('rs-L-'+c,JSON.stringify(L));
+
+// ───── 패널 그리기 ─────
+const T=(o)=>` data-t="${o}" tabindex="0"`;
+function R(id,p){
+ switch(id){
+ case 'hero': return `<div class="ph"><img src="img/c${p.img}.jpg" alt=""></div><div class="bd">
+   <span class="chip"><i></i>${p.type}</span><h1>${p.n}<small>${p.r}</small></h1><p class="sn">${p.sn}</p>
+   <div class="grd"><div class="seg">${[1,2,3,4,5].map(k=>`<div class="hv ${k<=p.g?'on':''}"${T(`<b>${['매우 미흡','미흡','검토','추천','매우 추천'][k-1]}</b>${k===p.g?'<i>이 지원자</i>':''}`)}><div class="fill"></div></div>`).join('')}</div>
+   <p><span>종합 등급</span><b>${p.gl}</b></p></div>
+   <div class="jd">${['통과','보류','탈락'].map((x,k)=>`<button data-j="${k}" class="${judged[pi]===k?'on':''}">${x}<kbd>${k+1}</kbd></button>`).join('')}</div></div>`;
+ case 'sure': return `<div class="lb">이 사람에 대해</div>
+   <div class="it hv"${T(`<u></u><b>${p.sure[1]}</b><i>근거 ${p.sure[2]}</i>`)}><div class="fill"></div><div><small>확실한 것</small><p>${p.sure[0]}</p><span>${p.sure[2]} · ${p.sure[1]}</span></div></div>
+   <div class="it hv"${T(`<u></u><b>${p.chk[1]}</b><i>근거 ${p.chk[2]} · 면접에서 확인</i>`)}><div class="fill"></div><div><small>확인할 것</small><p>${p.chk[0]}</p><span>${p.chk[2]} · ${p.chk[1]}</span></div></div>`;
+ case 'ai': { const o=judged[pi]!=null, L=2*Math.PI*44; return `<div class="lb">AI 종합 점수 <b>${o?'열림':''}</b></div>
+   <div class="ring hv"${T(o?`<u></u><b>${p.ai}점</b><i>범위 ${p.ai-4}~${p.ai+3}</i>`:'<i>내 판정을 먼저 남겨 주세요</i>')}><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" stroke-dasharray="${L}" stroke-dashoffset="${o?L*(1-p.ai/100):L}"/></svg><div class="v" data-n="${o?p.ai:0}">${o?p.ai:'—'}</div></div>
+   <div class="op">${o?p.op:'&nbsp;'}</div>
+   <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>내 판정 뒤에 열려요</div>`; }
+ case 'comp': return `<div class="lb">역량 <span>▲ 이 자리 기준</span></div>${p.comp.map(c=>`<div class="rw hv"${T(`<u></u><b>${c[1]}</b>${c[0]} · 기준 ${c[2]} <i>${c[1]-c[2]>=0?'+':''}${c[1]-c[2]}</i><br><i>${EV[c[3]]}</i>`)}><span>${c[0]}</span><div class="tk"><div class="fill" data-w="${c[1]}"></div><i class="rq" style="left:${c[2]}%"></i></div><b data-n="${c[1]}">0</b></div>`).join('')}`;
+ case 'compv': return `<div class="lb">역량 · 지원자와 기준 <span>${p.n}</span></div><div class="ch">${p.comp.map(c=>`<div class="col hv"${T(`<u></u><b>${c[1]}</b><i>${c[0]}</i> · 기준 <b>${c[2]}</b><br><i>${EV[c[3]]}</i>`)}><div class="bars"><div class="fill" data-h="${c[1]}"></div><div class="fill q" data-h="${c[2]}"></div></div><span>${c[0]}</span></div>`).join('')}</div><div class="lg2"><span><i></i>지원자</span><span><i class="q"></i>이 자리 기준</span></div>`;
+ case 'pred': return `<div class="lb">업무 예측 <span>예측</span></div><div class="gs">${['성과','관계','적응'].map((x,k)=>`<div class="hv"${T(`<u></u><b>${p.pred[k]}</b>${x} 예측<br><i>전형 평균 ${[68,66,71][k]}</i>`)}><svg viewBox="0 0 100 60"><path class="t" d="M10 55 A40 40 0 0 1 90 55"/><path class="f" d="M10 55 A40 40 0 0 1 90 55" stroke-dasharray="126" stroke-dashoffset="126" data-p="${p.pred[k]}"/></svg><b data-n="${p.pred[k]}">0</b><span>${x}</span></div>`).join('')}</div>`;
+ case 'dist': { const B=[[0,20,'하위 20%',9],[20,40,'20~40%',10],[40,60,'40~60%',12],[60,80,'60~80%',10],[80,100,'상위 20%',7]];
+   const y=x=>52-40*Math.exp(-Math.pow((x-50)/19,2)); const path=(a,b)=>{let d=`M${a} 56`;for(let x=a;x<=b;x+=2)d+=` L${x} ${y(x).toFixed(1)}`;return d+` L${b} 56Z`;};
+   const mx=100-p.pct; return `<div class="lb">48명 중 위치 <b>상위 ${p.pct}%</b></div><svg viewBox="0 0 100 60" preserveAspectRatio="none">${B.map(b=>`<g class="hv"${T(`<b>${b[3]}명</b><i>${b[2]}</i>`)}><path class="band" d="${path(b[0],b[1])}"/></g>`).join('')}<g class="mk"><line x1="${mx}" x2="${mx}" y1="${y(mx)-8}" y2="56"/><circle cx="${mx}" cy="${y(mx)}" r="1.8"/></g></svg><div class="ax"><span>낮음</span><span>${p.n} ●</span><span>높음</span></div>`; }
+ case 'aura': return `<div class="blob"></div><div class="lb">성향</div><div class="tn">${p.type}</div><div class="kw">${p.kw.map(k=>`<div class="hv"${T(`<u></u><b>${k[1]}</b><i>${k[0]}</i>`)}><span>${k[0]}</span><i class="fill"></i><b>${k[1]}</b></div>`).join('')}</div>`;
+ case 'clips': return `<div class="tv"><img src="img/c${p.img}.jpg" alt=""><div class="pl"><i>▶</i><span id="cl">${p.clips[0][1]}</span></div><div class="pg"></div></div><div class="bd"><div class="lb">근거 영상 <span>면접 18분 중</span></div>
+   <div class="ls">${p.clips.map((c,k)=>`<div class="hv" data-c="${k}"${T(`<u></u><b>${c[0]}</b><i>${c[1]}</i>`)}><time>${c[0]}</time><span>${c[1]}</span></div>`).join('')}</div>
+   <div class="tl">${p.clips.map((c,k)=>`<div class="hv" data-c="${k}" style="left:${c[2]}%"${T(`<u></u><b>${c[0]}</b><i>${c[1]}</i>`)}><div class="fill"></div></div>`).join('')}</div></div>`;
+ case 'qs': return `<div class="lb">면접에서 물어볼 것 <span>${p.q.length}개</span></div>${p.q.map(q=>`<div class="hv"${T(`<u></u><b>${q[0]}</b><i>질문 담기</i>`)}><div class="fill"></div><div><small>${q[0]}</small><p>${q[1]}</p></div></div>`).join('')}`;
+ case 'trust': return `<div class="lb">응시 신뢰 <b>문제 없음</b></div><div class="cs">${p.trust.map((t,k)=>`<div class="hv"${T(`<u></u><b>${t[0]}</b><i>${t[1]}</i>`)}><div class="fill" data-h="${[92,100,96][k]}"></div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>`;
+ case 'res': return `<div class="lb">이력서 검증</div><div class="cl">${p.res.map((g,k)=>`<div><h4><b>${g[1].length}</b>${g[0]}</h4>${g[1].map(x=>`<div class="hv"${T(`<u></u><b>${g[0]}</b><i>${x}</i>`)}><i class="fill"></i>${x}</div>`).join('')}</div>`).join('')}</div>`;
+ case 'team': { const pts=[[30,30],[42,22],[55,34],[36,46],[60,52],[48,58],[24,54]], cs=['#3b82f6','#22c55e','#3b82f6','#eab308','#8b5cf6','#22c55e','#f97316'];
+   return `<div class="lb">우리 팀과 궁합 <span class="pr">예측</span></div><svg viewBox="0 0 100 70">${pts.map((q,k)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${cs[k]}" opacity=".28"/>`).join('')}<g class="hv"${T(`<u></u><b>${p.n}</b><i>팀에 들어간다면</i>`)}><circle class="m" cx="78" cy="38" r="9"/></g><path d="M66 38 Q58 40 60 50" fill="none" stroke="var(--sub)" stroke-dasharray="2 2"/></svg>
+   <div class="nm"><div><b>${p.team[0]}%</b>닮음</div><div><b>${p.team[1]}%</b>보완</div></div>`; }
+ }
+}
+
+// ───── 화면 만들기 ─────
+const grid=document.getElementById('grid');
+function apply(){ const p=P[pi]; const s=document.body.style; s.setProperty('--a',p.a); s.setProperty('--a2',p.a2);
+ document.getElementById('wn').innerHTML=`<i></i>${p.n}`; }
+function pnHTML(x,i,p,cls=''){ return `<section class="pn ${x[0]}${x[0]==='ai'&&judged[pi]!=null?' open':''} ${cls}" data-id="${x[0]}" style="order:${i};grid-column:span ${x[1]};grid-row:span ${x[2]}"><button class="rm" aria-label="빼기">✕</button><i class="rz"></i><em class="sz">${x[1]} × ${x[2]}</em>${R(x[0],p)}</section>`; }
+function render(anim=true){
+ apply(); const p=P[pi], L=lay(C);
+ grid.innerHTML=L.map((x,i)=>pnHTML(x,i,p,anim?'':'in')).join('');
+ if(anim) [...grid.querySelectorAll('.pn')].forEach((e,k)=>setTimeout(()=>e.classList.add('in'),60+k*80));
+ setTimeout(()=>fillAll(grid),anim?350:30);
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===C));
+ tray(); lensUI();
+}
+function fillAll(root){
+ root.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');
+ root.querySelectorAll('[data-h]').forEach(e=>e.style.height=(e.closest('.compv')?e.dataset.h*.92:e.dataset.h)+'%');
+ root.querySelectorAll('path[data-p]').forEach(e=>e.style.strokeDashoffset=126*(1-e.dataset.p/100));
+ root.querySelectorAll('[data-n]').forEach(e=>{ const t=+e.dataset.n; if(!t) return; const t0=performance.now();
+   (function f(n){ const u=Math.min(1,(n-t0)/1400), k=1-Math.pow(1-u,3); e.textContent=Math.round(t*k); if(u<1) requestAnimationFrame(f); })(t0); });
+}
+document.getElementById('tabs').innerHTML=Object.entries(CON).map(([k,v])=>`<button data-c="${k}">${v.n}</button>`).join('');
+document.getElementById('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; C=b.dataset.c; localStorage.setItem('rs-c',C); document.body.dataset.c=C; render(); };
+document.getElementById('pv').onclick=()=>{ pi=(pi+P.length-1)%P.length; render(); };
+document.getElementById('nx').onclick=()=>{ pi=(pi+1)%P.length; render(); };
+
+// ───── 판정 ─────
+function judge(k){ judged[pi]=k; render(false);
+ const ai=grid.querySelector('.pn.ai'); if(ai){ ai.classList.remove('open'); requestAnimationFrame(()=>requestAnimationFrame(()=>{ai.classList.add('open'); const c=ai.querySelector('.fg'); const L=2*Math.PI*44; c.style.strokeDashoffset=L; requestAnimationFrame(()=>c.style.strokeDashoffset=L*(1-P[pi].ai/100)); })); } }
+grid.addEventListener('click',e=>{
+ const j=e.target.closest('[data-j]'); if(j&&!editing){ judge(+j.dataset.j); return; }
+ const cl=e.target.closest('.clips [data-c]'); if(cl&&!editing){ const k=+cl.dataset.c, tv=grid.querySelector('.clips .tv'); grid.querySelectorAll('.clips [data-c]').forEach(x=>x.classList.toggle('lit',+x.dataset.c===k)); tv.classList.remove('play'); void tv.offsetWidth; tv.classList.add('play'); tv.querySelector('#cl').textContent=P[pi].clips[k][1]; return; }
+ const h=e.target.closest('.hv'); if(h&&!editing){ const was=h.classList.contains('lit'); h.closest('.pn').querySelectorAll('.lit').forEach(x=>x.classList.remove('lit')); if(!was) h.classList.add('lit'); }
+});
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return;
+ if(['1','2','3'].includes(e.key)&&!editing) judge(+e.key-1);
+ if(e.key==='ArrowRight') document.getElementById('nx').click(); if(e.key==='ArrowLeft') document.getElementById('pv').click();
+ if(e.key==='Escape'&&editing) document.getElementById('edit').click(); });
+
+// ───── 말풍선 ─────
+const tip=document.getElementById('tip'); let cur=null;
+function showTip(el){ if(!el||!el.dataset.t||editing){ tip.classList.remove('on'); cur=null; return; } cur=el; tip.innerHTML=el.dataset.t; const r=el.getBoundingClientRect(); tip.style.left=(r.left+r.width/2)+'px'; tip.style.top=r.top+'px'; tip.classList.add('on'); }
+grid.addEventListener('mouseover',e=>{ const h=e.target.closest('[data-t]'); if(h!==cur) showTip(h); });
+grid.addEventListener('mouseleave',()=>showTip(null));
+grid.addEventListener('focusin',e=>showTip(e.target.closest('[data-t]')));
+addEventListener('scroll',()=>showTip(null),{passive:true});
+
+// ───── 먼저 볼 것 (렌즈) ─────
+const LENS={
+ quick:{n:'30초 판단',L:[['hero',6,4],['sure',3,2],['ai',3,2],['comp',6,2],['trust',3,2],['dist',3,2],['pred',3,2],['team',3,2]]},
+ proof:{n:'근거 먼저',L:[['clips',8,3],['sure',4,3],['trust',4,2],['res',4,2],['hero',4,2],['comp',6,2],['qs',6,2]]},
+ meet:{n:'면접 준비',L:[['qs',6,3],['sure',6,3],['res',4,2],['clips',8,2],['hero',4,3],['comp',4,3],['aura',4,3]]},
+ nums:{n:'숫자 먼저',L:[['compv',8,3],['ai',4,3],['dist',4,2],['pred',4,2],['comp',4,2],['team',4,2],['hero',4,2],['trust',4,2]]},
+};
+const lensOf=()=>localStorage.getItem('rs-lens-'+C)||'';
+function lensUI(){ const cur=lensOf(); document.querySelectorAll('#lens button').forEach(b=>b.classList.toggle('on',b.dataset.l===cur)); }
+document.getElementById('lens').insertAdjacentHTML('beforeend',Object.entries(LENS).map(([k,v])=>`<button data-l="${k}">${v.n}</button>`).join(''));
+document.getElementById('lens').onclick=e=>{ const b=e.target.closest('button[data-l]'); if(!b) return; const k=b.dataset.l;
+ const L=k===lensOf()?CON[C].L.map(x=>x.slice()):LENS[k].L.map(x=>x.slice());
+ localStorage.setItem('rs-lens-'+C,k===lensOf()?'':k); flipRender(L); };
+
+// ───── FLIP ─────
+let dragEl=null;
+function snap(){ const m={}; grid.querySelectorAll('.pn').forEach(e=>{ if(e!==dragEl) m[e.dataset.id]=e.getBoundingClientRect(); }); return m; }
+function play(m){ grid.querySelectorAll('.pn').forEach(e=>{ if(e===dragEl) return; const a=m[e.dataset.id], b=e.getBoundingClientRect();
+  if(!a){ e.classList.remove('in'); e.style.transform='translateY(30px) scale(.9)'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ e.style.transform=''; e.classList.add('in'); })); return; }
+  const dx=a.left-b.left, dy=a.top-b.top, sx=a.width/b.width, sy=a.height/b.height;
+  if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01) return;
+  e.style.transition='none'; e.style.transformOrigin='0 0'; e.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`; e.offsetWidth;
+  e.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)'; e.style.transform='';
+  clearTimeout(e._t); e._t=setTimeout(()=>{ e.style.transition=''; e.style.transformOrigin=''; },650); }); }
+function flipRender(L){ const m=snap(); save(C,L); render(false); play(m); }
+function relayout(L){ const m=snap(); L.forEach((x,i)=>{ const e=grid.querySelector(`.pn[data-id="${x[0]}"]`); if(!e) return; e.style.order=i; e.style.gridColumn='span '+x[1]; e.style.gridRow='span '+x[2]; e.querySelector('.sz').textContent=x[1]+' × '+x[2]; }); save(C,L); play(m); }
+const custom=()=>{ if(lensOf()){ localStorage.setItem('rs-lens-'+C,''); lensUI(); } };
+
+// ───── 편집: 독에서 끌어 넣기 · 독으로 끌어 빼기 · 모서리 당겨 크기 ─────
+const G={hero:'<rect x="3" y="4" width="7" height="16" rx="2"/><path d="M13 7h8M13 11h6M13 17h8"/>',sure:'<path d="M4 6v5M4 14v5M8 7h12M8 16h9"/>',ai:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/>',
+ comp:'<path d="M3 6h14M3 12h18M3 18h10"/>',compv:'<path d="M6 20V9M10 20v-6M15 20V5M19 20v-9"/>',pred:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/>',dist:'<path d="M3 19c4 0 5-12 9-12s5 12 9 12"/>',
+ team:'<circle cx="7" cy="9" r="3"/><circle cx="15" cy="8" r="3"/><circle cx="18" cy="17" r="3"/>',aura:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>',
+ clips:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M3 20h18"/>',trust:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',res:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/>',qs:'<path d="M5 5h14v10H9l-4 4z"/>'};
+const DEF={hero:[6,4],compv:[6,3],clips:[6,2],sure:[4,3],qs:[4,3]};
+function tray(){ const used=new Set(lay(C).map(x=>x[0])); const rest=Object.keys(PANELS).filter(k=>!used.has(k));
+ document.getElementById('tray').innerHTML=(rest.length?rest.map(k=>`<div class="ck" data-k="${k}"><svg viewBox="0 0 24 24">${G[k]}</svg>${PANELS[k].n}</div>`).join(''):'<span class="em">모두 들어있어요</span>')+'<button class="rs" id="reset">처음 배치</button>'; }
+document.getElementById('edit').onclick=()=>{ editing=!editing; document.body.classList.toggle('editing',editing); document.getElementById('edit').textContent=editing?'끝내기':'패널 편집'; showTip(null); };
+document.getElementById('tray').addEventListener('click',e=>{ if(e.target.id==='reset'){ localStorage.removeItem('rs-L-'+C); localStorage.setItem('rs-lens-'+C,''); flipRender(CON[C].L.map(x=>x.slice())); } });
+
+const dock=document.getElementById('dock'); let D=null;
+const inDock=(x,y)=>{ const r=dock.getBoundingClientRect(); return x>r.left-20&&x<r.right+20&&y>r.top-30&&y<r.bottom+20; };
+function pos(ev){ const e=dragEl, r=e.getBoundingClientRect(), bl=r.left-D.tx, bt=r.top-D.ty;
+ D.tx=ev.clientX-D.gx-bl; D.ty=ev.clientY-D.gy-bt; D.rot+=((ev.movementX||0)*.35-D.rot)*.25; D.rot=Math.max(-7,Math.min(7,D.rot));
+ e.style.transform=`translate(${D.tx}px,${D.ty}px) rotate(${D.rot}deg) scale(${D.over?.55:1.02})`; }
+function startDrag(el,ev,grab,fromDock){ dragEl=el; const r=el.getBoundingClientRect();
+ D={gx:grab?grab[0]:ev.clientX-r.left,gy:grab?grab[1]:ev.clientY-r.top,tx:0,ty:0,rot:0,last:null,over:false,fromDock,left:!fromDock,x0:ev.clientX,y0:ev.clientY};
+ el.classList.add('lift'); el.style.transition='none'; el.style.transformOrigin=`${D.gx}px ${D.gy}px`; showTip(null); pos(ev);
+ addEventListener('pointermove',onDrag); addEventListener('pointerup',endDrag,{once:true}); }
+function onDrag(ev){ if(!dragEl) return; const over=inDock(ev.clientX,ev.clientY); if(!over) D.left=true;
+ D.over=over&&D.left; dock.classList.toggle('drop',D.over); pos(ev); if(D.over) return;
+ dragEl.style.visibility='hidden'; const t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.pn'); dragEl.style.visibility='';
+ if(t&&t!==dragEl&&t.dataset.id!==D.last){ D.last=t.dataset.id; const L=lay(C), fi=L.findIndex(x=>x[0]===dragEl.dataset.id), ti=L.findIndex(x=>x[0]===t.dataset.id);
+  const [m]=L.splice(fi,1); L.splice(ti,0,m); relayout(L); custom(); pos(ev); } else if(!t) D.last=null; }
+function endDrag(ev){ removeEventListener('pointermove',onDrag); const el=dragEl; if(!el) return; dock.classList.remove('drop');
+ if(D.over){ const r=dock.getBoundingClientRect(), b=el.getBoundingClientRect(); el.classList.add('gone');
+  el.style.transform=`translate(${D.tx+(r.left+r.width/2)-(b.left+b.width/2)}px,${D.ty+(r.top)-(b.top+b.height/2)}px) scale(.05)`;
+  const L=lay(C).filter(x=>x[0]!==el.dataset.id); dragEl=null; setTimeout(()=>{ el.remove(); relayout(L); custom(); tray(); },380); return; }
+ if(D.fromDock&&!D.left){ el.classList.remove('lift'); el.style.transform=''; el.style.transition=''; dragEl=null; el.scrollIntoView({behavior:'smooth',block:'center'}); tray(); return; }
+ el.style.transition='transform .5s cubic-bezier(.2,.9,.25,1.15)'; el.style.transform=''; el.classList.remove('lift');
+ setTimeout(()=>{ el.style.transition=''; el.style.transformOrigin=''; },520); dragEl=null; tray(); }
+grid.addEventListener('pointerdown',ev=>{ if(!editing||ev.button>0) return; const el=ev.target.closest('.pn'); if(!el) return;
+ if(ev.target.closest('.rm')){ ev.preventDefault(); const L=lay(C).filter(x=>x[0]!==el.dataset.id); el.classList.add('gone'); el.style.transform='scale(.85)'; setTimeout(()=>{ el.remove(); relayout(L); custom(); tray(); },380); return; }
+ ev.preventDefault(); if(ev.target.closest('.rz')) startResize(el,ev); else startDrag(el,ev); });
+document.getElementById('tray').addEventListener('pointerdown',ev=>{ const ck=ev.target.closest('.ck'); if(!ck||!editing) return; ev.preventDefault();
+ const k=ck.dataset.k, L=lay(C), x=[k,...(DEF[k]||[3,2])]; L.push(x); save(C,L); custom();
+ grid.insertAdjacentHTML('beforeend',pnHTML(x,L.length-1,P[pi],'in')); const el=grid.lastElementChild; fillAll(el);
+ const r=el.getBoundingClientRect(); ck.style.opacity='.3'; startDrag(el,ev,[Math.min(r.width/2,160),40],true); });
+function startResize(el,ev){ const L=lay(C), i=L.findIndex(x=>x[0]===el.dataset.id), g=getComputedStyle(grid), gap=parseFloat(g.columnGap), rh=parseFloat(g.gridAutoRows);
+ const cw=(grid.clientWidth-parseFloat(g.paddingLeft)-parseFloat(g.paddingRight)-gap*11)/12; el.classList.add('sizing');
+ const mv=e=>{ const r=el.getBoundingClientRect(); let w=Math.round((e.clientX-r.left+gap)/(cw+gap)), h=Math.round((e.clientY-r.top+gap)/(rh+gap));
+  w=Math.max(2,Math.min(12,w)); h=Math.max(2,Math.min(7,h)); if(w!==L[i][1]||h!==L[i][2]){ L[i][1]=w; L[i][2]=h; relayout(L); custom(); } };
+ addEventListener('pointermove',mv); addEventListener('pointerup',()=>{ removeEventListener('pointermove',mv); el.classList.remove('sizing'); },{once:true}); }
+
+document.body.dataset.c=C; render();
+</script>
+</body>
+</html>

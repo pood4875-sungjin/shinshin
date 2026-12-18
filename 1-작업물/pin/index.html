@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꼭 볼 지원자 6명</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;color:#111;
+ background:#fff linear-gradient(#ececec 1px,transparent 1px) 0 0/clamp(90px,8.2vw,160px) clamp(90px,8.2vw,160px),
+ linear-gradient(90deg,#ececec 1px,transparent 1px) 0 0/clamp(90px,8.2vw,160px) clamp(90px,8.2vw,160px)}
+#world{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.ab{position:absolute}
+#handle{left:60px;top:46px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+#ttl{left:60px;top:200px}
+#ttl .sc{position:absolute;left:-10px;top:-92px;font-family:'Mrs Saint Delafield',cursive;font-size:150px;line-height:1;color:#111;white-space:nowrap}
+#ttl h1{position:relative;margin-left:0;margin-top:70px;font-size:54px;line-height:1.12;font-weight:700;letter-spacing:-.035em}
+#ttl h1 span{background:linear-gradient(90deg,#2747e8,#3b7bff);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+#ttl p{margin-top:24px;font-size:18px;line-height:1.55;color:#666;max-width:380px}
+#meta{left:60px;top:780px;display:flex;gap:42px;font-size:14px;line-height:1.35;color:#777}
+#meta b{display:block;color:#111;font-weight:700}
+#bm{left:1530px;top:780px;width:40px;height:48px;cursor:pointer}
+#bm svg{width:100%;height:100%}
+#bm span{position:absolute;left:100%;top:50%;transform:translate(10px,-50%);font-size:15px;color:#555;white-space:nowrap;font-weight:600}
+#lines{left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#lines path{fill:none;stroke:#cfcfcf;stroke-width:2.2;stroke-dasharray:10 9;stroke-linecap:round}
+.cd{width:272px;height:290px;transform-origin:50% -6px;cursor:pointer}
+.cd .box{position:absolute;inset:0;border-radius:28px;background:var(--lt);padding:5px;box-shadow:0 0 0 4px #fff,0 0 0 5px color-mix(in srgb,var(--lt) 80%,#000 4%),0 24px 40px -26px rgba(0,0,0,.25);transition:box-shadow .3s}
+.cd .pn{position:absolute;left:10px;right:10px;top:66px;bottom:10px;background:#fff;border-radius:22px;padding:22px 22px}
+.cd .num{font-size:42px;font-weight:600;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;transition:.3s}
+.cd h3{margin-top:14px;font-size:25px;font-weight:700;letter-spacing:-.03em}
+.cd h3 small{font-size:14px;font-weight:500;color:#888;margin-left:8px;letter-spacing:0}
+.cd p{margin-top:10px;font-size:14.5px;line-height:1.42;color:#333}
+.cd .ph{position:absolute;right:22px;top:40px;width:62px;height:62px;border-radius:14px;overflow:hidden;box-shadow:0 6px 14px -6px rgba(0,0,0,.35);z-index:2}
+.cd .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cd .pin{position:absolute;left:50%;top:-26px;width:46px;height:52px;margin-left:-23px;z-index:3}
+.cd .pin i{position:absolute;left:3px;top:0;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,color-mix(in srgb,var(--c) 40%,#fff) 9%,var(--c) 38%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 8px 10px -4px rgba(0,0,0,.35)}
+.cd .pin b{position:absolute;left:11px;top:26px;width:24px;height:14px;border-radius:0 0 12px 12px;background:radial-gradient(ellipse at 40% 0,color-mix(in srgb,var(--c) 60%,#fff),color-mix(in srgb,var(--c) 75%,#000));z-index:-1}
+.cd .tg{position:absolute;left:22px;bottom:20px;font-size:13px;font-weight:600;color:var(--c);opacity:0;transform:translateY(6px);transition:.3s}
+.cd.sv .tg{opacity:1;transform:none}
+.cd.sv .box{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--c),0 24px 40px -26px rgba(0,0,0,.25)}
+/* 모션 */
+.cd{opacity:0}
+.cd.on{opacity:1;animation:swing 1.6s cubic-bezier(.3,.7,.3,1) both}
+@keyframes swing{0%{transform:translateY(-120px) rotate(-24deg);opacity:0}25%{opacity:1}45%{transform:translateY(0) rotate(9deg)}65%{transform:rotate(-4.5deg)}82%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.cd.on:hover{animation:wob 1.1s ease-in-out}
+@keyframes wob{25%{transform:rotate(3deg)}55%{transform:rotate(-2deg)}80%{transform:rotate(.8deg)}}
+.cd .pin{transition:transform .25s}
+.cd:active .pin{transform:translateY(3px) scale(.95)}
+.fd{opacity:0;transform:translateY(24px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fd.on{opacity:1;transform:none}
+#lines path{stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<div id="world">
+  <svg id="lines" class="ab fd" viewBox="0 0 1600 900"></svg>
+  <div id="handle" class="ab fd">@신신역검 결과표</div>
+  <div id="ttl" class="ab fd"><div class="sc">Must see</div><h1><span>면접관이 꼭 볼</span>지원자 6명</h1><p>점수만으로는 판단하기 어려운 지원자예요.<br>면접에서 직접 확인해 주세요.</p></div>
+  <div id="meta" class="ab fd"><div><b>2차 면접</b>준비 목록</div><div><b>2026</b>12월 18일</div><div>만든 사람<b>인사팀</b></div></div>
+  <div id="bm" class="ab fd"><svg viewBox="0 0 40 48" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"><path id="bmp" d="M4 3h32v42L20 33 4 45z"/></svg><span id="bmn"></span></div>
+</div>
+<script>
+const D=[
+ {c:'#2f5bea',lt:'#cfdcff',p:3,n:'박서연',r:'데이터 분석',t:'점수는 1위인데 면접 답변이 짧았어요. 깊이를 직접 물어봐 주세요.',x:640,y:110},
+ {c:'#e3262f',lt:'#ffd3d8',p:4,n:'강지호',r:'영업',t:'적극성은 높지만 협업 점수가 낮아요. 갈등 상황을 물어봐 주세요.',x:950,y:200},
+ {c:'#3fbf1b',lt:'#dcfbc9',p:10,n:'신재윤',r:'전략 기획',t:'문제해결 2위예요. 실제 경험인지 사례를 확인해 주세요.',x:1260,y:110},
+ {c:'#e5268a',lt:'#ffc9df',p:11,n:'오다인',r:'콘텐츠 기획',t:'면접관 평가가 서로 갈렸어요. 두 사람 의견이 달라요.',x:640,y:510},
+ {c:'#1fbf8f',lt:'#c9f7e6',p:7,n:'윤서아',r:'고객 경험',t:'직무 경력이 짧아요. 성장 속도를 확인해 주세요.',x:950,y:600},
+ {c:'#1bb3c6',lt:'#c5f4f6',p:1,n:'이도윤',r:'서비스 기획',t:'영상 응답이 한 번 끊겼어요. 같은 질문을 다시 해 주세요.',x:1260,y:510},
+];
+const W=document.getElementById('world');
+const cards=D.map((d,i)=>{
+  const e=document.createElement('div'); e.className='ab cd'; e.style.left=d.x+'px'; e.style.top=d.y+'px';
+  e.style.setProperty('--c',d.c); e.style.setProperty('--lt',d.lt);
+  e.innerHTML=`<div class="box"><div class="pn"><div class="num">0${i+1}</div><h3>${d.n}<small>${d.r}</small></h3><p>${d.t}</p><div class="tg">✓ 면접 질문에 담았어요</div></div></div><div class="ph"><img src="img/c${d.p}.jpg" alt=""></div><div class="pin"><b></b><i></i></div>`;
+  e.onclick=()=>{ e.classList.toggle('sv'); count(); };
+  W.appendChild(e); return e;
+});
+// 카드를 잇는 점선
+const L=document.getElementById('lines');
+const pts=[[-40,240],[560,220],[640+136,250],[950+136,330],[1260+136,250],[1640,330]];
+const pts2=[[-40,640],[560,620],[640+136,650],[950+136,740],[1260+136,650],[1640,600]];
+const curve=a=>'M'+a.map((p,i)=>i?`C${a[i-1][0]+90},${a[i-1][1]+40} ${p[0]-90},${p[1]+40} ${p[0]},${p[1]}`:`${p[0]},${p[1]}`).join(' ');
+L.innerHTML=`<path d="${curve(pts)}"/><path d="${curve(pts2)}"/>`;
+function count(){ const n=document.querySelectorAll('.cd.sv').length;
+  document.getElementById('bmp').setAttribute('fill',n?'#111':'none');
+  document.getElementById('bmn').textContent=n?`${n}명 담음`:''; }
+function fit(){ const vw=innerWidth,vh=innerHeight,s=Math.min(vw/1600,vh/900);
+  W.style.transform=`translate(${(vw-1600*s)/2}px,${(vh-900*s)/2}px) scale(${s})`; }
+addEventListener('resize',fit); fit();
+document.querySelectorAll('.fd').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),80+i*110));
+cards.forEach((e,i)=>setTimeout(()=>e.classList.add('on'),500+[0,2,4,1,3,5][i]*150));
+// 점선이 천천히 흐름
+let off=0; (function flow(){ off-=.25; L.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset=off); requestAnimationFrame(flow); })();
+</script>
+</body>
+</html>
