@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결과표 · 지원자 흐름 나선</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --blue:#2468F2; --blue-soft:#e9f0fe; --ink:#0f172a; --ink2:#334155; --dim:#64748b; --line:rgba(15,23,42,.08);
+  --bg:#eef1f6; --card:rgba(255,255,255,.78);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:calc(9px + .36vw)}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Pretendard",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.015em;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* 상단 */
+.top{position:fixed;left:0;right:0;top:0;height:4.6rem;padding:0 2rem;display:flex;align-items:center;gap:1.2rem;z-index:30}
+.top h1{font-size:1.25rem;font-weight:700;letter-spacing:-.03em}
+.top .sub{font-size:.9rem;color:var(--dim);padding-left:1.2rem;border-left:1px solid var(--line);line-height:1.6rem}
+.top .sp{flex:1}
+.seg{display:flex;padding:.25rem;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{height:2.3rem;padding:0 1.1rem;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--dim);transition:background .25s,color .25s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08),inset 0 0 0 1px var(--line)}
+.seg button:not(.on):hover{color:var(--ink)}
+
+/* 두 가지 레이아웃 */
+.lay{position:fixed;left:2rem;right:2rem;top:4.6rem;bottom:2rem;transition:opacity .45s var(--ease)}
+body:not(.full) .L-full, body.full .L-panel{opacity:0;pointer-events:none}
+.pnl{background:var(--card);border-radius:1.6rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.04),0 12px 32px -18px rgba(36,64,140,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ph{display:flex;align-items:center;gap:.8rem;padding:1.3rem 1.5rem 0}
+.ph h2{font-size:1.05rem;font-weight:650;letter-spacing:-.025em}
+.ph .sp{flex:1}
+.ph .meta{font-size:.88rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.ph .meta b{color:var(--ink);font-weight:600}
+.ibtn{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);background:#fff;transition:box-shadow .2s,color .2s;color:var(--ink2)}
+.ibtn:hover{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.ibtn svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 결과표 패널 모드 */
+.L-panel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.p-flow{display:flex;flex-direction:column;min-height:0}
+.p-flow .pbody{flex:1;min-height:0;margin:.6rem}
+.pcol{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:1.2rem;min-height:0}
+.pcol .fpn{grid-column:2;grid-row:1/3}
+.pcol .pnl{align-self:start}
+.cnt{padding:0 1.5rem 1.5rem}
+.cnt .row{display:grid;grid-template-columns:4.2rem 1fr 3rem;align-items:center;gap:.9rem;margin-top:.85rem;font-size:.92rem}
+.cnt .row span{color:var(--dim)}
+.cnt .row b{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.cnt .bar{height:.7rem;border-radius:.35rem;background:rgba(36,104,242,.08);overflow:hidden}
+.cnt .bar i{display:block;height:100%;border-radius:.35rem;background:var(--blue);transition:width .6s var(--ease)}
+.cnt .row:nth-child(n+3) .bar i{background:#5b8cf5}
+.cutp{padding:0 1.5rem 1.5rem;display:flex;align-items:flex-end;gap:1.4rem}
+.cutp .big{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.cutp .big small{font-size:1rem;font-weight:600;color:var(--dim);margin-left:.2rem}
+.cutp p{font-size:.92rem;color:var(--dim);line-height:1.5}
+.cutp p b{color:var(--ink);font-weight:600}
+.fin{padding:.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;min-height:0}
+.fin .who{display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;border-radius:1.1rem;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .2s}
+.fin .who:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.fin .who img{width:2.8rem;height:2.8rem;border-radius:50%;object-fit:cover}
+.fin .who .n{flex:1;min-width:0}
+.fin .who .n b{display:block;font-size:1rem;font-weight:650}
+.fin .who .n span{display:block;font-size:.86rem;color:var(--dim);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin .who .s{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tag{display:inline-flex;align-items:center;height:1.7rem;padding:0 .65rem;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+.tag.g{background:rgba(15,23,42,.05);color:var(--ink2)}
+
+/* 펼친 화면 */
+.L-full{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,27vw,560px);gap:1.2rem}
+.stage{position:relative;border-radius:1.6rem;background:linear-gradient(180deg,#f6f8fb,#e9edf4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 12px 32px -20px rgba(36,64,140,.2);overflow:hidden}
+.stage .legend{position:absolute;right:1.6rem;top:1.5rem;display:flex;gap:1.1rem;font-size:.86rem;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.legend i{width:.6rem;height:.6rem;border-radius:50%}
+.stage .chead{position:absolute;left:1.6rem;top:1.4rem;right:1.6rem;display:flex;align-items:baseline;gap:1rem}
+.chead b{font-size:1.05rem;font-weight:650}
+.chead span{font-size:.88rem;color:var(--dim)}
+.side{display:flex;flex-direction:column;gap:1.2rem;min-height:0;overflow:hidden}
+.side .pnl{flex:none}
+.flowrow{display:flex;align-items:flex-end;justify-content:space-between;padding:1.1rem 1.5rem 1.4rem}
+.flowrow .st{display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:pointer;padding:.3rem .4rem;border-radius:.8rem;transition:background .2s}
+.flowrow .st:hover{background:rgba(36,104,242,.06)}
+.flowrow .st b{font-size:1.85rem;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;transition:color .3s}
+.flowrow .st span{font-size:.86rem;color:var(--dim)}
+.flowrow .st.last b{color:var(--blue)}
+.flowrow .ar{color:#b6c0cf;font-size:1rem;padding-bottom:1.55rem}
+.ctl{padding:1.1rem 1.5rem 1.2rem;display:flex;flex-direction:column;gap:1rem}
+.ctl .lab{display:flex;align-items:baseline;justify-content:space-between;font-size:.92rem;color:var(--ink2);font-weight:550;margin-bottom:.6rem}
+.ctl .lab output{font-size:1.4rem;font-weight:700;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ctl .lab output small{font-size:.9rem;color:var(--dim);font-weight:500;margin-left:.15rem}
+.ctl .lab em{font-style:normal;font-size:.88rem;color:var(--blue);font-weight:600;margin-left:.6rem}
+.ctl .seg{width:100%}
+.ctl .seg button{flex:1;padding:0 .4rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2rem;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:.42rem;border-radius:.21rem;background:linear-gradient(90deg,var(--blue) 0 var(--p,50%),rgba(15,23,42,.1) var(--p,50%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.35rem;height:1.35rem;margin-top:-.47rem;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--blue),0 2px 6px rgba(15,23,42,.15)}
+input[type=range]::-moz-range-track{height:.42rem;border-radius:.21rem;background:rgba(15,23,42,.1)}
+input[type=range]::-moz-range-progress{height:.42rem;border-radius:.21rem;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:1.35rem;height:1.35rem;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--blue)}
+.ticks{display:flex;justify-content:space-between;font-size:.84rem;color:var(--dim);margin-top:.2rem;font-variant-numeric:tabular-nums}
+
+/* 사람의 길 */
+.path{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pp{display:flex;align-items:center;gap:1rem;padding:1.3rem 1.5rem .9rem}
+.pp .av{width:3.6rem;height:3.6rem;border-radius:1rem;object-fit:cover;flex:none;display:grid;place-items:center;font-size:1.15rem;font-weight:700}
+.pp .nm{flex:1;min-width:0}
+.pp .nm b{font-size:1.2rem;font-weight:700;letter-spacing:-.03em}
+.pp .nm .k{display:flex;align-items:center;gap:.45rem;margin-top:.3rem;font-size:.88rem;color:var(--dim)}
+.pp .nm .k i{width:.6rem;height:.6rem;border-radius:50%}
+.pp .sc{text-align:right}
+.pp .sc b{font-size:2.3rem;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+.pp .sc span{display:block;font-size:.84rem;color:var(--dim);margin-top:.25rem}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;padding:0 1.5rem .9rem}
+.cmp div{font-size:.84rem;color:var(--dim)}
+.cmp div b{float:right;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.cmp div i{display:block;height:.32rem;border-radius:.16rem;background:rgba(15,23,42,.07);margin-top:.4rem;overflow:hidden}
+.cmp div i u{display:block;height:100%;background:var(--blue);border-radius:.16rem;transition:width .5s var(--ease)}
+.steps{list-style:none;padding:.2rem 1.5rem 1.4rem;overflow:auto;min-height:0}
+.steps li{position:relative;padding:0 0 .85rem 2rem}
+.steps li:before{content:"";position:absolute;left:.42rem;top:1.25rem;bottom:-.05rem;width:1.5px;background:rgba(15,23,42,.1)}
+.steps li:last-child:before{display:none}
+.steps li .d{position:absolute;left:0;top:.2rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 3px #fff,0 0 0 1.5px var(--blue)}
+.steps li.stop .d{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.steps li.no .d{background:#fff;box-shadow:0 0 0 1.5px rgba(15,23,42,.2)}
+.steps li.no{color:var(--dim)}
+.steps .t{display:flex;align-items:center;gap:.6rem;font-size:.95rem;font-weight:650}
+.steps .t .tag{height:1.55rem;font-size:.84rem}
+.steps p{font-size:.9rem;color:var(--ink2);margin-top:.3rem;line-height:1.5}
+.steps li.no p{color:var(--dim)}
+.steps .by{font-size:.84rem;color:var(--dim);margin-top:.2rem}
+
+/* 캔버스 위 요소 */
+#cv{position:fixed;inset:0;z-index:12;pointer-events:none}
+.blab{position:fixed;left:0;top:0;z-index:14;opacity:0;pointer-events:none;display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.9rem;color:var(--ink2);transition:opacity .3s;will-change:transform}
+.blab b{font-size:1.15rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.blab:after{content:"";width:2.2rem;height:1px;background:rgba(15,23,42,.25)}
+.blab.last b{color:var(--blue)}
+.hov{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .15s;padding:.8rem 1rem;border-radius:1rem;background:rgba(255,255,255,.94);box-shadow:inset 0 0 0 1px var(--line),0 10px 28px -12px rgba(15,23,42,.3);display:flex;align-items:center;gap:.8rem;min-width:13rem}
+.hov.on{opacity:1}
+.hov .av{width:2.6rem;height:2.6rem;border-radius:.75rem;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.hov .n b{font-size:1rem;font-weight:700;display:block}
+.hov .n span{font-size:.86rem;color:var(--dim);display:block;margin-top:.15rem}
+.hov .s{margin-left:auto;font-size:1.6rem;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body.drag{cursor:grabbing}
+body.hand{cursor:pointer}
+</style>
+</head>
+<body class="full">
+<header class="top">
+  <h1>지원자 흐름</h1>
+  <span class="sub">2026 하반기 신입 · 서비스 기획</span>
+  <span class="sp"></span>
+  <div class="seg" id="modeSeg">
+    <button data-m="panel">결과표 패널</button>
+    <button data-m="full" class="on">펼친 화면</button>
+  </div>
+</header>
+
+<!-- 결과표 안 패널 크기 -->
+<section class="lay L-panel">
+  <div class="pnl p-flow">
+    <div class="ph"><h2>지원자 흐름</h2><span class="meta" id="pMeta"></span><span class="sp"></span>
+      <button class="ibtn" id="expand" aria-label="펼치기"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+    <div class="pbody" id="vPanel"></div>
+  </div>
+  <div class="pcol">
+    <div class="pnl"><div class="ph"><h2>1차 기준</h2></div>
+      <div class="cutp"><div class="big" id="pCut">72<small>점</small></div><p id="pCutTxt"></p></div></div>
+    <div class="pnl"><div class="ph"><h2>단계별 인원</h2></div><div class="cnt" id="pCnt"></div></div>
+    <div class="pnl fpn" style="min-height:0;overflow:hidden"><div class="ph"><h2>최종 후보</h2></div><div class="fin" id="pFin"></div></div>
+  </div>
+</section>
+
+<!-- 펼친 화면 -->
+<section class="lay L-full">
+  <div class="stage" id="vFull">
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside class="side">
+    <div class="pnl"><div class="flowrow" id="flowRow"></div></div>
+    <div class="pnl ctl">
+      <div>
+        <div class="lab"><span>1차 기준 점수<em id="cutDelta"></em></span><output id="cutOut">72<small>점</small></output></div>
+        <input type="range" id="cut" min="60" max="84" step="1" value="72">
+        <div class="ticks"><span>60</span><span>84</span></div>
+      </div>
+      <div>
+        <div class="lab"><span>역량 비중</span></div>
+        <div class="seg" id="wSeg">
+          <button data-w="0" class="on">균등</button><button data-w="1">직무</button><button data-w="2">협업</button><button data-w="3">소통</button>
+        </div>
+      </div>
+      <div>
+        <div class="lab"><span>회전</span></div>
+        <div class="seg" id="rSeg"><button data-r="1" class="on">천천히</button><button data-r="0">멈춤</button></div>
+      </div>
+    </div>
+    <div class="pnl path" id="path"></div>
+  </aside>
+</section>
+
+<canvas id="cv"></canvas>
+<div id="labels"></div>
+<div class="hov" id="hov"></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+/* ───────── 데이터 (모두 가상) ───────── */
+const TYPES=[['분석형','#8b5cf6'],['실행형','#3b82f6'],['조율형','#22c55e'],['도전형','#f97316'],['안정형','#eab308']];
+const STAGES=['지원','1차','2차','최종','합격'];
+const STAGE_TAG=['지원','1차 진출','2차 진출','최종 진출','합격'];
+const WEIGHTS=[[1/3,1/3,1/3],[.5,.25,.25],[.25,.5,.25],[.25,.25,.5]];
+const COMP=['직무','협업','소통'];
+// 1차 면접까지 간 12명 (실제 판정은 사람이 내려요)
+const TOP=[
+ {n:'윤태오',img:1,s:[80,74,74],t:1,stage:4},
+ {n:'문서아',img:3,s:[78,80,73],t:2,stage:3,why:'최종 면접에서 입사 가능 시기가 맞지 않았어요.'},
+ {n:'김도윤',img:2,s:[82,70,72],t:0,stage:3,why:'최종 면접 위원 3명 중 2명이 보류를 냈어요.'},
+ {n:'한서진',img:0,s:[84,72,70],t:0,stage:2,why:'2차 과제에서 데이터 해석 근거가 부족했어요.'},
+ {n:'정민재',img:4,s:[73,78,76],t:2,stage:2,why:'2차 면접에서 협업 갈등 사례가 구체적이지 않았어요.'},
+ {n:'최유나',img:5,s:[76,74,70],t:4,stage:1,why:'1차 면접에서 지원 동기 설명이 짧았어요.'},
+ {n:'박준혁',img:6,s:[79,68,71],t:3,stage:1,why:'1차 면접에서 질문 의도를 자주 다시 물었어요.'},
+ {n:'이하린',img:7,s:[71,77,75],t:2,stage:1,why:'1차 면접에서 직무 경험이 서비스 기획과 거리가 있었어요.'},
+ {n:'임준서',img:8,s:[74,72,73],t:1,stage:1,why:'1차 면접에서 과거 성과의 본인 몫이 불분명했어요.'},
+ {n:'송다은',img:9,s:[70,76,78],t:4,stage:1,why:'1차 면접에서 우선순위 판단 근거가 약했어요.'},
+ {n:'배현우',img:10,s:[77,71,69],t:3,stage:1,why:'1차 면접에서 일정 조율 경험이 적었어요.'},
+ {n:'노은채',img:11,s:[72,73,74],t:4,stage:1,why:'1차 면접에서 다른 지원자 대비 사례가 적었어요.'},
+];
+const OTHER_NAMES='김민서 이준호 박지우 최서윤 정하준 강예린 조은우 윤채원 장시우 임나연 한지호 오유진 서도현 신하은 권민준 황서현 안지민 송태윤 전다인 홍승우 유가은 고건우 문채아 양현준 손예서 배주원 백수아 허재윤 남궁린 심우진 노하율 하지안 곽도영 성유리 차민혁 주서율'.split(' ');
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const people=[];
+TOP.forEach(p=>people.push({...p,photo:'../sheet2/img/c'+p.img+'.jpg'}));
+OTHER_NAMES.forEach((n,i)=>{
+  const base=50+rnd()*20.5; // 균등 비중일 때 72점 미만
+  const s=[0,0,0].map(()=>Math.round(Math.max(38,Math.min(90,base+(rnd()-.5)*16))));
+  const avg=(s[0]+s[1]+s[2])/3; if(avg>=71.5){const k=Math.ceil((avg-71.4)*3);s[1]-=k}
+  people.push({n,s,t:Math.floor(rnd()*5),stage:0});
+});
+people.forEach((p,i)=>{p.id=i;p.ini=p.n.slice(-2)});
+const JUDGE=['','이도현 · 최민서 면접관','강지후 리드','오세린 외 2명'];
+
+/* ───────── 상태 ───────── */
+const S={cut:72,w:0,auto:true,sel:0,hover:-1,mode:'full'};
+const score=p=>Math.round(p.s[0]*WEIGHTS[S.w][0]+p.s[1]*WEIGHTS[S.w][1]+p.s[2]*WEIGHTS[S.w][2]);
+function reach(p){ // 지금 기준에서 도달한 단계
+  const sc=score(p); if(sc<S.cut) return 0;
+  return Math.max(1,p.stage);
+}
+
+/* ───────── 이미지 · 카드 그리기 ───────── */
+const CW=360,CH=216,CS=1.6;
+let fontsReady=false;
+people.forEach(p=>{
+  p.cv=document.createElement('canvas');p.cv.width=CW*CS;p.cv.height=CH*CS;
+  if(p.photo){p.im=new Image();p.im.onload=()=>drawCard(p);p.im.src=p.photo}
+});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawCard(p){
+  const c=p.cv.getContext('2d');c.setTransform(CS,0,0,CS,0,0);c.clearRect(0,0,CW,CH);
+  c.save();rr(c,0,0,CW,CH,8);c.clip();
+  const sc=score(p),col=TYPES[p.t][1];
+  c.textBaseline='alphabetic';c.textAlign='left';
+  if(p.im&&p.im.complete&&p.im.naturalWidth){
+    // 사진 타일: 꽉 채운 사진 + 아래 이름·점수
+    const iw=p.im.naturalWidth,ih=p.im.naturalHeight,k=Math.max(CW/iw,CH/ih),sw=CW/k,sh=CH/k;
+    c.drawImage(p.im,(iw-sw)/2,Math.max(0,(ih-sh)*.3),sw,sh,0,0,CW,CH);
+    const g=c.createLinearGradient(0,CH*.45,0,CH);g.addColorStop(0,'rgba(15,23,42,0)');g.addColorStop(1,'rgba(15,23,42,.62)');
+    c.fillStyle=g;c.fillRect(0,0,CW,CH);
+    c.fillStyle='#fff';c.font='600 26px Pretendard, sans-serif';c.fillText(p.n,22,CH-24);
+    c.font='700 64px Pretendard, sans-serif';c.textAlign='right';c.fillText(sc,CW-22,CH-20);c.textAlign='left';
+  }else{
+    // 평면 타일: 점수가 높을수록 진한 파랑
+    const tone=sc>=69?['#2468F2','#fff','rgba(255,255,255,.75)']:sc>=64?['#a9c3fa','#0f172a','rgba(15,23,42,.6)']:sc>=58?['#e4ecfd','#0f172a','rgba(15,23,42,.55)']:['#ffffff','#0f172a','rgba(15,23,42,.5)'];
+    c.fillStyle=tone[0];c.fillRect(0,0,CW,CH);
+    c.fillStyle=tone[1];c.font='600 132px Pretendard, sans-serif';c.letterSpacing='-6px';
+    c.fillText(sc,18,128);c.letterSpacing='0px';
+    c.font='600 26px Pretendard, sans-serif';c.fillStyle=tone[1];c.fillText(p.n,22,CH-24);
+  }
+  // 성향 점 (사람 표시)
+  c.fillStyle=col;c.beginPath();c.arc(CW-26,26,8,0,7);c.fill();
+  c.restore();
+  if(p.id===S.sel||p.id===S.hover){
+    rr(c,3,3,CW-6,CH-6,7);c.lineWidth=p.id===S.sel?6:3;c.strokeStyle=p.id===S.sel?'#2468F2':'rgba(36,104,242,.55)';c.stroke();
+  }
+  texUp(p);
+}
+function texUp(p){if(p.tex)p.tex.needsUpdate=true}
+function redrawAll(){people.forEach(drawCard)}
+
+/* ───────── 나선 배치 ───────── */
+const W=.5,GAP=.03,PITCH=.42,H=.3,BANDGAP=.55,TILT=.2,DIST=4.7,N=12;
+const cosT=Math.cos(TILT),sinT=Math.sin(TILT);
+const R0=.8;const rad=st=>R0-.045*st;
+let order=[],bands=[],thTotal=0;
+function layout(){
+  order=people.slice().sort((a,b)=>reach(a)-reach(b)||score(a)-score(b)||a.id-b.id);
+  let th=0,prev=-1;bands=[];
+  order.forEach((p,i)=>{
+    const st=reach(p);
+    if(st!==prev){ if(prev>=0) th+=BANDGAP; for(let k=prev+1;k<=st;k++) bands.push({st:k,th,i}); prev=st; }
+    const r=rad(st),d=W/r;
+    th+=d/2;p.tth=th;p.tr=r;p.d=d;th+=d/2+GAP/r;p.ord=i;
+  });
+  thTotal=th;
+  people.forEach(p=>{if(p.th===undefined){p.th=p.tth;p.r=p.tr}});
+}
+// 단계별 누적 인원
+const counts=()=>STAGES.map((_,k)=>people.filter(p=>reach(p)>=k).length);
+
+/* ───────── 캔버스 ───────── */
+const cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setClearColor(0x000000,0);renderer.autoClear=true;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,.1,60);
+camera.position.set(0,DIST*sinT,DIST*cosT);camera.lookAt(0,0,0);
+const SEG=28,meshes=[];
+const backMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.4,side:THREE.BackSide,depthWrite:false});
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+people.forEach(p=>{
+  p.tex=new THREE.CanvasTexture(p.cv);p.tex.colorSpace=THREE.SRGBColorSpace;p.tex.anisotropy=maxAniso;
+  p.geo=new THREE.PlaneGeometry(1,1,SEG,1);
+  const f=new THREE.Mesh(p.geo,new THREE.MeshBasicMaterial({map:p.tex,side:THREE.FrontSide,alphaTest:.5}));
+  const b=new THREE.Mesh(p.geo,backMat);
+  f.userData.p=p;f.frustumCulled=b.frustumCulled=false;scene.add(f,b);meshes.push(f);
+});
+let VW=0,VH=0;
+function resize(){VW=innerWidth;VH=innerHeight;renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(VW,VH,false);cv.style.width=VW+'px';cv.style.height=VH+'px';}
+addEventListener('resize',()=>{resize();rects()});
+const elFull=document.getElementById('vFull'),elPanel=document.getElementById('vPanel');
+let RF,RP;
+function rects(){
+  const a=elFull.getBoundingClientRect(),b=elPanel.getBoundingClientRect();
+  RF={x:a.left,y:a.top+52,w:a.width,h:a.height-58};
+  RP={x:b.left,y:b.top,w:b.width,h:b.height};
+}
+let view={x:0,y:0,w:1,h:1},viewFrom=null,viewT=1;
+let camS=null,pos=0,posV=0,posTarget=null,fitS=0,autoDir=1;const clampPos=v=>Math.max(0,Math.min(thTotal,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-t,3);
+
+// 레이블 DOM
+const labWrap=document.getElementById('labels');
+const labEls=STAGES.map((s,k)=>{const d=document.createElement('div');d.className='blab'+(k===4?' last':'');labWrap.appendChild(d);return d});
+// 범례
+document.getElementById('legend').innerHTML=TYPES.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('');
+
+let hits=[],lastClear=null;
+function frame(dt){
+  // 보기 영역 (패널 ↔ 펼친 화면 전환)
+  const tgt=S.mode==='full'?RF:RP;
+  if(viewT<1){viewT=Math.min(1,viewT+dt/.65);const e=ease(viewT);view={x:lerp(viewFrom.x,tgt.x,e),y:lerp(viewFrom.y,tgt.y,e),w:lerp(viewFrom.w,tgt.w,e),h:lerp(viewFrom.h,tgt.h,e)}}
+  else view={...tgt};
+
+  // 카드 이동 (기준·비중이 바뀌면 나선을 따라 다시 감겨요)
+  const k=1-Math.exp(-dt*4.2);
+  people.forEach(p=>{p.th+= (p.tth-p.th)*k; p.r+=(p.tr-p.r)*k});
+
+  // 회전
+  if(drag){}
+  else if(posTarget!==null){const d=posTarget-pos;pos+=d*(1-Math.exp(-dt*4.5));posV=0;if(Math.abs(d)<.0005)posTarget=null}
+  else{pos+=posV*dt;posV*=Math.exp(-dt*2.2);
+    if(S.auto){pos+=dt*.16*autoDir;if(pos>thTotal-.3)autoDir=-1;if(pos<.3)autoDir=1}
+    const c=clampPos(pos);if(c!==pos){pos+=(c-pos)*(1-Math.exp(-dt*8));posV*=.5}}
+  const rot=-pos;
+
+  // 크기 맞춤
+  const s=Math.min(view.h/(PITCH*3.3),view.w/(2*R0*(view.w>700?1.3:1.18)+(view.w>700?1.3:.72)));
+  fitS=fitS?lerp(fitS,s,viewT<1?1:k):s;
+  const S_=fitS,cx=view.x+view.w*(view.w>700?.56:.58),cy=view.y+view.h/2;
+
+  const thView=view.h/(S_*cosT*PITCH/(2*Math.PI));
+  const m=6,cam=thTotal+2*m<thView?thTotal/2:Math.max(thView/2-m,Math.min(thTotal+m-thView/2,pos));
+  camS=camS===null?cam:camS+(cam-camS)*(1-Math.exp(-dt*6));
+  const yOf=th=>-(th-camS)*PITCH/(2*Math.PI);
+  // 카드 곡면: 나선을 따라 실제 3D로 휘어요
+  for(const p of people){
+    const r=p.r,d=W/r,arr=p.geo.attributes.position.array;
+    for(let ix=0;ix<=SEG;ix++){
+      const t=p.th-d/2+ix/SEG*d,a=t+rot,y=yOf(t),x=r*Math.sin(a),z=r*Math.cos(a);
+      let o=ix*3;arr[o]=x;arr[o+1]=y+H/2;arr[o+2]=z;
+      o=(SEG+1+ix)*3;arr[o]=x;arr[o+1]=y-H/2;arr[o+2]=z;
+    }
+    p.geo.attributes.position.needsUpdate=true;p.geo.computeBoundingSphere();
+  }
+  const lw=Math.max(1,view.w),lh=Math.max(1,view.h);
+  camera.fov=2*Math.atan(lh/(2*S_*DIST))*180/Math.PI;camera.aspect=lw/lh;
+  camera.setViewOffset(lw,lh,lw/2-(cx-view.x),0,lw,lh);
+  renderer.setScissorTest(true);
+  renderer.setViewport(0,0,VW,VH);renderer.setScissor(0,0,VW,VH);renderer.clear();
+  const vy=VH-view.y-lh;
+  renderer.setViewport(view.x,vy,lw,lh);renderer.setScissor(view.x,vy,lw,lh);
+  renderer.render(scene,camera);
+
+  // 단계 레이블
+  bands.forEach(b=>{
+    const el=labEls[b.st],p=order[b.i];
+    if(!p){el.style.opacity=0;return}
+    const nb=bands.find(x=>x.st>b.st&&x.th>b.th);const th1=nb?nb.th-BANDGAP:thTotal;
+    const y=yOf(b.st===0?p.th:(b.th+th1)/2);
+    let Y=cy-(y*cosT-R0*.7*sinT)*S_;if(b.st===0){const ye=cy-(yOf(th1)*cosT)*S_;Y=Math.min(Math.max(Y,view.y+26),ye-40)}const X=Math.max(cx-(R0+.34)*S_,view.x+el.offsetWidth+14);
+    el.style.opacity=(viewT>=1&&Y>view.y+12&&Y<view.y+view.h-12)?1:0;
+    el.style.transform=`translate(${Math.round(X-el.offsetWidth)}px,${Math.round(Y-el.offsetHeight/2)}px)`;
+  });
+  STAGES.forEach((s,kk)=>{if(!bands.find(b=>b.st===kk))labEls[kk].style.opacity=0});
+}
+let curCounts=[];
+function updateLabels(){
+  const c=counts();curCounts=c;
+  labEls.forEach((el,k)=>el.innerHTML=`${STAGES[k]} <b>${c[k]}</b>`);
+}
+
+/* ───────── 화면 정보 ───────── */
+const $=id=>document.getElementById(id);
+function avatar(p,cls){return p.photo?`<img class="${cls}" src="${p.photo}" alt="${p.n}">`:`<span class="${cls}" style="background:${TYPES[p.t][1]}22;color:${TYPES[p.t][1]}">${p.ini}</span>`}
+function renderInfo(){
+  const c=counts();
+  $('flowRow').innerHTML=c.map((v,k)=>`${k?'<span class="ar">→</span>':''}<div class="st${k===4?' last':''}" data-st="${k}"><b>${v}</b><span>${STAGES[k]}</span></div>`).join('');
+  const d=c[1]-12;
+  $('cutOut').innerHTML=`${S.cut}<small>점</small>`;
+  $('cutDelta').textContent=d===0?'':`1차 ${c[1]}명 (${d>0?'+':''}${d})`;
+  const cut=$('cut');cut.style.setProperty('--p',((S.cut-cut.min)/(cut.max-cut.min)*100)+'%');
+  $('pMeta').innerHTML=c.map((v,k)=>k===4?`<b>${v}</b>`:v).join(' → ');
+  $('pCut').innerHTML=`${S.cut}<small>점</small>`;
+  $('pCutTxt').innerHTML=`48명 중 <b>${c[1]}명</b>이 1차 면접 대상이에요.<br>역량 비중 ${['균등','직무 중심','협업 중심','소통 중심'][S.w]}`;
+  $('pCnt').innerHTML=c.map((v,k)=>`<div class="row"><span>${STAGES[k]}</span><div class="bar"><i style="width:${v/48*100}%"></i></div><b>${v}</b></div>`).join('');
+  const fin=people.filter(p=>p.stage>=3).sort((a,b)=>b.stage-a.stage||score(b)-score(a));
+  $('pFin').innerHTML=fin.map(p=>`<div class="who" data-id="${p.id}">${avatar(p,'')}<div class="n"><b>${p.n}</b><span>${p.stage===4?'최종 합격 · '+JUDGE[3]:'최종 보류 · '+JUDGE[3]}</span></div><span class="s">${score(p)}</span></div>`).join('');
+  renderPath();
+}
+function renderPath(){
+  const p=people[S.sel],sc=score(p),r=reach(p),col=TYPES[p.t];
+  const steps=[];
+  // 지원 → 1차
+  if(sc>=S.cut) steps.push({c:'',t:'1차 기준',tag:`${sc}점 · 기준 ${S.cut}점`,txt:p.stage===0?'지금 기준이면 1차 면접 대상이에요.':'기준을 넘어 1차 면접에 올라갔어요.',by:'기준은 HR이 정해요'});
+  else steps.push({c:'stop',t:'1차 기준',tag:`${sc}점 · 기준 ${S.cut}점`,tg:'g',txt:`기준까지 ${S.cut-sc}점이 모자라요.`+(p.stage>0?` 지금 기준이 아니었을 때는 ${STAGES[p.stage]}까지 갔어요.`:''),by:'기준은 HR이 정해요'});
+  if(r>=1){
+    const names=['1차 면접','2차 면접','최종 면접'];
+    for(let k=1;k<=3;k++){
+      if(p.stage===0){steps.push({c:'no',t:names[k-1],txt:k===1?'아직 면접 기록이 없어요.':''});break}
+      if(p.stage>k) steps.push({c:'',t:names[k-1],tag:k===3?'합격':'통과',txt:'',by:JUDGE[k]+' 판정'});
+      else if(p.stage===k){steps.push({c:'stop',t:names[k-1],tag:'여기서 멈췄어요',tg:'g',txt:p.why,by:JUDGE[k]+' 판정'});break}
+    }
+  }
+  $('path').innerHTML=`<div class="pp">${avatar(p,'av')}<div class="nm"><b>${p.n}</b><div class="k"><i style="background:${col[1]}"></i>${col[0]} · ${STAGE_TAG[r]}</div></div><div class="sc"><b>${sc}</b><span>AI 점수</span></div></div>
+  <div class="cmp">${p.s.map((v,i)=>`<div>${COMP[i]}<b>${v}</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
+  <ul class="steps">${steps.map(s=>`<li class="${s.c}"><span class="d"></span><div class="t">${s.t}${s.tag?`<span class="tag ${s.tg||''}">${s.tag}</span>`:''}</div>${s.txt?`<p>${s.txt}</p>`:''}${s.by?`<div class="by">${s.by}</div>`:''}</li>`).join('')}</ul>`;
+}
+
+/* ───────── 선택 · 갱신 ───────── */
+function focusRot(p){ // 그 사람을 정면으로
+  posTarget=p.tth;
+}
+function select(id,focus=true){
+  const prev=S.sel;S.sel=id;drawCard(people[prev]);drawCard(people[id]);
+  if(focus){focusRot(people[id]);setAuto(false)}
+  renderPath();
+}
+function setAuto(v){S.auto=v;document.querySelectorAll('#rSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===v))}
+function recompute(spin){
+  layout();redrawAll();updateLabels();renderInfo();
+  if(spin){posV+=spin;posTarget=null}
+  if(S.sel>=0&&!S.auto)posTarget=people[S.sel].tth;
+}
+
+/* ───────── 입력 ───────── */
+let drag=null,moved=false;
+const inView=(x,y)=>x>=view.x&&x<=view.x+view.w&&y>=view.y&&y<=view.y+view.h;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick(x,y){if(!inView(x,y))return null;ndc.set((x-view.x)/view.w*2-1,-((y-view.y)/view.h)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(meshes,false);return h.length?h[0].object.userData.p:null}
+const hov=$('hov');
+function setHover(p,x,y){
+  const id=p?p.id:-1;
+  if(id!==S.hover){const old=S.hover;S.hover=id;if(old>=0)drawCard(people[old]);if(id>=0)drawCard(p)}
+  document.body.classList.toggle('hand',!!p&&!drag);
+  if(!p){hov.classList.remove('on');return}
+  const r=reach(p);
+  hov.innerHTML=`${avatar(p,'av')}<div class="n"><b>${p.n}</b><span>${TYPES[p.t][0]} · ${STAGE_TAG[r]}</span></div><span class="s">${score(p)}</span>`;
+  const w=hov.offsetWidth,h=hov.offsetHeight;
+  let hx=x+18,hy=y+18;if(hx+w>VW-12)hx=x-w-18;if(hy+h>VH-12)hy=y-h-18;
+  hov.style.transform=`translate(${hx}px,${hy}px)`;hov.classList.add('on');
+}
+addEventListener('pointerdown',e=>{
+  if(!inView(e.clientX,e.clientY)||e.target.closest('button,input,.pnl .ph,.who'))return;
+  drag={x:e.clientX,y:e.clientY,r:pos,t:performance.now()};moved=false;posTarget=null;
+});
+addEventListener('pointermove',e=>{
+  if(drag){
+    const dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;
+    const nr=drag.r-dx/(fitS*R0);const now=performance.now();
+    posV=(nr-pos)/Math.max(.008,(now-drag.t)/1000);drag.t=now;pos=nr;
+    document.body.classList.add('drag');setHover(null);return;
+  }
+  if(inView(e.clientX,e.clientY)&&!e.target.closest('.top,.pnl .ph'))setHover(pick(e.clientX,e.clientY),e.clientX,e.clientY);
+  else setHover(null);
+});
+addEventListener('pointerup',e=>{
+  if(!drag)return;
+  document.body.classList.remove('drag');
+  const wasMoved=moved;drag=null;
+  posV=Math.max(-4,Math.min(4,posV));
+  if(!wasMoved){
+    posV=0;
+    const p=pick(e.clientX,e.clientY);
+    if(p){ if(S.mode==='panel'){setMode('full')} select(p.id) }
+  }else setAuto(false);
+});
+addEventListener('wheel',e=>{
+  if(!inView(e.clientX,e.clientY))return;
+  e.preventDefault();posTarget=null;posV+=(e.deltaY+e.deltaX)*.004;setAuto(false);
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(document.activeElement&&document.activeElement.type==='range')return;
+  const p=people[S.sel],i=p.ord+(e.key==='ArrowRight'?1:-1);
+  if(order[i])select(order[i].id);
+});
+$('cut').addEventListener('input',e=>{S.cut=+e.target.value;recompute(.35)});
+$('wSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.w=+b.dataset.w;document.querySelectorAll('#wSeg button').forEach(x=>x.classList.toggle('on',x===b));recompute(1.4)});
+$('rSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setAuto(b.dataset.r==='1');posTarget=null});
+$('flowRow').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const st=+b.dataset.st;
+  const cand=order.filter(p=>reach(p)>=st);const p=st===0?order[0]:cand.sort((a,b)=>score(b)-score(a))[0];if(p)select(p.id)});
+$('pFin').addEventListener('click',e=>{const w=e.target.closest('.who');if(!w)return;setMode('full');select(+w.dataset.id)});
+function setMode(m){
+  if(S.mode===m)return;
+  rects();viewFrom={...view};viewT=0;S.mode=m;
+  document.body.classList.toggle('full',m==='full');
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  setHover(null);
+}
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('expand').addEventListener('click',()=>setMode('full'));
+
+/* ───────── 시작 ───────── */
+const q=new URLSearchParams(location.search);
+if(q.get('m')==='panel'){S.mode='panel';document.body.classList.remove('full');document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==='panel'))}
+resize();layout();updateLabels();renderInfo();redrawAll();rects();view={...(S.mode==='full'?RF:RP)};
+pos=people[0].tth;
+document.fonts&&document.fonts.ready.then(()=>{redrawAll();rects()});
+let last=performance.now(),fps=[],ft=[];window.__ft=()=>+(ft.reduce((x,y)=>x+y,0)/Math.max(1,ft.length)).toFixed(2);
+window.__fps=()=>{const a=fps.slice(-120);return a.length?Math.round(a.length/(a.reduce((x,y)=>x+y,0))):0};
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;fps.push(dt);if(fps.length>240)fps.shift();const t0=performance.now();frame(dt);ft.push(performance.now()-t0);if(ft.length>120)ft.shift();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

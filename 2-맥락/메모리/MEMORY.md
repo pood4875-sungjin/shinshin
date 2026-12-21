@@ -11,3 +11,4 @@
 - [패널 시각화 라이브러리](panel-viz-library.md) — 패널 레퍼런스는 계속 모아 panels/에 역검 패널로 구현해 쌓기
 - [정보 가리지 않기](feedback-no-blind-info.md) — 다른 판정·AI 점수 판정 전에도 보여요, 흐림·잠금 금지
 - [작업 끝나면 링크](feedback-always-link.md) — 보고마다 바로 열 수 있는 주소를 붙이기
+- [블루·퍼플 글래스, AI스러움 금지](feedback-color-icon-meaning.md) — 구슬 원형·기운 카드·검은 막대 금지, 선 3단계, 차트 글리프 아이콘

@@ -285,12 +285,12 @@ V.home = () => {
         <div class="big"><b>48</b><em>→</em><b data-n="${ST[cur].n}">${ST[cur].n}</b><span>명</span></div></div>
         <div class="chips">${chip('내 판정', `${done}명`)}${chip('통과', `${pass}명`)}${chip('판정 갈림', `${splits.length}명`)}</div></div>
         <div class="pipe">${cols}</div></section>
-      <aside class="panel"><div class="ph"><h2>할 일</h2><span class="rv" style="font-size:.7rem;color:var(--g2)">${ROLES[S.role].t}</span></div><div class="rows">${rowHtml}</div>
+      <aside class="panel"><div class="ph"><h2>할 일</h2><span class="rv" style="font-size:.96rem;color:var(--g2)">${ROLES[S.role].t}</span></div><div class="rows">${rowHtml}</div>
         <div class="pf"><div class="imp"><div style="flex:1"><small>전체 진행</small><div class="tr"><i style="width:${(done / C.length * 40 + Object.keys(S.sent).length * 4 + (S.fin.done ? 20 : 0) + (S.recap.sent ? 20 : 0))}%"></i></div></div></div>
         <div class="acts"><button class="wt" data-a="go" data-v="sheet">결과표</button><button class="bk" data-a="go" data-v="${rows[1] ? rows[1].k : rows[0].k}">이어 하기</button></div></div></aside>
-      ${box('판정이 갈린 사람', `${splits.length}명`, `<div class="lst">${splits.map(p => `<button class="li" data-a="pick1" data-v="${p.id}">${face(p, 'pc')}<span class="lt"><b>${p.name}</b><small>${p.sc}점 · ${p.line.split('. ')[0]}</small></span><span class="vs">${pill(OTH[p.id][0])}${pill(OTH[p.id][1])}</span></button>`).join('')}</div>`)}
-      ${box('2차 면접 일정', '12월 22–23일', `<div class="lst">${P2.map((id, i) => `<button class="li" data-a="pick2" data-v="${i}"><span class="tm">${SLOT[i].split(' ').slice(1).join(' ')}<small>${SLOT[i].split(' ')[0]}</small></span>${face(C[id], 'pc')}<span class="lt"><b>${C[id].name}</b><small>질문 ${S.q2sel[id].length}개</small></span><span class="jp ${S.sent[id] ? 'j0' : ''}">${S.sent[id] ? '보냄' : '초안'}</span></button>`).join('')}</div>`)}
-      ${box('최근 활동', '', `<div class="lst">${feed.map(f => `<div class="li"><img class="fc" src="${IMG(f[0].img)}" alt=""><span class="lt"><b>${f[0].name} <span style="font-weight:500;color:var(--g2)">· ${f[1]}</span></b><small>${f[3]}</small></span>${f[2] === '저장' ? '<span class="jp">저장</span>' : pill(f[2])}</div>`).join('')}</div>`)}`
+      ${box('판정이 갈린 사람', `${splits.length}명`, `<div class="lst">${splits.slice(0, 4).map(p => `<button class="li" data-a="pick1" data-v="${p.id}">${face(p, 'pc')}<span class="lt"><b>${p.name}</b><small>${p.sc}점 · ${p.line.split('. ')[0]}</small></span><span class="vs">${pill(OTH[p.id][0])}${pill(OTH[p.id][1])}</span></button>`).join('')}</div>`)}
+      ${box('2차 면접 일정', '12월 22–23일', `<div class="lst">${P2.slice(0, 4).map((id, i) => `<button class="li" data-a="pick2" data-v="${i}"><span class="tm">${SLOT[i].split(' ').slice(1).join(' ')}<small>${SLOT[i].split(' ')[0]}</small></span>${face(C[id], 'pc')}<span class="lt"><b>${C[id].name}</b><small>질문 ${S.q2sel[id].length}개</small></span><span class="jp ${S.sent[id] ? 'j0' : ''}">${S.sent[id] ? '보냄' : '초안'}</span></button>`).join('')}</div>`)}
+      ${box('최근 활동', '', `<div class="lst">${feed.slice(0, 4).map(f => `<div class="li"><img class="fc" src="${IMG(f[0].img)}" alt=""><span class="lt"><b>${f[0].name} <span style="font-weight:500;color:var(--g2)">· ${f[1]}</span></b><small>${f[3]}</small></span>${f[2] === '저장' ? '<span class="jp">저장</span>' : pill(f[2])}</div>`).join('')}</div>`)}`
   };
 };
 
@@ -631,7 +631,7 @@ V.recap = () => {
     btn: `<button class="bk" data-a="role" data-v="exec">${ic('expand')}받는 사람 화면</button>`,
     cls: 'L-recap',
     body: `<div class="page"><div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">${ic('link')}리캡 · 데이터 분석가 채용</span><span class="jp ${R.sent ? 'j0' : ''}">${R.sent ? '보냄' : '미리 보기'}</span></div><div class="pbody">${recapPage(false)}</div></div>
-      <aside class="panel"><div class="ph"><h2>리캡에 담을 것</h2><span class="rv" style="font-size:.7rem;color:var(--g2)">${Object.values(R.on).filter(Boolean).length} / ${RC.length}</span></div>
+      <aside class="panel"><div class="ph"><h2>리캡에 담을 것</h2><span class="rv" style="font-size:.96rem;color:var(--g2)">${Object.values(R.on).filter(Boolean).length} / ${RC.length}</span></div>
         <div class="rows">${rows}</div>
         <div class="pf"><div class="others"><span class="op"><span class="fc ini">대</span>대표</span><span class="op"><span class="fc ini">C</span>CTO</span><span class="op" style="margin-left:auto;color:var(--g2)">${ic('link')}링크 하나</span></div>
         <div class="acts"><button class="wt" data-a="toast" data-v="링크를 복사했어요">링크 복사</button><button class="bk" data-a="rcSend">${R.sent ? '다시 보내기' : '링크 보내기'}</button></div></div></aside>`

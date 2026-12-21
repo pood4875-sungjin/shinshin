@@ -2,13 +2,13 @@
    면접관 · 리더 · 경영진이 함께 정하고 보고하는 장면 5장 (w1~w5) */
 addCSS(`
 /* 06 공통 */
-.d6-av{display:block;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .12em #fff,0 .3em .6em -.25em rgba(21,24,28,.45)}
+.d6-av{display:block;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .12em #fff,0 .3em .6em -.25em rgba(22,33,58,.45)}
 .d6-dk{position:absolute;width:0;height:0;overflow:hidden}
 .d6-lg{display:inline-flex;align-items:center;gap:.4em;font-size:.58em;color:var(--g2);font-weight:500;white-space:nowrap}
 .d6-lg i{display:inline-block;width:.8em;height:.8em;border-radius:50%}
 .d6-lg i.ln{width:1.4em;height:.22em;border-radius:99px}
 .d6-lg i.ds{width:1.4em;height:0;border-radius:0;border-top:.14em dashed var(--g3)}
-.d6-lg i.no{background:none;border:.12em dashed #b9c0c8}
+.d6-lg i.no{background:none;border:.12em dashed #c3cad2}
 
 /* w1 팀 궁합 궤도 */
 .d6-orw{flex:1;display:grid;grid-template-columns:1fr 7.4em;gap:.6em;align-items:center;margin-top:.4em}
@@ -26,7 +26,7 @@ addCSS(`
 @keyframes d6dash{to{stroke-dashoffset:-12}}
 .d6-mb:hover .d6-ln,.d6-mb:hover .d6-lt{opacity:1}
 .pn[data-p="w1"]:has(.d6-mb:hover) .d6-me{opacity:1!important}
-.d6-mix{display:flex;flex-direction:column;gap:.55em;padding:.9em .85em;border-radius:.8em;background:linear-gradient(180deg,#f6f8fb,#eef1f5);box-shadow:inset 0 0 0 1px #e8ecf1}
+.d6-mix{display:flex;flex-direction:column;gap:.55em;padding:.9em .85em;border-radius:.8em;background:linear-gradient(180deg,#f5f7fa,#e8ecf0);box-shadow:inset 0 0 0 1px #e8ecf0}
 .d6-mix h6{font-size:.7em;font-weight:600}
 .d6-stk{display:flex;gap:.14em;height:.75em}
 .d6-stk i{border-radius:99px;box-shadow:inset 0 -.2em .3em rgba(0,0,0,.08)}
@@ -49,7 +49,7 @@ addCSS(`
 .d6-sh b{font-size:1.9em;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .d6-sh span{font-size:.62em;font-weight:600;margin-top:.45em}
 .d6-sh .rt{font-size:.54em;font-weight:500;color:var(--g2);margin-top:.2em}
-.d6-dp{position:absolute;right:0;bottom:-1.5em;transform:translateX(50%);z-index:2;font-style:normal;height:1.95em;padding:0 .75em;border-radius:99px;display:inline-flex;align-items:center;background:#fff;box-shadow:inset 0 0 0 1px #dfe4ea,0 .4em .8em -.5em rgba(21,24,28,.35);font-size:.56em;font-weight:700;color:var(--g1);white-space:nowrap;transition:background .2s,color .2s,transform .3s var(--sp)}
+.d6-dp{position:absolute;right:0;bottom:-1.5em;transform:translateX(50%);z-index:2;font-style:normal;height:1.95em;padding:0 .75em;border-radius:99px;display:inline-flex;align-items:center;background:#fff;box-shadow:inset 0 0 0 1px #e3e7ec,0 .4em .8em -.5em rgba(22,33,58,.35);font-size:.56em;font-weight:700;color:var(--g1);white-space:nowrap;transition:background .2s,color .2s,transform .3s var(--sp)}
 .d6-st:hover .d6-dp{background:var(--ink);color:#fff;box-shadow:none;transform:translateX(50%) scale(1.1)}
 .d6-fs{display:block;width:100%;height:auto;overflow:visible}
 .d6-sg{transition:clip-path .75s cubic-bezier(.45,0,.2,1)}
@@ -60,7 +60,7 @@ addCSS(`
 .d6-fc img{width:1.3em;height:1.3em;transition:transform .45s var(--sp)}
 .d6-fc img+img,.d6-fc em{margin-left:-.38em}
 .d6-fc img.me{box-shadow:0 0 0 .12em #fff,0 0 0 .24em var(--ink)}
-.d6-fc em{position:relative;font-style:normal;height:1.3em;min-width:1.3em;padding:0 .35em;border-radius:99px;background:#eef1f5;box-shadow:0 0 0 .12em #fff;display:grid;place-items:center}
+.d6-fc em{position:relative;font-style:normal;height:1.3em;min-width:1.3em;padding:0 .35em;border-radius:99px;background:#e8ecf0;box-shadow:0 0 0 .12em #fff;display:grid;place-items:center}
 .d6-fc em span{font-size:.5em;font-weight:700;color:var(--g1)}
 .pn:not(.in) .d6-fc img{transform:scale(0)}
 .d6-ss{display:block;padding:.6em .55em 0;font-size:.54em;color:var(--g2);font-weight:500}
@@ -68,20 +68,20 @@ addCSS(`
 /* w3 면접관 판정 모으기 */
 .d6-vw{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.35em;margin-top:.8em}
 .d6-vr{position:relative;display:grid;grid-template-columns:6.2em 1fr 4.6em;align-items:center;gap:.7em;padding:.5em .3em}
-.d6-vr.me{background:#fff;border-radius:.6em;margin:0 -.9em 0 -1.4em;padding:.6em 1.1em .6em 1.7em;transform:rotate(-.7deg);box-shadow:0 .2em .5em rgba(21,24,28,.06),0 1.4em 2.6em -.6em rgba(21,24,28,.22);z-index:2}
+.d6-vr.me{background:#fff;border-radius:.6em;margin:0 -.9em 0 -1.4em;padding:.6em 1.1em .6em 1.7em;transform:rotate(-.7deg);box-shadow:0 .2em .5em rgba(22,33,58,.06),0 1.4em 2.6em -.6em rgba(22,33,58,.22);z-index:2}
 .d6-vr.me::before{content:'';position:absolute;left:-.2em;top:50%;width:.25em;height:55%;transform:translateY(-50%);border-radius:1em;background:var(--ink)}
 .d6-vn{display:flex;align-items:center;gap:.55em;min-width:0}
 .d6-vn img{width:1.9em;height:1.9em;border-radius:.4em;object-fit:cover;flex:none}
 .d6-vn b{display:block;font-size:.68em;font-weight:600}
 .d6-vn small{display:flex;align-items:center;gap:.35em;font-size:.54em;color:var(--g2);font-weight:500;margin-top:.2em;white-space:nowrap}
 .d6-vn small i{width:.6em;height:.6em;border-radius:50%}
-.d6-bar{display:flex;gap:.22em;height:2.5em;padding:.2em;border-radius:.7em;background:var(--soft);box-shadow:inset 0 .1em .25em rgba(21,24,28,.06);transition:clip-path 1s var(--e)}
+.d6-bar{display:flex;gap:.22em;height:2.5em;padding:.2em;border-radius:.7em;background:var(--soft);box-shadow:inset 0 .1em .25em rgba(22,33,58,.06);transition:clip-path 1s var(--e)}
 .pn:not(.in) .d6-bar{clip-path:inset(0 100% 0 0)}
 .d6-vr:nth-child(2) .d6-bar{transition-delay:.12s}.d6-vr:nth-child(3) .d6-bar{transition-delay:.24s}
 .d6-sv{flex:1;display:flex;align-items:center;gap:.4em;padding:0 .35em;border-radius:.5em;min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 .5em .9em -.6em var(--c)}
 .d6-sv img{width:1.55em;height:1.55em;flex:none}
 .d6-sv span{font-size:.58em;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d6-sv.no{background:transparent;box-shadow:none;outline:.1em dashed #b9c0c8;outline-offset:-.1em}
+.d6-sv.no{background:transparent;box-shadow:none;outline:.1em dashed #c3cad2;outline-offset:-.1em}
 .d6-sv.no span{color:var(--g2);font-weight:550;overflow:visible;letter-spacing:-.03em}
 .d6-sv.no{gap:.25em;padding:0 .25em}
 .d6-sv.no img{width:1.3em;height:1.3em;opacity:.75}
@@ -99,29 +99,29 @@ addCSS(`
 .d6-vs>span em{font-style:normal;color:var(--g2);font-weight:500;margin-left:.35em}
 .d6-cl{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:.18em}
 .d6-cl i{height:.6em;border-radius:.2em;background:var(--c);box-shadow:inset 0 -.12em .2em rgba(0,0,0,.08);transition:transform .45s var(--sp)}
-.d6-cl i.no{background:none;box-shadow:inset 0 0 0 .1em #b9c0c8}
+.d6-cl i.no{background:none;box-shadow:inset 0 0 0 .1em #c3cad2}
 .pn:not(.in) .d6-cl i{transform:scaleY(0)}
 
 /* w4 리캡 스파크라인 카드 */
 .d6-kg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.55em;margin-top:.8em}
-.d6-kc{position:relative;min-height:8.6em;border-radius:.8em;overflow:hidden;background:linear-gradient(165deg,#fff 0%,#f4f6f9 100%);box-shadow:inset 0 0 0 1px #e8ecf1,0 .6em 1.2em -1em rgba(21,24,28,.35)}
-.d6-kc:hover{transform:translateY(-.15em);box-shadow:inset 0 0 0 1.5px var(--ink),0 1.2em 2em -1.2em rgba(21,24,28,.45)}
+.d6-kc{position:relative;min-height:8.6em;border-radius:.8em;overflow:hidden;background:linear-gradient(165deg,#fff 0%,#f5f7fa 100%);box-shadow:inset 0 0 0 1px #e8ecf0,0 .6em 1.2em -1em rgba(22,33,58,.35)}
+.d6-kc:hover{transform:translateY(-.15em);box-shadow:inset 0 0 0 1.5px var(--ink),0 1.2em 2em -1.2em rgba(22,33,58,.45)}
 .d6-kt{position:absolute;left:.85em;top:.8em;display:flex;align-items:center;gap:.45em}
-.d6-kt i{width:1.5em;height:1.5em;border-radius:.4em;display:grid;place-items:center;background:#fff;box-shadow:0 .2em .5em -.2em rgba(21,24,28,.25);color:var(--g1)}
+.d6-kt i{width:1.5em;height:1.5em;border-radius:.4em;display:grid;place-items:center;background:#fff;box-shadow:0 .2em .5em -.2em rgba(22,33,58,.25);color:var(--g1)}
 .d6-kt i svg{width:.85em;height:.85em}
 .d6-kt span{font-size:.6em;font-weight:600;color:var(--g1)}
 .d6-kb{position:absolute;left:.85em;top:2.35em;margin:0;transform-origin:0 0;transition:transform .35s var(--sp)}
 .d6-kb b{font-size:2.1em}
 .d6-kc:hover .d6-kb{transform:scale(.62)}
-.d6-bd{position:absolute;right:.85em;top:.8em;display:inline-flex;align-items:center;gap:.3em;height:1.9em;padding:0 .7em 0 .5em;border-radius:99px;background:var(--ink);color:#fff;font-size:.54em;font-weight:650;white-space:nowrap;box-shadow:0 .4em .8em -.4em rgba(21,24,28,.5)}
+.d6-bd{position:absolute;right:.85em;top:.8em;display:inline-flex;align-items:center;gap:.3em;height:1.9em;padding:0 .7em 0 .5em;border-radius:99px;background:var(--ink);color:#fff;font-size:.54em;font-weight:650;white-space:nowrap;box-shadow:0 .4em .8em -.4em rgba(22,33,58,.5)}
 .d6-bd svg{width:1.1em;height:1.1em;stroke-width:2.6}
-.d6-bd.lt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #dfe4ea}
+.d6-bd.lt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #e3e7ec}
 .d6-sp{position:absolute;left:.85em;right:.85em;bottom:1.55em;height:2.4em;transition:height .45s var(--sp)}
 .d6-kc:hover .d6-sp{height:4.7em}
 .d6-sp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:clip-path 1.2s var(--e)}
 .pn:not(.in) .d6-sp svg{clip-path:inset(0 100% 0 0)}
-.d6-sp .dt{position:absolute;width:.55em;height:.55em;margin:-.275em 0 0 -.275em;border-radius:50%;background:#fff;box-shadow:0 0 0 .16em var(--p1),0 .25em .5em -.1em rgba(36,104,242,.6);transition:opacity .3s 1.1s}
-.d6-sp .dt::after{content:'';position:absolute;inset:-.45em;border-radius:50%;box-shadow:0 0 0 .1em rgba(36,104,242,.35);animation:d6pl 2s ease-out infinite}
+.d6-sp .dt{position:absolute;width:.55em;height:.55em;margin:-.275em 0 0 -.275em;border-radius:50%;background:#fff;box-shadow:0 0 0 .16em var(--p1),0 .25em .5em -.1em rgba(31,94,255,.6);transition:opacity .3s 1.1s}
+.d6-sp .dt::after{content:'';position:absolute;inset:-.45em;border-radius:50%;box-shadow:0 0 0 .1em rgba(31,94,255,.35);animation:d6pl 2s ease-out infinite}
 @keyframes d6pl{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
 .pn:not(.in) .d6-sp .dt{opacity:0;transition-delay:0s}
 .d6-sx{position:absolute;left:.85em;right:.85em;bottom:.5em;display:flex;justify-content:space-between}
@@ -137,11 +137,11 @@ addCSS(`
 .pn:not(.in) .d6-hl .ep{opacity:0}
 .d6-hl .lb{transition:opacity .5s,transform .6s var(--sp);transform-box:fill-box}
 .pn:not(.in) .d6-hl .lb{opacity:0;transform:translateY(6px)}
-.d6-cc{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:11.4em;padding:1em 1.1em .95em;border-radius:1em;text-align:center;background:rgba(255,255,255,.84);backdrop-filter:blur(.5em);-webkit-backdrop-filter:blur(.5em);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1.4em 2.6em -1.2em rgba(21,24,28,.4)}
+.d6-cc{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:11.4em;padding:1em 1.1em .95em;border-radius:1em;text-align:center;background:rgba(255,255,255,.84);backdrop-filter:blur(.5em);-webkit-backdrop-filter:blur(.5em);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1.4em 2.6em -1.2em rgba(22,33,58,.4)}
 .d6-cc small{display:block;font-size:.6em;color:var(--g1);font-weight:600}
-.d6-cc b{display:block;margin-top:.12em;font-size:3.1em;font-weight:700;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#15181c,#4a525c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.d6-cs{position:relative;height:.5em;margin:.7em .2em 0;border-radius:99px;background:linear-gradient(90deg,#ffd9b8,#ffe7a8 45%,#bfe9c4)}
-.d6-cs i{position:absolute;top:50%;width:.95em;height:.95em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .18em #fff,0 .3em .6em -.2em rgba(21,24,28,.6);transform:translate(-50%,-50%);transition:left 1.2s var(--e)}
+.d6-cc b{display:block;margin-top:.12em;font-size:3.1em;font-weight:700;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#16213a,#50575f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d6-cs{position:relative;height:.5em;margin:.7em .2em 0;border-radius:99px;background:linear-gradient(90deg,#dedefa,#e0e8ff 45%,#c9d8ff)}
+.d6-cs i{position:absolute;top:50%;width:.95em;height:.95em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .18em #fff,0 .3em .6em -.2em rgba(22,33,58,.6);transform:translate(-50%,-50%);transition:left 1.2s var(--e)}
 .pn:not(.in) .d6-cs i{left:0!important}
 .d6-cx{display:flex;justify-content:space-between;margin:.45em .1em 0}
 .d6-cx em{font-style:normal;font-size:.5em;color:var(--g3);font-weight:600}
@@ -153,9 +153,9 @@ addCSS(`
 .d6-bfh span{font-size:.72rem;font-weight:700;color:var(--g2)}
 .d6-bfh span:first-child{text-align:right}.d6-bfh span:nth-child(2){text-align:center}
 .d6-bfr>span{text-align:center;font-size:.8rem;font-weight:700}
-.d6-bfr div{position:relative;height:1.6rem;border-radius:.5rem;background:#f2f4f7}
+.d6-bfr div{position:relative;height:1.6rem;border-radius:.5rem;background:#f5f7fa}
 .d6-bfr i{position:absolute;top:0;bottom:0;border-radius:.5rem;animation:d6gx .7s var(--e) both}
-.d6-bfr .l i{right:0;background:linear-gradient(270deg,#c9d3df,#8e9bab);transform-origin:right}
+.d6-bfr .l i{right:0;background:linear-gradient(270deg,#cfd5dc,#858c96);transform-origin:right}
 .d6-bfr .r i{left:0;background:linear-gradient(90deg,#c4b5fd,#8b5cf6);transform-origin:left}
 .d6-bfr em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:.72rem;font-weight:750;color:#fff}
 .d6-bfr .l em{left:.6rem;color:var(--g1)}.d6-bfr .r em{right:.6rem;color:var(--ink)}
@@ -177,7 +177,7 @@ addCSS(`
 .d6-jh b{display:block;font-size:.88rem;font-weight:750}
 .d6-jh small{display:block;font-size:.72rem;color:var(--g2);font-weight:600}
 .d6-jh em{margin-left:auto;font-style:normal;padding:.3rem .7rem;border-radius:99px;background:var(--c);font-size:.75rem;font-weight:750}
-.d6-jc .no .d6-jh em{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1px #dfe4ea}
+.d6-jc .no .d6-jh em{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1px #e3e7ec}
 .d6-jc p{margin-top:.75rem;font-size:.85rem;font-weight:600;line-height:1.5}
 .d6-jc .no p{color:var(--g2)}
 .d6-bc{display:block;width:100%;height:auto;overflow:visible}
@@ -210,53 +210,52 @@ const W6_RD=s=>48+(90-s)/30*72;
 const W6_PT=(s,a)=>{const r=W6_RD(s),t=a*Math.PI/180;return [200+Math.cos(t)*r,140+Math.sin(t)*r]};
 function w1(){
   const [mx,my]=W6_PT(W6_FIT.sim,W6_FIT.ang);
-  const rings=[90,75,60].map((s,i)=>`<circle ${i===1?'class="d6-orb"':''} cx="200" cy="140" r="${W6_RD(s)}" fill="none" stroke="${i===1?'#cfd6de':'#e1e6ec'}" stroke-width="${i===2?1.4:1}" ${i===1?'stroke-dasharray="2 4"':''}/>
-   <text x="200" y="${140-W6_RD(s)-3.5}" text-anchor="middle" font-size="7.5" font-weight="600" fill="#adb4bc" stroke="#fff" stroke-width="3" paint-order="stroke">닮음 ${s}</text>`).join('');
+  const rings=[90,75,60].map((s,i)=>`<circle ${i===1?'class="d6-orb"':''} cx="200" cy="140" r="${W6_RD(s)}" fill="none" stroke="${i===1?'#cfd5dc':'#e3e7ec'}" stroke-width="${i===2?1.4:1}" ${i===1?'stroke-dasharray="2 4"':''}/>
+`).join('');
   const ticks=Array.from({length:48},(_,i)=>{const a=i*7.5*Math.PI/180,r1=120,r2=i%4?122.5:125;return `<line x1="${200+Math.cos(a)*r1}" y1="${140+Math.sin(a)*r1}" x2="${200+Math.cos(a)*r2}" y2="${140+Math.sin(a)*r2}" stroke="${i%4?'#e3e7ec':'#c3cad2'}" stroke-width="1"/>`}).join('');
   const mem=W6_TEAM.map((m,i)=>{const [x,y]=W6_PT(m[5],m[6]);const dx=mx-x,dy=my-y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
     const x1=x+ux*18,y1=y+uy*18,x2=mx-ux*21,y2=my-uy*21;
     return `<g class="d6-mb hv" data-d="w1:${i}"${T(`<b>${m[7]}%</b>${m[0]} · 윤태오와 닮음 <i>· 팀과 ${m[5]}%</i>`)}>
-     <line class="d6-ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#15181c" stroke-width="1.4" stroke-linecap="round"/>
-     <g class="d6-lt"><rect x="${(x1+x2)/2-24}" y="${(y1+y2)/2-8}" width="48" height="16" rx="8" fill="#15181c"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2+3.2}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">닮음 ${m[7]}%</text></g>
+     <line class="d6-ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16213a" stroke-width="1.4" stroke-linecap="round"/>
+     <g class="d6-lt"><rect x="${(x1+x2)/2-24}" y="${(y1+y2)/2-8}" width="48" height="16" rx="8" fill="#16213a"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2+3.2}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">닮음 ${m[7]}%</text></g>
      <g class="d6-in" style="--dx:${(200-x).toFixed(1)}px;--dy:${(140-y).toFixed(1)}px;transition-delay:${(.15+i*.09).toFixed(2)}s">
-      <circle cx="${x}" cy="${y}" r="17" fill="#fff" filter="url(#W6sh)"/>
-      <circle cx="${x}" cy="${y}" r="15.6" fill="none" stroke="${m[4]}" stroke-width="2"/>
+      <circle cx="${x}" cy="${y}" r="15.4" fill="#fff"/>
+      <circle cx="${x}" cy="${y}" r="14.6" fill="none" stroke="${m[4]}" stroke-width="1.1"/>
       <image href="${W6_I(m[1])}" x="${x-13}" y="${y-13}" width="26" height="26" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
-      <text x="${x}" y="${y+28}" text-anchor="middle" font-size="8.5" font-weight="650" fill="#15181c" stroke="#fff" stroke-width="3" paint-order="stroke">${m[0]}</text>
+      <text x="${x}" y="${y+28}" text-anchor="middle" font-size="8.5" font-weight="650" fill="#16213a" stroke="#fff" stroke-width="3" paint-order="stroke">${m[0]}</text>
      </g></g>`}).join('');
   const cnt=W6_TND.map(t=>[t[0],t[1],W6_TEAM.filter(m=>m[3]===t[0]).length]);
   return `<section class="pn" data-p="w1">
    <svg class="d6-dk" aria-hidden="true"><defs>
     <clipPath id="W6ck" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
-    <filter id="W6sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#15181c" flood-opacity=".2"/></filter>
-    <radialGradient id="W6bg"><stop offset="0" stop-color="#eaeef4"/><stop offset=".7" stop-color="#f4f6f9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="W6cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414a"/><stop offset="1" stop-color="#15181c"/></linearGradient>
+    <filter id="W6sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#16213a" flood-opacity=".2"/></filter>
+    <radialGradient id="W6bg"><stop offset="0" stop-color="#e8ecf0"/><stop offset=".7" stop-color="#f5f7fa"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="W6cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3038"/><stop offset="1" stop-color="#16213a"/></linearGradient>
     <radialGradient id="W6pg"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
    </defs></svg>
    <div class="ph">${si(IC.ppl,'i ic')}<h3>팀 궁합 궤도</h3><div class="r"><span class="stk">${W6_TEAM.slice(0,4).map(m=>`<img src="${W6_I(m[1])}" alt="">`).join('')}</span><span class="flt">데이터팀 6명</span></div></div>
    <div class="d6-orw">
     <svg viewBox="62 6 292 270">
      <circle cx="200" cy="140" r="126" fill="url(#W6bg)"/>${ticks}${rings}
-     <g filter="url(#W6sh)"><circle cx="200" cy="140" r="27" fill="url(#W6cg)"/></g>
-     <circle cx="200" cy="140" r="31" fill="none" stroke="#15181c" stroke-opacity=".08" stroke-width="4"/>
-     <text x="200" y="139" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">데이터팀</text><text x="200" y="150" text-anchor="middle" font-size="7" font-weight="500" fill="#9aa0a8">6명</text>
+     <circle cx="200" cy="140" r="25" fill="#fff" stroke="#1f5eff" stroke-opacity=".35" stroke-width=".8"/>
+     <text x="200" y="139" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16213a">데이터팀</text><text x="200" y="150" text-anchor="middle" font-size="7" font-weight="500" fill="#858c96">6명</text>
      ${mem}
      <g class="d6-me hv" data-d="w1:me"${T('<b>보완형 81%</b>윤태오 · 팀에 없는 창의·탐색')}>
       <g class="d6-in">
-       <circle cx="${mx}" cy="${my}" r="32" fill="url(#W6pg)"/>
-       <circle class="d6-sl" cx="${mx}" cy="${my}" r="19.5" fill="none" stroke="#15181c" stroke-width="1.5" stroke-dasharray="3.2 3"/>
+       <circle cx="${mx}" cy="${my}" r="22" fill="#8b5cf6" fill-opacity=".08"/>
+       <circle class="d6-sl" cx="${mx}" cy="${my}" r="18" fill="none" stroke="#8b5cf6" stroke-width=".9" stroke-dasharray="2 2.4"/>
        <circle cx="${mx}" cy="${my}" r="14.5" fill="#fff"/>
        <image href="${W6_I('c1')}" x="${mx-13}" y="${my-13}" width="26" height="26" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
-       <g filter="url(#W6sh)"><rect x="${mx-33}" y="${my-46}" width="66" height="18" rx="9" fill="#15181c"/></g>
-       <path d="M${mx-4} ${my-28.5} L${mx} ${my-24} L${mx+4} ${my-28.5}Z" fill="#15181c"/>
+       <rect x="${mx-33}" y="${my-46}" width="66" height="18" rx="9" fill="#16213a"/>
+       <path d="M${mx-4} ${my-28.5} L${mx} ${my-24} L${mx+4} ${my-28.5}Z" fill="#16213a"/>
        <text x="${mx}" y="${my-33.6}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">보완형 81%</text>
-       <text x="${mx}" y="${my+32}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15181c" stroke="#fff" stroke-width="3" paint-order="stroke">윤태오</text>
+       <text x="${mx}" y="${my+32}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16213a" stroke="#fff" stroke-width="3" paint-order="stroke">윤태오</text>
       </g></g>
     </svg>
     <div class="d6-mix"><h6>팀 성향</h6>
      <div class="d6-stk">${cnt.filter(c=>c[2]).map(c=>`<i style="flex:${c[2]};background:${c[1]}"></i>`).join('')}<i class="gap"></i></div>
      <div class="d6-tl">${cnt.map(c=>`<div class="${c[2]?'':'gp'}"><i style="background:${c[1]}"></i><span>${c[0]}</span><b>${c[2]?c[2]+'명':'윤태오'}</b></div>`).join('')}</div>
-     <div class="d6-key"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#c3cad2" stroke-width="1.2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c3cad2" stroke-width="1.2" stroke-dasharray="1.5 2"/><circle cx="12" cy="12" r="2.6" fill="#15181c"/></svg><span>안쪽일수록 팀과 닮아요</span></div>
+     <div class="d6-key"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#c3cad2" stroke-width="1.2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c3cad2" stroke-width="1.2" stroke-dasharray="1.5 2"/><circle cx="12" cy="12" r="2.6" fill="#16213a"/></svg><span>안쪽일수록 팀과 닮아요</span></div>
     </div>
    </div>
   </section>`;
@@ -267,7 +266,7 @@ function w1(){
 const W6_FUN=[['지원',48,'응시를 마쳤어요',['c1','c0','c2','c3']],['요구 넘음',19,`요구 ${REQ} 이상`,['c1','c2','c0','c4']],['1차 통과',8,'면접관 3명이 정했어요',['c1','c2','c0','c3']],['2차',3,'판정을 모으는 중',['c1','c2','c0']]];
 const W6_OUT=[`요구 ${REQ} 아래`,'1차에서 멈춤','2차로 가지 않음'];
 const W6_OUTD=[[['분석력 아래',12],['협업 아래',9],['두 개 이상 아래',8]],[['1차 중단',7],['1차 보류',4]],[['2차 보류',3],['일정 맞지 않음',2]]];
-const W6_FCL=['#dbe5fb','#a9c2f7','#6896f4','#2468F2'];
+const W6_FCL=['#dbe5fb','#a9c2f7','#6896f4','#1f5eff'];
 const W6_FH=n=>8+n/48*50;
 function w2(){
   const cy=62;
@@ -296,7 +295,7 @@ function w2(){
    <svg class="d6-dk" aria-hidden="true"><defs>
     ${W6_FCL.map((c,i)=>`<linearGradient id="W6f${i}" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${W6_FCL[Math.min(i+1,3)]}"/></linearGradient>`).join('')}
     <linearGradient id="W6gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b2a6b" stop-opacity=".12"/></linearGradient>
-    <filter id="W6fs" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2468F2" flood-opacity=".22"/></filter>
+    <filter id="W6fs" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1f5eff" flood-opacity=".22"/></filter>
    </defs></svg>
    <div class="ph">${si(IC.flt,'i ic')}<h3>결정 깔때기</h3><div class="r"><span class="flt">하반기 데이터 분석가 공채</span></div></div>
    <div class="d6-fn">${cols}</div>
@@ -320,9 +319,9 @@ function w3(){
      <div class="d6-vn"><img src="${W6_I(r[1])}" alt=""><div><b>${r[0]}</b><small><i style="background:${r[3]}"></i>${r[2]}</small></div></div>
      <div class="d6-bar">${seg}</div>
      <div class="d6-ag hv ${ag.pct<50?'sp':''}" data-d="w3:${i}"${T(`<b>${ag.pct}%</b>${r[0]} · ${ag.lab}${ag.left?` · ${ag.left}명 남았어요`:''}`)}>
-      <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e9ecf0" stroke-width="4"/>
-       ${ag.left?`<circle cx="18" cy="18" r="14" fill="none" stroke="#b9c0c8" stroke-width="1.4" stroke-dasharray="1.6 2.2" stroke-dashoffset="${-C*(1-ag.left/3)}"/>`:''}
-       <circle class="a" cx="18" cy="18" r="14" fill="none" stroke="${ag.pct<50?'#15181c':'#2468F2'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*ag.pct/100-2).toFixed(1)} ${C}"/></svg><b><span>${ag.pct}%</span></b></div>
+      <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e8ecf0" stroke-width="4"/>
+       ${ag.left?`<circle cx="18" cy="18" r="14" fill="none" stroke="#c3cad2" stroke-width="1.4" stroke-dasharray="1.6 2.2" stroke-dashoffset="${-C*(1-ag.left/3)}"/>`:''}
+       <circle class="a" cx="18" cy="18" r="14" fill="none" stroke="${ag.pct<50?'#16213a':'#1f5eff'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*ag.pct/100-2).toFixed(1)} ${C}"/></svg><b><span>${ag.pct}%</span></b></div>
       <small>${ag.lab}</small></div>
     </div>`}).join('');
   return `<section class="pn" data-p="w3">
@@ -350,7 +349,7 @@ function w4(){
      <div class="big d6-kb"><div><b>${k[1]}<span class="u">${k[2]}</span></b></div></div>
      <span class="d6-bd ${k[6]?'':'lt'}">${si(k[6]?IC.up:IC.dn)}${k[5]}</span>
      <div class="d6-sp"><svg viewBox="0 0 140 40" preserveAspectRatio="none">
-       ${[0,1,2].map(j=>`<line x1="0" x2="140" y1="${j*20}" y2="${j*20}" stroke="#e6eaef" stroke-width="1" vector-effect="non-scaling-stroke" ${j===2?'':'stroke-dasharray="2 3"'}/>`).join('')}
+       ${[0,1,2].map(j=>`<line x1="0" x2="140" y1="${j*20}" y2="${j*20}" stroke="#e8ecf0" stroke-width="1" vector-effect="non-scaling-stroke" ${j===2?'':'stroke-dasharray="2 3"'}/>`).join('')}
        <path d="${ln} L140 40 L0 40Z" fill="url(#W6ka)"/>
        <path d="${g.line(k[4])}" fill="none" stroke="#adb4bc" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
        <path d="${ln}" fill="none" stroke="url(#W6kl)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -359,8 +358,8 @@ function w4(){
     </div>`}).join('');
   return `<section class="pn" data-p="w4">
    <svg class="d6-dk" aria-hidden="true"><defs>
-    <linearGradient id="W6ka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2468F2" stop-opacity=".22"/><stop offset="1" stop-color="#2468F2" stop-opacity="0"/></linearGradient>
-    <linearGradient id="W6kl" x1="0" x2="1"><stop offset="0" stop-color="#9dbcf8"/><stop offset="1" stop-color="#2468F2"/></linearGradient>
+    <linearGradient id="W6ka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5eff" stop-opacity=".22"/><stop offset="1" stop-color="#1f5eff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="W6kl" x1="0" x2="1"><stop offset="0" stop-color="#9dbcf8"/><stop offset="1" stop-color="#1f5eff"/></linearGradient>
    </defs></svg>
    <div class="ph">${si('<path d="M4 19h16"/><path d="M5 15l4-5 3 3 6-7"/><circle cx="18" cy="6" r="1.4"/>','i ic')}<h3>이번 공고 리캡</h3><div class="r"><span class="d6-lg"><i class="ln" style="background:var(--p1)"></i>이번 공고</span><span class="d6-lg"><i class="ds"></i>지난 공고</span><span class="flt">${si(IC.cal)}12월 8일 ~ 21일</span></div></div>
    <div class="d6-kg">${cards}</div>
@@ -377,37 +376,37 @@ const W6_DC=d=>Math.abs(d)<W6_BIG?'#c3cad2':heat(d>0?86:55);
 function w5(){
   const L=250,R=550,ly=W6_DG(W6_HIRE.map(h=>W6_SY(h[2])),24,24,268),ry=W6_DG(W6_HIRE.map(h=>W6_SY(h[3])),24,24,268);
   const ticks=[60,65,70,75,80,85,90,95].map(v=>{const y=W6_SY(v);return `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#eef1f4" stroke-dasharray="2 4"/>
-   <line x1="${L-4}" x2="${L}" y1="${y}" y2="${y}" stroke="#15181c"/><line x1="${R}" x2="${R+4}" y1="${y}" y2="${y}" stroke="#15181c"/>
-   <text x="${L+7}" y="${y+3.4}" font-size="9.5" font-weight="600" fill="#adb4bc" stroke="#fff" stroke-width="3" paint-order="stroke">${v}</text><text x="${R-7}" y="${y+3.4}" text-anchor="end" font-size="9.5" font-weight="600" fill="#adb4bc" stroke="#fff" stroke-width="3" paint-order="stroke">${v}</text>`}).join('');
+   <line x1="${L-3}" x2="${L}" y1="${y}" y2="${y}" stroke="#adb4bc"/><line x1="${R}" x2="${R+3}" y1="${y}" y2="${y}" stroke="#adb4bc"/>
+`}).join('');
   const order=W6_HIRE.map((h,i)=>i).sort((a,b)=>Math.abs(W6_HIRE[a][3]-W6_HIRE[a][2])-Math.abs(W6_HIRE[b][3]-W6_HIRE[b][2]));
   const lines=order.map((i,n)=>{const h=W6_HIRE[i],d=h[3]-h[2],big=Math.abs(d)>=W6_BIG,c=W6_DC(d),y1=W6_SY(h[2]),y2=W6_SY(h[3]),a=ly[i],b=ry[i],ds=(d>0?'+':d<0?'−':'±')+Math.abs(d);
     return `<g class="d6-hl hv" data-d="w5:${i}"${T(`<b>${ds}</b>${h[0]} · 예측 ${h[2]} → 90일 ${h[3]}`)}>
      <line x1="${L}" y1="${y1}" x2="${R}" y2="${y2}" stroke="transparent" stroke-width="14"/>
-     ${big?`<line x1="${L}" y1="${y1}" x2="${R}" y2="${y2}" stroke="${c}" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>`:''}
-     <line class="ln" pathLength="1" stroke-dasharray="1" x1="${L}" y1="${y1}" x2="${R}" y2="${y2}" stroke="${big?c:'#c3cad2'}" stroke-width="${big?3.4:1.7}" stroke-linecap="round" style="transition-delay:${(n*.08).toFixed(2)}s"/>
-     <g class="ep" style="transition-delay:${(.2+n*.08).toFixed(2)}s"><circle cx="${L}" cy="${y1}" r="${big?5:3.6}" fill="#fff" stroke="${big?'#15181c':'#858c96'}" stroke-width="2"/><circle cx="${R}" cy="${y2}" r="${big?5:3.6}" fill="${big?c:'#fff'}" stroke="${big?'#15181c':'#858c96'}" stroke-width="2"/></g>
+     
+     <line class="ln" pathLength="1" stroke-dasharray="1" x1="${L}" y1="${y1}" x2="${R}" y2="${y2}" stroke="${big?c:'#cfd5dc'}" stroke-width="${big?1.8:1}" stroke-linecap="round" style="transition-delay:${(n*.08).toFixed(2)}s"/>
+     <g class="ep" style="transition-delay:${(.2+n*.08).toFixed(2)}s"><circle cx="${L}" cy="${y1}" r="${big?3.6:2.6}" fill="#fff" stroke="${big?c:'#adb4bc'}" stroke-width="1.1"/><circle cx="${R}" cy="${y2}" r="${big?3.6:2.6}" fill="${big?c:'#fff'}" stroke="${big?c:'#adb4bc'}" stroke-width="1.1"/></g>
      <g class="lb" style="transition-delay:${(.4+n*.05).toFixed(2)}s">
-      <path d="M${L-38} ${a} L${L-20} ${a} L${L-8} ${y1}" fill="none" stroke="#dfe4ea"/>
+      <path d="M${L-38} ${a} L${L-20} ${a} L${L-8} ${y1}" fill="none" stroke="#e3e7ec"/>
       <image href="${W6_I(h[1])}" x="${L-176}" y="${a-10}" width="20" height="20" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
-      <text x="${L-150}" y="${a+4}" font-size="11.5" font-weight="${big?700:550}" fill="${big?'#15181c':'#50575f'}">${h[0]}</text>
-      <text x="${L-42}" y="${a+4.5}" text-anchor="end" font-size="13" font-weight="700" fill="#15181c">${h[2]}</text>
-      <path d="M${R+38} ${b} L${R+20} ${b} L${R+8} ${y2}" fill="none" stroke="#dfe4ea"/>
-      <text x="${R+42}" y="${b+4.5}" font-size="13" font-weight="700" fill="#15181c">${h[3]}</text>
-      ${big?`<rect x="${R+66}" y="${b-9}" width="34" height="18" rx="9" fill="#15181c"/><text x="${R+83}" y="${b+3.8}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${ds}</text>`
+      <text x="${L-150}" y="${a+4}" font-size="11.5" font-weight="${big?700:550}" fill="${big?'#16213a':'#50575f'}">${h[0]}</text>
+      <text x="${L-42}" y="${a+4.5}" text-anchor="end" font-size="13" font-weight="700" fill="#16213a">${h[2]}</text>
+      <path d="M${R+38} ${b} L${R+20} ${b} L${R+8} ${y2}" fill="none" stroke="#e3e7ec"/>
+      <text x="${R+42}" y="${b+4.5}" font-size="13" font-weight="700" fill="#16213a">${h[3]}</text>
+      ${big?`<rect x="${R+66}" y="${b-9}" width="34" height="18" rx="9" fill="#16213a"/><text x="${R+83}" y="${b+3.8}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${ds}</text>`
         :`<text x="${R+83}" y="${b+4}" text-anchor="middle" font-size="10" font-weight="600" fill="#adb4bc">${ds}</text>`}
-      <text x="${R+110}" y="${b+4}" font-size="11.5" font-weight="${big?700:550}" fill="${big?'#15181c':'#50575f'}">${h[0]}</text>
+      <text x="${R+110}" y="${b+4}" font-size="11.5" font-weight="${big?700:550}" fill="${big?'#16213a':'#50575f'}">${h[0]}</text>
       <image href="${W6_I(h[1])}" x="${R+156}" y="${b-10}" width="20" height="20" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
      </g></g>`}).join('');
   return `<section class="pn wide" data-p="w5">
    <svg class="d6-dk" aria-hidden="true"><defs>
-    <linearGradient id="W6sb" x1="0" x2="1"><stop offset="0" stop-color="#2468F2" stop-opacity=".05"/><stop offset=".5" stop-color="#2468F2" stop-opacity="0"/><stop offset="1" stop-color="#22a05a" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="W6sb" x1="0" x2="1"><stop offset="0" stop-color="#1f5eff" stop-opacity=".05"/><stop offset=".5" stop-color="#1f5eff" stop-opacity="0"/><stop offset="1" stop-color="#1f5eff" stop-opacity=".05"/></linearGradient>
    </defs></svg>
    <div class="ph">${si('<path d="M4 18L20 6"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="6" r="1.8"/><path d="M4 9l16 4"/>','i ic')}<h3>입사 뒤 90일</h3><div class="r"><span class="d6-lg"><i class="ln" style="background:${heat(86)}"></i>예측보다 올라감</span><span class="d6-lg"><i class="ln" style="background:${heat(55)}"></i>예측보다 내려감</span><span class="d6-lg"><i class="ln" style="background:#c3cad2"></i>${W6_BIG}점 안쪽</span><span class="flt">상반기 공고 합격 8명</span></div></div>
    <div class="d6-slw">
     <svg viewBox="40 0 720 282">
      <rect x="${L}" y="20" width="${R-L}" height="250" fill="url(#W6sb)"/>${ticks}
-     <line x1="${L}" x2="${L}" y1="22" y2="268" stroke="#15181c" stroke-width="2" stroke-linecap="round"/><line x1="${R}" x2="${R}" y1="22" y2="268" stroke="#15181c" stroke-width="2" stroke-linecap="round"/>
-     <text x="${L}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#15181c">채용 때 예측</text><text x="${R}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#15181c">90일 뒤 리더 평가</text>
+     <line x1="${L}" x2="${L}" y1="22" y2="268" stroke="#858c96" stroke-width="1"/><line x1="${R}" x2="${R}" y1="22" y2="268" stroke="#858c96" stroke-width="1"/>
+     <text x="${L}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#16213a">채용 때 예측</text><text x="${R}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#16213a">90일 뒤 리더 평가</text>
      <text x="${L-110}" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#adb4bc">적합도</text><text x="${R+110}" y="12" text-anchor="middle" font-size="9.5" font-weight="600" fill="#adb4bc">리더 평가 · 차이</text>
      ${lines}
     </svg>
@@ -454,23 +453,23 @@ Object.assign(VZ,{
  w4:k=>{const m=W6_KPI[+k],W=600,H=170,g=W6_SP(m[3],m[4],W-60,H-30),X=i=>50+g.X(i),Y=v=>12+g.Y(v),ln=a=>a.map((v,i)=>`${i?'L':'M'}${X(i)} ${Y(v)}`).join(' ');
   const gr=[0,1,2,3].map(j=>{const v=g.lo+(g.hi-g.lo)*j/3,y=Y(v);return `<line x1="50" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eef1f4"/><text x="42" y="${y+4}" text-anchor="end" font-size="11" font-weight="600" fill="#adb4bc">${Math.round(v)}</text>`}).join('');
   return `<div class="vz"><h4>${m[0]} · 14일<small>지난 공고보다 ${m[5]}</small></h4>
-   <svg class="d6-bc" viewBox="0 0 ${W} ${H+14}"><defs><linearGradient id="W6va" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2468F2" stop-opacity=".25"/><stop offset="1" stop-color="#2468F2" stop-opacity="0"/></linearGradient></defs>
+   <svg class="d6-bc" viewBox="0 0 ${W} ${H+14}"><defs><linearGradient id="W6va" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5eff" stop-opacity=".25"/><stop offset="1" stop-color="#1f5eff" stop-opacity="0"/></linearGradient></defs>
     ${gr}<path class="ar" d="${ln(m[3])} L${X(13)} ${H-18} L${X(0)} ${H-18}Z" fill="url(#W6va)"/>
     <path class="ar" d="${ln(m[4])}" fill="none" stroke="#adb4bc" stroke-width="2" stroke-dasharray="4 5"/>
-    <path class="lg" pathLength="1" d="${ln(m[3])}" fill="none" stroke="#2468F2" stroke-width="3" stroke-linejoin="round"/>
-    ${m[3].map((v,i)=>`<circle class="pp" cx="${X(i)}" cy="${Y(v)}" r="${i===13?6:3.2}" fill="${i===13?'#2468F2':'#fff'}" stroke="#2468F2" stroke-width="2" style="animation-delay:${200+i*50}ms"/>`).join('')}
-    <rect x="${X(13)-30}" y="${Y(m[3][13])-32}" width="60" height="20" rx="10" fill="#15181c"/><text x="${X(13)}" y="${Y(m[3][13])-18}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${m[1]}${m[2]===' / 10'?'/10':m[2]}</text>
+    <path class="lg" pathLength="1" d="${ln(m[3])}" fill="none" stroke="#1f5eff" stroke-width="3" stroke-linejoin="round"/>
+    ${m[3].map((v,i)=>`<circle class="pp" cx="${X(i)}" cy="${Y(v)}" r="${i===13?6:3.2}" fill="${i===13?'#1f5eff':'#fff'}" stroke="#1f5eff" stroke-width="2" style="animation-delay:${200+i*50}ms"/>`).join('')}
+    <rect x="${X(13)-30}" y="${Y(m[3][13])-32}" width="60" height="20" rx="10" fill="#16213a"/><text x="${X(13)}" y="${Y(m[3][13])-18}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${m[1]}${m[2]===' / 10'?'/10':m[2]}</text>
     ${m[3].map((_,i)=>i%2?'':`<text x="${X(i)}" y="${H+10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#adb4bc">${8+i}일</text>`).join('')}
-   </svg><div class="d6-dl"><span><i style="background:#2468F2"></i>이번 공고</span><span><i style="background:#adb4bc"></i>지난 공고</span></div></div>`},
+   </svg><div class="d6-dl"><span><i style="background:#1f5eff"></i>이번 공고</span><span><i style="background:#adb4bc"></i>지난 공고</span></div></div>`},
  w5:k=>{const all=k==='all',sel=all?-1:+k,X=v=>60+(v-60)/35*520,Y=v=>230-(v-60)/35*210;
   const band=`M${X(60)} ${Y(60+W6_BIG)} L${X(95-W6_BIG)} ${Y(95)} L${X(95)} ${Y(95)} L${X(95)} ${Y(95-W6_BIG)} L${X(60+W6_BIG)} ${Y(60)} L${X(60)} ${Y(60)}Z`;
-  const ax=[60,70,80,90].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${Y(60)}" y2="${Y(95)}" stroke="#f0f2f5"/><line x1="${X(60)}" x2="${X(95)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0f2f5"/><text x="${X(v)}" y="${Y(60)+16}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#adb4bc">${v}</text><text x="${X(60)-8}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#adb4bc">${v}</text>`).join('');
+  const ax=[60,70,80,90].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${Y(60)}" y2="${Y(95)}" stroke="#f5f7fa"/><line x1="${X(60)}" x2="${X(95)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f5f7fa"/><text x="${X(v)}" y="${Y(60)+16}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#adb4bc">${v}</text><text x="${X(60)-8}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#adb4bc">${v}</text>`).join('');
   const pts=W6_HIRE.map((h,i)=>{const d=h[3]-h[2],big=Math.abs(d)>=W6_BIG,on=i===sel,r=on?13:big?10:7;
-   return `<g class="pp" style="animation-delay:${i*60}ms"><circle cx="${X(h[2])}" cy="${Y(h[3])}" r="${r+3}" fill="${on?'#15181c':W6_DC(d)}"/><image href="${W6_I(h[1])}" x="${X(h[2])-r}" y="${Y(h[3])-r}" width="${r*2}" height="${r*2}" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
-    <text x="${X(h[2])+r+7}" y="${Y(h[3])+4}" font-size="${on||big?12:10.5}" font-weight="${on||big?750:600}" fill="${on||big?'#15181c':'#858c96'}">${h[0]}${big?` ${d>0?'+':'−'}${Math.abs(d)}`:''}</text></g>`}).join('');
+   return `<g class="pp" style="animation-delay:${i*60}ms"><circle cx="${X(h[2])}" cy="${Y(h[3])}" r="${r+3}" fill="${on?'#16213a':W6_DC(d)}"/><image href="${W6_I(h[1])}" x="${X(h[2])-r}" y="${Y(h[3])-r}" width="${r*2}" height="${r*2}" clip-path="url(#W6ck)" preserveAspectRatio="xMidYMid slice"/>
+    <text x="${X(h[2])+r+7}" y="${Y(h[3])+4}" font-size="${on||big?12:10.5}" font-weight="${on||big?750:600}" fill="${on||big?'#16213a':'#858c96'}">${h[0]}${big?` ${d>0?'+':'−'}${Math.abs(d)}`:''}</text></g>`}).join('');
   return `<div class="vz"><h4>예측 ↔ 90일 평가<small>맞은 정도 ${W6_R} · 점선 = 예측 그대로</small></h4>
-   <svg class="d6-bc" viewBox="0 0 640 256"><path d="${band}" fill="#2468F2" fill-opacity=".06"/>${ax}
-    <line class="ar" x1="${X(60)}" y1="${Y(60)}" x2="${X(95)}" y2="${Y(95)}" stroke="#15181c" stroke-width="1.5" stroke-dasharray="4 4"/>
+   <svg class="d6-bc" viewBox="0 0 640 256"><path d="${band}" fill="#1f5eff" fill-opacity=".06"/>${ax}
+    <line class="ar" x1="${X(60)}" y1="${Y(60)}" x2="${X(95)}" y2="${Y(95)}" stroke="#16213a" stroke-width="1.5" stroke-dasharray="4 4"/>
     <text x="${X(60)+260}" y="${Y(60)+34}" text-anchor="middle" font-size="11" font-weight="700" fill="#50575f">채용 때 예측</text>
     <text x="22" y="${Y(77)}" text-anchor="middle" font-size="11" font-weight="700" fill="#50575f" transform="rotate(-90 22 ${Y(77)})">90일 뒤 리더 평가</text>
     ${pts}</svg></div>`}

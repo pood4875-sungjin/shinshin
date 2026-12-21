@@ -11,12 +11,12 @@ addCSS(`
 .pn[data-p="r1"]:not(.a3-oavg) .a3-avg{opacity:0}
 .pn[data-p="r1"]:not(.a3-oreq) .a3-req{opacity:0}
 .a3-vx circle:last-child{transition:r .3s var(--sp)}
-.a3-vx:hover circle:last-child{r:6.5}
+.a3-vx:hover circle:last-child{r:4.6}
 .a3-tgl button{white-space:nowrap}
 .a3-lg{display:flex;justify-content:center;gap:1.2em;margin-top:.5em}
 .a3-lg .lgd{margin:0}
-.a3-lg .k4{width:1.4em;border-radius:99px;background:linear-gradient(90deg,#ffa05a,#ffd66e,#78d778)}
-.a3-lg .k5{width:1.4em;height:.55em;border-radius:99px;background:rgba(36,104,242,.16)}
+.a3-lg .k4{width:1.4em;border-radius:99px;background:linear-gradient(90deg,#8484e2,#c9d6ff,#7ea3f5)}
+.a3-lg .k5{width:1.4em;height:.55em;border-radius:99px;background:rgba(31,94,255,.16)}
 .a3-lg .k6{width:1.4em;height:0;border-radius:0;border-top:1.5px dashed var(--ink)}
 
 /* r2 성향 스펙트럼 */
@@ -38,35 +38,35 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-dn b{display:block;font-size:.7em;font-weight:600}
 .a3-dn small{display:block;font-size:.56em;color:var(--g2);font-weight:500;margin-top:.1em}
 .a3-dt{position:relative;height:100%}
-.a3-dt .a3-gl{position:absolute;top:0;bottom:0;width:0;border-left:1px dotted #dfe4ea}
+.a3-dt .a3-gl{position:absolute;top:0;bottom:0;width:0;border-left:1px dotted #e3e7ec}
 .a3-dt .a3-c0{position:absolute;top:-.2em;bottom:-.2em;left:50%;width:.12em;margin-left:-.06em;background:var(--ink);border-radius:1em;z-index:1}
 .a3-dt .a3-bl,.a3-dt .a3-br{position:absolute;top:50%;height:1.5em;transform:translateY(-50%)}
 .a3-dt .a3-bl{border-radius:99px 0 0 99px;background:linear-gradient(90deg,rgba(255,168,119,0),rgba(255,168,119,.28))}
 .a3-dt .a3-br{border-radius:0 99px 99px 0;background:linear-gradient(90deg,rgba(143,227,154,.3),rgba(143,227,154,0))}
-.a3-dt .a3-db{position:absolute;top:50%;height:.95em;margin-top:-.475em;border-radius:0 99px 99px 0;background:linear-gradient(90deg,#c8ec98,#4cc76a 70%,#22a05a);box-shadow:0 .5em 1em -.45em rgba(34,160,90,.65);transform-origin:left center;transition:transform 1s var(--e);z-index:2}
-.a3-dt .a3-db.neg{border-radius:99px 0 0 99px;background:linear-gradient(270deg,#ffd66e,#ffa877 60%,#ff8f6b);box-shadow:0 .5em 1em -.45em rgba(255,140,90,.6);transform-origin:right center}
+.a3-dt .a3-db{position:absolute;top:50%;height:.95em;margin-top:-.475em;border-radius:0 99px 99px 0;background:linear-gradient(90deg,#c9d8ff,#7ea3f5 70%,#1f5eff);box-shadow:0 .5em 1em -.45em rgba(31,94,255,.65);transform-origin:left center;transition:transform 1s var(--e);z-index:2}
+.a3-dt .a3-db.neg{border-radius:99px 0 0 99px;background:linear-gradient(270deg,#c9d6ff,#a3a3ec 60%,#8484e2);box-shadow:0 .5em 1em -.45em rgba(255,140,90,.6);transform-origin:right center}
 .pn:not(.in) .a3-db{transform:scaleX(0)}
 .a3-dt .a3-gp{position:absolute;top:50%;height:.95em;margin-top:-.475em;border-radius:0 99px 99px 0;background:repeating-linear-gradient(-45deg,rgba(255,143,107,.55) 0 .18em,rgba(255,143,107,.12) .18em .42em);box-shadow:inset 0 0 0 1px rgba(255,143,107,.6);transition:opacity .4s 1s;z-index:1}
 .pn:not(.in) .a3-gp{opacity:0}
 .a3-dt .a3-rq{position:absolute;top:50%;width:.55em;height:.55em;margin:-.275em 0 0 -.275em;transform:rotate(45deg);background:#fff;box-shadow:0 0 0 .13em var(--p1);z-index:3}
-.a3-dt .a3-dv{position:absolute;top:50%;transform:translate(.35em,-50%);height:1.7em;min-width:2.4em;padding:0 .45em;border-radius:99px;background:#fff;color:var(--ink);font-size:.6em;font-weight:700;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--ink),0 .4em .9em -.35em rgba(21,24,28,.35);z-index:4;transition:left 1s var(--e),opacity .4s .6s}
-.a3-st .a3-dv{background:var(--ink);color:#fff;box-shadow:0 .4em .9em -.3em rgba(21,24,28,.5)}
+.a3-dt .a3-dv{position:absolute;top:50%;transform:translate(.35em,-50%);height:1.7em;min-width:2.4em;padding:0 .45em;border-radius:99px;background:#fff;color:var(--ink);font-size:.6em;font-weight:700;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--ink),0 .4em .9em -.35em rgba(22,33,58,.35);z-index:4;transition:left 1s var(--e),opacity .4s .6s}
+.a3-st .a3-dv{background:var(--ink);color:#fff;box-shadow:0 .4em .9em -.3em rgba(22,33,58,.5)}
 .pn:not(.in) .a3-dv{left:50%!important;opacity:0}
 .a3-tg{justify-self:end;display:inline-flex;align-items:center;gap:.35em;height:2em;padding:0 .8em;border-radius:99px;font-size:.58em;font-weight:600;white-space:nowrap}
 .a3-tg svg{width:1em;height:1em;stroke-width:2.6}
 .a3-tg.s{background:var(--ink);color:#fff}
-.a3-tg.c{background:#fff4ec;color:#d9622b;box-shadow:inset 0 0 0 1.2px #ffb48a}
-.a3-dr.a3-ck{background:linear-gradient(90deg,#fff8f3,#fff);border-radius:.55em}
+.a3-tg.c{background:#f3f3fd;color:#5b5bd6;box-shadow:inset 0 0 0 1.2px #a3a3ec}
+.a3-dr.a3-ck{background:linear-gradient(90deg,#f8f8fe,#fff);border-radius:.55em}
 .a3-dx{display:grid;grid-template-columns:5.6em 1fr 5em;gap:.9em;height:1.3em;padding:0 .3em}
 .a3-dx div{position:relative}
 .a3-dx em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:.56em;color:var(--g3);font-weight:600;white-space:nowrap}
 .a3-dx em.z{color:var(--ink);font-weight:700}
-.lgd .a3-k7{width:1.4em;border-radius:99px;background:linear-gradient(90deg,#c8ec98,#22a05a)}
+.lgd .a3-k7{width:1.4em;border-radius:99px;background:linear-gradient(90deg,#c9d8ff,#1f5eff)}
 .lgd .a3-k8{width:.55em;height:.55em;border-radius:0;transform:rotate(45deg);background:#fff;box-shadow:0 0 0 .13em var(--p1)}
 
 /* r4 업무 예측 게이지 */
 .a3-gw{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;flex:1;margin-top:.8em;align-items:stretch}
-.a3-gg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8em .5em .9em;border-radius:.8em;background:linear-gradient(180deg,#f7f9fb,#eef1f5);box-shadow:inset 0 0 0 1px #e8ecf0}
+.a3-gg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8em .5em .9em;border-radius:.8em;background:linear-gradient(180deg,#f5f7fa,#e8ecf0);box-shadow:inset 0 0 0 1px #e8ecf0}
 .a3-gg svg{width:100%;max-width:11em;height:auto;overflow:visible}
 .a3-nd{transition:transform 1.4s var(--sp)}
 .pn:not(.in) .a3-nd{transform:rotate(-90deg)!important}
@@ -76,9 +76,9 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-gv b{font-size:1.9em;font-weight:600;letter-spacing:-.04em;line-height:1}
 .a3-gv span{font-size:.7em;font-weight:600;margin-top:.45em}
 .a3-gv small{font-size:.56em;color:var(--g2);font-weight:500;margin-top:.25em}
-.a3-gv small.lo{color:#d9622b}
+.a3-gv small.lo{color:#5b5bd6}
 .a3-pf{display:flex;align-items:center;justify-content:space-between;margin-top:.7em}
-.a3-pd{display:inline-flex;align-items:center;gap:.4em;height:2em;padding:0 .85em;border-radius:99px;box-shadow:inset 0 0 0 1.2px #c7ced6;font-size:.56em;font-weight:600;color:var(--g1);background-image:repeating-linear-gradient(-45deg,transparent 0 .3em,rgba(173,180,188,.12) .3em .6em)}
+.a3-pd{display:inline-flex;align-items:center;gap:.4em;height:2em;padding:0 .85em;border-radius:99px;box-shadow:inset 0 0 0 1.2px #cfd5dc;font-size:.56em;font-weight:600;color:var(--g1);background-image:repeating-linear-gradient(-45deg,transparent 0 .3em,rgba(173,180,188,.12) .3em .6em)}
 .a3-pd svg{width:1.1em;height:1.1em}
 .lgd .a3-k9{width:0;height:0;border-radius:0;border:.35em solid transparent;border-top:.5em solid var(--ink);border-bottom:0}
 
@@ -88,23 +88,23 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-mn b{display:block;font-size:.7em;font-weight:600}
 .a3-mn small{display:block;font-size:.56em;color:var(--g2);font-weight:500;margin-top:.1em}
 .a3-mt{position:relative;height:100%}
-.a3-mt::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#e6eaee}
-.a3-mt .a3-tk{position:absolute;top:50%;width:.26em;height:.26em;border-radius:50%;background:#d5dbe1;transform:translate(-50%,-50%)}
-.a3-mt .a3-rz{position:absolute;top:22%;bottom:22%;border-left:1.5px dashed rgba(36,104,242,.35)}
-.a3-mt .a3-ml{position:absolute;top:50%;height:.32em;margin-top:-.16em;border-radius:99px;background:linear-gradient(90deg,#c9cfd6,#15181c);transform-origin:left center;transition:transform 1s var(--e) .2s}
-.a3-mt .a3-ml.rv{background:linear-gradient(270deg,#c9cfd6,#15181c);transform-origin:right center}
+.a3-mt::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#e8ecf0}
+.a3-mt .a3-tk{position:absolute;top:50%;width:.26em;height:.26em;border-radius:50%;background:#cfd5dc;transform:translate(-50%,-50%)}
+.a3-mt .a3-rz{position:absolute;top:22%;bottom:22%;border-left:1.5px dashed rgba(31,94,255,.35)}
+.a3-mt .a3-ml{position:absolute;top:50%;height:.32em;margin-top:-.16em;border-radius:99px;background:linear-gradient(90deg,#cfd5dc,#16213a);transform-origin:left center;transition:transform 1s var(--e) .2s}
+.a3-mt .a3-ml.rv{background:linear-gradient(270deg,#cfd5dc,#16213a);transform-origin:right center}
 .pn:not(.in) .a3-ml{transform:scaleX(0)}
 .a3-mt .a3-ms,.a3-mt .a3-mo{position:absolute;top:50%;width:1.15em;height:1.15em;margin:-.575em 0 0 -.575em;border-radius:50%;z-index:2;transition:left 1s var(--e),opacity .4s,transform .3s var(--sp)}
-.a3-mt .a3-ms{background:#fff;box-shadow:inset 0 0 0 .2em var(--ink),0 .35em .7em -.3em rgba(21,24,28,.4)}
-.a3-mt .a3-mo{background:radial-gradient(circle at 35% 30%,#4a5058,#15181c 65%);box-shadow:0 0 0 .16em #fff,0 .45em .9em -.3em rgba(21,24,28,.55)}
+.a3-mt .a3-ms{background:#fff;box-shadow:inset 0 0 0 .2em var(--ink),0 .35em .7em -.3em rgba(22,33,58,.4)}
+.a3-mt .a3-mo{background:radial-gradient(circle at 35% 30%,#50575f,#16213a 65%);box-shadow:0 0 0 .16em #fff,0 .45em .9em -.3em rgba(22,33,58,.55)}
 .a3-mt .a3-ms:hover,.a3-mt .a3-mo:hover{transform:scale(1.35)}
 .pn:not(.in) .a3-ms,.pn:not(.in) .a3-mo{left:50%!important;opacity:0}
-.a3-mt .a3-md{position:absolute;top:-.15em;transform:translateX(-50%);font-style:normal;font-size:.56em;font-weight:700;color:#d9622b;white-space:nowrap;transition:opacity .4s 1s}
+.a3-mt .a3-md{position:absolute;top:-.15em;transform:translateX(-50%);font-style:normal;font-size:.56em;font-weight:700;color:#5b5bd6;white-space:nowrap;transition:opacity .4s 1s}
 .pn:not(.in) .a3-md{opacity:0}
 .a3-mb{justify-self:end;font-size:.58em;font-weight:600;color:var(--g2);white-space:nowrap}
 .a3-mb.w{display:inline-flex;align-items:center;gap:.4em;height:2em;padding:0 .9em;border-radius:99px;background:var(--ink);color:#fff}
 .a3-mb.w svg{width:1.05em;height:1.05em;stroke-width:2.4}
-.a3-mr.lift{background:#fff;border-radius:.55em;margin:0 -.9em 0 -1.4em;padding:0 1.4em 0 1.9em;transform:rotate(-.6deg);box-shadow:0 .2em .5em rgba(21,24,28,.06),0 1.4em 2.6em -.6em rgba(21,24,28,.22);z-index:2}
+.a3-mr.lift{background:#fff;border-radius:.55em;margin:0 -.9em 0 -1.4em;padding:0 1.4em 0 1.9em;transform:rotate(-.6deg);box-shadow:0 .2em .5em rgba(22,33,58,.06),0 1.4em 2.6em -.6em rgba(22,33,58,.22);z-index:2}
 .a3-mr.lift::before{content:'';position:absolute;left:-.2em;top:50%;width:.25em;height:55%;transform:translateY(-50%);border-radius:1em;background:var(--ink)}
 .a3-mr.lift:hover{transform:rotate(-.6deg) translateY(-.15em)}
 .a3-mx{display:grid;grid-template-columns:5.4em 1fr 14em;gap:1.2em;height:1.3em;padding:0 .5em}
@@ -132,9 +132,9 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-vh::before{content:'';position:absolute;left:2.25rem;right:2.5rem;top:50%;height:1.5px;background:var(--ink);z-index:1}
 .a3-vh>div{position:relative;flex:1}
 .a3-vh>div i{position:absolute;left:0;right:0;animation:a3h .6s var(--e) both}
-.a3-vh>div i.up{bottom:50%;border-radius:.25rem .25rem 0 0;background:linear-gradient(0deg,#c8ec98,#4cc76a);transform-origin:bottom}
-.a3-vh>div i.dn{top:50%;border-radius:0 0 .25rem .25rem;background:linear-gradient(180deg,#ffd66e,#ff9f6e);transform-origin:top}
-.a3-vh>div i.me{background:var(--ink);box-shadow:0 .4rem 1rem -.3rem rgba(21,24,28,.6)}
+.a3-vh>div i.up{bottom:50%;border-radius:.25rem .25rem 0 0;background:linear-gradient(0deg,#c9d8ff,#7ea3f5);transform-origin:bottom}
+.a3-vh>div i.dn{top:50%;border-radius:0 0 .25rem .25rem;background:linear-gradient(180deg,#c9d6ff,#8484e2);transform-origin:top}
+.a3-vh>div i.me{background:var(--ink);box-shadow:0 .4rem 1rem -.3rem rgba(22,33,58,.6)}
 @keyframes a3h{from{transform:scaleY(0)}}
 .a3-vh .tg3{position:absolute;left:50%;transform:translateX(-50%);padding:.3rem .6rem;border-radius:99px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap;z-index:2}
 .a3-vh .ya{position:absolute;left:0;font-size:.68rem;font-weight:650;color:var(--g3);transform:translateY(-50%)}
@@ -146,8 +146,8 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-vg3{display:flex;flex-direction:column;gap:.6rem}
 .a3-vg3 div{display:grid;grid-template-columns:3rem 1fr 2.5rem;align-items:center;gap:.75rem;padding:.6rem .8rem;border-radius:.75rem;background:#f5f7fa;font-size:.82rem;font-weight:650}
 .a3-vg3 div.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.a3-vg3 .t{position:relative;height:.5rem;border-radius:99px;background:#e6eaee}
-.a3-vg3 .t i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#ffa05a,#ffd66e,#78d778);background-size:var(--bw) 100%}
+.a3-vg3 .t{position:relative;height:.5rem;border-radius:99px;background:#e8ecf0}
+.a3-vg3 .t i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#8484e2,#c9d6ff,#7ea3f5);background-size:var(--bw) 100%}
 .a3-vg3 .t em{position:absolute;top:-.3rem;bottom:-.3rem;width:2px;background:var(--ink);border-radius:1px}
 .a3-vg3 b{text-align:right;font-size:.95rem;font-weight:800}
 .a3-vg3 p{grid-column:1/-1;font-size:.72rem;color:var(--g2);font-weight:550}
@@ -155,20 +155,20 @@ g.a3-sl:nth-of-type(2) path{transition-delay:.1s}g.a3-sl:nth-of-type(3) path{tra
 .a3-vq>div{padding:1rem 1.1rem;border-radius:1rem;background:#f5f7fa;animation:pop .5s var(--sp) both}
 .a3-vq>div+div{background:var(--ink);color:#fff;animation-delay:.1s}
 .a3-vq small{display:flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;color:var(--g2)}
-.a3-vq>div+div small{color:#9aa0a8}
+.a3-vq>div+div small{color:#858c96}
 .a3-vq small i{width:.75rem;height:.75rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .16rem var(--ink)}
 .a3-vq>div+div small i{background:#fff;box-shadow:none}
 .a3-vq b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.04em;margin-top:.3rem}
 .a3-vq p{font-size:.9rem;font-weight:600;line-height:1.5;margin-top:.3rem}
 .a3-vd{position:relative;height:4.5rem;margin:1.25rem 1rem 0}
-.a3-vd::before{content:'';position:absolute;left:0;right:0;top:1.6rem;height:2px;background:#e6eaee}
-.a3-vd .l{position:absolute;top:1.45rem;height:.45rem;border-radius:99px;background:linear-gradient(90deg,#c9cfd6,#15181c);animation:a3w .8s var(--e) both}
-.a3-vd .l.rv{background:linear-gradient(270deg,#c9cfd6,#15181c)}
+.a3-vd::before{content:'';position:absolute;left:0;right:0;top:1.6rem;height:2px;background:#e8ecf0}
+.a3-vd .l{position:absolute;top:1.45rem;height:.45rem;border-radius:99px;background:linear-gradient(90deg,#cfd5dc,#16213a);animation:a3w .8s var(--e) both}
+.a3-vd .l.rv{background:linear-gradient(270deg,#cfd5dc,#16213a)}
 .a3-vd .p{position:absolute;top:1.6rem;width:1.6rem;height:1.6rem;margin:-.8rem 0 0 -.8rem;border-radius:50%;animation:pop .5s var(--sp) both}
 .a3-vd .p.s{background:#fff;box-shadow:inset 0 0 0 .28rem var(--ink)}
-.a3-vd .p.o{background:var(--ink);box-shadow:0 0 0 .25rem #fff,0 .5rem 1rem -.3rem rgba(21,24,28,.5)}
+.a3-vd .p.o{background:var(--ink);box-shadow:0 0 0 .25rem #fff,0 .5rem 1rem -.3rem rgba(22,33,58,.5)}
 .a3-vd em{position:absolute;top:3rem;transform:translateX(-50%);font-style:normal;font-size:.68rem;font-weight:650;color:var(--g3)}
-.a3-vd .gp{position:absolute;top:-.2rem;transform:translateX(-50%);padding:.2rem .55rem;border-radius:99px;background:#fff4ec;color:#d9622b;font-size:.72rem;font-weight:750;white-space:nowrap}
+.a3-vd .gp{position:absolute;top:-.2rem;transform:translateX(-50%);padding:.2rem .55rem;border-radius:99px;background:#f3f3fd;color:#5b5bd6;font-size:.72rem;font-weight:750;white-space:nowrap}
 `+[0,1,2,3,4].map(i=>`.pn[data-p="r2"]:has(.a3-kw [data-t="${i}"]:hover) .a3-sl[data-t="${i}"]{opacity:1!important}`).join(''));
 
 /* ── 데이터 ── */
@@ -194,27 +194,26 @@ const R3_poly=vals=>vals.map((v,i)=>R3_pt(i,v).map(n=>n.toFixed(1)).join(',')).j
 function R3_radar(pre,sel,big){
   const [cx,cy]=R3_C;
   const rings=[40,50,60,70,80,90,100].map(v=>`<polygon points="${R3_poly(Array(6).fill(v))}" fill="${v===100?'#fbfcfd':'none'}" stroke="${v%20===10?'#e3e7ec':'#eef1f4'}" stroke-width="${v===100?1.2:.8}"/>`).join('');
-  const axes=FLW.map((f,i)=>{const [x,y]=R3_pt(i,100);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${i===sel?'#15181c':'#e3e7ec'}" stroke-width="${i===sel?1.4:.8}" ${i===sel?'stroke-dasharray="2 3"':''}/>`}).join('');
-  const ticks=FLW.map((f,i)=>[45,55,65,75,85,95].map(v=>{const a=(-90+i*60)*Math.PI/180,[x,y]=R3_pt(i,v),nx=-Math.sin(a)*2,ny=Math.cos(a)*2;return `<line x1="${x-nx}" y1="${y-ny}" x2="${x+nx}" y2="${y+ny}" stroke="#d5dbe1" stroke-width=".7"/>`}).join('')).join('');
+  const axes=FLW.map((f,i)=>{const [x,y]=R3_pt(i,100);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${i===sel?'#16213a':'#e3e7ec'}" stroke-width="${i===sel?1.4:.8}" ${i===sel?'stroke-dasharray="2 3"':''}/>`}).join('');
+  const ticks=FLW.map((f,i)=>[45,55,65,75,85,95].map(v=>{const a=(-90+i*60)*Math.PI/180,[x,y]=R3_pt(i,v),nx=-Math.sin(a)*2,ny=Math.cos(a)*2;return `<line x1="${x-nx}" y1="${y-ny}" x2="${x+nx}" y2="${y+ny}" stroke="#cfd5dc" stroke-width=".7"/>`}).join('')).join('');
   const rl=[50,70,90].map(v=>{const [x,y]=R3_pt(0,v);return `<text x="${x+3}" y="${y+3}" font-size="6.5" font-weight="600" fill="#adb4bc">${v}</text>`}).join('');
   const blobs=R3_ME.map((v,i)=>{const [x,y]=R3_pt(i,v);return `<circle cx="${x}" cy="${y}" r="${26+(v-60)*.9}" fill="${heat(v)}"/>`}).join('');
   const verts=R3_ME.map((v,i)=>{const [x,y]=R3_pt(i,v);const on=i===sel;
-    return `<g class="${big?'':'hv '}a3-vx"${big?'':T(`<b>${v}</b>${FLW[i][0]} · 공고 평균 ${R3_AV[i]} · 요구 ${REQ}`)+` data-d="r1:${i}"`}><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?6.5:4.6}" fill="${on?'#15181c':'#fff'}" stroke="#15181c" stroke-width="2"/></g>`}).join('');
+    return `<g class="${big?'':'hv '}a3-vx"${big?'':T(`<b>${v}</b>${FLW[i][0]} · 공고 평균 ${R3_AV[i]} · 요구 ${REQ}`)+` data-d="r1:${i}"`}><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?4.4:3.2}" fill="${on?'#1f5eff':'#fff'}" stroke="#1f5eff" stroke-width="1.3"/></g>`}).join('');
   const labels=FLW.map((f,i)=>{const a=(-90+i*60)*Math.PI/180,c=Math.cos(a),lx=cx+c*(R3_RR+16),ly=cy+Math.sin(a)*(R3_RR+16)+(Math.sin(a)>.5?6:Math.sin(a)<-.5?-6:0),anc=c>.3?'start':c<-.3?'end':'middle';const lo=f[1]<REQ;
-    return `<g pointer-events="none"><text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${i===sel?17:14.5}" font-weight="650" fill="${lo?'#d9622b':'#15181c'}">${f[1]}</text><text x="${lx}" y="${ly+11}" text-anchor="${anc}" font-size="8.5" font-weight="500" fill="#6b727b">${f[0]}${lo?' · 요구 아래':''}</text></g>`}).join('');
+    return `<g pointer-events="none"><text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${i===sel?17:14.5}" font-weight="650" fill="${lo?'#5b5bd6':'#16213a'}">${f[1]}</text><text x="${lx}" y="${ly+11}" text-anchor="${anc}" font-size="8.5" font-weight="500" fill="#50575f">${f[0]}${lo?' · 요구 아래':''}</text></g>`}).join('');
   return `<svg viewBox="0 0 300 262">
    <defs><clipPath id="${pre}c"><polygon points="${R3_poly(R3_ME)}"/></clipPath>
     <filter id="${pre}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
-    <filter id="${pre}s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#15181c" flood-opacity=".16"/></filter>
+    <filter id="${pre}s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#16213a" flood-opacity=".16"/></filter>
     <radialGradient id="${pre}g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
    ${rings}${axes}${ticks}${rl}
-   <polygon class="a3-req" points="${R3_poly(Array(6).fill(REQ))}" fill="none" stroke="#2468F2" stroke-opacity=".16" stroke-width="7" stroke-linejoin="round"/>
-   <g class="a3-me"><polygon points="${R3_poly(R3_ME)}" fill="#fff" filter="url(#${pre}s)"/>
-    <g clip-path="url(#${pre}c)"><rect x="40" y="20" width="220" height="220" fill="${heat(70)}" opacity=".55"/><g filter="url(#${pre}b)">${blobs}<circle cx="${cx}" cy="${cy}" r="22" fill="url(#${pre}g)"/></g></g>
-    <polygon points="${R3_poly(R3_ME)}" fill="none" stroke="#15181c" stroke-width="1.6" stroke-linejoin="round"/></g>
-   <polygon class="a3-avg" points="${R3_poly(R3_AV)}" fill="none" stroke="#15181c" stroke-width="1.2" stroke-dasharray="3.5 3" stroke-opacity=".7" stroke-linejoin="round"/>
+   <polygon class="a3-req" points="${R3_poly(Array(6).fill(REQ))}" fill="none" stroke="#1f5eff" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="1.6 2.6" stroke-linejoin="round"/>
+   <g class="a3-me"><polygon points="${R3_poly(R3_ME)}" fill="#1f5eff" fill-opacity=".14"/>
+    <polygon points="${R3_poly(R3_ME)}" fill="none" stroke="#1f5eff" stroke-width="1.3" stroke-linejoin="round"/></g>
+   <polygon class="a3-avg" points="${R3_poly(R3_AV)}" fill="none" stroke="#16213a" stroke-width=".9" stroke-dasharray="3 2.6" stroke-opacity=".55" stroke-linejoin="round"/>
    ${verts}${labels}
-   <circle cx="${cx}" cy="${cy}" r="2.4" fill="#15181c"/>
+   <circle cx="${cx}" cy="${cy}" r="2.4" fill="#16213a"/>
   </svg>`;
 }
 
@@ -230,27 +229,27 @@ function r1(){
 /* ── r2 성향 스펙트럼 ── */
 function r2(){
   const cx=150,cy=120,r0=56,seg=72,gap=6;
-  const arcs=R3_TR.map((t,i)=>{const w=8+t[2]*.3,rm=r0+w/2,cap=(w/2)/rm*180/Math.PI,a0=-90+i*seg+gap/2+cap,a1=-90+(i+1)*seg-gap/2-cap;
+  const arcs=R3_TR.map((t,i)=>{const w=5,rm=r0+w/2,cap=(w/2)/rm*180/Math.PI,a0=-90+i*seg+gap/2+cap,a1=-90+(i+1)*seg-gap/2-cap;
     const P=a=>[cx+Math.cos(a*Math.PI/180)*rm,cy+Math.sin(a*Math.PI/180)*rm];const [x0,y0]=P(a0),[x1,y1]=P(a1);
     const am=(a0+a1)/2*Math.PI/180,lr=r0+w+12,c=Math.cos(am),lx=cx+c*lr,ly=cy+Math.sin(am)*lr+(Math.sin(am)>.5?8:0),anc=c>.25?'start':c<-.25?'end':'middle';
     const d=`M${x0.toFixed(1)} ${y0.toFixed(1)} A${rm.toFixed(1)} ${rm.toFixed(1)} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
     return `<linearGradient id="a3sg${i}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"><stop offset="0" stop-color="${t[1]}" stop-opacity=".45"/><stop offset="1" stop-color="${t[1]}"/></linearGradient>
-     <g class="hv a3-sl" data-t="${i}" data-d="r2:${i}"${T(`<b>${t[2]}%</b>${t[0]} · ${t[3]}`)}><path d="${d}" pathLength="100" stroke-dasharray="100 100" fill="none" stroke="url(#a3sg${i})" stroke-width="${w}" stroke-linecap="round" filter="url(#a3ss)"/>
-     <text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${i?11:13}" font-weight="700" fill="#15181c">${t[2]}<tspan font-size="7" font-weight="600" fill="#858c96">%</tspan></text><text x="${lx}" y="${ly+10}" text-anchor="${anc}" font-size="7.5" font-weight="500" fill="#6b727b">${t[0]}</text></g>`}).join('');
+     <g class="hv a3-sl" data-t="${i}" data-d="r2:${i}"${T(`<b>${t[2]}%</b>${t[0]} · ${t[3]}`)}><path d="${d}" fill="none" stroke="#e8ecf0" stroke-width="5" stroke-linecap="round"/><path d="${d}" pathLength="100" stroke-dasharray="${t[2]} 100" fill="none" stroke="${t[1]}" stroke-width="5" stroke-linecap="round"/>
+     <text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${i?11:13}" font-weight="700" fill="#16213a">${t[2]}<tspan font-size="7" font-weight="600" fill="#858c96">%</tspan></text><text x="${lx}" y="${ly+10}" text-anchor="${anc}" font-size="7.5" font-weight="500" fill="#50575f">${t[0]}</text></g>`}).join('');
   return `<section class="pn" data-p="r2">
    <div class="ph">${si(IC.heart,'i ic')}<h3>성향 스펙트럼</h3><div class="r"><span class="flt"><i style="width:.65em;height:.65em;border-radius:50%;background:${R3_TR[0][1]}"></i>창의 · 탐색</span></div></div>
    <div class="a3-sw"><svg viewBox="0 0 300 236">
-    <defs><filter id="a3ss" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#15181c" flood-opacity=".14"/></filter>
-     <filter id="a3sc" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#15181c" flood-opacity=".14"/></filter>
+    <defs><filter id="a3ss" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#16213a" flood-opacity=".14"/></filter>
+     <filter id="a3sc" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#16213a" flood-opacity=".14"/></filter>
      <clipPath id="a3sp"><circle cx="${cx}" cy="${cy-17}" r="15"/></clipPath>
      <radialGradient id="a3sr" cx="50%" cy="35%"><stop offset="0" stop-color="#f6f2ff"/><stop offset="1" stop-color="#fff"/></radialGradient></defs>
-    <circle cx="${cx}" cy="${cy}" r="${r0-5}" fill="none" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="1 3.2"/>
+    <circle cx="${cx}" cy="${cy}" r="${r0-5}" fill="none" stroke="#e3e7ec" stroke-width="1" stroke-dasharray="1 3.2"/>
     ${arcs}
     <g class="a3-ct"><circle cx="${cx}" cy="${cy}" r="${r0-10}" fill="url(#a3sr)" filter="url(#a3sc)"/>
      <circle cx="${cx}" cy="${cy-17}" r="17" fill="#fff" stroke="${R3_TR[0][1]}" stroke-width="1.6"/>
      <image href="../sheet2/img/c1.jpg" x="${cx-15}" y="${cy-32}" width="30" height="30" clip-path="url(#a3sp)" preserveAspectRatio="xMidYMid slice"/>
-     <text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#15181c">낯선 문제를</text>
-     <text x="${cx}" y="${cy+23}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#15181c">즐기는 탐색가</text></g>
+     <text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#16213a">낯선 문제를</text>
+     <text x="${cx}" y="${cy+23}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#16213a">즐기는 탐색가</text></g>
    </svg></div>
    <div class="a3-kw">${R3_KW.map(k=>`<button class="hv" data-t="${k[1]}" data-d="r2:${k[1]}"${T(`<b>${k[0]}</b>${R3_TR[k[1]][0]}에서 나와요`)}><i style="background:${R3_TR[k[1]][1]}"></i>${k[0]}</button>`).join('')}</div>
   </section>`;
@@ -277,22 +276,22 @@ function r3(){
 function R3_gauge(p,i,pre,big){
   const cx=70,cy=72,R=52,A=t=>Math.PI+t/100*Math.PI,P=(t,r)=>[cx+Math.cos(A(t))*r,cy+Math.sin(A(t))*r];
   const arc=(r,t0=0,t1=100)=>{const [x0,y0]=P(t0,r),[x1,y1]=P(t1,r);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
-  const tk=[];for(let t=0;t<=100;t+=5){const mj=t%25===0,[x0,y0]=P(t,R+7),[x1,y1]=P(t,R+(mj?12:9.5));tk.push(`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${mj?'#858c96':'#d5dbe1'}" stroke-width="${mj?1:.7}" stroke-linecap="round"/>`)}
+  const tk=[];for(let t=0;t<=100;t+=5){const mj=t%25===0,[x0,y0]=P(t,R+7),[x1,y1]=P(t,R+(mj?12:9.5));tk.push(`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${mj?'#858c96':'#cfd5dc'}" stroke-width="${mj?1:.7}" stroke-linecap="round"/>`)}
   const [ax0,ay0]=P(p[2],R-8),[ax1,ay1]=P(p[2],R+6),[tx,ty]=P(p[2],R-19);
   const tri=(()=>{const a=A(p[2]),bx=cx+Math.cos(a)*(R+7),by=cy+Math.sin(a)*(R+7),nx=-Math.sin(a)*3,ny=Math.cos(a)*3,ox=Math.cos(a)*5,oy=Math.sin(a)*5;return `${bx+nx+ox},${by+ny+oy} ${bx-nx+ox},${by-ny+oy} ${bx},${by}`})();
-  const band=big?`<path d="${arc(R+18,p[2]-8,p[2]+8)}" fill="none" stroke="#15181c" stroke-opacity=".08" stroke-width="6" stroke-linecap="round"/><text x="${P(p[2],R+27)[0]}" y="${P(p[2],R+27)[1]}" text-anchor="middle" font-size="5.5" font-weight="600" fill="#858c96">전형 범위</text>`:'';
+  const band=big?`<path d="${arc(R+18,p[2]-8,p[2]+8)}" fill="none" stroke="#16213a" stroke-opacity=".08" stroke-width="6" stroke-linecap="round"/><text x="${P(p[2],R+27)[0]}" y="${P(p[2],R+27)[1]}" text-anchor="middle" font-size="5.5" font-weight="600" fill="#858c96">전형 범위</text>`:'';
   const ends=`<text x="${cx-R}" y="${cy+11}" text-anchor="middle" font-size="6" font-weight="600" fill="#adb4bc">0</text><text x="${cx+R}" y="${cy+11}" text-anchor="middle" font-size="6" font-weight="600" fill="#adb4bc">100</text>`;
   return `<svg viewBox="${big?'-8 -14 156 102':'0 2 140 82'}">
-   <defs><linearGradient id="${pre}g${i}" gradientUnits="userSpaceOnUse" x1="${cx-R}" y1="0" x2="${cx+R}" y2="0"><stop offset="0" stop-color="#ffa05a"/><stop offset=".55" stop-color="#ffd66e"/><stop offset="1" stop-color="#78d778"/></linearGradient>
-    <filter id="${pre}n${i}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#15181c" flood-opacity=".3"/></filter></defs>
+   <defs><linearGradient id="${pre}g${i}" gradientUnits="userSpaceOnUse" x1="${cx-R}" y1="0" x2="${cx+R}" y2="0"><stop offset="0" stop-color="#8484e2"/><stop offset=".55" stop-color="#c9d6ff"/><stop offset="1" stop-color="#7ea3f5"/></linearGradient>
+    <filter id="${pre}n${i}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#16213a" flood-opacity=".3"/></filter></defs>
    ${band}${tk.join('')}
-   <path d="${arc(R)}" fill="none" stroke="#e6eaee" stroke-width="10" stroke-linecap="round"/>
+   <path d="${arc(R)}" fill="none" stroke="#e8ecf0" stroke-width="10" stroke-linecap="round"/>
    <path class="a3-ga" d="${arc(R)}" pathLength="100" style="stroke-dasharray:${p[1]} 100" fill="none" stroke="url(#${pre}g${i})" stroke-width="10" stroke-linecap="round"/>
-   <line x1="${ax0}" y1="${ay0}" x2="${ax1}" y2="${ay1}" stroke="#15181c" stroke-width="1.3" stroke-dasharray="1.6 1.4"/>
-   <polygon points="${tri}" fill="#15181c"/>
-   ${big?`<text x="${tx}" y="${ty+2}" text-anchor="middle" font-size="6" font-weight="700" fill="#15181c">평균 ${p[2]}</text>`:''}
+   <line x1="${ax0}" y1="${ay0}" x2="${ax1}" y2="${ay1}" stroke="#16213a" stroke-width="1.3" stroke-dasharray="1.6 1.4"/>
+   <polygon points="${tri}" fill="#16213a"/>
+   ${big?`<text x="${tx}" y="${ty+2}" text-anchor="middle" font-size="6" font-weight="700" fill="#16213a">평균 ${p[2]}</text>`:''}
    ${ends}
-   <g transform="translate(${cx} ${cy})" filter="url(#${pre}n${i})"><g class="a3-nd" style="transform:rotate(${(p[1]-50)*1.8}deg)"><path d="M-2.6 0 L0 -${R-12} L2.6 0 Z" fill="#15181c"/></g><circle r="6" fill="#15181c"/><circle r="2.2" fill="#fff"/></g>
+   <g transform="translate(${cx} ${cy})" filter="url(#${pre}n${i})"><g class="a3-nd" style="transform:rotate(${(p[1]-50)*1.8}deg)"><path d="M-2.6 0 L0 -${R-12} L2.6 0 Z" fill="#16213a"/></g><circle r="6" fill="#16213a"/><circle r="2.2" fill="#fff"/></g>
   </svg>`;
 }
 function r4(){

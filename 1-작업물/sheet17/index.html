@@ -299,6 +299,38 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pl4 span{display:flex;align-items:center;gap:6px;font-size:13px;color:#9aa0a8}
 .pl4 span.me{color:#fff;font-weight:600}
 .pl4 i{width:9px;height:9px;border-radius:50%;background:var(--tone)}
+
+@keyframes sw{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sw{animation:sw .45s cubic-bezier(.2,.7,.2,1)}
+#rail button{transition:background .3s,box-shadow .35s}
+#rail img{transition:box-shadow .35s}
+
+.mr{padding:16px 12px}
+.mr>span{display:flex;flex-direction:column;gap:3px}
+.mr>span small{font-size:11px;font-weight:700;color:#8b9098}.mr>span small.m{color:#ff6b78}
+.mt{height:34px}
+.mt::before{background:#24272c}
+.mt>u{position:absolute;left:0;top:50%;height:22px;margin-top:-11px;background:linear-gradient(90deg,rgba(255,77,94,.0),rgba(255,77,94,.13));border-radius:6px 0 0 6px}
+.mt>s{position:absolute;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.22);border-radius:4px}
+.mt>i{top:3px;bottom:3px;border-left:1.5px dashed rgba(255,255,255,.55)}
+.mt>b{width:14px;height:14px;margin:-7px 0 0 -7px;transform:translateY(var(--ly));box-shadow:0 0 0 2.5px #16181b;transition:transform .35s,left .5s cubic-bezier(.2,.7,.2,1)}
+.mt>b:hover{transform:translateY(var(--ly)) scale(1.35);z-index:3}
+.mt>b.me{width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 2.5px #16181b,0 0 0 4.5px var(--tone);z-index:2}
+.mt>b em{opacity:0;bottom:calc(100% + 5px);font-size:11px;color:var(--tone);transition:opacity .2s;pointer-events:none}
+.mt>b.me em{opacity:1;color:#fff;font-size:13px}
+.mr:hover .mt>b em,.mr.on .mt>b em{opacity:1}
+.mt>b[style*="--ly:9px"] em{bottom:auto;top:calc(100% + 5px)}
+.pl4{gap:16px;padding-top:8px}.pl4 i{width:11px;height:11px}.pl4 span{font-size:14px}
+
+.qs div{grid-template-columns:1fr auto}
+.qs div>div{display:block;background:none;padding:0;border-radius:0}
+.qs small{display:block;margin-top:6px;font-size:12px;color:#8b9098;font-weight:600}
+.qs>div.on{box-shadow:inset 0 0 0 1.5px rgba(212,255,63,.5)}
+.emp{font-size:13px;color:#7d828b;background:#1a1c20;border-radius:14px;padding:14px 16px;line-height:1.5}
+.qt b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#e9ebee;color:#5d626b;font-size:12px}
+.qt.has b{background:#d4ff3f;color:#0c0d0f}
+.top .qt.has{box-shadow:0 0 0 1.5px #0c0d0f,0 8px 24px rgba(15,20,30,.06)}
+#dEv{overflow:auto}
 </style>
 </head>
 <body>
@@ -311,7 +343,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
    <button data-l="2"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h3l2-5 4 10 3-7 2 2h4"/></svg>근거</button>
    <button data-l="3"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg>비교</button>
   </nav>
-  <div class="tools"><button class="hb" id="dAnno">읽는 법</button><div class="sg" id="dSeg"><button class="on" data-v="0">입체</button><button data-v="1">평면</button></div></div>
+  <div class="tools"><button class="hb qt" id="qTray">면접 질문 <b>0</b></button><button class="hb" id="dAnno">읽는 법</button><div class="sg" id="dSeg"><button class="on" data-v="0">입체</button><button data-v="1">평면</button></div></div>
  </header>
  <section class="tp" id="tp" data-lens="0">
   <aside class="rail"><small class="rh">같은 공고 4명</small><div id="rail"></div></aside>
@@ -386,7 +418,7 @@ function mkSVG(k){
 
 /* ── 지형 ── */
 function params(c){return {ax:c.ax.slice(),score:c.score,ph:c.ph.slice()}}
-function lerpP(a,b,k){return {ax:a.ax.map((v,i)=>v+(b.ax[i]-v)*k),score:a.score+(b.score-a.score)*k,ph:a.ph.map((v,i)=>v+(b.ph[i]-v)*k)}}
+function lerpP(a,b,k){return {ax:a.ax.map((v,i)=>v+(b.ax[i]-v)*k),score:a.score+(b.score-a.score)*k,ph:a.ph.map((v,i)=>{let d=b.ph[i]-v;d=((d+Math.PI)%TAU+TAU)%TAU-Math.PI;return v+d*k})}}
 function build(p){
  const A=new Float32Array(M);
  for(let j=0;j<M;j++){const th=j/M*TAU;let s=0,w=0;for(let i=0;i<5;i++){const ww=Math.exp(3.2*Math.cos(th-AXA[i]));s+=ww*p.ax[i];w+=ww}A[j]=.56+.44*clamp((s/w-50)/42)}
@@ -417,7 +449,7 @@ function evAt(E,s){
  for(const b of E.beads)v+=(b.v-v)*Math.exp(-Math.pow((s-b.s)/.022,2));
  return clamp(v,-1,1);
 }
-function evRGB(v){if(v==null)return [255,255,255];const T=v>0?LIME:RED,k=Math.min(1,Math.abs(v)*1.15);return T.map((c,i)=>Math.round(255+(c-255)*k))}
+const EVN=[132,138,126];function evRGB(v){if(v==null)return [255,255,255];const T=v>0?LIME:RED,x=Math.min(1,Math.abs(v)*1.6),k=x*x*(3-2*x);return T.map((c,i)=>Math.round(EVN[i]+(c-EVN[i])*k))}
 function evCol(v,a=1){const c=evRGB(v);return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
 function legGrad(E,j,dir='90deg',dec){if(j===3)return dec?`rgb(${HUM})`:'#fff';const a=[];for(let q=0;q<=6;q++){const s=SS[j]+(SS[j+1]-SS[j])*q/6*.999;a.push(`${evCol(evAt(E,s))} ${q/6*100}%`)}return `linear-gradient(${dir},${a.join(',')})`}
 function drawIcon(ctx,k,x,y,r,a){
@@ -459,9 +491,9 @@ class View{
  setHover(h){if(h!==this.hl){this.hl=h;this.onHover&&this.onHover(h)}}
  hit(x,y){let b=-1,bd=1e9;for(const q of this.hits){const d=Math.hypot(q.x-x,q.y-y);if(d<q.r+8&&d<bd){bd=d;b=q.i}}return b}
  fit(){const r=this.cv.parentElement.getBoundingClientRect();if(!r.width)return;this.w=r.width;this.h=r.height;this.cv.width=Math.round(r.width*DPR);this.cv.height=Math.round(r.height*DPR)}
- setCand(c,instant){const p=params(c);this.stops=stopsOf(c);if(this.cand!==c){const d=DEC[C.indexOf(c)];this.hf=d==='go'?1:d==='hold'?.5:0}this.cand=c;this.E=evProfile(c);if(instant||!this.p){this.p=p;this.to=null}else{this.from=this.p;this.to=p;this.mt=0}this.S=build(this.p)}
+ setCand(c,instant){const p=params(c);this.stops=stopsOf(c);this.cand=c;const E0=this.Ed||this.E;this.E=evProfile(c);if(instant||!this.p||!E0){this.p=p;this.to=null;this.Ed=this.E}else{this.E0=E0;this.from=this.p;this.to=p;this.mt=0}this.S=build(this.p)}
  tick(dt,time){
-  if(this.to){this.mt=Math.min(1,this.mt+dt/.9);const k=ease(this.mt);this.p=lerpP(this.from,this.to,k);this.S=build(this.p);this.S.H*=1-.4*Math.sin(Math.PI*k);if(this.mt>=1)this.to=null}
+  if(this.to){this.mt=Math.min(1,this.mt+dt/.9);const k=ease(this.mt);this.p=lerpP(this.from,this.to,k);this.S=build(this.p);this.bk=k;this.Ed={pts:this.E.pts.map((q,i)=>[q[0],this.E0.pts[i][1]+(q[1]-this.E0.pts[i][1])*k]),beads:this.E.beads};if(this.mt>=1){this.to=null;this.Ed=this.E;this.bk=1}}
   this.e+=(this.eT-this.e)*Math.min(1,dt*5);
   if(!this.drag){this.yaw+=this.vel;this.vel*=.92}
   this.sway=this.swayA*Math.sin(time*.28+this.seed);
@@ -491,6 +523,7 @@ class View{
   }
   for(let k=0;k<5;k++){const a=AXA[k],fr=tk>.5?1:(Math.sin(a+yaw)+1)/2,on=this.hlAxis===k;
    const p0=P(Math.cos(a)*.0,Math.sin(a)*.0,0),p1=P(Math.cos(a)*1.21,Math.sin(a)*1.21,0),p2=P(Math.cos(a)*1.4,Math.sin(a)*1.4,0);
+   if(!on&&tk>.3&&!this.mini){ctx.strokeStyle=`rgba(255,255,255,${.14*tk})`;ctx.setLineDash([1,5]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();ctx.setLineDash([])}
    if(on){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.setLineDash([2,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();ctx.setLineDash([])}
    ctx.strokeStyle=on?'#fff':`rgba(255,255,255,${.35+.5*fr})`;ctx.lineWidth=on?2:1.5;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();
    if(this.labels){const p3=P(Math.cos(a)*1.5,Math.sin(a)*1.5,0),fs=(this.big?13:11)*zk;
@@ -500,8 +533,8 @@ class View{
   }
   // 루트 미리 계산
   const K=this.mini?90:220,rp=[];let L=0;
-  for(let i=0;i<=K;i++){const s=i/K,q=routePt(S,s),pr=P(q[0],q[1],q[2]);if(i)L+=Math.hypot(pr[0]-rp[i-1].x,pr[1]-rp[i-1].y);rp.push({s,t:q[3],x:pr[0],y:pr[1],L})}
-  const N=this.N,MS=this.mini?120:this.big?260:190,labLv=this.big&&tk<.6,lv=[];for(let i=0;i<N;i++)lv.push([]);
+  for(let i=0;i<=K;i++){const s=i/K,q=routePt(S,s),pr=P(q[0],q[1],q[2]);if(i)L+=Math.hypot(pr[0]-rp[i-1].x,pr[1]-rp[i-1].y);rp.push({s,t:q[3],x:pr[0],y:pr[1],L,th:q[4]})}
+  const N=this.N,MS=this.mini?120:this.big?260:190,labLv=this.big,lv=[];for(let i=0;i<N;i++)lv.push([]);
   for(let i=0;i<K;i++){const tm=(rp[i].t+rp[i+1].t)/2;lv[Math.min(N-1,Math.floor(tm*N+1e-6))].push(i)}
   const hlT=this.active>=0?TT[this.active]:-1;let hlI=-1;if(hlT>0&&hlT<1)hlI=Math.round(hlT*N);
   const dash=this.mini?[2.5,3]:[4,4],dimA=this.ghost?1-.62*(this.gk||0):1;
@@ -510,32 +543,39 @@ class View{
    ctx.beginPath();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
    for(let j=0;j<MS;j++){const th=j/MS*TAU,r=rAt(S,th,t),q=P(ox+r*Math.cos(th),oy+r*Math.sin(th),z);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}
    ctx.closePath();
-   const sh=11+t*12,fg=ctx.createLinearGradient(x0,y0,x1,y1);fg.addColorStop(0,`rgb(${sh+7|0},${sh+8|0},${sh+12|0})`);fg.addColorStop(1,`rgb(${sh-3|0},${sh-2|0},${sh|0})`);ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.fill();ctx.globalAlpha=dimA;
-   const idx=i%5===0&&i>0,a=(.12+.72*Math.pow(t,.8))*(idx?1.25:.85);
+   const sh=11+t*(12+16*tk),fg=ctx.createLinearGradient(x0,y0,x1,y1);fg.addColorStop(0,`rgb(${sh+7|0},${sh+8|0},${sh+12|0})`);fg.addColorStop(1,`rgb(${sh-3|0},${sh-2|0},${sh|0})`);ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.fill();ctx.globalAlpha=dimA;
+   const idx=i%5===0&&i>0,a=(.12+.72*Math.pow(t,.8))*(idx?1.25+.35*tk:.85-.42*tk);
    if(i===hlI){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2*lw}
-   else{const g=ctx.createLinearGradient(x1,y0,x0,y1);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,a)*.4})`);g.addColorStop(.55,`rgba(255,255,255,${Math.min(1,a)*.85})`);g.addColorStop(1,`rgba(255,255,255,${Math.min(1,a*1.15)})`);ctx.strokeStyle=g;ctx.lineWidth=lw*(idx?1.35:.75)}
+   else{const g=ctx.createLinearGradient(x1,y0,x0,y1);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,a)*.4})`);g.addColorStop(.55,`rgba(255,255,255,${Math.min(1,a)*.85})`);g.addColorStop(1,`rgba(255,255,255,${Math.min(1,a*1.15)})`);ctx.strokeStyle=g;ctx.lineWidth=lw*(idx?1.35+.35*tk:.75-.15*tk)}
    ctx.stroke();
    if(!this.mini){const age=(performance.now()-this.ripAt)/1000;if(age<1.8){const dd=Math.min(Math.abs(t-(this.ripT+age*.32)),Math.abs(t-(this.ripT-age*.32))),amp=Math.exp(-Math.pow(dd/.03,2))*(1-age/1.8);
-    if(amp>.04){ctx.strokeStyle=this.ripI===4?(this.hf>0?`rgba(${HUM},${amp})`:`rgba(255,255,255,${amp})`):this.ripI===3?`rgba(${RED},${amp})`:evCol(evAt(this.E,Math.max(0,SS[this.ripI]-.01)),amp);ctx.lineWidth=lw*(1+2*amp);ctx.stroke()}}}
+    if(amp>.04){ctx.strokeStyle=this.ripI===4?(this.hf>0?`rgba(${HUM},${amp})`:`rgba(255,255,255,${amp})`):this.ripI===3?`rgba(${RED},${amp})`:evCol(evAt(this.Ed||this.E,Math.max(0,SS[this.ripI]-.01)),amp);ctx.lineWidth=lw*(1+2*amp);ctx.stroke()}}}
    if(idx&&labLv&&t<.9){const th=Math.PI/2-yaw-.75,r=rAt(S,th,t),q=P(ox+r*Math.cos(th),oy+r*Math.sin(th),z),fs=9*zk;
     ctx.font=`600 ${fs}px Pretendard`;const tx=String(Math.round(S.p.score*t)),tw=ctx.measureText(tx).width;
     ctx.fillStyle=`rgb(${sh|0},${sh+1|0},${sh+4|0})`;ctx.fillRect(q[0]-tw/2-3,q[1]-fs/2-1,tw+6,fs+2);
     ctx.fillStyle=`rgba(255,255,255,${.35+.5*t})`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tx,q[0],q[1]+.5)}
-   for(const j of lv[i]){const a=rp[j],b=rp[j+1],pl=b.s<=this.progress+1e-6;
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-    const v=evAt(this.E,(a.s+b.s)/2),hum=v==null,sq=Math.sqrt(zk);ctx.lineCap='round';
-    if(hum){const hk=(b.s-SS[3])/(1-SS[3]);
-     if(hk<=this.hf+1e-4&&this.hf>0){ctx.setLineDash([]);if(!this.mini){ctx.strokeStyle=`rgba(${HUM},.22)`;ctx.lineWidth=9*sq;ctx.stroke()}ctx.strokeStyle=`rgb(${HUM})`;ctx.lineWidth=(this.mini?1.8:3.4)*sq;ctx.stroke()}
-     else{ctx.setLineDash(dash);ctx.lineDashOffset=-a.L;ctx.strokeStyle=`rgba(255,255,255,${pl?.95:.75})`;ctx.lineWidth=(this.mini?1.2:1.5)*sq;ctx.stroke()}}
-    else if(pl){ctx.setLineDash([]);if(!this.mini){ctx.strokeStyle=evCol(v,.2);ctx.lineWidth=9*sq;ctx.stroke()}ctx.strokeStyle=evCol(v,1);ctx.lineWidth=(this.mini?1.8:3.2)*sq;ctx.stroke()}
-    else{ctx.setLineDash(dash);ctx.lineDashOffset=-a.L;ctx.strokeStyle=evCol(v,.85);ctx.lineWidth=(this.mini?1.2:2.1)*sq;ctx.stroke()}}
+   if(lv[i].length){
+    const sq=Math.sqrt(zk),core=(this.mini?2:this.big?4.2:3.4)*sq,E_=this.Ed||this.E,ph=performance.now()/1000*38*sq,segs=[];
+    for(const j of lv[i]){const a=rp[j],b=rp[j+1],v=evAt(E_,(a.s+b.s)/2),hum=v==null,pl=b.s<=this.progress+1e-6,
+      hk=hum?(b.s-SS[3])/(1-SS[3]):0,done=hum&&this.hf>0&&hk<=this.hf+1e-4,solid=hum?done:pl,df=1+.28*Math.sin((a.th+b.th)/2+yaw)*(1-tk);
+     segs.push({a,b,v,hum,pl,done,solid,df,col:hum?`rgb(${HUM})`:evCol(v,1),glo:hum?`rgba(${HUM},.1)`:evCol(v,.1)})}
+    const line=g=>{ctx.beginPath();ctx.moveTo(g.a.x,g.a.y);ctx.lineTo(g.b.x,g.b.y)};
+    ctx.lineCap='round';ctx.setLineDash([]);
+    if(!this.mini)for(const g of segs)if(g.solid){line(g);ctx.strokeStyle=g.glo;ctx.lineWidth=core*g.df*3.2;ctx.stroke()}
+    if(!this.mini){ctx.strokeStyle='rgba(10,11,13,.78)';for(const g of segs)if(g.solid){line(g);ctx.lineWidth=core*g.df+3*sq;ctx.stroke()}}
+    for(const g of segs){line(g);
+     if(g.solid){ctx.setLineDash([]);ctx.strokeStyle=g.col;ctx.lineWidth=core*g.df;ctx.stroke()}
+     else if(g.hum){ctx.setLineDash([.1,(this.mini?4:7.5)*sq]);ctx.lineDashOffset=g.a.L;ctx.strokeStyle=`rgba(255,255,255,${g.pl?.95:.8})`;ctx.lineWidth=(this.mini?2:3.2)*sq*g.df;ctx.stroke()}
+     else{ctx.setLineDash([4*sq,6*sq]);ctx.lineDashOffset=g.a.L;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=(this.mini?1.1:1.6)*sq*g.df;ctx.stroke()}}
+    if(!this.mini){ctx.setLineDash([2*sq,30*sq]);ctx.strokeStyle='rgba(255,255,255,.75)';for(const g of segs)if(g.solid){line(g);ctx.lineDashOffset=g.a.L-ph;ctx.lineWidth=core*g.df*.42;ctx.stroke()}}
+   }
    ctx.setLineDash([]);
   }
   ctx.globalAlpha=1;
   // 움직이는 점
   if(this.progress>0&&this.progress<1){const q=routePt(S,this.progress),p=P(q[0],q[1],q[2]);
-   const pu=(performance.now()/900)%1;ctx.beginPath();ctx.arc(p[0],p[1],5+pu*12,0,TAU);ctx.fillStyle=evCol(evAt(this.E,this.progress),.35*(1-pu));ctx.fill();
-   const ev=evAt(this.E,this.progress);ctx.beginPath();ctx.arc(p[0],p[1],(this.mini?3:5)*zk,0,TAU);ctx.fillStyle=evCol(ev,1);ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#0c0d0f';ctx.stroke()}
+   const pu=(performance.now()/900)%1;ctx.beginPath();ctx.arc(p[0],p[1],5+pu*12,0,TAU);ctx.fillStyle=evCol(evAt(this.Ed||this.E,this.progress),.35*(1-pu));ctx.fill();
+   const ev=evAt(this.Ed||this.E,this.progress);ctx.beginPath();ctx.arc(p[0],p[1],(this.mini?3:5)*zk,0,TAU);ctx.fillStyle=evCol(ev,1);ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#0c0d0f';ctx.stroke()}
   // 지점
   this.hits=[];
   if(this.ghost){const gk=this.gk=Math.min(1,(this.gk||0)+.05),gl=[],sel=this.selAx??-1,hov=this.ghHi??(this.hl>=20?this.hl-20:null);
@@ -544,11 +584,11 @@ class View{
    if(sel>=0){const a=AXA[sel],p1=P(Math.cos(a)*1.5,Math.sin(a)*1.5,0),p0=P(0,0,0);ctx.strokeStyle=`rgba(255,255,255,${.85*gk})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke()}
    const ord=C.map((_,i)=>i).filter(i=>this.only==null||i===this.only).sort((a,b)=>(a===hov)-(b===hov));
    ord.forEach(gi=>{const G=GH[gi],tone=C[gi].tone,on=hov==null||hov===gi,al=(on?1:.22)*gk,big=hov===gi;
-    [[.02,2.6,null],[.5,1.4,[3,4]]].forEach(([t,wd,ds])=>{const f=Math.pow(t,1.3),ox=G.cdx*f,oy=G.cdy*f,z=G.H*t*gk;ctx.beginPath();
-     for(let j=0;j<140;j++){const th=j/140*TAU,r=t<.1?aAt(G,th):rAt(G,th,t),q=P(ox+r*Math.cos(th),oy+r*Math.sin(th),z);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
-     ctx.closePath();if(t<.1){ctx.globalAlpha=al*(big?.16:.07);ctx.fillStyle=tone;ctx.fill()}
-     ctx.globalAlpha=al;ctx.setLineDash(ds||[]);ctx.strokeStyle=tone;ctx.lineWidth=wd*(big?1.5:1)*Math.sqrt(zk);ctx.stroke();ctx.setLineDash([])});
-    (this.selAxes||(sel>=0?[sel]:[])).forEach(sa=>{const a=AXA[sa],r=aAt(G,a),q=P(r*Math.cos(a),r*Math.sin(a),0);ctx.globalAlpha=al;ctx.beginPath();ctx.arc(q[0],q[1],(this.selAxes?7:6)*zk,0,TAU);ctx.fillStyle=this.selAxes?'#ff4d5e':tone;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#0c0d0f';ctx.stroke()});
+    (hov===gi||(hov==null&&gi===cur)?[[.06,2.4,null],[.34,1.1,null],[.62,1.1,null],[.86,1.1,null]]:[[.06,1.8,null]]).forEach(([t,wd,ds])=>{const f=Math.pow(t,1.3),ox=G.cdx*f,oy=G.cdy*f,z=G.H*t*gk;ctx.beginPath();
+     for(let j=0;j<140;j++){const th=j/140*TAU,r=rAt(G,th,t),q=P(ox+r*Math.cos(th),oy+r*Math.sin(th),z);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
+     ctx.closePath();if(t<.1){ctx.globalAlpha=al*(big?.12:.04);ctx.fillStyle=tone;ctx.fill()}
+     ctx.globalAlpha=al*(t<.1?1:.75-.3*t);ctx.setLineDash(ds||[]);ctx.strokeStyle=tone;ctx.lineWidth=wd*(big?1.5:1)*Math.sqrt(zk);ctx.stroke();ctx.setLineDash([])});
+    (this.selAxes||(sel>=0?[sel]:[])).forEach(sa=>{const a=AXA[sa],r=rAt(G,a,.06),q=P(r*Math.cos(a),r*Math.sin(a),0);ctx.globalAlpha=al;ctx.beginPath();ctx.arc(q[0],q[1],(this.selAxes?7:6)*zk,0,TAU);ctx.fillStyle=this.selAxes?'#ff4d5e':tone;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#0c0d0f';ctx.stroke()});
     const b=P(G.cdx,G.cdy,0),tp=P(G.cdx,G.cdy,G.H*gk);ctx.globalAlpha=al;ctx.strokeStyle=tone;ctx.lineWidth=(big?2.4:1.6)*Math.sqrt(zk);ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(tp[0],tp[1]);ctx.stroke();
     ctx.beginPath();ctx.arc(tp[0],tp[1],5.5*zk,0,TAU);ctx.fillStyle=tone;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#0c0d0f';ctx.stroke();ctx.globalAlpha=1;
     gl.push({gi,tp,tone,al})});
@@ -561,8 +601,8 @@ class View{
     this.hits.push({i:20+g.gi,x:lx,y:ly,r:tw/2+10})})}else this.gk=0;
   if(!this.markers||this.ghost&&this.gk>.3)return;
   const mr=(this.mini?5.5:this.big?14:11.5)*zk;
-  if(this.E)for(const bd of this.E.beads){const q=routePt(S,bd.s),p=P(q[0],q[1],q[2]),back=tk<.5&&Math.sin(q[4]+yaw)<-.2,br=(this.mini?2.6:this.big?5:3.8)*zk*(this.hl===10+bd.j?1.4:1);
-   ctx.globalAlpha=back?.45:1;ctx.beginPath();ctx.arc(p[0],p[1],br+1.6,0,TAU);ctx.fillStyle='#0c0d0f';ctx.fill();ctx.beginPath();ctx.arc(p[0],p[1],br,0,TAU);ctx.fillStyle=evCol(bd.v,1);ctx.fill();ctx.globalAlpha=1;
+  if(this.E)for(const bd of this.E.beads){const bka=this.bk??1;const q=routePt(S,bd.s),p=P(q[0],q[1],q[2]),back=tk<.5&&Math.sin(q[4]+yaw)<-.2,br=(this.mini?2.6:this.big?5:3.8)*zk*(this.hl===10+bd.j?1.4:1);
+   ctx.globalAlpha=(back?.45:1)*bka;ctx.beginPath();ctx.arc(p[0],p[1],br+1.6,0,TAU);ctx.fillStyle='#0c0d0f';ctx.fill();ctx.beginPath();ctx.arc(p[0],p[1],br,0,TAU);ctx.fillStyle=evCol(bd.v,1);ctx.fill();ctx.globalAlpha=1;
    if(!this.mini)this.hits.push({i:10+bd.j,x:p[0],y:p[1],r:br+3})}
   for(let i=0;i<5;i++){
    const q=routePt(S,SS[i]),p=P(q[0],q[1],q[2]),k=this.stops?this.stops[i].k:['s','up','up','sig','top'][i];
@@ -637,6 +677,12 @@ const PL=[pD];
 pD.btn.onclick=()=>{if(lens!==0)setLens(0);pD.toggle()};
 const GH=C.map(c=>build(params(c)));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?a:b)};
+const AXQ=['데이터를 보고 처음 생각한 결론을 뒤집은 경험이 있나요?','막힌 문제를 다시 정의해서 푼 사례를 말해 주세요.','분석 결과를 비전문가에게 설명해 설득한 경험을 들려주세요.','의견이 갈린 동료와 함께 결론을 낸 과정을 말해 주세요.','계획보다 늦어진 일을 끝까지 마무리한 방법을 말해 주세요.'];
+const PICK=C.map(()=>[]);
+const picked=(q)=>PICK[cur].some(x=>x.q===q);
+function qCard(q,src,lab){const on=picked(q);if(on&&lens===0&&pD.cur===4)lab='빼기';return `<div class="${on?'on':''}"><div><p>${q}</p><small>${src}</small></div><button class="${on?'on':''}" data-q="${encodeURIComponent(q)}" data-s="${encodeURIComponent(src)}">${on?(lab==='빼기'?'빼기':'담았어요'):(lab||'담기')}</button></div>`}
+function togglePick(q,src){const L=PICK[cur],i=L.findIndex(x=>x.q===q);if(i>=0)L.splice(i,1);else L.push({q,src});paintTray();paintRail(true)}
+function paintTray(){const n=PICK[cur].length;$('#qTray b').textContent=n;$('#qTray').classList.toggle('has',n>0)}
 const underOf=c=>c.ax.map((v,k)=>v<REQ?k:-1).filter(k=>k>=0);
 
 function stepHTML(c){const E=evProfile(c),d=DEC[C.indexOf(c)],dc=d?' dc':'';return stopsOf(c).map((s,i)=>`<li class="${s.k}${dc}" data-i="${i}" style="--g:${i<4?legGrad(E,i,'90deg',d):'none'}">${mkSVG(s.k)}<b>${s.t}</b><em>${s.v}</em></li>`).join('')}
@@ -648,8 +694,8 @@ function markList(sel,i){document.querySelectorAll(sel+' li').forEach((li,j)=>li
 vD.onPick=g=>setCand(g);
 vD.onStop=(i,cl)=>{if(lens===1||lens===3)return;if(lens!==0&&!(lens===2&&cl!=null))setLens(0);if(lens===2){selClip(cl);return}pD.jump(i);if(cl!=null){const b=document.querySelector(`#dEv .clips button[data-j="${cl}"]`);b&&b.click()}};
 
-function railHTML(){const val=c=>cmpM<0?c.score:c.ax[cmpM],ord=C.map((c,i)=>i);if(lens===3)ord.sort((a,b)=>val(C[b])-val(C[a]));return ord.map((i,rk)=>{const c=C[i];const d=DEC[i],g=c.gap;return `<button data-i="${i}" class="${i===cur?'on':''}" style="--tone:${c.tone}"><img src="${IMG(c.img)}" alt=""><div><b>${c.name}</b><small class="${d?'dc':''}">${d?DECT[d]:'판단 대기'}</small></div><em>${lens===3?`<i>${rk+1}위</i>${val(c)}`:c.score}</em><span class="fl">${AX[g.ax]} ${c.ax[g.ax]} 확인</span></button>`}).join('')}
-function paintRail(){const r=$('#rail');r.innerHTML=railHTML();
+function railHTML(){const val=c=>cmpM<0?c.score:c.ax[cmpM],ord=C.map((c,i)=>i);if(lens===3)ord.sort((a,b)=>val(C[b])-val(C[a]));return ord.map((i,rk)=>{const c=C[i];const d=DEC[i],g=c.gap;return `<button data-i="${i}" class="${i===cur?'on':''}" style="--tone:${c.tone}"><img src="${IMG(c.img)}" alt=""><div><b>${c.name}</b><small class="${d?'dc':''}">${d?DECT[d]:'판단 대기'}${PICK[i].length?` · 질문 ${PICK[i].length}`:''}</small></div><em>${lens===3?`<i>${rk+1}위</i>${val(c)}`:c.score}</em><span class="fl">${AX[g.ax]} ${c.ax[g.ax]} 확인</span></button>`}).join('')}
+function paintRail(force){const r=$('#rail'),hx=railHTML().replace(/ class="on"/g,' class=""');if(!force&&r.dataset.k===hx){r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));return}r.dataset.k=hx;r.innerHTML=railHTML();
  r.querySelectorAll('button').forEach(b=>{b.onmouseenter=()=>{if(lens===3)vD.ghHi=+b.dataset.i};b.onmouseleave=()=>vD.ghHi=null;b.onclick=()=>{vD.ghHi=null;setCand(+b.dataset.i)}})}
 
 function paintQ(){const c=C[cur],q=$('#qQ'),a=$('#qA');a.classList.remove('r');
@@ -658,14 +704,14 @@ function paintQ(){const c=C[cur],q=$('#qQ'),a=$('#qA');a.classList.remove('r');
  if(lens===2){q.textContent=`${c.name} · 근거가 흔들린 곳`;a.textContent=`${c.gap.t} 답변이 이력서와 어긋나요`;a.classList.add('r')}
  if(lens===3){const val=x=>cmpM<0?x.score:x.ax[cmpM],rk=C.map(val).sort((x,y)=>y-x).indexOf(val(c))+1;q.textContent=`${c.name} · ${cmpM<0?'종합':AX[cmpM]} 기준 같은 공고 4명 중`;a.textContent=`${rk}위 · ${val(c)}`}
 }
-function setLens(L){
+function setLens(L,keep){
  lens=L;$('#tp').dataset.lens=L;document.querySelectorAll('#lens button').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
  const c=C[cur];
  vD.ghost=L===1||L===3;vD.only=L===1?cur:null;vD.selAxes=L===1?underOf(c):null;vD.selAx=L===3?cmpM:-1;vD.hlAxis=-1;
  vD.eT=viewMode===1?Math.PI/2:(L===1||L===3)?.95:.3;
  if(vD.ghost)setAnno(false);paintRail();
- if(L===0){pD.jump(pD.cur>=0?pD.cur:0)}
- else{pD.pause();if(L===2){pD.s=SS[3];pD.next=4;pD.cur=3;vD.active=3;vD.ripple(3)}else vD.active=-1;renderLens()}
+ if(L===0){if(keep&&pD.cur!=null)showStop(pD.cur);else pD.jump(pD.cur>=0?pD.cur:0)}
+ else{pD.pause();if(L===2){if(!keep){pD.s=SS[3];pD.next=4;pD.cur=3;vD.active=3;vD.ripple(3)}}else vD.active=-1;renderLens()}
  paintQ();
 }
 function renderLens(){if(lens===1)renderReq();if(lens===2)renderEvid();if(lens===3)renderCompare()}
@@ -681,33 +727,41 @@ function setCand(i,instant){
  cur=(i+C.length)%C.length;const c=C[cur];
  document.documentElement.style.setProperty('--tone',c.tone);
  vD.setCand(c,instant);
- paintDec();
- setLens(lens);
+ paintDec();paintTray();
+ setLens(lens,true);
+ if(!instant)['#dEv','.qa','#dStops'].forEach(q=>{const el=$(q);el.classList.remove('sw');el.offsetWidth;el.classList.add('sw')});
 }
 
 /* ── 렌즈별 답 패널 ── */
 function bars(c,ks,hl){return `<div class="axl">${ks.map(k=>{const v=c.ax[k],d=v-REQ;return `<div class="axr${hl&&hl.includes(k)?' u':''}" data-ax="${k}"><span>${AX[k]}</span><div class="tr"><i class="${v<REQ?'lo':''}" data-w="${v}"></i><b style="left:${REQ}%"></b></div><em>${v}</em><small class="${d<0?'m':''}">${d<0?d:'+'+d}</small></div>`}).join('')}</div>`}
 function gapCard(c){const g=c.gap;return `<div class="gp"><small>이력서</small><q>${g.res}</q></div><span class="gx">어긋나요</span><div class="gp a"><div><small>1차 영상 · ${g.t}</small><q>${g.ans}</q></div><img src="${IMG(c.img)}" alt=""></div>`}
+const PW={},PV={};
+function tweenNum(el,from,to){if(from==null||from===to){el.textContent=to;return}const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/700),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
 function wire(ev,base){
+ ev.querySelectorAll('.axr').forEach(r=>{const k=r.dataset.ax,i=r.querySelector('.tr i'),em=r.querySelector('em'),v=+i.dataset.w;
+  if(PW[k]!=null){i.style.transition='none';i.style.width=PW[k]+'%';i.offsetWidth;i.style.transition=''}
+  tweenNum(em,PV[k],v);PW[k]=v;PV[k]=v});
  requestAnimationFrame(()=>ev.querySelectorAll('.tr i').forEach(x=>x.style.width=x.dataset.w+'%'));
  ev.querySelectorAll('.axr').forEach(r=>{r.onmouseenter=()=>vD.hlAxis=+r.dataset.ax;r.onmouseleave=()=>vD.hlAxis=base})}
 function renderReq(){const c=C[cur],u=underOf(c),ev=$('#dEv');
- const tail=u.includes(c.gap.ax)?`<h4>${AX[c.gap.ax]}의 근거</h4>${gapCard(c)}`:`<h4>2차 면접에서 물어볼 것</h4><div class="qs">${c.qs.map(q=>`<div><p>${q}</p></div>`).join('')}</div>`;
+ const tail=u.length?`<h4>미달 역량을 2차 면접에서 확인해요</h4><div class="qs">${u.map(k=>qCard(AXQ[k],`요구 수준 · ${AX[k]} ${c.ax[k]}`)).join('')}</div>${u.includes(c.gap.ax)?`<h4>${AX[c.gap.ax]}의 근거</h4>${gapCard(c)}`:''}`:`<h4>모두 요구 수준을 넘어요 · 가장 낮은 역량을 확인해요</h4><div class="qs">${(k=>qCard(AXQ[k],`요구 수준 · ${AX[k]} ${c.ax[k]}`))(c.ax.indexOf(Math.min(...c.ax)))}</div>`;
  ev.innerHTML=`<div class="ev"><div class="req">요구 ${REQ}</div>${bars(c,[0,1,2,3,4],u)}${tail}</div>`;wire(ev,-1)}
 function selClip(j){const c=C[cur],x=c.clips[j];vD.hl=10+j;$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];document.querySelectorAll('#dEv .clips button').forEach(o=>o.classList.toggle('on',+o.dataset.j===j))}
 function renderEvid(){const c=C[cur],ev=$('#dEv'),E=evProfile(c),d=DEC[cur];
  const strip=`<div class="strip">${[0,1,2,3].map(j=>`<div class="lg2" style="--g:${legGrad(E,j,'90deg',d)}">${j===3&&!d?'<i class="h"></i>':'<i></i>'}${E.beads.filter(b=>b.s>=SS[j]&&b.s<SS[j+1]).map(b=>`<b class="${b.v<0?'m':''}" style="left:${(b.s-SS[j])/(SS[j+1]-SS[j])*100}%"></b>`).join('')}<span>${LEG[j]}</span></div>`).join('')}</div>`;
- ev.innerHTML=`<div class="ev">${strip}<div class="vid sm"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div><h4>어긋난 곳</h4>${gapCard(c)}</div>`;
+ ev.innerHTML=`<div class="ev">${strip}<div class="vid sm"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div><h4>어긋난 곳</h4>${gapCard(c)}<h4>2차 면접에서 확인해요</h4><div class="qs">${qCard(`이력서의 "${c.gap.res}"에서 본인이 직접 맡은 부분은 어디까지였나요?`,`근거 · ${c.gap.t} 이력서와 어긋남`)}${c.clips.filter(x=>x[2]!=='가점').map(x=>qCard(`${x[0]}에 말한 방식을 실제 업무에서 쓴 사례가 있나요?`,`근거 · 영상 ${x[0]} ${x[2]}`)).join('')}</div></div>`;
  ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>selClip(+b.dataset.j));wire(ev,-1);vD.hl=-1}
 function renderCompare(){
  const m=cmpM,val=c=>m<0?c.score:c.ax[m];
  const rows=C.map((c,i)=>({c,i,v:val(c)})).sort((a,b)=>b.v-a.v),hi=rows[0],lo=rows[rows.length-1],under=rows.filter(r=>r.v<REQ);
  const line=m<0?`${jo(hi.c.name,'이','가')} 가장 높고, ${jo(lo.c.name,'과','와')} ${hi.v-lo.v}점 차이예요`
   :`${jo(hi.c.name,'이','가')} 가장 높아요. `+(under.length?`${under.map(r=>r.c.name).join(' · ')}은 요구 수준보다 낮아요`:'모두 요구 수준을 넘어요');
- const X=v=>clamp((v-50)/50)*100;
- const mat=[-1,0,1,2,3,4].map(k=>{const vs=C.map(c=>k<0?c.score:c.ax[k]);return `<button class="mr${k===m?' on':''}" data-m="${k}"><span>${k<0?'종합':AX[k]}</span><div class="mt"><i style="left:${X(REQ)}%"></i>${C.map((c,i)=>`<b class="${i===cur?'me':''}" style="left:${X(vs[i])}%;--tone:${c.tone}" data-i="${i}">${i===cur?`<em>${vs[i]}</em>`:''}</b>`).join('')}</div><small>${Math.max(...vs)-Math.min(...vs)}</small></button>`}).join('');
- $('#dEv').innerHTML=`<div class="ev cv"><p class="cl">${line}</p><div class="mx"><div class="mh"><span></span><div><small style="left:0">50</small><small style="left:${X(REQ)}%">요구 ${REQ}</small><small style="left:100%">100</small></div><small>차이</small></div>${mat}</div>
-  <div class="pl4">${C.map((c,i)=>`<span style="--tone:${c.tone}" class="${i===cur?'me':''}"><i></i>${c.name}</span>`).join('')}</div></div>`;
+ const X=v=>clamp((v-55)/40)*100;
+ const mat=[-1,0,1,2,3,4].map(k=>{const vs=C.map(c=>k<0?c.score:c.ax[k]),mn=Math.min(...vs),mx=Math.max(...vs),rk=[...vs].sort((a,b)=>b-a).indexOf(vs[cur])+1;
+  const od=C.map((_,i)=>i).sort((a,b)=>vs[a]-vs[b]),lane={};let px=-99,pl=0;od.forEach(i=>{const l=vs[i]-px<3.2?(pl===0?-1:pl===-1?1:0):0;lane[i]=l;px=vs[i];pl=l});
+  return `<button class="mr${k===m?' on':''}" data-m="${k}"><span>${k<0?'종합':AX[k]}<small class="${vs[cur]<REQ?'m':''}">${rk}위</small></span><div class="mt"><u style="width:${X(REQ)}%"></u><s style="left:${X(mn)}%;width:${X(mx)-X(mn)}%"></s><i style="left:${X(REQ)}%"></i>${od.map(i=>`<b class="${i===cur?'me':''}" style="left:${X(vs[i])}%;--tone:${C[i].tone};--ly:${lane[i]*9}px" data-i="${i}"><em>${vs[i]}</em></b>`).join('')}</div><small>${mx-mn}</small></button>`}).join('');
+ $('#dEv').innerHTML=`<div class="ev cv"><p class="cl">${line}</p><div class="mx"><div class="mh"><span></span><div><small style="left:0">55</small><small style="left:${X(REQ)}%">요구 ${REQ}</small><small style="left:100%">95</small></div><small>차이</small></div>${mat}</div>
+  ${(()=>{const c=C[cur];let k=m;if(k<0){const rk=AX.map((_,j)=>C.map(x=>x.ax[j]).sort((a,b)=>b-a).indexOf(c.ax[j]));k=rk.indexOf(Math.max(...rk))}const r=C.map(x=>x.ax[k]).sort((a,b)=>b-a).indexOf(c.ax[k])+1;return `<h4>${m<0?`${jo(c.name,'이','가')} 4명 중 가장 뒤처진 ${AX[k]}`:`${AX[k]} 기준`} · ${r}위</h4><div class="qs">${qCard(AXQ[k],`비교 · ${AX[k]} 4명 중 ${r}위`)}</div>`})()}<div class="pl4">${C.map((c,i)=>`<span style="--tone:${c.tone}" class="${i===cur?'me':''}"><i></i>${c.name}</span>`).join('')}</div></div>`;
  const ev=$('#dEv');
  ev.querySelectorAll('.mr').forEach(b=>b.onclick=()=>{cmpM=+b.dataset.m;vD.selAx=cmpM;renderCompare();paintQ();paintRail()});
  ev.querySelectorAll('.mt b').forEach(b=>{b.onmouseenter=()=>vD.ghHi=+b.dataset.i;b.onmouseleave=()=>vD.ghHi=null});
@@ -724,15 +778,16 @@ function showStop(i){
  if(i===1)body=`<div class="req">요구 ${REQ}</div>${bars(c,[0,1,2,3,4])}`;
  if(i===2)body=`<div class="vid"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div>`;
  if(i===3)body=gapCard(c)+`<div><div class="req">요구 ${REQ}</div>${bars(c,[c.gap.ax])}</div>`;
- if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div><div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div><h4>2차 면접에서 물어볼 것</h4><div class="qs">${c.qs.map(q=>`<div><p>${q}</p><button>담기</button></div>`).join('')}</div>`}
+ if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div><div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div>${PICK[cur].length?`<h4>담은 질문 ${PICK[cur].length}개</h4><div class="qs">${PICK[cur].map(x=>qCard(x.q,x.src)).join('')}</div>`:`<p class="emp">렌즈에서 확인할 것을 질문으로 담으면 여기에 모여요</p>`}${c.qs.filter(q=>!picked(q)).length?`<h4>추천 질문</h4><div class="qs">${c.qs.filter(q=>!picked(q)).map(q=>qCard(q,'역검 결과 기반 추천')).join('')}</div>`:''}`}
  const ev=$('#dEv');ev.innerHTML=`<div class="ev">${head}${body}</div>`;
  const base=i===3?c.gap.ax:-1;vD.hlAxis=base;wire(ev,base);
  ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>{const x=c.clips[+b.dataset.j];$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];ev.querySelectorAll('.clips button').forEach(o=>o.classList.toggle('on',o===b))});
  ev.querySelectorAll('.dc2 button').forEach(b=>b.onclick=()=>decide(b.dataset.k));
- ev.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'담았어요':'담기'});
-}
+ }
 document.getElementById('brD').addEventListener('click',e=>{const d=e.target.closest('[data-j]');if(d){if(lens!==0)setLens(0);pD.jump(+d.dataset.j+1)}});
 
+$('#dEv').addEventListener('click',e=>{const b=e.target.closest('.qs button[data-q]');if(!b)return;togglePick(decodeURIComponent(b.dataset.q),decodeURIComponent(b.dataset.s));if(lens===0)showStop(pD.cur);else renderLens()});
+$('#qTray').onclick=()=>{if(lens!==0)setLens(0);pD.jump(4)};
 function setAnno(on){vD.anno=on;$('#dAnno').classList.toggle('on',on)}
 $('#dAnno').onclick=()=>{if(vD.ghost)setLens(0);setAnno(!vD.anno)};
 function setView(m){viewMode=m;document.querySelectorAll('#dSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===m));setLens(lens)}
