@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결과표 · 윤태오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 바 파랑은 레퍼런스(#5aa9dd→#4b9ad3)보다 어둡게: 흰 작은 글자 대비 4.5:1 이상(#2f78b6 4.68 · #2a6ca6 5.53) */
+:root{
+  --bar-a:#2f78b6; --bar-b:#2a6ca6;
+  --ink:#163c63;            /* 주석 글자 · 카드 위 8.3:1 */
+  --paper-ink:#121820;
+  --sign-a:#3079dc; --sign-b:#2263c2; --sign-edge:#16448c;
+  --warm-a:#4a1d08; --warm-b:#2e1004; --warm-t:#ff9a3c;
+  --cool-a:#123257; --cool-b:#0a1d35; --cool-t:#6fd0ff;
+  --focus:#0b2a4a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(13px,.55vw + 6px,20px);height:100%}
+body{
+  height:100vh;overflow:hidden;
+  font-family:Pretendard,sans-serif;font-variant-numeric:tabular-nums;
+  color:#fff;
+  background:linear-gradient(170deg,#cfe8f8 0%,#9fd0f0 52%,#7cbde9 100%);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1rem;
+  padding:1rem 1.1rem;position:relative;
+}
+body::before{ /* 대각선 빛 결 */
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    linear-gradient(118deg,transparent 18%,rgba(255,255,255,.28) 30%,transparent 42%),
+    linear-gradient(118deg,transparent 58%,rgba(255,255,255,.16) 66%,transparent 74%);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── 바 ───────── */
+.bar{
+  position:relative;z-index:1;
+  background:linear-gradient(180deg,var(--bar-a),var(--bar-b));
+  border-radius:2.6rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.08),0 .5rem 1.4rem rgba(32,90,150,.18);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  font-weight:300;letter-spacing:.14em;
+}
+.bar::after{ /* 윗면 광택 */
+  content:"";position:absolute;inset:1px 1.4rem auto;height:45%;border-radius:2rem 2rem 50% 50%/2rem 2rem 1rem 1rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);pointer-events:none;
+}
+.top{padding:.95rem 2.2rem;font-size:1.05rem}
+.top .l{justify-self:start}
+.top .r{justify-self:end}
+.pill{
+  border:1.5px solid rgba(255,255,255,.92);border-radius:999px;
+  padding:.4rem 2.6rem .45rem;font-size:1.3rem;font-weight:400;letter-spacing:.32em;text-indent:.32em;
+}
+.bottom{padding:.9rem 2.2rem;font-size:.95rem;line-height:1.55}
+.bottom .l{display:flex;align-items:center;gap:1rem;justify-self:start}
+.bottom .c{text-align:center}
+.bottom .r{justify-self:end;text-align:left}
+.mini{display:flex;gap:.55rem}
+.mini span{
+  width:2.3rem;height:2.3rem;border-radius:.6rem;display:grid;place-items:center;
+  font-weight:700;font-size:1.05rem;letter-spacing:0;position:relative;overflow:hidden;
+  box-shadow:0 .25rem .5rem rgba(10,40,80,.35),inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.mini span::after{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.04));border-radius:.6rem .6rem 40% 40%}
+.mini .ps{background:linear-gradient(160deg,var(--cool-a),var(--cool-b));color:var(--cool-t)}
+.mini .ai{background:linear-gradient(160deg,var(--warm-a),var(--warm-b));color:var(--warm-t)}
+.mini .cc{background:conic-gradient(from 200deg,#ff4d6d,#ffb13b,#f5e94a,#4fd67a,#36b6ff,#7a5cff,#ff4d6d);color:var(--paper-ink)}
+.mini .cc b{width:1.55rem;height:1.55rem;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.9rem;position:relative;z-index:1}
+
+/* ───────── 카드 ───────── */
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3.1fr);gap:1.1rem;min-height:0;position:relative;z-index:1}
+.card{
+  position:relative;overflow:hidden;border-radius:1.9rem;container-type:size;
+  background:
+    radial-gradient(60% 40% at 78% 18%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(50% 35% at 15% 85%,rgba(255,255,255,.35),transparent 70%),
+    linear-gradient(165deg,#eaf6ff 0%,#c4e4f9 48%,#a6d4f2 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 .8rem 2rem rgba(40,100,160,.18);
+}
+.card::after{ /* 카드 위 대각 광택 */
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.32) 0%,transparent 28%);
+}
+.ghost{
+  position:absolute;left:50%;top:50%;translate:-50% -52%;
+  font-weight:800;font-size:84cqh;line-height:1;letter-spacing:-.02em;
+  color:rgba(255,255,255,.12);-webkit-text-stroke:.4cqh rgba(255,255,255,.9);
+  filter:blur(1.2px);opacity:.8;pointer-events:none;user-select:none;
+}
+
+/* 기둥 */
+.pole{
+  position:absolute;left:var(--px);top:var(--pt);bottom:-2%;width:var(--pw);translate:-50% 0;
+  background:linear-gradient(90deg,#7b8794 0%,#c9d2db 18%,#fbfdff 36%,#d5dde5 52%,#97a3af 74%,#6c7783 92%,#9aa5b0 100%);
+  border-radius:var(--pw) var(--pw) 0 0;
+  box-shadow:1.2cqh 0 2cqh rgba(30,70,120,.22);
+}
+.pole::before{ /* 꼭대기 캡 */
+  content:"";position:absolute;left:50%;top:calc(var(--pw) * -.55);width:calc(var(--pw) * 1.5);height:calc(var(--pw) * 1.5);
+  translate:-50% 0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#dfe6ec 25%,#9aa6b2 70%,#6d7884 100%);
+}
+.band{ /* 파란 칼라 */
+  position:absolute;left:50%;top:var(--bt);width:calc(var(--pw) * 1.55);height:var(--bh);translate:-50% 0;
+  border-radius:calc(var(--pw) * .4);
+  background:linear-gradient(90deg,#1d55b8 0%,#3d8df0 22%,#a9d5ff 40%,#4a98f2 56%,#1f5fc4 82%,#174a9e 100%);
+  box-shadow:0 .6cqh 1cqh rgba(15,50,110,.35);
+}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:.5cqh;background:rgba(255,255,255,.45);border-radius:2px}
+.band::before{top:18%}.band::after{bottom:18%;background:rgba(10,40,90,.35)}
+
+/* 표지판 */
+.sign{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+  --tip:calc(var(--h) * .46);
+  filter:drop-shadow(0 1.4cqh 1.3cqh rgba(20,60,110,.28));
+  transform:perspective(90cqw) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));
+  transform-origin:var(--ox,50%) 50%;
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1);
+  z-index:3;
+}
+.sign.right{--ox:0%;--ry:-12deg}
+.sign.left{--ox:100%;--ry:12deg}
+.sign .edge,.sign .face{position:absolute;inset:0;clip-path:var(--shape)}
+.sign.right{--shape:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
+.sign.left{--shape:polygon(var(--tip) 0,100% 0,100% 100%,var(--tip) 100%,0 50%)}
+.sign .edge{translate:.45cqh .75cqh;background:#9fb0c0}
+.sign .face{
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .45  0 0 0 0 .5  0 0 0 .22 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg,#ffffff 0%,#f3f6f8 60%,#e3e9ee 100%);
+  color:var(--paper-ink);
+  display:flex;align-items:center;gap:.8em;
+  font-weight:400;letter-spacing:.14em;white-space:nowrap;
+  box-shadow:inset 0 .3cqh 0 rgba(255,255,255,.9);
+}
+.sign.right .face{padding:0 calc(var(--tip) + .9em) 0 1.6em}
+.sign.left .face{padding:0 1.6em 0 calc(var(--tip) + .9em);justify-content:flex-end}
+.sign .bolt{
+  position:absolute;left:var(--bx);top:50%;width:1.5cqh;height:1.5cqh;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#a8b3be 60%,#6b7682);z-index:2;
+  box-shadow:0 .2cqh .3cqh rgba(0,0,0,.25);
+}
+/* 선택 = 단색 파랑 */
+.sign[aria-pressed="true"] .face{
+  background:linear-gradient(180deg,var(--sign-a) 0%,#2a6fd4 50%,var(--sign-b) 100%);
+  color:#fff;font-weight:600;
+  box-shadow:inset 0 .35cqh 0 rgba(255,255,255,.35);
+}
+.sign[aria-pressed="true"] .edge{background:var(--sign-edge)}
+.sign.swing{animation:swing .9s cubic-bezier(.3,.6,.3,1)}
+@keyframes swing{0%{rotate:0deg}22%{rotate:-4deg}48%{rotate:2.4deg}72%{rotate:-1deg}100%{rotate:0deg}}
+button.sign:hover{--rz:-1deg}
+button.sign:focus-visible{outline:none}
+button.sign:focus-visible .face{outline:none}
+button.sign:focus-visible::after{
+  content:"";position:absolute;inset:-.6cqh;border:2.5px solid var(--focus);border-radius:1.2cqh;
+}
+
+/* 오른쪽 카드 */
+.post{--px:47%;--pt:6%;--pw:4.2cqh;--bt:74%;--bh:7cqh}
+.post .sign{font-size:max(1.05rem,4.6cqh)}
+.post .score{font-size:max(.85rem,3cqh)}
+.post .sign .face span.ar{font-weight:300}
+
+/* 역량 타일 */
+.tw{position:absolute;left:var(--x);top:var(--y);z-index:4}
+.tile{
+  width:max(4.6rem,13.5cqh);aspect-ratio:1;border-radius:24%;
+  display:grid;place-content:center;justify-items:center;gap:.4cqh;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--cool-a),var(--cool-b));color:var(--cool-t);
+  box-shadow:0 1.6cqh 2.2cqh rgba(15,45,90,.33),0 .4cqh .6cqh rgba(15,45,90,.25),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -.6cqh 1cqh rgba(0,0,0,.35);
+  transform:rotate(var(--r,0deg));
+  transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;
+  animation:bob 5s ease-in-out infinite;animation-delay:var(--d,0s);
+}
+.tile::after{
+  content:"";position:absolute;left:6%;right:6%;top:3%;height:46%;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none;
+}
+.tile .k{font-size:max(.78rem,2.5cqh);letter-spacing:.12em;text-indent:.12em;font-weight:500;opacity:.95}
+.tile .v{font-size:max(1.5rem,5.2cqh);font-weight:700;line-height:1;letter-spacing:-.01em}
+.tile.warm{background:linear-gradient(160deg,var(--warm-a),var(--warm-b));color:var(--warm-t)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -1cqh}}
+.tw:hover .tile,.tile:focus-visible,.tile.pin{transform:rotate(calc(var(--r,0deg) * -.4)) translateY(-1.4cqh) scale(1.06);box-shadow:0 3cqh 3cqh rgba(15,45,90,.3),0 .4cqh .6cqh rgba(15,45,90,.2),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -.6cqh 1cqh rgba(0,0,0,.35)}
+.tile:focus-visible{outline:2.5px solid var(--focus);outline-offset:4px}
+
+/* 주석 */
+.ann{
+  position:absolute;color:var(--ink);font-size:max(.78rem,2.3cqh);font-weight:400;letter-spacing:.14em;
+  white-space:nowrap;line-height:1.45;pointer-events:none;z-index:6;
+}
+.ann svg{position:absolute;overflow:visible}
+.ann path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tw .tip{opacity:0;transition:opacity .2s,translate .25s;translate:0 .6cqh;
+  background:rgba(255,255,255,.7);padding:.6cqh 1.2cqh;border-radius:1cqh;backdrop-filter:blur(6px);
+  box-shadow:0 .6cqh 1.4cqh rgba(30,80,140,.15)}
+.tw:hover .tip,.tile:focus-visible ~ .tip,.tile.pin ~ .tip{opacity:1;translate:0 0}
+.tw .tip b{font-weight:600}
+.tip.below{left:50%;top:calc(100% + 2.6cqh);translate:-50% .6cqh}
+.tw:hover .tip.below,.tile:focus-visible ~ .tip.below,.tile.pin ~ .tip.below{translate:-50% 0}
+.tip.above{left:50%;bottom:calc(100% + 2.4cqh);translate:-50% .6cqh}
+.tw:hover .tip.above,.tile:focus-visible ~ .tip.above,.tile.pin ~ .tip.above{translate:-50% 0}
+.tip.toleft{right:calc(100% + 2cqh);top:50%;translate:.6cqh -50%}
+.tw:hover .tip.toleft,.tile:focus-visible ~ .tip.toleft,.tile.pin ~ .tip.toleft{translate:0 -50%}
+.tip.below.bl{left:0;translate:0 .6cqh}
+.tw:hover .tip.below.bl,.tile:focus-visible ~ .tip.below.bl,.tile.pin ~ .tip.below.bl{translate:0 0}
+.tw:hover,.tw:focus-within{z-index:7}
+.chk{left:calc(100% + .4cqh);top:-3.4cqh;font-weight:500;color:#8a2f05}
+.chk svg path{stroke:#8a2f05}
+.tw:hover .chk,.tw:focus-within .chk{opacity:0}
+
+/* 큰 주석(판정 · 근거 장면) — 화살표는 JS가 그림 */
+.callout{position:absolute;z-index:6;color:var(--ink);font-size:max(.82rem,2.5cqh);letter-spacing:.16em;font-weight:500;
+  white-space:nowrap;pointer-events:none;transition:left .45s cubic-bezier(.3,1.2,.4,1),top .45s cubic-bezier(.3,1.2,.4,1)}
+.callout::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:currentColor;margin-right:.55em;vertical-align:.12em}
+.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.arrows path,.ann svg path{filter:url(#wob)}
+.arrows path{fill:none;stroke:var(--ink);stroke-width:max(1.4px,.24cqh);stroke-linecap:round;stroke-linejoin:round}
+
+/* 왼쪽 카드: 근거 장면 */
+.ev{--px:11%;--pt:5%;--pw:3.6cqh;--bt:91%;--bh:5cqh}
+.ev .sign.right{--ry:-8deg}.ev .sign.left{--ry:6deg}
+.ev .sign{font-size:max(.95rem,3.3cqh)}
+.ev .sign .face{flex-direction:column;align-items:flex-start;justify-content:center;gap:.9cqh}
+.ev .sign.left .face{align-items:flex-end;padding-left:calc(var(--tip) + 2.2em)}
+.ev .meta{display:flex;align-items:center;gap:.7em;font-size:.68em;letter-spacing:.12em}
+.ev .t{font-weight:600;letter-spacing:.06em}
+.tag{border:1px solid currentColor;border-radius:999px;padding:.12em .75em .16em;font-weight:500}
+.ev .sign.q .face{
+  background:
+    repeating-linear-gradient(-45deg,rgba(160,90,0,.07) 0 .5cqh,transparent .5cqh 1.4cqh),
+    linear-gradient(180deg,#fff6df 0%,#fde9bf 100%);
+  color:#5a2c00;
+}
+.ev .sign.q .edge{background:#d9a85a}
+.ev .sign.q .tag{border-style:dashed;background:#7a3d00;color:#fff;border-color:#7a3d00}
+.ev .sign[aria-pressed="true"] .face{background:linear-gradient(180deg,var(--sign-a) 0%,#2a6fd4 50%,var(--sign-b) 100%);color:#fff}
+.ev .sign.q[aria-pressed="true"] .edge{background:var(--sign-edge)}
+.ev .sign.q[aria-pressed="true"] .tag{background:#fff;color:#1f4fa8;border-color:#fff}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">윤태오 결과표</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter></svg>
+
+<header class="bar top">
+  <span class="l">결과표</span>
+  <span class="pill">윤태오</span>
+  <span class="r">2차 면접 전</span>
+</header>
+
+<main>
+  <!-- 왼쪽: 근거 장면 -->
+  <section class="card ev" aria-label="근거 장면">
+    <div class="pole" aria-hidden="true"><span class="band"></span></div>
+    <div role="group" aria-label="근거 장면 선택">
+      <button class="sign right" data-scene="0" aria-pressed="true"
+        style="--x:9%;--y:11%;--w:77%;--h:16cqh;--bx:3%"
+        aria-label="04:12 수치가 튀면 수집부터, 확실한 것"
+        data-lx="56%" data-ly="32%">
+        <span class="edge"></span>
+        <span class="face"><span class="meta"><span class="tag">확실한 것</span><span class="t">04:12</span></span><span>수치가 튀면 수집부터 →</span></span>
+        <span class="bolt" aria-hidden="true"></span>
+      </button>
+      <button class="sign left q" data-scene="1" aria-pressed="false"
+        style="--x:9%;--y:40%;--w:79%;--h:16cqh;--bx:4%"
+        aria-label="07:42 쿼리는 분석팀에, 확인할 것"
+        data-lx="56%" data-ly="61%">
+        <span class="edge"></span>
+        <span class="face"><span class="meta"><span class="t">07:42</span><span class="tag">확인할 것</span></span><span>← 쿼리는 분석팀에</span></span>
+        <span class="bolt" aria-hidden="true"></span>
+      </button>
+      <button class="sign right" data-scene="2" aria-pressed="false"
+        style="--x:9%;--y:69%;--w:77%;--h:16cqh;--bx:3%"
+        aria-label="12:30 원인을 세 갈래로, 확실한 것"
+        data-lx="56%" data-ly="90%">
+        <span class="edge"></span>
+        <span class="face"><span class="meta"><span class="tag">확실한 것</span><span class="t">12:30</span></span><span>원인을 세 갈래로 →</span></span>
+        <span class="bolt" aria-hidden="true"></span>
+      </button>
+    </div>
+    <span class="callout" id="sceneCallout" aria-hidden="true">근거 장면</span>
+    <svg class="arrows" aria-hidden="true"><path id="sceneArrow"/></svg>
+  </section>
+
+  <!-- 오른쪽: 판정 갈림길 -->
+  <section class="card post" aria-label="판정 갈림길">
+    <span class="ghost" aria-hidden="true">82</span>
+    <div class="pole" aria-hidden="true"><span class="band"></span></div>
+
+    <div class="sign left score" style="--x:22%;--y:10%;--w:27.5%;--h:8.5cqh;--bx:92%" role="img" aria-label="종합 82점">
+      <span class="edge"></span><span class="face">종합 82점 ✦</span><span class="bolt" aria-hidden="true"></span>
+    </div>
+
+    <div role="group" aria-label="판정 선택">
+      <button class="sign right" data-decision="2차 면접" aria-pressed="true"
+        style="--x:45%;--y:23%;--w:46%;--h:13cqh;--bx:5%"
+        aria-label="2차 면접, 추천 판정" data-lx="62%" data-ly="13.5%">
+        <span class="edge"></span><span class="face">2차 면접 <span class="ar">→</span></span><span class="bolt" aria-hidden="true"></span>
+      </button>
+      <button class="sign left" data-decision="보류" aria-pressed="false"
+        style="--x:11%;--y:40%;--w:38%;--h:11.5cqh;--bx:94%"
+        aria-label="보류" data-lx="9%" data-ly="33%">
+        <span class="edge"></span><span class="face"><span class="ar">←</span> 보류</span><span class="bolt" aria-hidden="true"></span>
+      </button>
+      <button class="sign right" data-decision="탈락" aria-pressed="false"
+        style="--x:45%;--y:56%;--w:33%;--h:11.5cqh;--bx:6%"
+        aria-label="탈락" data-lx="57%" data-ly="47%">
+        <span class="edge"></span><span class="face">탈락 <span class="ar">→</span></span><span class="bolt" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- 역량 타일 -->
+    <div class="tw" style="--x:6%;--y:13%">
+      <button class="tile" style="--r:-11deg;--d:-.4s" aria-label="분석 82점" aria-describedby="t1"><span class="k">분석</span><span class="v">82</span></button>
+      <span class="ann tip below bl" id="t1" role="tooltip">요구 70 · <b>+12</b><br>04:12 수치가 튀면 수집부터</span>
+    </div>
+    <div class="tw" style="--x:80%;--y:5%">
+      <button class="tile" style="--r:9deg;--d:-1.6s" aria-label="문제 76점" aria-describedby="t2"><span class="k">문제</span><span class="v">76</span></button>
+      <span class="ann tip toleft" id="t2" role="tooltip">요구 70 · <b>+6</b><br>12:30 원인을 세 갈래로</span>
+    </div>
+    <div class="tw" style="--x:83%;--y:41%">
+      <button class="tile" style="--r:-7deg;--d:-2.8s" aria-label="실행 71점" aria-describedby="t3"><span class="k">실행</span><span class="v">71</span></button>
+      <span class="ann tip toleft" id="t3" role="tooltip">요구 70 · <b>+1</b></span>
+    </div>
+    <div class="tw" style="--x:7%;--y:62%">
+      <button class="tile" style="--r:8deg;--d:-3.5s" aria-label="적응 72점" aria-describedby="t4"><span class="k">적응</span><span class="v">72</span></button>
+      <span class="ann tip above" id="t4" role="tooltip">요구 70 · <b>+2</b></span>
+    </div>
+    <div class="tw" style="--x:56%;--y:76%">
+      <button class="tile warm" style="--r:-9deg;--d:-1s" aria-label="소통 68점, 확인 필요" aria-describedby="t5"><span class="k">소통</span><span class="v">68</span></button>
+      <span class="ann chk" aria-hidden="true">확인<svg style="left:-1.7em;top:1.15em;width:2.1em;height:1.8em" viewBox="0 0 30 26"><path d="M22 2 C12 3 6 10 5 22 M1 17 L5 22.5 L9.5 18"/></svg></span>
+      <span class="ann tip above" id="t5" role="tooltip">요구 70 · <b>−2</b></span>
+    </div>
+    <div class="tw" style="--x:79%;--y:70%">
+      <button class="tile warm" style="--r:10deg;--d:-2.2s" aria-label="협업 64점, 확인 필요" aria-describedby="t6"><span class="k">협업</span><span class="v">64</span></button>
+      <span class="ann chk" aria-hidden="true">확인<svg style="left:-1.7em;top:1.15em;width:2.1em;height:1.8em" viewBox="0 0 30 26"><path d="M22 2 C12 3 6 10 5 22 M1 17 L5 22.5 L9.5 18"/></svg></span>
+      <span class="ann tip toleft" id="t6" role="tooltip">요구 70 · <b>−6</b><br>07:42 쿼리는 분석팀에</span>
+    </div>
+
+    <span class="callout" id="decCallout" aria-hidden="true">추천 판정</span>
+    <svg class="arrows" aria-hidden="true"><path id="decArrow"/></svg>
+  </section>
+</main>
+
+<footer class="bar bottom">
+  <div class="l">
+    <span>평가 항목:</span>
+    <span class="mini">
+      <span class="ps" role="img" aria-label="역량">역</span>
+      <span class="ai" role="img" aria-label="면접">면</span>
+      <span class="cc" role="img" aria-label="이력서"><b>이</b></span>
+    </span>
+  </div>
+  <div class="c">데이터 분석가 · 6년<br>12월 22일 오후 2시 · 면접관 2명</div>
+  <div class="r">면접 : 18분 24초<br><span id="verdict" aria-live="polite">판정 : 2차 면접</span></div>
+</footer>
+
+<script>
+(() => {
+  const RECO = '2차 면접';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 손그림 화살표: 라벨 → 대상(표지판 가장자리)
+  function arrow(path, card, label, target) {
+    const c = card.getBoundingClientRect();
+    const l = label.getBoundingClientRect();
+    const t = target.querySelector('.face').getBoundingClientRect();
+    const tl = t.left - c.left, tr = t.right - c.left, tt = t.top - c.top, tb = t.bottom - c.top;
+    const mid = l.top + l.height / 2 - c.top;
+    const lcx = l.left + l.width / 2 - c.left;
+    // 라벨이 대상의 오른쪽 절반에 있으면 라벨 왼쪽에서, 아니면 오른쪽에서 출발
+    const dir = lcx > (tl + tr) / 2 ? -1 : 1;
+    const sx = (dir > 0 ? l.right : l.left) - c.left + dir * 6;
+    const sy = mid;
+    const above = mid < tt;
+    const tx = Math.min(Math.max(sx + dir * Math.max(26, Math.abs((above ? tt : tb) - sy) * .9), tl + 20), tr - 30);
+    const ty = above ? tt - 5 : tb + 7;
+    const c1x = sx + dir * Math.abs(tx - sx) * .75, c1y = sy + (ty - sy) * .05;
+    const c2x = tx + dir * 4, c2y = sy + (ty - sy) * .45;
+    const ang = Math.atan2(ty - c2y, tx - c2x), h = 7.5;
+    const p = n => n.toFixed(1);
+    path.setAttribute('d',
+      `M${p(sx)} ${p(sy)} C${p(c1x)} ${p(c1y)} ${p(c2x)} ${p(c2y)} ${p(tx)} ${p(ty)}` +
+      ` M${p(tx + h * Math.cos(ang + 2.55))} ${p(ty + h * Math.sin(ang + 2.55))} L${p(tx)} ${p(ty)} L${p(tx + h * Math.cos(ang - 2.6))} ${p(ty + h * Math.sin(ang - 2.6))}`);
+  }
+
+  function place(callout, btn) {
+    callout.style.left = btn.dataset.lx;
+    callout.style.top = btn.dataset.ly;
+  }
+
+  // 판정
+  const postCard = document.querySelector('.post');
+  const decBtns = [...postCard.querySelectorAll('[data-decision]')];
+  const decCallout = document.getElementById('decCallout');
+  const decArrow = document.getElementById('decArrow');
+  const verdict = document.getElementById('verdict');
+  let dec = decBtns[0];
+
+  // 근거 장면
+  const evCard = document.querySelector('.ev');
+  const sceneBtns = [...evCard.querySelectorAll('[data-scene]')];
+  const sceneCallout = document.getElementById('sceneCallout');
+  const sceneArrow = document.getElementById('sceneArrow');
+  let scene = sceneBtns[0];
+
+  function draw() {
+    arrow(decArrow, postCard, decCallout, dec);
+    arrow(sceneArrow, evCard, sceneCallout, scene);
+  }
+  // 콜아웃 이동이 끝난 뒤 화살표 다시
+  [decCallout, sceneCallout].forEach(el => el.addEventListener('transitionend', draw));
+
+  function swing(btn) {
+    if (reduce.matches) return;
+    btn.classList.remove('swing'); void btn.offsetWidth; btn.classList.add('swing');
+  }
+
+  function select(list, btn) {
+    list.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    swing(btn);
+  }
+
+  decBtns.forEach(btn => btn.addEventListener('click', () => {
+    dec = btn;
+    select(decBtns, btn);
+    const v = btn.dataset.decision;
+    verdict.textContent = '판정 : ' + v;
+    decCallout.textContent = v === RECO ? '추천 판정' : '선택 판정';
+    place(decCallout, btn);
+    draw();
+  }));
+
+  sceneBtns.forEach(btn => btn.addEventListener('click', () => {
+    scene = btn;
+    select(sceneBtns, btn);
+    place(sceneCallout, btn);
+    draw();
+  }));
+
+  // 방향키로 같은 그룹 안 이동
+  [decBtns, sceneBtns].forEach(list => list.forEach((btn, i) => btn.addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    list[(i + d + list.length) % list.length].focus();
+  })));
+
+  // 역량 타일: 클릭하면 근거 고정, Esc로 해제
+  const tiles = [...document.querySelectorAll('.tile')];
+  tiles.forEach(t => {
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', () => {
+      const on = !t.classList.contains('pin');
+      tiles.forEach(o => { o.classList.remove('pin'); o.setAttribute('aria-expanded', 'false'); });
+      if (on) { t.classList.add('pin'); t.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') tiles.forEach(o => { o.classList.remove('pin'); o.setAttribute('aria-expanded', 'false'); });
+  });
+
+  place(decCallout, dec);
+  place(sceneCallout, scene);
+  addEventListener('resize', draw);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  draw();
+})();
+</script>
+</body>
+</html>

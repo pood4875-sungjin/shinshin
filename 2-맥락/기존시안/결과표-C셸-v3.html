@@ -1283,6 +1283,20 @@ setTimeout(()=>typeof XBOOT==='function'?XBOOT():go('hi'),500);
 .imb:hover{background:#ffffff26}.imb.on{background:#fff;color:#15181c}
 @media (prefers-reduced-motion:reduce){#ximm,.xglt,.hf::after,#hvb .hb{transition:none!important}.hv.lit .hf::after,.hv.lit.hf::after,#hvb .hb.on .bx,.xb i.hf{animation:none!important}}
 .vc #bd .xsnd .ac .yes,.vc #bd .xld .ac .yes,.vc #bd .xopen,.vc #bd .xglt .yes{background:#15181c;color:#fff;border-radius:99px}.vc #bd .xsnd .ac .yes:hover,.vc #bd .xld .ac .yes:hover,.vc #bd .xopen:hover,.vc #bd .xglt .yes:hover{background:#000}.vc #bd .xld .ac .yes:disabled{background:#c3c8d0}
+.xev{display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);margin:auto 0;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;max-width:min(100%,980px)}
+.xevt{position:relative;flex:none;width:clamp(160px,11vw,232px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0f1530;box-shadow:0 14px 30px -18px rgba(20,24,40,.55)}
+.xevt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.xevt:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,14,30,.42))}
+.xevt i{position:absolute;left:50%;top:50%;z-index:1;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.xevt i svg{width:16px;height:16px;fill:var(--ink);margin-left:2px}
+.xev:hover .xevt img{transform:scale(1.05)}.xev:hover .xevt i{transform:scale(1.08)}
+.xev:focus-visible{outline:2px solid var(--pc);outline-offset:6px;border-radius:18px}
+.xevq{display:flex;flex-direction:column;gap:8px;min-width:0}
+.xevq b{font-size:clamp(17px,1.3vw,22px);font-weight:650;letter-spacing:-.03em;line-height:1.5;color:#2b3036;word-break:keep-all}
+.xevq small{font-size:13.5px;font-weight:600;color:#858c96}
+.xd1 .xev+.xmid{margin-top:0}
+.vc.athome[data-pg="res"] #toasts .toast{top:22px;bottom:auto}
+@media (prefers-reduced-motion:reduce){.xevt img,.xevt i{transition:none}}
 </style>
 <script>'use strict';
 /* ================= 7 · 결과 페이지: C 홈 셸 안의 결과표 ================= */
@@ -1352,18 +1366,20 @@ const seg=g=>`<span class="xsg5">${[1,2,3,4,5].map(i=>`<i class="${i<=g?'on hf':
 function xKgrid(c,st,h){const K=comps(c),op=opened(c,st);
  return `<div class="xkg ${h?'h':''}" style="--pc:${PC[c.c]}"><div class="xkr xk0 hv" tabindex="0" data-tip="g:${c.n}:${st}"><b>종합</b>${seg(c.g)}<em>${GW[c.g]}</em><strong>${op?c.sc:''}</strong></div>
  ${K.map((k,i)=>`<div class="xkr hv" tabindex="0" data-tip="k:${c.n}:${st}:${i}"><b>${k.k}</b>${seg(k.g)}<em>${GW[k.g]}</em><strong>${op?k.v:''}</strong></div>`).join('')}</div>`}
+const xTm=c=>`0${1+c.sc%4}:${String(c.sc*7%60).padStart(2,'0')}`;
 function P1(){if(WHO==='실무 리더')return XLD();const c=C1[X1.sel],cur=X1.v[X1.sel];return `<div class="two">
  <section class="cd"><h6>애매한 10명${left1()?`<i>${left1()}</i>`:''}</h6><ul class="pk xpk">${C1.map((p,i)=>`<li><button data-s="${i}" class="${i===X1.sel?'on':''} ${X1.v[i]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${p.n}<i></i></b><small>${GW[p.g]}${X1.v[i]?' · '+p.sc:''}</small></span>${xPill(X1.v[i])}</button></li>`).join('')}</ul></section>
  <section class="cd dt xdt xd1" style="--pc:${PC[c.c]}"><div class="xd1b">
   <div class="xhd">${xRing(c,'xl')}<div><h2>${c.n}</h2><p class="m"><i style="background:${PC[c.c]}"></i>${PN[c.c]}</p></div>
    <div class="xhr"><button class="xim" id="xim">${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}몰입해서 보기</button><button class="mo" id="xmore">자세히</button></div></div>
   <p class="xs1" aria-label="${esc(c.s)}"></p>
+  <button class="xev" id="xev" aria-label="${esc(c.n)} 님 답변 장면 보기"><span class="xevt"><img src="assets/scene/${c.ph}.jpg" alt=""><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></i></span><span class="xevq"><b>${esc(c.q)}</b><small>면접 답변 ${xTm(c)}</small></span></button>
   <div class="xmid">${xKgrid(c,'x1')}<dl><div><dt>확실한 것</dt><dd>${esc(c.ok)}</dd></div><div><dt>확인할 것</dt><dd>${esc(c.ck)}</dd></div></dl></div></div>
   <div class="ac">${vbtn(cur)}${xOth(c.o,!!cur)}</div></section></div>`}
 function B1(){if(WHO==='실무 리더')return XLDB();const c=C1[X1.sel];typeIn($('.xs1',BD),c.s);
  $$('[data-s]',BD).forEach(b=>b.onclick=()=>{X1.sel=+b.dataset.s;RPAGE();swapIn($('.xd1b',BD))});
  $$('.xdt [data-j]',BD).forEach(b=>b.onclick=()=>j1(b.dataset.j));
- $('#xim').onclick=()=>imOpen();
+ $('#xim').onclick=()=>imOpen();$('#xev').onclick=()=>imOpen();
  $('#xmore').onclick=()=>xSheet(c)}
 function j1(v){if(BD.dataset.lock)return;BD.dataset.lock=1;const i=X1.sel;X1.v[i]=v;
  $$('.xdt [data-j]',BD).forEach(b=>{b.classList.toggle('on',b.dataset.j===v);b.setAttribute('aria-pressed',b.dataset.j===v)});$('.xdt .xo',BD).classList.add('on');
@@ -1587,7 +1603,7 @@ const XSEEN='sinsin-result-intro-seen-v1';
 let XI=0,XIF=0;
 const xSeen=()=>{try{return localStorage.getItem(XSEEN)==='1'}catch(e){return false}};
 const _pg2=page;
-page=function(k,keep){if(k==='res'&&PG!=='res'){XI=XIF||!xSeen()?1:0;XIF=0}return _pg2(k,keep)};
+page=function(k,keep){ROOT.dataset.pg=k;if(k==='res'&&PG!=='res'){XI=XIF||!xSeen()?1:0;XIF=0}return _pg2(k,keep)};
 const _fin2=fin;
 fin=function(k){if(k==='rx'){close1();return page('res')}return _fin2(k)};
 function INTRO(){head('결과','1차 결과가 도착했어요');BD.className='pg xpi';

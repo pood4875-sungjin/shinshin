@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤태오 · 2차 면접 질문지 작업대</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --primary: #2468F2;
+    --primary-ink: #1d56cc;
+    --primary-soft: #eaf1fe;
+    --ink: #15181c;
+    --ink-2: #50575f;
+    --mute: #656c75;          /* 흰 바탕 5.3:1 */
+    --faint: #adb4bc;
+    --line: #eceff3;
+    --line-2: #dfe3e8;
+    --bg: #f6f7f9;
+    --desk: #eef0f3;
+    --warn: #f59e0b;
+    --warn-ink: #a54d07;      /* 흰 바탕 5.6:1 */
+    --warn-soft: #fff6e6;
+    --risk: #e5484d;
+    --risk-ink: #c4343a;      /* 흰 바탕 5.2:1 */
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --r-card: 1.25rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(13px, .55vw + 6px, 20px); height: 100%; }
+  body {
+    height: 100vh; overflow: hidden;
+    font-family: "Pretendard", system-ui, sans-serif;
+    color: var(--ink); background: var(--bg);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+  }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: .4rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  img { display: block; }
+
+  /* ── 맨 위 ── */
+  .top {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: .85rem 1.6rem; background: #fff; border-bottom: 1px solid var(--line);
+    font-size: .86rem;
+  }
+  .brand { font-weight: 700; font-size: .92rem; letter-spacing: -.01em; }
+  .top .bar { width: 1px; height: 1rem; background: var(--line-2); }
+  .cand { display: flex; align-items: center; gap: .6rem; }
+  .cand img { width: 1.9rem; height: 1.9rem; border-radius: 50%; object-fit: cover; }
+  .cand b { font-weight: 700; font-size: .95rem; }
+  .cand span { color: var(--mute); }
+  .score { display: flex; align-items: baseline; gap: .5rem; color: var(--ink-2); }
+  .score strong { font-size: 1rem; font-weight: 700; color: var(--ink); }
+  .score .ok { color: var(--primary); font-weight: 600; }
+  .top .spacer { flex: 1; }
+  .saved { color: var(--mute); font-size: .8rem; }
+
+  /* ── 작업대 3칸 ── */
+  .bench {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.18fr) minmax(0, 1.62fr);
+  }
+  .zone { min-height: 0; display: flex; flex-direction: column; }
+  .zone-h {
+    display: flex; align-items: baseline; gap: .5rem;
+    padding: clamp(.8rem, 1.6vh, 1.15rem) 1.3rem .7rem;
+  }
+  .zone-h h2 { font-size: 1.02rem; font-weight: 700; letter-spacing: -.01em; }
+  .zone-h .n { color: var(--mute); font-size: .86rem; }
+
+  /* 왼쪽 근거 */
+  .src { background: #fff; border-right: 1px solid var(--line); }
+  .src-body { min-height: 0; overflow: auto; padding: 0 .8rem 1rem; scrollbar-width: thin; }
+  .grp { padding: .35rem .5rem .2rem; font-size: .78rem; color: var(--mute); font-weight: 600; display: flex; justify-content: space-between; }
+  .grp + * { margin-top: .1rem; }
+  .grp:not(:first-child) { margin-top: clamp(.85rem, 2.2vh, 2rem); }
+  .s-item {
+    width: 100%; text-align: left; display: grid; align-items: center;
+    border-radius: .75rem; padding: clamp(.42rem, .9vh, .85rem) .5rem;
+    transition: background .15s;
+  }
+  .s-item:hover { background: var(--bg); }
+  .s-item[aria-pressed="true"] { background: var(--primary-soft); }
+  .s-item .cnt {
+    justify-self: end; font-size: .76rem; color: var(--mute); white-space: nowrap;
+    min-width: 2.6rem; text-align: right;
+  }
+  .s-item .cnt b { color: var(--ink); font-weight: 600; }
+  .s-item .cnt.zero { color: var(--mute); }
+  .s-item[aria-pressed="true"] .cnt b { color: var(--primary-ink); }
+
+  .comp { grid-template-columns: 3.6rem minmax(0, 1fr) 1.6rem 2.6rem; gap: .5rem; font-size: .86rem; }
+  .comp .nm { color: var(--ink-2); }
+  .comp .sc { text-align: right; font-weight: 600; }
+  .comp.weak .nm { color: var(--ink); font-weight: 600; }
+  .comp.weak .sc { color: var(--risk-ink); }
+  .track { position: relative; height: .42rem; border-radius: 1rem; background: var(--line); }
+  .track i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: #9fb9f2; }
+  .comp.weak .track i { background: var(--risk); }
+  .track::after { /* 요구 수준 70 */
+    content: ""; position: absolute; left: 70%; top: -.22rem; bottom: -.22rem; width: 2px; border-radius: 1px; background: var(--ink); opacity: .55;
+  }
+  .req { font-weight: 500; }
+
+  .scene { grid-template-columns: 2.9rem minmax(0, 1fr) 2.6rem; gap: .5rem; align-items: start; }
+  .scene .t { font-size: .8rem; color: var(--mute); padding-top: .1rem; }
+  .scene .q { font-size: .86rem; line-height: 1.38; }
+  .scene .m { display: flex; align-items: center; gap: .3rem; margin-top: .12rem; font-size: .76rem; color: var(--mute); }
+  .dot { width: .42rem; height: .42rem; border-radius: 50%; background: var(--primary); flex: none; }
+  .dot.w { background: var(--warn); }
+  .scene .cnt { padding-top: .1rem; }
+
+  .res { grid-template-columns: minmax(0, 1fr) 2.6rem; gap: .5rem; align-items: start; }
+  .res .q { font-size: .86rem; line-height: 1.38; }
+  .res .m { display: flex; align-items: center; gap: .3rem; margin-top: .12rem; font-size: .76rem; color: var(--mute); }
+
+  /* 가운데 추천 질문 */
+  .rec { background: var(--bg); border-right: 1px solid var(--line); }
+  .filter-x {
+    margin-left: auto; display: none; align-items: center; gap: .3rem;
+    font-size: .8rem; color: var(--primary-ink); font-weight: 600; padding: .2rem .4rem;
+  }
+  .rec.filtered .filter-x { display: inline-flex; }
+  .rec-list { flex: 1; min-height: 0; overflow: auto; padding: 0 1.1rem .6rem; display: flex; flex-direction: column; gap: clamp(.45rem, .85vh, 1rem); scrollbar-width: thin; }
+  .card {
+    background: #fff; border-radius: var(--r-card); padding: clamp(.6rem, 1.15vh, 1.25rem) .9rem clamp(.56rem, 1.05vh, 1.2rem) 1.05rem;
+    box-shadow: 0 1px 2px rgba(21,24,28,.04);
+    border: 1px solid transparent;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem;
+    transition: border-color .2s, opacity .2s;
+  }
+  .card.in { border-color: #cfdcfb; }
+  .card .tag { display: flex; align-items: center; gap: .5rem; font-size: .76rem; color: var(--mute); }
+  .tg { font-weight: 600; }
+  .tg.weak { color: var(--risk-ink); }
+  .tg.strong { color: var(--primary-ink); }
+  .tg.check { color: var(--warn-ink); }
+  .tg.mine { color: var(--ink-2); }
+  .card .qq { grid-column: 1; font-size: .95rem; font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
+  .card .fu { grid-column: 1; font-size: .84rem; color: var(--ink-2); line-height: 1.4; }
+  .fu::before { content: "꼬리 "; color: var(--mute); font-weight: 500; }
+  .card .side { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: .4rem; }
+  .add {
+    display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
+    font-size: .82rem; font-weight: 600; color: var(--primary-ink);
+    padding: .42rem .72rem; border-radius: 2rem; background: var(--primary-soft);
+    transition: background .15s, color .15s;
+  }
+  .add:hover:not(:disabled) { background: #dbe7fd; }
+  .add[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  .add[aria-pressed="true"]:hover:not(:disabled) { background: var(--primary-ink); }
+  .add:disabled { opacity: .5; }
+  .add svg { width: .8rem; height: .8rem; }
+  .sig-btn { font-size: .76rem; color: var(--mute); padding: .1rem .2rem; display: inline-flex; align-items: center; gap: .2rem; }
+  .sig-btn svg { width: .62rem; height: .62rem; transition: transform .2s; }
+  .sig-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sig { grid-column: 1 / -1; display: none; gap: .25rem 1rem; grid-template-columns: auto minmax(0,1fr); font-size: .82rem; margin-top: .35rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+  .sig.open { display: grid; }
+  .sig dt { color: var(--mute); }
+  .sig .g { color: var(--primary-ink); }
+  .sig .b { color: var(--risk-ink); }
+  .rec-empty { font-size: .86rem; color: var(--mute); padding: 1rem .2rem; }
+
+  .own {
+    margin: .2rem 1.1rem 1.1rem; background: #fff; border-radius: var(--r-card);
+    padding: .75rem .9rem .8rem 1.05rem; box-shadow: 0 1px 2px rgba(21,24,28,.04);
+  }
+  .own-h { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+  .own-h b { font-size: .86rem; font-weight: 700; }
+  .seg { display: inline-flex; gap: .15rem; margin-left: auto; }
+  .seg button {
+    font-size: .76rem; color: var(--ink-2); padding: .22rem .55rem; border-radius: 2rem;
+  }
+  .seg button:hover:not(:disabled) { background: var(--bg); }
+  .seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
+  .own-row { display: flex; gap: .5rem; }
+  .own-row input {
+    flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: .75rem; padding: .5rem .75rem;
+    font-size: .88rem; background: #fff;
+  }
+  .own-row input::placeholder { color: #80868f; }
+  .own-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(36,104,242,.15); }
+  .own-row .add { border-radius: .75rem; }
+
+  /* 오른쪽 질문지 */
+  .sheet-zone { background: var(--desk); }
+  .sheet-zone .zone-h { padding-inline: 1.6rem; }
+  .desk { min-height: 0; flex: 1; display: flex; flex-direction: column; padding: 0 1.6rem 1.1rem; }
+  .paper {
+    position: relative;
+    min-height: 0; flex: 1; display: flex; flex-direction: column;
+    background: #fff; border-radius: 1.1rem;
+    box-shadow: 0 1px 2px rgba(21,24,28,.05), 0 10px 30px -12px rgba(21,24,28,.12);
+    padding: 1.5rem 1.7rem 1rem;
+  }
+  .p-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .2rem 1rem; align-items: end; padding-bottom: .95rem; border-bottom: 1px solid var(--ink); }
+  .p-kicker { grid-column: 1; grid-row: 1; font-size: .86rem; color: var(--ink-2); font-weight: 600; }
+  .p-title { grid-column: 1; grid-row: 2; font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .86rem; color: var(--ink-2); margin-top: .35rem; }
+  .p-meta b { color: var(--ink); font-weight: 600; }
+  .faces { display: inline-flex; align-items: center; gap: .45rem; }
+  .faces .fs { display: inline-flex; }
+  .faces img { width: 1.55rem; height: 1.55rem; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+  .faces img + img { margin-left: -.45rem; }
+  .stamp {
+    grid-row: 1 / span 2; grid-column: 2; align-self: start;
+    display: none; text-align: right; font-size: .8rem; color: var(--primary-ink); font-weight: 600; line-height: 1.4;
+  }
+  .stamp span { display: block; color: var(--mute); font-weight: 500; }
+  .paper.sent .stamp { display: block; }
+
+  .budget { padding: .85rem 0 .7rem; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .45rem 1rem; align-items: center; }
+  .b-label { font-size: .86rem; color: var(--ink-2); }
+  .b-label b { color: var(--ink); font-weight: 700; font-size: .95rem; }
+  .b-left { font-size: .86rem; font-weight: 600; color: var(--primary-ink); }
+  .budget.over .b-left { color: var(--warn-ink); }
+  .b-bar { grid-column: 1 / -1; position: relative; height: .5rem; border-radius: 1rem; background: var(--line); display: flex; gap: 2px; overflow: hidden; }
+  .b-bar i { height: 100%; background: var(--primary); flex: none; transition: width .35s var(--ease), background .25s; }
+  .b-bar i:first-child { border-radius: 1rem 0 0 1rem; }
+  .budget.over .b-bar i { background: var(--warn); }
+  .b-bar .lim { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+
+  .cover { display: flex; align-items: center; gap: .35rem; padding: 0 0 .8rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .cover > span { font-size: .8rem; color: var(--mute); margin-right: .3rem; }
+  .cv {
+    display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; color: var(--ink-2);
+    padding: .22rem .55rem .22rem .35rem; border-radius: 2rem;
+    transition: background .2s, color .2s;
+  }
+  .cv:hover:not(:disabled) { background: var(--bg); }
+  .cv .ck { width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1.5px dashed var(--warn); display: grid; place-items: center; transition: background .25s, border-color .25s; }
+  .cv .ck svg { width: .62rem; height: .62rem; opacity: 0; transition: opacity .2s; }
+  .cv[data-on="true"] { color: var(--ink); font-weight: 600; }
+  .cv[data-on="true"] .ck { background: var(--primary); border: 1.5px solid var(--primary); }
+  .cv[data-on="true"] .ck svg { opacity: 1; }
+  .cv .why { font-size: .76rem; color: var(--warn-ink); font-weight: 500; }
+  .cv[data-on="true"] .why { display: none; }
+
+  .p-list-wrap { position: relative; min-height: 0; flex: 1; overflow: auto; scrollbar-width: thin; margin: 0 -.6rem; padding: 0 .6rem; }
+  .p-list { list-style: none; counter-reset: q; }
+  .p-item {
+    position: relative; display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+    gap: .08rem .8rem; padding: .68rem .5rem .68rem .3rem;
+    border-bottom: 1px solid var(--line); background: #fff;
+    border-radius: .7rem;
+  }
+  .p-item.dragging { z-index: 3; box-shadow: 0 12px 30px -10px rgba(21,24,28,.28); border-color: transparent; }
+  .p-item.settling { transition: transform .22s var(--ease); }
+  .p-num { grid-column: 1; grid-row: 1 / span 4; display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+  .p-num .no { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+  .grip {
+    width: 1.5rem; height: 1.7rem; display: grid; place-items: center; border-radius: .4rem;
+    color: var(--faint); cursor: grab; touch-action: none;
+  }
+  .grip:hover { color: var(--ink-2); background: var(--bg); }
+  .grip:active { cursor: grabbing; }
+  .grip svg { width: .8rem; height: .8rem; }
+  .p-tag, .p-q, .p-fu, .p-sig { grid-column: 2; }
+  .p-tag { display: flex; align-items: center; gap: .45rem; font-size: .76rem; color: var(--mute); }
+  .p-tag .at { margin-left: auto; color: var(--mute); }
+  .p-tag .at.late { color: var(--warn-ink); font-weight: 600; }
+  .p-q { font-size: .95rem; font-weight: 600; line-height: 1.42; }
+  .p-fu { font-size: .84rem; color: var(--ink-2); line-height: 1.4; }
+  .p-sig { font-size: .78rem; color: var(--mute); line-height: 1.4; margin-top: .1rem; }
+  .p-sig b { font-weight: 600; }
+  .p-sig .g { color: var(--primary-ink); }
+  .p-sig .b { color: var(--risk-ink); }
+  .p-ctl { grid-column: 3; grid-row: 1 / span 4; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+  .p-ctl .row { display: flex; align-items: center; gap: .15rem; }
+  .ib {
+    width: 1.7rem; height: 1.7rem; border-radius: .5rem; display: grid; place-items: center; color: var(--ink-2);
+  }
+  .ib:hover:not(:disabled) { background: var(--bg); color: var(--ink); }
+  .ib:disabled { color: #c9ced4; }
+  .ib svg { width: .78rem; height: .78rem; }
+  .step { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: .6rem; }
+  .step .ib { width: 1.6rem; height: 1.6rem; }
+  .step output { min-width: 2.4rem; text-align: center; font-size: .86rem; font-weight: 600; }
+  .move { opacity: 0; transition: opacity .15s; }
+  .p-item:hover .move, .p-item:focus-within .move { opacity: 1; }
+  .p-empty { font-size: .92rem; color: var(--mute); padding: 2.6rem 0; text-align: center; }
+
+  .p-foot { display: flex; align-items: center; gap: .6rem; padding-top: .9rem; }
+  .p-foot .grow { flex: 1; font-size: .8rem; color: var(--mute); }
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .9rem;
+    padding: .65rem 1.15rem; border-radius: .85rem; white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .btn svg { width: .95rem; height: .95rem; }
+  .btn.ghost { color: var(--ink); background: var(--bg); }
+  .btn.ghost:hover:not(:disabled) { background: var(--line); }
+  .btn.pri { background: var(--primary); color: #fff; }
+  .btn.pri:hover:not(:disabled) { background: var(--primary-ink); }
+  .btn:disabled { opacity: .45; }
+
+  /* 보냄 상태 */
+  .paper.sent .grip, .paper.sent .p-ctl, .paper.sent .move { display: none; }
+  .paper.sent .p-item { grid-template-columns: 1.6rem minmax(0, 1fr); }
+  .paper.sent .cv { pointer-events: none; }
+  .p-mins { display: none; font-size: .84rem; font-weight: 600; }
+  .paper.sent .p-mins { display: block; }
+
+  /* 토스트 */
+  .toast {
+    position: fixed; left: 50%; bottom: 1.6rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+    background: var(--ink); color: #fff; font-size: .9rem; font-weight: 500;
+    padding: .75rem 1.2rem; border-radius: 1rem; display: flex; align-items: center; gap: .55rem;
+    transition: opacity .25s, transform .3s var(--ease); z-index: 20;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast svg { width: 1rem; height: 1rem; color: #8fb2ff; }
+
+  .ghost-card {
+    position: fixed; z-index: 30; pointer-events: none; background: #fff; border-radius: .9rem;
+    box-shadow: 0 16px 40px -12px rgba(21,24,28,.3); padding: .7rem .9rem;
+    font-size: .95rem; font-weight: 600; line-height: 1.4; overflow: hidden; color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ── 인쇄: 질문지만 ── */
+  @media print {
+    @page { size: A4; margin: 16mm 15mm; }
+    html { font-size: 11pt; height: auto; }
+    body { display: block; height: auto; overflow: visible; background: #fff; }
+    .top, .src, .rec, .sheet-zone > .zone-h, .p-foot, .toast, .ghost-card { display: none !important; }
+    .bench { display: block; }
+    .sheet-zone, .desk { background: #fff; padding: 0; display: block; }
+    .paper { box-shadow: none; padding: 0; border-radius: 0; display: block; }
+    .p-list-wrap { overflow: visible; margin: 0; padding: 0; }
+    .grip, .p-ctl, .move, .cover .why { display: none !important; }
+    .p-item { grid-template-columns: 1.6rem minmax(0, 1fr); break-inside: avoid; padding-inline: 0; border-radius: 0; }
+    .p-mins { display: block; }
+    .stamp { display: none !important; }
+    .b-bar, .b-left { display: none; }
+    .budget { padding: .6rem 0; }
+    .cv { padding-left: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">신신역검</span>
+  <span class="bar" aria-hidden="true"></span>
+  <div class="cand">
+    <img src="../sheet2/img/c1.jpg" alt="">
+    <b>윤태오</b><span>데이터 분석가 · 6년</span>
+  </div>
+  <div class="score"><strong>82점</strong><span class="ok">추천</span><span>48명 중 6등 · 상위 12%</span></div>
+  <span class="spacer"></span>
+  <span class="saved" id="saved" aria-live="polite"></span>
+</header>
+
+<main class="bench">
+  <!-- 왼쪽: 근거 -->
+  <section class="zone src" aria-labelledby="h-src">
+    <div class="zone-h"><h2 id="h-src">근거</h2></div>
+    <div class="src-body" id="srcBody"></div>
+  </section>
+
+  <!-- 가운데: 추천 질문 -->
+  <section class="zone rec" id="rec" aria-labelledby="h-rec">
+    <div class="zone-h">
+      <h2 id="h-rec">추천 질문</h2><span class="n" id="recN"></span>
+      <button class="filter-x" id="filterX" type="button" aria-label="근거 거르기 풀기">
+        전체 보기
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="rec-list" id="recList"></div>
+    <form class="own" id="ownForm" autocomplete="off">
+      <div class="own-h">
+        <b id="ownLabel">직접 쓰기</b>
+        <div class="seg" role="radiogroup" aria-label="확인할 것" id="ownSeg"></div>
+      </div>
+      <div class="own-row">
+        <input id="ownText" type="text" maxlength="80" placeholder="질문을 적어 주세요" aria-labelledby="ownLabel">
+        <button class="add" type="submit" id="ownAdd">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>넣기
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 오른쪽: 질문지 -->
+  <section class="zone sheet-zone" aria-labelledby="p-title">
+    <div class="zone-h"><h2>질문지</h2><span class="n" id="sheetN"></span></div>
+    <div class="desk">
+      <article class="paper" id="paper">
+        <div class="p-head">
+          <div class="p-kicker">윤태오 · 데이터 분석가 6년</div>
+          <div class="stamp" id="stamp"></div>
+          <h3 class="p-title" id="p-title">2차 면접 질문지</h3>
+          <div class="p-meta">
+            <span><b>12월 22일(화)</b> 오후 2:00–2:40</span>
+            <span class="faces">
+              <span class="fs"><img src="../sheet2/img/c2.jpg" alt=""><img src="../sheet2/img/c3.jpg" alt=""></span>
+              면접관 김도윤 · 문서아
+            </span>
+          </div>
+        </div>
+        <div class="budget" id="budget">
+          <div class="b-label" id="bLabel"></div>
+          <div class="b-left" id="bLeft"></div>
+          <div class="b-bar" id="bBar" role="img"></div>
+        </div>
+        <div class="cover" id="cover"><span>꼭 확인할 것</span></div>
+        <div class="p-list-wrap" id="pWrap">
+          <ol class="p-list" id="pList" aria-label="질문 순서"></ol>
+        </div>
+        <div class="p-foot">
+          <span class="grow" id="footNote"></span>
+          <button class="btn ghost" type="button" id="printBtn">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2M4.5 9.5h7v4h-7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>인쇄
+          </button>
+          <button class="btn pri" type="button" id="sendBtn">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>면접관에게 보내기
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'sheet11.v1';
+  const BUDGET = 40;
+  const START = 14 * 60; // 오후 2:00
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 데이터 ── */
+  const COMPS = [
+    ['분석력', 82], ['문제해결', 76], ['실행력', 71], ['적응', 72], ['소통', 68], ['협업', 64]
+  ];
+  const SCENES = [
+    { k: 's0412', t: '04:12', q: '“수치가 튀면 수집부터 다시 봐요”', c: '분석력', sure: true },
+    { k: 's0742', t: '07:42', q: '“쿼리는 분석팀에 요청했어요”', c: '협업', sure: false },
+    { k: 's0930', t: '09:30', q: '“A/B 테스트를 2주 만에 끝냈어요”', c: '실행력', sure: true },
+    { k: 's1230', t: '12:30', q: '“원인을 세 갈래로 나눠 봤어요”', c: '문제해결', sure: true },
+    { k: 's1640', t: '16:40', q: '“디자이너와 지표를 같이 정했어요”', c: '소통', sure: false }
+  ];
+  const RES = [
+    { k: 'rexp', q: '실험 분석 담당 범위', m: '면접에서 확인 필요', sure: false },
+    { k: 'rlead', q: '팀 리드 2년', m: '확인된 이력', sure: true }
+  ];
+  const TYPE_CLS = { '약점 보완': 'weak', '강점 검증': 'strong', '이력서 검증': 'check', '추가 확인': 'check' };
+  const Q = [
+    { id: 'q1', type: '약점 보완', q: '혼자 결론을 냈다가 팀과 부딪힌 적이 있나요?', fu: '그때 누구와 어떻게 풀었나요?', good: '상대 입장을 먼저 말함', bad: '남 탓', src: ['c협업'], cov: '협업' },
+    { id: 'q2', type: '이력서 검증', q: '실험 분석에서 직접 맡은 범위는 어디까지였나요?', fu: '설계부터 했나요, 분석만 했나요?', good: '본인 몫을 구체적으로 구분', bad: '“우리 팀이” 만 반복', src: ['rexp', 's0930', 'c실행력'], cov: '이력서' },
+    { id: 'q3', type: '강점 검증', q: '가장 오래 붙잡은 데이터 문제는 무엇이었나요?', fu: '왜 포기하지 않았나요?', good: '가설·검증 순서가 분명', bad: '결과만 말함', src: ['c분석력', 's0412'] },
+    { id: 'q4', type: '추가 확인', q: '분석팀과 일을 나누는 기준이 있나요?', fu: '경계가 애매할 땐요?', good: '기준을 말로 설명', bad: '그때그때 다름', src: ['c협업', 's0742'], cov: '협업' },
+    { id: 'q5', type: '강점 검증', q: '숫자를 모르는 사람에게 설명한 경험은?', fu: '상대가 이해했는지 어떻게 알았나요?', good: '비유·그림 사용', bad: '전문 용어 고집', src: ['c소통', 's1640'], cov: '소통' },
+    { id: 'q6', type: '약점 보완', q: '대안을 여러 개 비교한 경험이 있나요?', fu: '버린 대안은 왜 버렸나요?', good: '기준표로 비교', bad: '직감으로 선택', src: ['c문제해결', 's1230'] },
+    { id: 'q7', type: '이력서 검증', q: '팀 리드 2년 동안 몇 명과 일했나요?', fu: '가장 어려웠던 팀원은?', good: '숫자·역할 구체', bad: '모호', src: ['rlead'], cov: '이력서' }
+  ];
+  const QMAP = Object.fromEntries(Q.map(x => [x.id, x]));
+  const COVER = [
+    { k: '협업', label: '협업', why: '64점', keys: ['c협업'] },
+    { k: '소통', label: '소통', why: '68점', keys: ['c소통'] },
+    { k: '이력서', label: '이력서 확인', why: '1건', keys: ['rexp', 'rlead'] }
+  ];
+  const OWN_TYPES = ['협업', '소통', '이력서', '기타'];
+  const SRC_LABEL = k => {
+    if (k[0] === 'c') { const c = COMPS.find(x => x[0] === k.slice(1)); return `${c[0]} ${c[1]}`; }
+    if (k[0] === 's') return SCENES.find(x => x.k === k).t;
+    return RES.find(x => x.k === k).q;
+  };
+
+  /* ── 상태 ── */
+  const params = new URLSearchParams(location.search);
+  const demo = params.get('demo');
+  let state = { items: [], sent: null, ownType: '협업' };
+  let filter = null; // { label, keys }
+  const openSig = new Set();
+
+  function load() {
+    if (demo) {
+      const mk = ids => ids.map(id => ({ id, min: 5 }));
+      if (demo === '1') state.items = mk(['q1', 'q2', 'q5']);
+      if (demo === 'full' || demo === 'sent') {
+        state.items = mk(['q2', 'q1', 'q4', 'q5', 'q3', 'q6', 'q7']);
+        state.items.push({ id: 'c1', own: true, type: '기타', q: '입사하면 첫 달에 무엇부터 보고 싶나요?', min: 6 });
+      }
+      if (demo === 'sent') { state.items = state.items.slice(0, 6); state.items[0].min = 8; state.sent = Date.now(); }
+      if (demo === 'filter') filter = { label: '협업 64', keys: ['c협업'] };
+      if (demo === 'sig') openSig.add('q1');
+      return;
+    }
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && Array.isArray(s.items)) {
+        state.items = s.items.filter(it => it && (it.own ? typeof it.q === 'string' : QMAP[it.id]))
+          .map(it => ({ ...it, min: clampMin(it.min) }));
+        state.sent = s.sent || null;
+        if (OWN_TYPES.includes(s.ownType)) state.ownType = s.ownType;
+      }
+    } catch (e) { /* 저장 없음 */ }
+  }
+  let savedT;
+  function save() {
+    if (demo) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    const el = $('#saved');
+    el.textContent = '저장됨';
+    clearTimeout(savedT); savedT = setTimeout(() => { el.textContent = ''; }, 1600);
+  }
+  const clampMin = m => Math.max(2, Math.min(10, Math.round(+m || 5)));
+
+  /* ── 도우미 ── */
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const inSheet = id => state.items.findIndex(x => x.id === id);
+  const total = () => state.items.reduce((a, b) => a + b.min, 0);
+  const clock = m => { const h = Math.floor(m / 60), mm = m % 60; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, '0')}`; };
+  const covOf = it => it.own ? (OWN_TYPES.slice(0, 3).includes(it.type) ? it.type : null) : QMAP[it.id].cov;
+  const say = msg => { const l = $('#live'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 30); };
+  const countFor = k => Q.filter(x => x.src.includes(k)).length;
+
+  const IC = {
+    plus: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    check: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    checkW: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chev: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    up: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5l3-3 3 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    minus: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    plusS: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    x: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    grip: '<svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="2.5" r="1.1"/><circle cx="8" cy="2.5" r="1.1"/><circle cx="4" cy="6" r="1.1"/><circle cx="8" cy="6" r="1.1"/><circle cx="4" cy="9.5" r="1.1"/><circle cx="8" cy="9.5" r="1.1"/></g></svg>',
+    undo: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5L2.5 6.5l3 3M2.5 6.5h7a4 4 0 010 8H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    send: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  /* ── 왼쪽: 근거 ── */
+  function renderSrc() {
+    const pressed = k => filter && filter.keys.length === 1 && filter.keys[0] === k;
+    const cnt = k => { const n = countFor(k); return n ? `<span class="cnt">질문 <b>${n}</b></span>` : `<span class="cnt zero">없음</span>`; };
+    let h = `<div class="grp"><span>역량</span><span class="req">요구 70</span></div>`;
+    for (const [n, s] of COMPS) {
+      const k = 'c' + n, weak = s < 70;
+      h += `<button type="button" class="s-item comp${weak ? ' weak' : ''}" data-k="${k}" data-l="${n} ${s}" aria-pressed="${pressed(k)}"
+        aria-label="${n} ${s}점${weak ? ', 요구 수준 미달' : ''}. 추천 질문 ${countFor(k)}개 보기">
+        <span class="nm">${n}</span><span class="track"><i style="width:${s}%"></i></span><span class="sc">${s}</span>${cnt(k)}</button>`;
+    }
+    h += `<div class="grp"><span>면접 장면</span><span>18:24</span></div>`;
+    for (const s of SCENES) {
+      h += `<button type="button" class="s-item scene" data-k="${s.k}" data-l="${s.t} 장면" aria-pressed="${pressed(s.k)}"
+        aria-label="${s.t} ${s.q.replace(/[“”]/g, '')}, ${s.c}, ${s.sure ? '확실한 것' : '확인할 것'}. 추천 질문 ${countFor(s.k)}개 보기">
+        <span class="t">${s.t}</span>
+        <span><span class="q">${s.q}</span><span class="m"><span class="dot${s.sure ? '' : ' w'}"></span>${s.c} · ${s.sure ? '확실한 것' : '확인할 것'}</span></span>
+        ${cnt(s.k)}</button>`;
+    }
+    h += `<div class="grp"><span>이력서</span><span>확인된 이력 2건</span></div>`;
+    for (const r of RES) {
+      h += `<button type="button" class="s-item res" data-k="${r.k}" data-l="${r.q}" aria-pressed="${pressed(r.k)}"
+        aria-label="이력서 ${r.q}, ${r.m}. 추천 질문 ${countFor(r.k)}개 보기">
+        <span><span class="q">${r.q}</span><span class="m"><span class="dot${r.sure ? '' : ' w'}"></span>${r.m}</span></span>
+        ${cnt(r.k)}</button>`;
+    }
+    $('#srcBody').innerHTML = h;
+  }
+  $('#srcBody').addEventListener('click', e => {
+    const b = e.target.closest('.s-item'); if (!b) return;
+    const k = b.dataset.k;
+    if (filter && filter.keys.length === 1 && filter.keys[0] === k) filter = null;
+    else filter = { label: b.dataset.l, keys: [k] };
+    renderSrc(); renderRec(true);
+    say(filter ? `${filter.label}에서 나온 질문 ${visibleQ().length}개` : '추천 질문 전체');
+  });
+
+  /* ── 가운데: 추천 질문 ── */
+  const visibleQ = () => filter ? Q.filter(x => x.src.some(k => filter.keys.includes(k))) : Q;
+  function renderRec(fade) {
+    const list = visibleQ(), sent = !!state.sent;
+    $('#rec').classList.toggle('filtered', !!filter);
+    $('#recN').textContent = filter ? `${filter.label} · ${list.length}개` : `${Q.length}개`;
+    let h = '';
+    for (const x of list) {
+      const idx = inSheet(x.id), isIn = idx > -1, open = openSig.has(x.id);
+      const srcTxt = x.src.filter(k => k[0] !== 'c' || !x.src.some(o => o[0] === 's')).map(SRC_LABEL).join(' · ');
+      h += `<article class="card${isIn ? ' in' : ''}" data-id="${x.id}">
+        <div class="tag"><span class="tg ${TYPE_CLS[x.type]}">${x.type}</span><span>${esc(srcTxt)}</span></div>
+        <p class="qq">${esc(x.q)}</p>
+        <p class="fu">${esc(x.fu)}</p>
+        <div class="side">
+          <button type="button" class="add" data-act="toggle" aria-pressed="${isIn}" ${sent ? 'disabled' : ''}
+            aria-label="${isIn ? `질문지 ${idx + 1}번에 있어요. 빼기` : '질문지에 넣기'}">
+            ${isIn ? IC.check + `${idx + 1}번` : IC.plus + '질문지에 넣기'}</button>
+          <button type="button" class="sig-btn" data-act="sig" aria-expanded="${open}" aria-controls="sig-${x.id}">답 신호${IC.chev}</button>
+        </div>
+        <dl class="sig${open ? ' open' : ''}" id="sig-${x.id}">
+          <dt>좋은 답</dt><dd class="g">${esc(x.good)}</dd>
+          <dt>주의</dt><dd class="b">${esc(x.bad)}</dd>
+        </dl>
+      </article>`;
+    }
+    if (!list.length) h = `<p class="rec-empty">이 근거에서 나온 추천 질문은 없어요</p>`;
+    const el = $('#recList');
+    el.innerHTML = h;
+    if (fade && !reduce) el.animate([{ opacity: .3, transform: 'translateY(.3rem)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  }
+  $('#recList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const card = b.closest('.card'), id = card.dataset.id;
+    if (b.dataset.act === 'sig') {
+      openSig.has(id) ? openSig.delete(id) : openSig.add(id);
+      b.setAttribute('aria-expanded', openSig.has(id));
+      card.querySelector('.sig').classList.toggle('open', openSig.has(id));
+      return;
+    }
+    if (state.sent) return;
+    if (inSheet(id) > -1) removeItem(id);
+    else addItem({ id, min: 5 }, card.querySelector('.qq'));
+    const nb = document.querySelector(`.card[data-id="${id}"] [data-act="toggle"]`);
+    if (nb) nb.focus();
+  });
+  $('#filterX').addEventListener('click', () => { filter = null; renderSrc(); renderRec(true); say('추천 질문 전체'); });
+
+  /* 직접 쓰기 */
+  function renderSeg() {
+    $('#ownSeg').innerHTML = OWN_TYPES.map(t =>
+      `<button type="button" role="radio" aria-checked="${state.ownType === t}" tabindex="${state.ownType === t ? 0 : -1}" data-t="${t}" ${state.sent ? 'disabled' : ''}>${t}</button>`).join('');
+  }
+  $('#ownSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.ownType = b.dataset.t; renderSeg(); save();
+    $('#ownSeg').querySelector(`[data-t="${b.dataset.t}"]`).focus();
+  });
+  $('#ownSeg').addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const i = OWN_TYPES.indexOf(state.ownType) + (e.key === 'ArrowRight' ? 1 : -1);
+    state.ownType = OWN_TYPES[(i + OWN_TYPES.length) % OWN_TYPES.length];
+    renderSeg(); save();
+    $('#ownSeg').querySelector(`[data-t="${state.ownType}"]`).focus();
+  });
+  $('#ownForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (state.sent) return;
+    const inp = $('#ownText'), v = inp.value.trim();
+    if (!v) { inp.focus(); return; }
+    addItem({ id: 'c' + Date.now().toString(36), own: true, type: state.ownType, q: v, min: 5 }, inp);
+    inp.value = '';
+    inp.focus();
+  });
+
+  /* ── 오른쪽: 질문지 ── */
+  function itemHTML(it, i, startAt) {
+    const sent = !!state.sent, n = state.items.length;
+    const x = it.own ? null : QMAP[it.id];
+    const late = startAt + it.min > START + BUDGET;
+    const tag = it.own
+      ? `<span class="tg mine">직접 쓰기${it.type !== '기타' ? ' · ' + it.type : ''}</span>`
+      : `<span class="tg ${TYPE_CLS[x.type]}">${x.type}</span>`;
+    const q = it.own ? it.q : x.q;
+    return `<li class="p-item" data-id="${it.id}">
+      <div class="p-num">
+        <span class="no" aria-hidden="true">${i + 1}</span>
+        <button type="button" class="grip" data-act="grip" aria-label="${i + 1}번 질문 옮기기, Alt와 위아래 화살표" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${IC.grip}</button>
+      </div>
+      <div class="p-tag">${tag}<span class="at${late ? ' late' : ''}">${clock(startAt)}–${clock(startAt + it.min)}</span></div>
+      <p class="p-q"><span class="sr">${i + 1}번. </span>${esc(q)}</p>
+      ${x ? `<p class="p-fu">꼬리 · ${esc(x.fu)}</p><p class="p-sig"><b class="g">좋은 답</b> ${esc(x.good)} · <b class="b">주의</b> ${esc(x.bad)}</p>` : ''}
+      <div class="p-ctl">
+        <div class="row">
+          <span class="move"><button type="button" class="ib" data-act="up" aria-label="${i + 1}번 위로" ${i === 0 ? 'disabled' : ''}>${IC.up}</button></span>
+          <span class="move"><button type="button" class="ib" data-act="down" aria-label="${i + 1}번 아래로" ${i === n - 1 ? 'disabled' : ''}>${IC.down}</button></span>
+          <button type="button" class="ib" data-act="rm" aria-label="${i + 1}번 빼기">${IC.x}</button>
+        </div>
+        <div class="step" role="group" aria-label="${i + 1}번 시간">
+          <button type="button" class="ib" data-act="dec" aria-label="1분 줄이기" ${it.min <= 2 ? 'disabled' : ''}>${IC.minus}</button>
+          <output aria-live="polite">${it.min}분</output>
+          <button type="button" class="ib" data-act="inc" aria-label="1분 늘리기" ${it.min >= 10 ? 'disabled' : ''}>${IC.plusS}</button>
+        </div>
+      </div>
+      <span class="p-mins" style="grid-column:3;grid-row:1" aria-hidden="true">${it.min}분</span>
+    </li>`;
+  }
+
+  function renderSheet() {
+    const sent = !!state.sent, items = state.items, t = total();
+    $('#paper').classList.toggle('sent', sent);
+    $('#sheetN').textContent = items.length ? `${items.length}문항` : '';
+    // 시간 예산
+    const over = t > BUDGET;
+    $('#budget').classList.toggle('over', over);
+    $('#bLabel').innerHTML = `합계 <b>${t}분</b> / ${BUDGET}분`;
+    $('#bLeft').textContent = over ? `${t - BUDGET}분 넘어요` : (t === BUDGET ? '딱 맞아요' : `${BUDGET - t}분 남아요`);
+    const scale = Math.max(t, BUDGET);
+    $('#bBar').innerHTML = items.map(it => `<i style="width:calc(${(it.min / scale) * 100}% - 2px)"></i>`).join('')
+      + (over ? `<b class="lim" style="left:${(BUDGET / scale) * 100}%"></b>` : '');
+    $('#bBar').setAttribute('aria-label', `40분 중 ${t}분 사용`);
+    // 확인할 것
+    const covered = new Set(items.map(covOf).filter(Boolean));
+    let ch = '<span>꼭 확인할 것</span>';
+    for (const c of COVER) {
+      const ok = covered.has(c.k);
+      ch += `<button type="button" class="cv" data-on="${ok}" data-k="${c.k}"
+        aria-label="${c.label} ${ok ? '들어감' : '아직 없음, 관련 질문 보기'}">
+        <span class="ck">${IC.checkW}</span>${c.label}${ok ? '' : `<span class="why">${c.why}</span>`}</button>`;
+    }
+    $('#cover').innerHTML = ch;
+    // 목록
+    const list = $('#pList');
+    if (!items.length) {
+      list.innerHTML = `<li class="p-empty">왼쪽에서 질문을 골라 넣어 보세요</li>`;
+    } else {
+      let at = START;
+      list.innerHTML = items.map((it, i) => { const h = itemHTML(it, i, at); at += it.min; return h; }).join('');
+    }
+    // 아래
+    $('#sendBtn').innerHTML = sent
+      ? `${IC.undo}되돌리기`
+      : `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>면접관에게 보내기`;
+    $('#sendBtn').className = sent ? 'btn ghost' : 'btn pri';
+    $('#sendBtn').disabled = !sent && !items.length;
+    $('#sendBtn').setAttribute('aria-label', sent ? '보낸 질문지 되돌리기' : '김도윤, 문서아 면접관에게 보내기');
+    $('#printBtn').disabled = !items.length;
+        const st = $('#stamp');
+    if (sent) {
+      const d = new Date(state.sent), h = d.getHours();
+      st.innerHTML = `보냄<span>${d.getMonth() + 1}월 ${d.getDate()}일 ${h < 12 ? '오전' : '오후'} ${clock(h * 60 + d.getMinutes())}</span>`;
+    }
+    $('#ownText').disabled = sent; $('#ownAdd').disabled = sent;
+  }
+
+  function renderAll(fade) { renderSrc(); renderRec(fade); renderSeg(); renderSheet(); }
+
+  /* FLIP */
+  const rectsOf = () => { const m = {}; document.querySelectorAll('#pList .p-item').forEach(el => { m[el.dataset.id] = el.getBoundingClientRect(); }); return m; };
+  function flip(before, skip) {
+    if (reduce) return;
+    document.querySelectorAll('#pList .p-item').forEach(el => {
+      const b = before[el.dataset.id]; if (!b || el.dataset.id === skip) return;
+      const dy = b.top - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+    });
+  }
+
+  function addItem(it, fromEl) {
+    const before = rectsOf();
+    const fromRect = fromEl ? fromEl.getBoundingClientRect() : null;
+    state.items.push(it);
+    save();
+    renderSheet(); renderRec(false);
+    const el = document.querySelector(`#pList .p-item[data-id="${it.id}"]`);
+    const wrap = $('#pWrap');
+    wrap.scrollTop = wrap.scrollHeight;
+    flip(before, it.id);
+    const label = it.own ? it.q : QMAP[it.id].q;
+    say(`질문지 ${state.items.length}번에 넣었어요. 합계 ${total()}분`);
+    if (reduce || !fromRect || !el) return;
+    const to = el.querySelector('.p-q').getBoundingClientRect();
+    const g = document.createElement('div');
+    g.className = 'ghost-card'; g.textContent = label;
+    Object.assign(g.style, { left: fromRect.left - 14 + 'px', top: fromRect.top - 10 + 'px', width: fromRect.width + 28 + 'px' });
+    document.body.appendChild(g);
+    el.style.opacity = '0';
+    const dx = to.left - 14 - (fromRect.left - 14), dy = to.top - 10 - (fromRect.top - 10);
+    const a = g.animate([
+      { transform: 'translate(0,0)', width: fromRect.width + 28 + 'px', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px)`, width: to.width + 28 + 'px', opacity: 1, offset: .82 },
+      { transform: `translate(${dx}px,${dy}px)`, width: to.width + 28 + 'px', opacity: 0 }
+    ], { duration: 560, easing: 'cubic-bezier(.3,.8,.25,1)' });
+    a.onfinish = () => {
+      g.remove(); el.style.opacity = '';
+      el.animate([{ backgroundColor: '#eaf1fe' }, { backgroundColor: '#fff' }], { duration: 700, easing: 'ease-out' });
+    };
+  }
+
+  function removeItem(id, focusAfter) {
+    const i = inSheet(id); if (i < 0) return;
+    const el = document.querySelector(`#pList .p-item[data-id="${id}"]`);
+    const done = () => {
+      const before = rectsOf();
+      state.items.splice(i, 1);
+      save(); renderSheet(); renderRec(false); flip(before);
+      say(`빼었어요. ${state.items.length}문항, 합계 ${total()}분`);
+      if (focusAfter) {
+        const items = document.querySelectorAll('#pList .p-item');
+        const next = items[Math.min(i, items.length - 1)];
+        (next ? next.querySelector('[data-act="rm"]') : $('#ownText')).focus();
+      }
+    };
+    if (reduce || !el) return done();
+    el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(1.2rem)' }], { duration: 180, easing: 'ease-in' }).onfinish = done;
+  }
+
+  function moveItem(i, to, focusAct) {
+    if (to < 0 || to >= state.items.length || to === i) return;
+    const before = rectsOf();
+    const [it] = state.items.splice(i, 1);
+    state.items.splice(to, 0, it);
+    save(); renderSheet(); renderRec(false); flip(before);
+    say(`${to + 1}번으로 옮겼어요`);
+    if (focusAct) {
+      const el = document.querySelector(`#pList .p-item[data-id="${it.id}"]`);
+      let b = el.querySelector(`[data-act="${focusAct}"]`);
+      if (!b || b.disabled) b = el.querySelector('[data-act="grip"]');
+      b.focus();
+    }
+  }
+
+  $('#pList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || state.sent) return;
+    const li = b.closest('.p-item'), id = li.dataset.id, i = inSheet(id), it = state.items[i];
+    switch (b.dataset.act) {
+      case 'rm': removeItem(id, true); break;
+      case 'up': moveItem(i, i - 1, 'up'); break;
+      case 'down': moveItem(i, i + 1, 'down'); break;
+      case 'inc': case 'dec': {
+        it.min = clampMin(it.min + (b.dataset.act === 'inc' ? 1 : -1));
+        save(); renderSheet();
+        const nb = document.querySelector(`#pList .p-item[data-id="${id}"] [data-act="${b.dataset.act}"]`);
+        (nb.disabled ? nb.parentElement.querySelector('button:not(:disabled)') : nb).focus();
+        say(`${it.min}분. 합계 ${total()}분`);
+        break;
+      }
+    }
+  });
+  $('#pList').addEventListener('keydown', e => {
+    if (!e.altKey || !['ArrowUp', 'ArrowDown'].includes(e.key) || state.sent) return;
+    const li = e.target.closest('.p-item'); if (!li) return;
+    e.preventDefault();
+    const i = inSheet(li.dataset.id);
+    moveItem(i, i + (e.key === 'ArrowUp' ? -1 : 1), e.target.dataset.act || 'grip');
+  });
+
+  /* 끌어서 순서 바꾸기 */
+  let drag = null;
+  $('#pList').addEventListener('pointerdown', e => {
+    const g = e.target.closest('[data-act="grip"]');
+    if (!g || state.sent || e.button !== 0) return;
+    e.preventDefault();
+    const li = g.closest('.p-item');
+    const els = [...document.querySelectorAll('#pList .p-item')];
+    const rects = els.map(el => el.getBoundingClientRect());
+    const idx = els.indexOf(li);
+    const gap = rects.length > 1 ? Math.max(0, rects[1].top - rects[0].bottom) : 0;
+    drag = { li, els, rects, idx, to: idx, y0: e.clientY, h: rects[idx].height + gap, id: e.pointerId, moved: false };
+    g.setPointerCapture(e.pointerId);
+    li.classList.add('dragging');
+  });
+  $('#pList').addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y0;
+    if (Math.abs(dy) > 3) drag.moved = true;
+    const { els, rects, idx } = drag;
+    const minDy = rects[0].top - rects[idx].top, maxDy = rects[rects.length - 1].bottom - rects[idx].bottom;
+    const cdy = Math.max(minDy - 8, Math.min(maxDy + 8, dy));
+    drag.li.style.transform = `translateY(${cdy}px)`;
+    const mid = rects[idx].top + rects[idx].height / 2 + cdy;
+    let to = idx;
+    for (let i = idx + 1; i < rects.length; i++) if (mid > rects[i].top + rects[i].height / 2) to = i;
+    for (let i = idx - 1; i >= 0; i--) if (mid < rects[i].top + rects[i].height / 2) to = i;
+    drag.to = to;
+    els.forEach((el, i) => {
+      if (i === idx) return;
+      el.classList.add('settling');
+      let s = 0;
+      if (to > idx && i > idx && i <= to) s = -drag.h;
+      if (to < idx && i < idx && i >= to) s = drag.h;
+      el.style.transform = s ? `translateY(${s}px)` : '';
+    });
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { idx, to, li } = drag;
+    const before = rectsOf();
+    drag.els.forEach(el => { el.classList.remove('settling'); el.style.transform = ''; });
+    li.classList.remove('dragging');
+    drag = null;
+    if (to !== idx) {
+      const [it] = state.items.splice(idx, 1);
+      state.items.splice(to, 0, it);
+      save(); renderSheet(); renderRec(false); flip(before);
+      say(`${to + 1}번으로 옮겼어요`);
+      const g = document.querySelector(`#pList .p-item[data-id="${it.id}"] [data-act="grip"]`);
+      if (g) g.focus({ preventScroll: true });
+    } else {
+      flip(before);
+    }
+  };
+  $('#pList').addEventListener('pointerup', endDrag);
+  $('#pList').addEventListener('pointercancel', endDrag);
+
+  /* 확인할 것 → 관련 추천 질문 보기 */
+  $('#cover').addEventListener('click', e => {
+    const b = e.target.closest('.cv'); if (!b || state.sent) return;
+    const c = COVER.find(x => x.k === b.dataset.k);
+    filter = { label: c.label, keys: c.keys };
+    renderSrc(); renderRec(true);
+    say(`${c.label} 관련 질문 ${visibleQ().length}개`);
+  });
+
+  /* 보내기·되돌리기·인쇄 */
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast');
+    t.innerHTML = `${IC.send}${esc(msg)}`;
+    t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+  $('#sendBtn').addEventListener('click', () => {
+    if (state.sent) {
+      state.sent = null; save(); renderAll(false);
+      toast('다시 고칠 수 있어요');
+    } else {
+      if (!state.items.length) return;
+      state.sent = Date.now(); save(); renderAll(false);
+      toast('김도윤·문서아에게 보냈어요');
+      if (!reduce) $('#paper').animate([{ transform: 'scale(.99)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+    $('#sendBtn').focus();
+  });
+  $('#printBtn').addEventListener('click', () => window.print());
+
+  load();
+  renderAll(false);
+  if (params.has('check')) {
+    const d = document.documentElement;
+    const ov = sel => { const e = document.querySelector(sel); return e.scrollHeight - e.clientHeight; };
+    const zones = [...document.querySelectorAll('.zone')].map(z => Math.round(z.scrollHeight - z.clientHeight)).join('/');
+    document.title = `SH=${d.scrollHeight - d.clientHeight} SW=${d.scrollWidth - d.clientWidth} src=${ov('.src-body')} rec=${ov('.rec-list')} paper=${ov('#pWrap')} zones=${zones}`;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤태오 결과표 · 직무 기준</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --pri: #2468F2;
+    --pri-deep: #1a55d1;
+    --pri-soft: #e8f0fe;
+    --ink: #15181c;
+    --g1: #50575f;
+    --g2: #6b727c;            /* 흰 바탕 4.9:1 (작은 글자용) */
+    --g3: #adb4bc;
+    --line: #eceff3;
+    --bg: #f4f6f9;
+    --red: #e5484d;
+    --red-deep: #c4292f;      /* 흰 바탕 5.6:1 */
+    --red-soft: #fdecec;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --th: 1.6rem;             /* 슬라이더 손잡이 지름 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(13px, .55vw + 6px, 20px); height: 100%; }
+  body {
+    height: 100vh; overflow: hidden;
+    font-family: "Pretendard", system-ui, sans-serif;
+    color: var(--ink); background: var(--bg);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 맨 위 */
+  .top {
+    width: min(100%, 132rem); margin-inline: auto;
+    display: flex; align-items: center; gap: .9rem;
+    padding: 1.05rem 1.6rem .15rem; font-size: .82rem; color: var(--g1);
+  }
+  .brand { font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .top .sep { color: var(--g3); }
+  .top .here { color: var(--ink); font-weight: 600; }
+
+  main {
+    width: min(100%, 132rem); margin-inline: auto; min-height: 0;
+    display: grid; gap: 1rem;
+    grid-template-columns: minmax(29rem, 33rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: .85rem 1.6rem 1.4rem;
+  }
+  .card {
+    background: #fff; border-radius: 1.45rem;
+    box-shadow: 0 1px 2px rgba(21, 24, 28, .04), 0 0 0 1px rgba(21, 24, 28, .025);
+  }
+
+  /* ───────── 왼쪽: 직무 기준 ───────── */
+  .ctrl {
+    grid-row: 1 / 3; min-height: 0;
+    display: flex; flex-direction: column;
+    padding: 1.45rem 1.5rem 1.25rem;
+  }
+  .ph { display: flex; align-items: baseline; gap: .6rem; }
+  .ph h2 { font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; }
+  .ph .job { font-size: .82rem; color: var(--g2); }
+  .rule { margin-top: .4rem; font-size: .8rem; color: var(--g1); line-height: 1.5; }
+  .rule b { font-weight: 600; color: var(--ink); }
+
+  .presets { display: flex; gap: .4rem; margin-top: 1rem; }
+  .presets button {
+    flex: 1; height: 2.3rem; border-radius: .75rem;
+    border: 1px solid var(--line); background: #fff;
+    font-size: .84rem; font-weight: 500; color: var(--g1);
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .presets button:hover { border-color: #d7dce3; color: var(--ink); }
+  .presets button[aria-pressed="true"] {
+    background: var(--pri-soft); border-color: transparent; color: var(--pri-deep); font-weight: 600;
+  }
+
+  .rows {
+    flex: 1; min-height: 0; margin-top: .7rem;
+    display: flex; flex-direction: column;
+  }
+  .row { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-block: .3rem .1rem; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .rh { display: flex; align-items: center; gap: .55rem; }
+  .rh .nm { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+  .rh .sc { font-size: .78rem; color: var(--g2); }
+  .rh .sc b { font-weight: 600; color: var(--ink); }
+  .row.short .rh .sc b { color: var(--red-deep); }
+
+  /* 트랙: 기준 손잡이 + 윤태오 점수 점을 같은 눈금 위에 */
+  .trk { position: relative; height: 2.5rem; margin-top: .1rem; --pr: 0.5; --ps: 0.5; --pv: 0.5; }
+  .trk .tk {
+    position: absolute; top: 50%; width: 1px; height: .9rem; margin-top: -.45rem; background: #dfe3e8; pointer-events: none;
+    left: calc(var(--th) / 2 + (100% - var(--th)) * var(--p));
+  }
+  .trk .rail, .trk .gap, .trk .me, .trk .sv {
+    position: absolute; top: 50%; pointer-events: none;
+  }
+  .trk .rail {
+    left: calc(var(--th) / 2); right: calc(var(--th) / 2);
+    height: .38rem; margin-top: -.19rem; border-radius: 1rem; background: var(--line);
+  }
+  /* 점수와 기준 사이: 여유(파랑) / 모자람(빨강) */
+  .trk .gap {
+    --a: min(var(--pr), var(--ps)); --b: max(var(--pr), var(--ps));
+    left: calc(var(--th) / 2 + (100% - var(--th)) * var(--a));
+    width: calc((100% - var(--th)) * (var(--b) - var(--a)));
+    height: .38rem; margin-top: -.19rem; border-radius: 1rem;
+    background: rgba(36, 104, 242, .32);
+    transition: background-color .25s;
+  }
+  .row.short .trk .gap { background: rgba(229, 72, 77, .38); }
+  .trk .me {
+    left: calc(var(--th) / 2 + (100% - var(--th)) * var(--ps));
+    width: .95rem; height: .95rem; margin: -.475rem 0 0 -.475rem; border-radius: 50%;
+    background: var(--pri); box-shadow: 0 0 0 .2rem #fff;
+    transition: background-color .25s;
+    z-index: 1;
+  }
+  .row.short .trk .me { background: var(--red); }
+  /* 저장된 기준 눈금 (지금 값과 다를 때만) */
+  .trk .sv {
+    left: calc(var(--th) / 2 + (100% - var(--th)) * var(--pv));
+    width: 2px; height: 1.15rem; margin: -.575rem 0 0 -1px; border-radius: 2px;
+    background: var(--g3); opacity: 0; transition: opacity .2s;
+  }
+  .trk.diff .sv { opacity: 1; }
+  .trk input {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; z-index: 2;
+  }
+  .trk input:focus-visible { outline: none; }
+  .trk input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+  .trk input::-moz-range-track { height: 100%; background: transparent; }
+  .trk input::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: var(--th); height: var(--th); margin-top: calc((2.5rem - var(--th)) / 2);
+    border-radius: 50%; background: #fff; border: .19rem solid var(--ink);
+    box-shadow: 0 1px 4px rgba(21, 24, 28, .18);
+    transition: transform .15s var(--ease);
+  }
+  .trk input::-moz-range-thumb {
+    width: var(--th); height: var(--th); border-radius: 50%; background: #fff;
+    border: .19rem solid var(--ink); box-shadow: 0 1px 4px rgba(21, 24, 28, .18); box-sizing: border-box;
+  }
+  .trk input:active::-webkit-slider-thumb { transform: scale(1.08); }
+  .trk input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 .22rem rgba(36, 104, 242, .35); }
+  .trk input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 .22rem rgba(36, 104, 242, .35); }
+
+  .rv { margin-left: auto; display: flex; align-items: baseline; gap: .4rem; }
+  .rv .v { font-size: 1.32rem; font-weight: 700; letter-spacing: -.02em; min-width: 1.5em; text-align: right; }
+  .rv .m { font-size: .76rem; font-weight: 600; color: var(--pri-deep); min-width: 3.4em; }
+  .row.short .rv .m { color: var(--red-deep); }
+
+  .wt {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); border-radius: .7rem; height: 2.1rem;
+  }
+  .wt button {
+    width: 1.9rem; height: 100%; font-size: 1.05rem; line-height: 1; color: var(--g1); border-radius: .65rem;
+  }
+  .wt button:hover:not(:disabled) { background: var(--bg); color: var(--ink); }
+  .wt button:disabled { color: #cfd4da; }
+  .wt .wv { min-width: 3.9rem; text-align: center; font-size: .78rem; font-weight: 600; color: var(--g1); }
+  .wt .wv i { font-style: normal; font-weight: 500; color: var(--g2); margin-right: .25rem; }
+  .wt.up .wv { color: var(--pri-deep); }
+  .wt.down .wv { color: var(--g2); }
+
+  .foot {
+    margin-top: .75rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: .9rem;
+  }
+  .save {
+    height: 2.75rem; padding-inline: 1.3rem; border-radius: .85rem;
+    background: var(--pri); color: #fff; font-size: .92rem; font-weight: 600;
+    transition: background .2s, color .2s;
+  }
+  .save:hover:not(:disabled) { background: var(--pri-deep); }
+  .save:disabled { background: var(--pri-soft); color: var(--pri-deep); }
+  .st { flex: 1; min-width: 0; font-size: .76rem; color: var(--g2); line-height: 1.45; }
+  .st b { display: block; font-weight: 600; color: var(--ink); font-size: .8rem; }
+  .st.dirty b { color: var(--pri-deep); }
+  .lnk {
+    font-size: .8rem; font-weight: 500; color: var(--g1); padding: .45rem .2rem; border-radius: .4rem;
+  }
+  .lnk:hover:not(:disabled) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .lnk:disabled { color: #c4c9cf; }
+
+  /* 통과 규칙: 평균 커트 + 허용 미달 */
+  .gate {
+    margin-top: .9rem; padding: .55rem 1rem .5rem; border-radius: 1rem; background: var(--bg);
+  }
+  .gate .row { flex: none; padding-block: .15rem; }
+  .gate .row + .row { border-top: 1px solid #e6e9ee; }
+  .gate .one { display: flex; align-items: center; gap: .55rem; min-height: 2.7rem; }
+  .gate .trk .rail { background: #e3e7ec; }
+  .wt.n .wv { min-width: 2.6rem; }
+  .sub { font-size: .74rem; font-weight: 600; color: var(--g1); margin: .85rem 0 0; }
+  .rule .k { font-weight: 700; color: var(--ink); }
+
+  /* ───────── 가운데: 판정 ───────── */
+  .hero {
+    padding: 1.55rem 2rem 0; overflow: hidden;
+    background: #fff; transition: background-color .45s var(--ease);
+  }
+  .hero.pass { background: #f4f8ff; }
+  .hero.fail { background: #fff7f7; }
+  .hz { display: flex; align-items: center; gap: 1.8rem; }
+  .ava {
+    flex: none; width: 6.2rem; height: 6.2rem; border-radius: 1.3rem; overflow: hidden; background: #dde1e6;
+  }
+  .ava img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    object-position: 50% 30%; transform: scale(1.75); transform-origin: 50% 32%;
+  }
+  .vd { flex: 1; min-width: 0; }
+  .vd .who { font-size: .9rem; color: var(--g1); }
+  .vd .who b { font-weight: 600; color: var(--ink); }
+  .vline { display: flex; align-items: baseline; gap: .7rem; margin-top: .1rem; }
+  .vx { font-size: 1.6rem; font-weight: 700; color: #b45309; letter-spacing: -.02em; }
+  .vx:empty { display: none; }
+  .vw {
+    display: inline-block;
+    font-size: 3.7rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.05;
+    transition: color .3s;
+  }
+  .hero.pass .vw { color: var(--pri); }
+  .hero.fail .vw { color: var(--red); }
+  .vw.swap { animation: swap .5s var(--ease); }
+  @keyframes swap {
+    0% { transform: translateY(.22em) scale(.94); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+  .why { margin-top: .35rem; font-size: .95rem; color: var(--g1); min-height: 1.4em; }
+  .why .bk { font-weight: 600; color: var(--red-deep); }
+  .why .bk + .bk::before { content: "·"; color: var(--g3); margin-inline: .45rem; font-weight: 400; }
+  .why .ok { font-weight: 600; color: var(--pri-deep); }
+  .why .lb { font-weight: 600; color: var(--g1); margin-right: .5rem; }
+  .why .ck { font-weight: 600; color: #b45309; }
+  .why .ck + .ck::before { content: "·"; color: var(--g3); margin-inline: .45rem; font-weight: 400; }
+  .why .rs { font-weight: 600; color: var(--red-deep); margin-right: .6rem; }
+
+  .stats { flex: none; display: flex; gap: 0; }
+  .stats > div { padding-inline: 1.6rem; }
+  .stats > div + div { border-left: 1px solid rgba(21, 24, 28, .07); }
+  .stats dt { font-size: .8rem; color: var(--g1); }
+  .stats dd { margin-top: .25rem; font-size: .9rem; color: var(--g1); white-space: nowrap; }
+  .stats .big { font-size: 2.35rem; font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
+  .stats .dl { display: block; margin-top: .15rem; font-size: .78rem; font-weight: 600; color: var(--g2); }
+  .stats .dl.up { color: var(--pri-deep); }
+  .stats .dl.down { color: var(--red-deep); }
+  .bump { animation: bump .45s var(--ease); display: inline-block; }
+  @keyframes bump { 0% { transform: translateY(-.18em); opacity: .35; } 100% { transform: none; opacity: 1; } }
+
+  .chg {
+    margin: 1.35rem -2rem 0; padding: .85rem 2rem;
+    border-top: 1px solid rgba(21, 24, 28, .06);
+    display: flex; align-items: baseline; gap: 1rem; font-size: .88rem;
+  }
+  .chg .cl { flex: none; font-size: .78rem; font-weight: 600; color: var(--g1); }
+  .chg .ct { color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chg .ct .none { color: var(--g2); }
+  .chg .ct .to-pass { color: var(--pri-deep); font-weight: 600; }
+  .chg .ct .to-fail { color: var(--red-deep); font-weight: 600; }
+  .chg .ct .k { font-weight: 600; }
+  .chg .ct .to-check { color: #b45309; font-weight: 600; }
+
+  /* ───────── 오른쪽 아래: 지원자 분포 ───────── */
+  .pool { min-height: 0; display: flex; flex-direction: column; padding: 1.3rem 2rem 1.1rem; }
+  .pool header { display: flex; align-items: baseline; gap: .55rem; }
+  .pool h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+  .pool header small { font-size: .7rem; color: var(--g2); }
+  .cnt { margin-left: auto; font-size: .9rem; color: var(--g1); }
+  .cnt b { font-size: 1.7rem; font-weight: 700; color: var(--pri); letter-spacing: -.02em; margin-inline: .1rem .05rem; }
+  .cnt .cd { margin-left: .5rem; font-size: .78rem; font-weight: 600; color: var(--g2); }
+  .cnt .cd.up { color: var(--pri-deep); }
+  .cnt .cd.down { color: var(--red-deep); }
+
+  .chart { position: relative; flex: 1; min-height: 0; margin-top: .6rem; }
+  .lane-bg {
+    position: absolute; left: 0; right: 0; border-radius: 1rem;
+  }
+  .lane-bg.p { background: #f5f8fe; }
+  .lane-bg.f { background: #f8f9fa; }
+  .lane-lb {
+    position: absolute; left: 1rem; transform: translateY(-50%);
+    font-size: .9rem; font-weight: 700; line-height: 1.35;
+  }
+  .lane-lb span { display: block; font-size: .74rem; font-weight: 500; color: var(--g2); }
+  .lane-lb.p { color: var(--pri-deep); }
+  .lane-lb.f { color: var(--g1); }
+  .axis { position: absolute; left: 0; right: 0; bottom: 0; height: 1.5rem; }
+  .axis span {
+    position: absolute; bottom: 0; transform: translateX(-50%);
+    font-size: .72rem; color: var(--g2);
+  }
+  .axis .gl { position: absolute; width: 1px; background: rgba(21, 24, 28, .06); }
+  .axis-t { position: absolute; left: 1rem; bottom: 0; font-size: .72rem; font-weight: 600; color: var(--g1); }
+
+  .dot {
+    position: absolute; left: 0; top: 0; border-radius: 50%;
+    width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    background: #cdd3da;
+    transition: transform .65s var(--ease), background-color .35s;
+    will-change: transform;
+  }
+  .dot.ps { background: var(--pri); }
+  .dot.hv { box-shadow: 0 0 0 .18rem #fff, 0 0 0 .3rem var(--ink); z-index: 4; }
+  .dot.me {
+    background: #dde1e6; overflow: hidden; z-index: 3;
+    box-shadow: 0 0 0 .2rem #fff, 0 0 0 .36rem var(--red);
+  }
+  .dot.me.ps { box-shadow: 0 0 0 .2rem #fff, 0 0 0 .36rem var(--pri); }
+  .dot.me img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.75); transform-origin: 50% 32%; display: block; }
+  .me-tag {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    font-size: .74rem; font-weight: 700; white-space: nowrap; color: var(--ink);
+    transition: transform .65s var(--ease);
+  }
+  .cutline {
+    position: absolute; top: 0; width: 0; border-left: 1.5px dashed var(--ink); opacity: .55; pointer-events: none;
+    transition: transform .65s var(--ease);
+  }
+  .cut-lb {
+    position: absolute; top: .35rem; padding-left: .4rem; font-size: .74rem; font-weight: 700; color: var(--ink);
+    white-space: nowrap; pointer-events: none; transition: transform .65s var(--ease);
+  }
+  .tip {
+    position: absolute; z-index: 6; pointer-events: none; white-space: nowrap;
+    padding: .35rem .6rem; border-radius: .55rem; background: var(--ink); color: #fff;
+    font-size: .74rem; font-weight: 500; transform: translate(-50%, calc(-100% - .7rem));
+    opacity: 0; transition: opacity .12s;
+  }
+  .tip.on { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">신신역검</span><span class="sep">/</span>
+    <span>데이터 분석가 채용</span><span class="sep">/</span>
+    <span class="here">직무 기준</span>
+  </header>
+
+  <main>
+    <!-- 왼쪽: 담당자가 정하는 기준 -->
+    <section class="card ctrl" aria-labelledby="ctrlTitle">
+      <div class="ph"><h2 id="ctrlTitle">직무 기준</h2><span class="job">데이터 분석가</span></div>
+      <p class="rule" id="rule"></p>
+      <div class="presets" role="group" aria-label="기준 묶음">
+        <button type="button" data-preset="base" aria-pressed="false">기본 70</button>
+        <button type="button" data-preset="an" aria-pressed="false">분석 중시</button>
+        <button type="button" data-preset="co" aria-pressed="false">협업 중시</button>
+      </div>
+      <div class="gate" id="gate"></div>
+      <div class="rows" id="rows"></div>
+      <div class="foot">
+        <button type="button" class="save" id="save">기준 저장</button>
+        <div class="st" id="st" aria-live="polite"></div>
+        <button type="button" class="lnk" id="undo">되돌리기</button>
+        <button type="button" class="lnk" id="reset">처음 값으로</button>
+      </div>
+    </section>
+
+    <!-- 가운데: 윤태오 판정 -->
+    <section class="card hero pass" id="hero" aria-labelledby="vw">
+      <div class="hz">
+        <div class="ava"><img src="../sheet2/img/c1.jpg" alt="윤태오"></div>
+        <div class="vd">
+          <div class="who"><b>윤태오</b> · 데이터 분석가 · 6년 · 종합 82점 · 추천</div>
+          <div class="vline"><span class="vw" id="vw">통과</span><span class="vx" id="vx"></span></div>
+          <div class="why" id="why"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>역량 평균</dt><dd><span class="big" id="ov">72.2</span><span class="dl" id="ovd">비중 같음</span></dd></div>
+          <div><dt>순위</dt><dd>48명 중 <span class="big" id="rk">6</span>등<span class="dl" id="rkd">기본과 같아요</span></dd></div>
+        </dl>
+      </div>
+      <div class="chg"><span class="cl">무엇이 바뀌었나</span><span class="ct" id="chg"><span class="none">아직 없어요</span></span></div>
+    </section>
+
+    <!-- 오른쪽 아래: 지원자 분포 -->
+    <section class="card pool" aria-labelledby="poolTitle">
+      <header>
+        <h2 id="poolTitle">지원자 48명</h2><small>예시 분포</small>
+        <div class="cnt">통과 <b id="pc">0</b>명 / 48<span class="cd" id="pcd"></span></div>
+      </header>
+      <div class="chart" id="chart" role="img" aria-label="지원자 분포"></div>
+    </section>
+  </main>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const NAMES = ['분석력', '문제해결', '실행력', '적응', '소통', '협업'];
+  const ME = [82, 76, 71, 72, 68, 64];
+  const WS = [0.5, 1, 1.5, 2];
+  const MIN = 50, MAX = 90;          // 역량 요구 수준 범위
+  const CMIN = 60, CMAX = 85;        // 역량 평균 커트 범위
+  const NMAX = 3;                    // 허용 미달 최대
+  const DEF = { req: [70, 70, 70, 70, 70, 70], w: [1, 1, 1, 1, 1, 1], cut: 70, n: 2 };
+  const PRESETS = {
+    base: { label: '기본 70', req: [70, 70, 70, 70, 70, 70], w: [1, 1, 1, 1, 1, 1], cut: 70, n: 2 },
+    an:   { label: '분석 중시', req: [80, 75, 70, 65, 65, 60], w: [2, 1.5, 1, 1, 1, 0.5], cut: 72, n: 1 },
+    co:   { label: '협업 중시', req: [65, 70, 70, 70, 72, 75], w: [1, 1, 1, 1, 1.5, 2], cut: 70, n: 1 }
+  };
+  /* 규칙이 바뀌어 키를 올림(v2). 예전 키는 지움 */
+  const K_CUR = 'sheet13.v2.current', K_SAVED = 'sheet13.v2.saved';
+  try { localStorage.removeItem('sheet13.current'); localStorage.removeItem('sheet13.saved'); } catch (e) {}
+
+  /* ── 예시 지원자 47명: 고정 시드 난수(같은 값이 늘 나옴) ──
+     공통 실력 g + 역량별 편차, 50~95로 자름. 기본 기준에서 윤태오가 6등이 되는 시드. */
+  function mulberry(a) {
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function gauss(r) { let u = 0; while (!u) u = r(); const v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const POOL = (() => {
+    const r = mulberry(2036), out = [];
+    for (let i = 0; i < 47; i++) {
+      const g = 60 + gauss(r) * 9, s = [];
+      for (let k = 0; k < 6; k++) s.push(Math.max(50, Math.min(95, Math.round(g + gauss(r) * 4.5))));
+      out.push({ id: i + 1, s, me: false });
+    }
+    out.push({ id: 0, s: ME.slice(), me: true });
+    return out;
+  })();
+
+  /* 규칙: 역량 평균 ≥ 커트 그리고 미달 역량 수 ≤ 허용 */
+  const avg = (s, w) => { let a = 0, b = 0; for (let i = 0; i < 6; i++) { a += s[i] * w[i]; b += w[i]; } return a / b; };
+  function evaluate(st) {
+    const rows = POOL.map(c => {
+      const ov = avg(c.s, st.w);
+      const miss = c.s.reduce((n, v, i) => n + (v < st.req[i] ? 1 : 0), 0);
+      const avgOk = ov + 1e-9 >= st.cut, missOk = miss <= st.n;
+      return { c, ov, miss, avgOk, missOk, ok: avgOk && missOk };
+    });
+    const me = rows.find(x => x.c.me);
+    const rank = 1 + rows.filter(x => !x.c.me && x.ov > me.ov + 1e-9).length;
+    return { rows, me, rank, pass: me.ok, miss: me.miss, count: rows.filter(x => x.ok).length };
+  }
+  const BASE = evaluate(DEF);
+  const stateLabel = ev => ev.pass ? (ev.miss ? `통과 · 확인 ${ev.miss}` : '통과') : '탈락';
+
+  /* ── 상태 ── */
+  const clone = o => ({ req: o.req.slice(), w: o.w.slice(), cut: o.cut, n: o.n });
+  const same = (a, b) => !!(a && b) && a.cut === b.cut && a.n === b.n
+    && a.req.every((v, i) => v === b.req[i]) && a.w.every((v, i) => v === b.w[i]);
+  const valid = o => o && Array.isArray(o.req) && o.req.length === 6 && Array.isArray(o.w) && o.w.length === 6
+    && o.req.every(v => Number.isFinite(v) && v >= MIN && v <= MAX) && o.w.every(v => WS.includes(v))
+    && Number.isFinite(o.cut) && o.cut >= CMIN && o.cut <= CMAX && Number.isInteger(o.n) && o.n >= 0 && o.n <= NMAX;
+  function load(k) { try { const o = JSON.parse(localStorage.getItem(k)); return valid(o) ? o : null; } catch (e) { return null; } }
+  function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  const diffCount = (a, b) => a.req.filter((v, i) => v !== b.req[i]).length + a.w.filter((v, i) => v !== b.w[i]).length
+    + (a.cut !== b.cut ? 1 : 0) + (a.n !== b.n ? 1 : 0);
+
+  const q = new URLSearchParams(location.search);
+  if (q.has('fresh')) { store(K_CUR, null); store(K_SAVED, null); }
+  let S = clone(load(K_CUR) || DEF);
+  let saved = load(K_SAVED);
+  if (saved) saved.at = Number(saved.at) || Date.now();
+  if (q.get('demo') && PRESETS[q.get('demo')]) S = clone(PRESETS[q.get('demo')]);
+
+  /* 트랙 공통: 손잡이 + 윤태오 점 + 사이 구간 */
+  const trackHTML = (lo, hi, ticks, label) =>
+    `<div class="trk"><span class="rail"></span>${ticks.map(v => `<span class="tk" style="--p:${(v - lo) / (hi - lo)}"></span>`).join('')}<span class="gap"></span><span class="sv"></span><span class="me"></span>
+       <input type="range" min="${lo}" max="${hi}" step="1" aria-label="${label}"></div>`;
+  const stepHTML = (cls, label) =>
+    `<span class="wt ${cls}" role="group" aria-label="${label}">
+       <button type="button" data-d="-1" aria-label="${label} 낮추기">−</button>
+       <span class="wv"></span>
+       <button type="button" data-d="1" aria-label="${label} 높이기">+</button></span>`;
+
+  /* ── 통과 규칙 칸: 커트 슬라이더 + 허용 미달 스테퍼 ── */
+  const gateEl = document.getElementById('gate');
+  gateEl.innerHTML =
+    `<div class="row g-cut">
+       <div class="rh"><span class="nm">평균 커트</span><span class="sc">윤태오 평균 <b id="gMe">72.2</b></span>
+         <span class="rv"><span class="v"></span><span class="m"></span></span></div>
+       ${trackHTML(CMIN, CMAX, [65, 70, 75, 80], '역량 평균 커트')}
+     </div>
+     <div class="row g-n"><div class="one"><span class="rh"><span class="nm">허용 미달</span><span class="sc">윤태오 미달 <b id="gMiss">2</b>개</span></span>
+       <span style="margin-left:auto">${stepHTML('n', '허용 미달 개수')}</span></div></div>`;
+  const G = {
+    row: gateEl.querySelector('.g-cut'), trk: gateEl.querySelector('.g-cut .trk'), input: gateEl.querySelector('.g-cut input'),
+    v: gateEl.querySelector('.g-cut .rv .v'), m: gateEl.querySelector('.g-cut .rv .m'),
+    nrow: gateEl.querySelector('.g-n'), nwt: gateEl.querySelector('.wt.n'), nwv: gateEl.querySelector('.wt.n .wv'),
+    ndn: gateEl.querySelector('.wt.n [data-d="-1"]'), nup: gateEl.querySelector('.wt.n [data-d="1"]')
+  };
+  G.input.addEventListener('input', () => { begin('cut'); S.cut = Math.round(+G.input.value); schedule(); });
+  G.nwt.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const n = S.n + +b.dataset.d; if (n < 0 || n > NMAX) return;
+    begin('n'); S.n = n; schedule();
+  });
+
+  /* ── 역량별 요구 수준 ── */
+  const rowsEl = document.getElementById('rows');
+  const R = NAMES.map((name, i) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML =
+      `<div class="rh"><span class="nm">${name}</span><span class="sc">윤태오 <b>${ME[i]}</b></span>
+         <span class="rv"><span class="v"></span><span class="m"></span></span>
+         ${stepHTML('', name + ' 비중')}</div>
+       ${trackHTML(MIN, MAX, [60, 70, 80], name + ' 요구 수준')}`;
+    rowsEl.appendChild(row);
+    const el = {
+      row, trk: row.querySelector('.trk'), input: row.querySelector('input'),
+      v: row.querySelector('.rv .v'), m: row.querySelector('.rv .m'),
+      wt: row.querySelector('.wt'), wv: row.querySelector('.wv'),
+      dn: row.querySelector('[data-d="-1"]'), up: row.querySelector('[data-d="1"]')
+    };
+    el.trk.style.setProperty('--ps', (ME[i] - MIN) / (MAX - MIN));
+    el.input.addEventListener('input', () => { begin('r' + i); S.req[i] = Math.round(+el.input.value); schedule(); });
+    el.wt.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      const k = WS.indexOf(S.w[i]) + +b.dataset.d; if (k < 0 || k >= WS.length) return;
+      begin('w' + i); S.w[i] = WS[k]; schedule();
+    });
+    return el;
+  });
+
+  /* ── 분포 차트 ── */
+  const chart = document.getElementById('chart');
+  chart.innerHTML =
+    `<div class="lane-bg p"></div><div class="lane-bg f"></div>
+     <div class="lane-lb p">통과<span id="lnP"></span></div><div class="lane-lb f">탈락<span id="lnF"></span></div>
+     <div class="axis" id="axis"></div><div class="cutline" id="cutline"></div><div class="cut-lb" id="cutlb"></div><div class="tip" id="tip"></div>`;
+  const tip = chart.querySelector('#tip'), cutline = chart.querySelector('#cutline'), cutlb = chart.querySelector('#cutlb');
+  const DOTS = POOL.map(c => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (c.me ? ' me' : '');
+    if (c.me) d.innerHTML = '<img src="../sheet2/img/c1.jpg" alt="">';
+    chart.appendChild(d);
+    return d;
+  });
+  const meTag = document.createElement('div');
+  meTag.className = 'me-tag'; meTag.textContent = '윤태오';
+  chart.appendChild(meTag);
+
+  let geo = null;
+  const XD0 = 47, XD1 = 91;
+  const xOf = v => geo.x0 + (Math.max(XD0, Math.min(XD1, v)) - XD0) / (XD1 - XD0) * (geo.x1 - geo.x0);
+  function measure() {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const W = chart.clientWidth, H = chart.clientHeight;
+    const axisH = 1.9 * rem, gap = .5 * rem, x0 = 5.6 * rem, x1 = W - 1.6 * rem;
+    const laneH = (H - axisH - gap) / 2;
+    const d = Math.max(1.1 * rem, Math.min(1.6 * rem, laneH / 11));
+    geo = { rem, W, H, axisH, gap, x0, x1, laneH,
+      yP: laneH / 2, yF: laneH + gap + laneH / 2, d, dMe: Math.max(2.6 * rem, d * 2.1) };
+    const bgs = chart.querySelectorAll('.lane-bg');
+    bgs[0].style.cssText = `top:0;height:${laneH}px`;
+    bgs[1].style.cssText = `top:${laneH + gap}px;height:${laneH}px`;
+    chart.querySelector('.lane-lb.p').style.top = geo.yP + 'px';
+    chart.querySelector('.lane-lb.f').style.top = geo.yF + 'px';
+    cutline.style.height = (H - axisH) + 'px';
+    let html = '';
+    for (let t = 50; t <= 90; t += 10) {
+      const x = xOf(t);
+      html += `<span style="left:${x}px">${t}</span>`;
+      html += `<i class="gl" style="left:${x}px;bottom:${axisH}px;height:${H - axisH}px"></i>`;
+    }
+    html += '<b class="axis-t">역량 평균</b>';
+    chart.querySelector('#axis').innerHTML = html;
+    DOTS.forEach((dd, i) => dd.style.setProperty('--d', (POOL[i].me ? geo.dMe : geo.d) + 'px'));
+  }
+
+  /* 꿀벌떼 배치: 점수 순서대로 가운데부터 위아래로 비켜 앉힘 */
+  function swarm(items, cy) {
+    const half = geo.laneH / 2, pad = 2, placed = [];
+    const order = items.slice().sort((a, b) => (b.me - a.me) || (a.x - b.x));
+    for (const it of order) {
+      const r = it.r;
+      let best = null;
+      for (let k = 0; k < 60; k++) {
+        const off = k === 0 ? 0 : Math.ceil(k / 2) * (geo.d * .55) * (k % 2 ? -1 : 1);
+        if (Math.abs(off) > half - r) continue;
+        const hit = placed.some(p => { const dx = p.x - it.x, dy = p.y - off, m = p.r + r + pad; return dx * dx + dy * dy < m * m; });
+        if (!hit) { best = off; break; }
+      }
+      if (best == null) best = 0;
+      it.y = cy + best;
+      placed.push({ x: it.x, y: best, r });
+      if (it.me) {   // 이름표 자리 비워 두기
+        const ty = best + r + .75 * geo.rem, tr = .6 * geo.rem;
+        for (const dx of [-1.1, 0, 1.1]) placed.push({ x: it.x + dx * geo.rem, y: ty, r: tr });
+      }
+    }
+  }
+
+  function layoutDots(ev) {
+    if (!geo) measure();
+    const P = [], F = [];
+    ev.rows.forEach((x, i) => {
+      const it = { i, x: xOf(x.ov), r: (x.c.me ? geo.dMe : geo.d) / 2, me: x.c.me ? 1 : 0 };
+      (x.ok ? P : F).push(it);
+    });
+    swarm(P, geo.yP); swarm(F, geo.yF);
+    for (const it of P.concat(F)) {
+      const d = DOTS[it.i];
+      d.style.transform = `translate(${it.x}px, ${it.y}px)`;
+      d.classList.toggle('ps', ev.rows[it.i].ok);
+      d.dataset.x = it.x; d.dataset.y = it.y;
+      if (it.me) meTag.style.transform = `translate(calc(${it.x}px - 50%), ${it.y + geo.dMe / 2 + .5 * geo.rem}px)`;
+    }
+    const cx = xOf(S.cut);
+    cutline.style.transform = `translateX(${cx}px)`;
+    cutlb.style.transform = `translateX(${cx}px)`;
+    cutlb.textContent = '커트 ' + S.cut;
+    document.getElementById('lnP').textContent = P.length + '명';
+    document.getElementById('lnF').textContent = F.length + '명';
+    chart.setAttribute('aria-label', `지원자 48명 중 ${P.length}명 통과, 커트 ${S.cut}, 윤태오는 ${stateLabel(ev)} 역량 평균 ${ev.me.ov.toFixed(1)}`);
+  }
+
+  chart.addEventListener('mousemove', e => {
+    const d = e.target.closest('.dot');
+    chart.querySelectorAll('.dot.hv').forEach(x => x !== d && x.classList.remove('hv'));
+    if (!d) { tip.classList.remove('on'); return; }
+    const i = DOTS.indexOf(d), x = last.rows[i];
+    d.classList.add('hv');
+    tip.textContent = (x.c.me ? '윤태오' : '지원자 ' + x.c.id) + ' · 역량 평균 ' + x.ov.toFixed(1);
+    const r = (x.c.me ? geo.dMe : geo.d) / 2;
+    tip.style.left = d.dataset.x + 'px';
+    tip.style.top = (+d.dataset.y - r) + 'px';
+    tip.classList.add('on');
+  });
+  chart.addEventListener('mouseleave', () => {
+    tip.classList.remove('on');
+    chart.querySelectorAll('.dot.hv').forEach(x => x.classList.remove('hv'));
+  });
+
+  /* ── 바뀐 점 기록 ── */
+  let session = null, last = null;
+  const fmtW = v => '×' + v;
+  function begin(key) {
+    const now = performance.now();
+    if (!session || session.key !== key || now - session.t > 1600) session = { key, before: clone(S), ev: last };
+    session.t = now;
+  }
+  function describe(ev) {
+    if (!session) return null;
+    const b = session.before, k = session.key, be = session.ev;
+    let head;
+    if (k === 'reset') head = '처음 값으로';
+    else if (k === 'undo') head = '저장한 기준으로 되돌림';
+    else if (k === 'cut') head = `평균 커트 ${b.cut} → ${S.cut}`;
+    else if (k === 'n') head = `허용 미달 ${b.n}개 → ${S.n}개`;
+    else if (k[0] === 'r') { const i = +k.slice(1); head = `${NAMES[i]} 기준 ${b.req[i]} → ${S.req[i]}`; }
+    else if (k[0] === 'w') { const i = +k.slice(1); head = `${NAMES[i]} 비중 ${fmtW(b.w[i])} → ${fmtW(S.w[i])}`; }
+    else head = `「${PRESETS[k.slice(2)].label}」 적용`;
+    if (same(b, S)) return { head, parts: [['바뀐 것 없음', '']] };
+    const parts = [];
+    if (be.pass !== ev.pass) parts.push([`윤태오 ${ev.pass ? '통과로' : '탈락으로'} 바뀜`, ev.pass ? 'to-pass' : 'to-fail']);
+    else if (stateLabel(be) !== stateLabel(ev)) parts.push([`윤태오 ${stateLabel(be)} → ${stateLabel(ev)}`, 'to-check']);
+    else parts.push([`윤태오 그대로 ${stateLabel(ev)}`, '']);
+    const dc = ev.count - be.count;
+    parts.push([dc ? `통과 인원 ${dc > 0 ? '+' : '−'}${Math.abs(dc)}` : '통과 인원 그대로', '']);
+    if (ev.rank !== be.rank) parts.push([`순위 ${be.rank}등 → ${ev.rank}등`, '']);
+    return { head, parts };
+  }
+
+  /* ── 그리기 (rAF로 묶음) ── */
+  let raf = 0, announceT = 0;
+  function schedule() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+  const vw = document.getElementById('vw'), vx = document.getElementById('vx'), hero = document.getElementById('hero');
+  function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  const signed = (m, dec) => (m > 0 ? '+' : '−') + Math.abs(m).toFixed(dec);
+
+  function setTrack(trk, input, v, lo, hi, sv) {
+    if (+input.value !== v) input.value = v;
+    trk.style.setProperty('--pr', (v - lo) / (hi - lo));
+    trk.classList.toggle('diff', sv != null && sv !== v);
+    if (sv != null) trk.style.setProperty('--pv', (sv - lo) / (hi - lo));
+  }
+
+  function render(initial) {
+    const ev = evaluate(S);
+    // 규칙 한 줄
+    document.getElementById('rule').innerHTML =
+      `역량 평균이 <span class="k">${S.cut}</span> 이상이고, 기준 미달 역량이 <span class="k">${S.n}개</span> 이하면 통과. 순위는 역량 평균으로 매겨요.`;
+    // 커트
+    setTrack(G.trk, G.input, S.cut, CMIN, CMAX, saved ? saved.cut : null);
+    G.trk.style.setProperty('--ps', (Math.max(CMIN, Math.min(CMAX, ev.me.ov)) - CMIN) / (CMAX - CMIN));
+    const cm = ev.me.ov - S.cut, cutShort = !ev.me.avgOk;
+    G.row.classList.toggle('short', cutShort);
+    G.v.textContent = S.cut;
+    G.m.textContent = Math.abs(cm) < .05 ? '딱 맞음' : cutShort ? '미달 ' + signed(cm, 1) : signed(cm, 1);
+    document.getElementById('gMe').textContent = ev.me.ov.toFixed(1);
+    G.input.setAttribute('aria-valuetext', `${S.cut}점, 윤태오 평균 ${ev.me.ov.toFixed(1)}점 ${cutShort ? '미달' : '이상'}`);
+    // 허용 미달
+    G.nwv.textContent = S.n + '개';
+    G.ndn.disabled = S.n <= 0; G.nup.disabled = S.n >= NMAX;
+    G.nwt.setAttribute('aria-label', `허용 미달 ${S.n}개`);
+    G.nrow.classList.toggle('short', !ev.me.missOk);
+    G.nwt.classList.toggle('diff', !!saved && saved.n !== S.n);
+    document.getElementById('gMiss').textContent = ev.miss;
+    // 역량 행
+    R.forEach((el, i) => {
+      const req = S.req[i], short = ME[i] < req;
+      setTrack(el.trk, el.input, req, MIN, MAX, saved ? saved.req[i] : null);
+      el.row.classList.toggle('short', short);
+      el.v.textContent = req;
+      const m = ME[i] - req;
+      el.m.textContent = m === 0 ? '딱 맞음' : (m > 0 ? '+' + m : '미달 −' + -m);
+      el.input.setAttribute('aria-valuetext', `${req}점, 윤태오 ${ME[i]}점 ${m >= 0 ? (m ? m + '점 여유' : '딱 맞음') : -m + '점 미달'}`);
+      const k = WS.indexOf(S.w[i]);
+      el.wv.innerHTML = '<i>비중</i>' + fmtW(S.w[i]);
+      el.wt.classList.toggle('up', S.w[i] > 1); el.wt.classList.toggle('down', S.w[i] < 1);
+      el.dn.disabled = k <= 0; el.up.disabled = k >= WS.length - 1;
+      el.wt.setAttribute('aria-label', `${NAMES[i]} 비중 ${fmtW(S.w[i])}`);
+    });
+    document.querySelectorAll('[data-preset]').forEach(b =>
+      b.setAttribute('aria-pressed', same(S, PRESETS[b.dataset.preset]) ? 'true' : 'false'));
+
+    // 판정
+    const flipped = last && stateLabel(last) !== stateLabel(ev);
+    hero.classList.toggle('pass', ev.pass); hero.classList.toggle('fail', !ev.pass);
+    vw.textContent = ev.pass ? '통과' : '탈락';
+    vx.textContent = ev.pass && ev.miss ? `· 확인 ${ev.miss}` : '';
+    if (flipped) { vw.classList.remove('swap'); void vw.offsetWidth; vw.classList.add('swap'); }
+    const missList = NAMES.map((n, i) => ME[i] < S.req[i] ? `${n} ${ME[i]} &lt; ${S.req[i]}` : '').filter(Boolean);
+    const why = document.getElementById('why');
+    if (ev.pass && !ev.miss) why.innerHTML = '<span class="ok">6개 역량 모두 기준 이상</span>';
+    else if (ev.pass) why.innerHTML = '<span class="lb">확인할 것</span>' + missList.map(s => `<span class="ck">${s}</span>`).join('');
+    else {
+      const rs = [];
+      if (!ev.me.avgOk) rs.push(`<span class="rs">평균 ${ev.me.ov.toFixed(1)} &lt; 커트 ${S.cut}</span>`);
+      if (!ev.me.missOk) rs.push(`<span class="rs">미달 ${ev.miss}개 &gt; 허용 ${S.n}개</span>`);
+      why.innerHTML = rs.join('') + missList.map(s => `<span class="bk">${s}</span>`).join('');
+    }
+    const ovEl = document.getElementById('ov'), rkEl = document.getElementById('rk');
+    const ovTxt = ev.me.ov.toFixed(1);
+    if (ovEl.textContent !== ovTxt) { ovEl.textContent = ovTxt; if (!initial) bump(ovEl); }
+    if (rkEl.textContent !== String(ev.rank)) { rkEl.textContent = ev.rank; if (!initial) bump(rkEl); }
+    const ovd = document.getElementById('ovd'), dOv = ev.me.ov - BASE.me.ov;
+    ovd.textContent = Math.abs(dOv) < .05 ? '비중 같음' : `기본보다 ${signed(dOv, 1)}`;
+    ovd.className = 'dl' + (Math.abs(dOv) < .05 ? '' : dOv > 0 ? ' up' : ' down');
+    const rkd = document.getElementById('rkd'), dr = BASE.rank - ev.rank;
+    rkd.textContent = dr === 0 ? '기본과 같아요' : `기본보다 ${dr > 0 ? '▲' : '▼'}${Math.abs(dr)}`;
+    rkd.className = 'dl' + (dr > 0 ? ' up' : dr < 0 ? ' down' : '');
+    rkd.setAttribute('aria-label', dr === 0 ? '기본 기준과 같은 순위' : `기본 기준보다 ${Math.abs(dr)}계단 ${dr > 0 ? '올라감' : '내려감'}`);
+
+    // 분포
+    const pc = document.getElementById('pc');
+    if (pc.textContent !== String(ev.count)) { pc.textContent = ev.count; if (!initial) bump(pc); }
+    const pcd = document.getElementById('pcd'), dc = ev.count - BASE.count;
+    pcd.textContent = dc ? `기본보다 ${dc > 0 ? '+' : '−'}${Math.abs(dc)}` : '';
+    pcd.className = 'cd' + (dc > 0 ? ' up' : dc < 0 ? ' down' : '');
+    layoutDots(ev);
+
+    // 바뀐 점
+    const d = describe(ev);
+    if (d) {
+      const ct = document.getElementById('chg');
+      ct.innerHTML = `<span class="k">${d.head}</span>: ` + d.parts.map(([p, c]) => c ? `<span class="${c}">${p}</span>` : p).join(' · ');
+      const line = ct.textContent;
+      clearTimeout(announceT);
+      announceT = setTimeout(() => { document.getElementById('live').textContent = line; }, 700);
+    }
+    renderSave();
+    store(K_CUR, clone(S));
+    last = ev;
+  }
+
+  /* ── 저장 / 되돌리기 / 처음 값 ── */
+  const saveBtn = document.getElementById('save'), undoBtn = document.getElementById('undo'),
+        resetBtn = document.getElementById('reset'), stEl = document.getElementById('st');
+  function when(t) {
+    const d = new Date(t);
+    return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+  function renderSave() {
+    const isSame = same(saved, S);
+    saveBtn.disabled = isSame;
+    saveBtn.textContent = isSame ? '저장됨' : '기준 저장';
+    undoBtn.disabled = !saved || isSame;
+    resetBtn.disabled = same(S, DEF);
+    if (!saved) { stEl.className = 'st dirty'; stEl.innerHTML = '<b>저장한 기준 없음</b>지금 값이 이 직무 기준이 돼요'; }
+    else {
+      const n = diffCount(S, saved);
+      stEl.className = 'st' + (n ? ' dirty' : '');
+      stEl.innerHTML = `<b>${n ? `저장 뒤 ${n}곳 바뀜` : '저장한 기준 그대로'}</b>${when(saved.at)} 저장`;
+    }
+  }
+  saveBtn.addEventListener('click', () => { saved = Object.assign(clone(S), { at: Date.now() }); store(K_SAVED, saved); render(); });
+  undoBtn.addEventListener('click', () => { if (!saved) return; session = null; begin('undo'); S = clone(saved); render(); });
+  resetBtn.addEventListener('click', () => { session = null; begin('reset'); S = clone(DEF); render(); });
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    session = null; begin('p:' + b.dataset.preset); S = clone(PRESETS[b.dataset.preset]); render();
+  }));
+
+  /* 처음 그리기 */
+  render(true);
+  /* 점검용: ?act=r5:62 (기준) · w0:2 (비중) · cut:72 · n:1 · p:an · click:save — 화면 표시 없음 */
+  (q.get('act') || '').split(',').filter(Boolean).forEach(a => {
+    const [k, v] = a.split(':');
+    if (k === 'p') { session = null; begin('p:' + v); S = clone(PRESETS[v]); }
+    else if (k === 'click') { document.getElementById(v).click(); return; }
+    else if (k === 'cut') { begin('cut'); S.cut = +v; }
+    else if (k === 'n') { begin('n'); S.n = +v; }
+    else { begin(k); (k[0] === 'r' ? S.req : S.w)[+k.slice(1)] = +v; }
+    render();
+  });
+  if (typeof ResizeObserver === 'function') {
+    let w0 = 0, h0 = 0;
+    new ResizeObserver(() => {
+      if (chart.clientWidth === w0 && chart.clientHeight === h0) return;
+      w0 = chart.clientWidth; h0 = chart.clientHeight;
+      measure(); layoutDots(last);
+    }).observe(chart);
+  }
+  // 숨은 탭에서 열렸다가 보일 때 크기를 다시 재요
+  const remeasure = () => { if (!document.hidden && last) { measure(); layoutDots(last); } };
+  document.addEventListener('visibilitychange', remeasure);
+  addEventListener('pageshow', remeasure);
+  addEventListener('load', remeasure);
+  if (q.has('probe')) setTimeout(() => {
+    const de = document.documentElement;
+    document.body.dataset.probe = JSON.stringify({ vw: innerWidth, vh: innerHeight, sw: de.scrollWidth, sh: de.scrollHeight,
+      rows: R.concat([G]).map(el => el.row.scrollHeight > el.row.clientHeight + 1 ? 1 : 0).join(''),
+      v: vw.textContent + vx.textContent, rk: last.rank, pc: last.count, chg: document.getElementById('chg').textContent,
+      st: stEl.textContent, save: saveBtn.textContent, undo: undoBtn.disabled, reset: resetBtn.disabled,
+      cut: S.cut, n: S.n, req: S.req.join(','), w: S.w.join(',') });
+  }, 300);
+})();
+</script>
+</body>
+</html>

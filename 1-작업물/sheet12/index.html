@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤태오 결과표 · 잠긴 판정 버튼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --p: #2468F2; --p-d: #1a55d0; --p-50: #eef3ff; --p-100: #dbe6fd;
+    --ink: #15181c; --g1: #50575f; --g2: #858c96; --g3: #adb4bc;
+    --line: #eceff3; --bg: #f6f7f9;
+    --amb: #f59e0b; --amb-t: #a35208; --amb-50: #fff6e5;
+    --red: #e5484d; --red-t: #c4282d;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(13px, .55vw + 6px, 20px); height: 100%; }
+  body {
+    height: 100vh; overflow: hidden;
+    font-family: "Pretendard", system-ui, sans-serif; color: var(--ink);
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--p); outline-offset: 2px; border-radius: 8px; }
+  .wrap { width: min(94vw, 124rem); margin-inline: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ── 머리: 지원자 ───────────────────────── */
+  .top { display: flex; align-items: center; gap: 1rem; padding-block: 1.05rem .85rem; }
+  .face { width: 2.9rem; height: 2.9rem; border-radius: 50%; object-fit: cover; background: #dde1e6; flex: none; }
+  .who { display: flex; flex-direction: column; gap: .15rem; }
+  .who b { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+  .who span { font-size: .85rem; color: var(--g1); }
+  .score { display: flex; align-items: baseline; gap: .5rem; margin-left: 1.4rem; padding-left: 1.4rem; border-left: 1px solid #dfe3e8; }
+  .score b { font-size: 1.55rem; font-weight: 700; letter-spacing: -.02em; }
+  .score span { font-size: .85rem; color: var(--g1); }
+  .top-r { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; font-size: .85rem; color: var(--g1); }
+  .verdict-tag { display: inline-flex; align-items: center; gap: .4rem; }
+  .verdict-tag i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--g3); }
+  .verdict-tag[data-k="추천"] i { background: var(--p); }
+  .verdict-tag[data-k="보류"] i { background: var(--amb); }
+  .verdict-tag[data-k="탈락"] i { background: var(--red); }
+  .verdict-tag b { color: var(--ink); font-weight: 600; }
+  .reset { font-size: .8rem; color: var(--g1); padding: .35rem .5rem; border-radius: 8px; }
+  .reset:hover { color: var(--ink); background: #eceff3; }
+  .reset[data-arm="1"] { color: var(--red-t); }
+
+  /* ── 본문 ───────────────────────── */
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 1.1rem; min-height: 0; padding-bottom: 1rem; }
+  .card { background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(20, 30, 50, .04); }
+
+  .check { display: flex; flex-direction: column; min-height: 0; padding: 1.5rem 1.7rem 1.2rem; }
+  .ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .ph h1 { font-size: .95rem; font-weight: 600; color: var(--g1); margin-bottom: .3rem; }
+  .count { font-size: 2.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .count .of { color: var(--g3); font-weight: 600; }
+  .count small { font-size: 1.15rem; font-weight: 600; color: var(--g1); margin-left: .45rem; letter-spacing: -.01em; }
+  .legend { display: flex; gap: 1.1rem; font-size: .82rem; color: var(--g1); padding-bottom: .2rem; }
+  .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .legend i { width: .6rem; height: .6rem; border-radius: 3px; }
+  .legend b { color: var(--ink); font-weight: 600; }
+  .segw { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 1.15rem; }
+  .seg { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: .32rem; }
+  .seg-lock { width: 1.5rem; height: 1.5rem; flex: none; color: var(--g2); }
+  .seg-lock .shackle { transform-origin: 17px 11px; transition: transform .55s var(--ease); }
+  body:not([data-phase="lock"]) .seg-lock { color: var(--p); }
+  body:not([data-phase="lock"]) .seg-lock .shackle { transform: translateY(-4.5px); }
+  .seg i { height: .5rem; border-radius: 99px; background: #e6e9ee; transition: background-color .35s var(--ease); }
+  .seg i[data-r="video"], .legend i[data-r="video"] { background: var(--p); }
+  .seg i[data-r="ok"], .legend i[data-r="ok"] { background: #6b93f5; }
+  .seg i[data-r="ask"], .legend i[data-r="ask"] { background: var(--amb); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: .55rem; overflow: auto; min-height: 0; margin: 0 -.3rem; padding: .3rem; scrollbar-width: thin; }
+
+  .item { border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: border-color .25s, box-shadow .25s; }
+  .item[data-open="1"] { border-color: #d6dff2; box-shadow: 0 4px 18px rgba(36, 104, 242, .07); }
+  .item.flash { animation: flash 1.1s var(--ease); }
+  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); } 30% { box-shadow: 0 0 0 4px rgba(245, 158, 11, .35); } }
+  .row { display: flex; align-items: center; }
+  .head { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .95rem; padding: .85rem 1.05rem; text-align: left; border-radius: 18px; }
+  .ico { width: 2.05rem; height: 2.05rem; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 700; border: 2px solid var(--amb); color: var(--amb-t); background: #fff; transition: background-color .3s, border-color .3s, color .3s; }
+  .ico svg { width: 1.05rem; height: 1.05rem; display: none; }
+  .item[data-res] .ico span { display: none; }
+  .item[data-res] .ico svg { display: block; }
+  .item[data-res="video"] .ico, .item[data-res="ok"] .ico { background: var(--p); border-color: var(--p); color: #fff; }
+  .item[data-res="ask"] .ico { background: var(--amb); border-color: var(--amb); color: #fff; }
+  .ico .i-ask { display: none !important; }
+  .item[data-res="ask"] .ico .i-ok { display: none !important; }
+  .item[data-res="ask"] .ico .i-ask { display: block !important; }
+  .tx { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+  .tt { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+  .tt em { font-style: normal; color: var(--red-t); }
+  .sub { font-size: .85rem; color: var(--g1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item[data-res] .tt { color: var(--g1); }
+  .item[data-res] .tt em { color: var(--g1); }
+  .res { display: none; font-size: .85rem; color: var(--g1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res b { font-weight: 600; color: var(--p-d); }
+  .item[data-res="ask"] .res b { color: var(--amb-t); }
+  .item[data-res] .res { display: block; }
+  .item[data-res] .sub { display: none; }
+  .ev { font-size: .82rem; color: var(--g1); white-space: nowrap; display: flex; align-items: center; gap: .45rem; max-width: 19rem; overflow: hidden; }
+  .ev time { font-weight: 600; color: var(--ink); }
+  .ev q { overflow: hidden; text-overflow: ellipsis; }
+  .chev { width: 1.1rem; height: 1.1rem; color: var(--g2); transition: transform .3s var(--ease); }
+  .item[data-open="1"] .chev { transform: rotate(180deg); }
+  .undo { flex: none; font-size: .8rem; color: var(--g1); padding: .4rem .6rem; margin-right: .7rem; border-radius: 8px; display: none; }
+  .undo:hover { background: #eef0f3; color: var(--ink); }
+  .item[data-res] .undo { display: block; }
+  body[data-phase="done"] .undo { display: none !important; }
+
+  .body { padding: .1rem 1.05rem 1.05rem 4.05rem; }
+  .acts { display: flex; gap: .45rem; flex-wrap: wrap; }
+  .act { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem .95rem; border-radius: 12px; border: 1px solid #dfe3e9; font-size: .88rem; font-weight: 600; color: var(--ink); background: #fff; transition: background-color .2s, border-color .2s, color .2s; }
+  .act svg { width: 1rem; height: 1rem; color: var(--g1); }
+  .act:hover { border-color: #c4cbd4; }
+  .act[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .act[aria-pressed="true"] svg { color: #fff; }
+  .pane { margin-top: .85rem; }
+  .pane[hidden] { display: none; }
+
+  /* 영상 */
+  .pv { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: 1.1rem; align-items: stretch; }
+  .player { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1d2127; }
+  .player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; filter: saturate(.9); }
+  .player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 40%, rgba(0,0,0,.6)); pointer-events: none; }
+  .pl-btn { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border-radius: 14px; }
+  .pl-btn span { width: 3.1rem; height: 3.1rem; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; transition: transform .2s var(--ease), opacity .25s; }
+  .pl-btn svg { width: 1.2rem; height: 1.2rem; color: var(--ink); margin-left: .12rem; }
+  .pl-btn:hover span { transform: scale(1.06); }
+  .player[data-s="playing"] .pl-btn span { opacity: 0; }
+  .player[data-s="done"] .pl-btn span { opacity: 1; }
+  .pl-cap { position: absolute; z-index: 1; left: .9rem; right: .9rem; bottom: 1.35rem; color: #fff; font-size: .9rem; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .pl-time { position: absolute; z-index: 1; left: .9rem; top: .75rem; color: #fff; font-size: .78rem; font-weight: 600; background: rgba(0,0,0,.45); padding: .15rem .45rem; border-radius: 6px; }
+  .pl-bar { position: absolute; z-index: 1; left: .9rem; right: .9rem; bottom: .65rem; height: .28rem; border-radius: 99px; background: rgba(255,255,255,.3); overflow: hidden; display: flex; gap: 2px; }
+  .pl-bar i { flex: 1; height: 100%; background: rgba(255,255,255,.12); position: relative; overflow: hidden; }
+  .pl-bar i b { position: absolute; inset: 0 auto 0 0; width: 0; background: #fff; }
+  .pv-side { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+  .clips { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+  .clips li { display: flex; gap: .6rem; font-size: .88rem; color: var(--g1); align-items: baseline; }
+  .clips li time { font-weight: 600; color: var(--ink); flex: none; }
+  .clips li[data-on="1"] { color: var(--ink); }
+  .clips li[data-seen="1"] time::after { content: " ✓"; color: var(--p); }
+  .clips .tag { font-size: .78rem; color: var(--g1); flex: none; }
+  .go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.1rem; border-radius: 12px; background: var(--p); color: #fff; font-weight: 600; font-size: .9rem; transition: background-color .2s, opacity .2s; }
+  .go:hover { background: var(--p-d); }
+  .go[aria-disabled="true"] { background: #e9ecf0; color: var(--g1); cursor: not-allowed; }
+  .go.amb { background: var(--ink); }
+  .go.amb:hover { background: #2a2f36; }
+
+  /* 2차 질문 */
+  .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .55rem; }
+  .q { text-align: left; padding: .8rem .95rem; border: 1px solid #dfe3e9; border-radius: 14px; display: flex; flex-direction: column; gap: .3rem; background: #fff; }
+  .q:hover { border-color: #c4cbd4; }
+  .q[aria-pressed="true"] { border-color: var(--amb); background: var(--amb-50); box-shadow: inset 0 0 0 1px var(--amb); }
+  .q .qt { font-size: .78rem; color: var(--g1); font-weight: 600; }
+  .q .qq { font-size: .95rem; font-weight: 600; line-height: 1.4; }
+  .q .qf { font-size: .83rem; color: var(--g1); }
+  .q .qs2 { font-size: .8rem; color: var(--g1); display: flex; gap: .8rem; flex-wrap: wrap; }
+  .q .qs2 span::before { content: ""; display: inline-block; width: .42rem; height: .42rem; border-radius: 50%; margin-right: .35rem; vertical-align: .08rem; }
+  .q .good::before { background: var(--p); }
+  .q .bad::before { background: var(--red); }
+  .pane-foot { margin-top: .75rem; display: flex; align-items: center; gap: .8rem; }
+
+  /* 문제없음 사유 */
+  .why { display: flex; gap: .6rem; align-items: flex-start; flex-wrap: wrap; }
+  .why label { font-size: .85rem; font-weight: 600; color: var(--g1); width: 100%; }
+  .why input { flex: 1; min-width: 14rem; padding: .7rem .9rem; border-radius: 12px; border: 1px solid #d5dae1; font-size: .92rem; background: #fff; }
+  .why input:focus { outline: 2px solid var(--p); outline-offset: 0; border-color: transparent; }
+  .why input[aria-invalid="true"] { border-color: var(--red); }
+  .hint { font-size: .8rem; color: var(--g1); margin-top: .45rem; }
+  .hint[data-bad="1"] { color: var(--red-t); }
+
+  /* 확인 끝난 항목 펼침 */
+  .donep { font-size: .9rem; color: var(--g1); line-height: 1.5; display: flex; flex-direction: column; gap: .3rem; }
+  .donep b { color: var(--ink); font-weight: 600; }
+
+  .memo { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .35rem; }
+  .memo h2 { font-size: .82rem; font-weight: 600; color: var(--g1); }
+  .memo p { font-size: .95rem; line-height: 1.55; color: var(--ink); }
+  .memo p.none { color: var(--g1); }
+  .list { flex: 0 1 auto; }
+  .memo[data-hide="1"] { display: none; }
+
+  /* ── 옆: 맥락 ───────────────────────── */
+  .side { display: flex; flex-direction: column; gap: .8rem; min-height: 0; overflow: auto; scrollbar-width: thin; }
+  .box { padding: 1.1rem 1.25rem 1.15rem; }
+  .box h2 { font-size: .9rem; font-weight: 700; margin-bottom: .75rem; display: flex; justify-content: space-between; align-items: baseline; }
+  .box h2 span { font-size: .78rem; font-weight: 500; color: var(--g1); }
+  .comps { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .comp { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 2.6rem; align-items: center; gap: .6rem; font-size: .84rem; }
+  .comp > span:first-child { color: var(--g1); }
+  .comp .bar { position: relative; height: .45rem; border-radius: 99px; background: #eef0f3; }
+  .comp .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: #9fb9f7; }
+  .comp .bar u { position: absolute; top: -.25rem; bottom: -.25rem; width: 2px; left: 70%; background: var(--ink); opacity: .55; border-radius: 2px; }
+  .comp[data-low="1"] .bar i { background: var(--red); }
+  .comp b { font-weight: 700; text-align: right; display: inline-flex; justify-content: flex-end; align-items: center; gap: .25rem; }
+  .comp[data-low="1"] b { color: var(--red-t); }
+  .comp b svg { width: .8rem; height: .8rem; color: var(--p); display: none; }
+  .comp[data-seen="1"] b svg { display: inline; }
+
+  .track { position: relative; height: 1.6rem; margin: .1rem .35rem .2rem; }
+  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #e6e9ee; border-radius: 2px; }
+  .mk { position: absolute; top: 50%; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background: #fff; border: 2px solid var(--g3); transition: background-color .35s, border-color .35s, transform .35s var(--ease); }
+  .mk[data-k="sure"] { border-color: #9fb9f7; }
+  .mk[data-k="check"] { border-color: var(--amb); }
+  .mk[data-lit="1"] { transform: scale(1.25); }
+  .mk[data-lit="1"][data-k="sure"] { background: var(--p); border-color: var(--p); }
+  .mk[data-lit="1"][data-k="check"] { background: var(--amb); border-color: var(--amb); }
+  .tl-ax { display: flex; justify-content: space-between; font-size: .74rem; color: var(--g1); margin: 0 0 .6rem; }
+  .scenes { list-style: none; display: flex; flex-direction: column; gap: .42rem; }
+  .scene { display: grid; grid-template-columns: .55rem 2.6rem minmax(0, 1fr); gap: .55rem; align-items: baseline; font-size: .83rem; color: var(--g1); }
+  .scene i { width: .5rem; height: .5rem; border-radius: 50%; border: 1.5px solid var(--g3); align-self: center; transition: background-color .3s, border-color .3s; }
+  .scene[data-k="check"] i { border-color: var(--amb); }
+  .scene[data-k="sure"] i { border-color: #9fb9f7; }
+  .scene[data-lit="1"][data-k="sure"] i { background: var(--p); border-color: var(--p); }
+  .scene[data-lit="1"][data-k="check"] i { background: var(--amb); border-color: var(--amb); }
+  .scene time { font-weight: 600; color: var(--ink); }
+  .scene q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scene[data-lit="1"] q { color: var(--ink); }
+
+  .meet { font-size: .8rem; color: var(--g1); display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .meet img { width: 1.45rem; height: 1.45rem; border-radius: 50%; object-fit: cover; }
+  .meet img + img { margin-left: -.55rem; box-shadow: 0 0 0 2px #fff; }
+  .askl { list-style: none; display: flex; flex-direction: column; gap: .4rem; counter-reset: a; }
+  .askl li { font-size: .84rem; line-height: 1.4; display: grid; grid-template-columns: 1.2rem 1fr; gap: .2rem; counter-increment: a; }
+  .askl li::before { content: counter(a); font-weight: 700; color: var(--amb-t); }
+  .askl li small { display: block; font-size: .76rem; color: var(--g1); }
+  .askl .none { display: block; color: var(--g1); }
+  .askl .none::before { content: none; }
+
+  /* ── 아래: 잠긴 판정 바 ───────────────────────── */
+  .judge { background: #e9ecf0; border-top: 1px solid #dde1e7; transition: background-color .6s var(--ease), border-color .6s, color .6s; }
+  .judge-in { display: flex; align-items: center; gap: 1.1rem; padding-block: 1rem; }
+  .judge.shake .judge-in { animation: shake .45s ease; }
+  @keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+  .lock { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: #fff; flex: none; transition: background-color .6s; }
+  .lock svg { width: 1.8rem; height: 1.8rem; overflow: visible; }
+  .lock .shackle { transform-origin: 10.5px 15px; transition: transform .55s var(--ease); }
+  .lock .lbody { transition: fill .5s; }
+  .jt { display: flex; flex-direction: column; gap: .22rem; min-width: 0; flex: 1; }
+  .jt b { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+  .jt b em { font-style: normal; color: var(--amb-t); }
+  .jt span { font-size: .85rem; color: var(--g1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.2em; }
+  .jt span.msg { color: var(--ink); font-weight: 600; }
+  .dec { display: flex; gap: .5rem; flex: none; }
+  .db { min-width: 6.4rem; padding: .85rem 1.3rem; border-radius: 14px; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; transition: background-color .4s, color .4s, border-color .4s, opacity .3s; border: 1px solid transparent; }
+  .db[aria-disabled="true"] { background: #dde1e6; color: #50575f; cursor: not-allowed; }
+  .db[aria-disabled="true"] svg { display: inline; }
+  .db svg { width: .85rem; height: .85rem; display: none; }
+  .undo-dec { display: none; font-size: .88rem; font-weight: 600; padding: .75rem 1.1rem; border-radius: 12px; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .undo-dec:hover { background: rgba(255,255,255,.1); }
+
+  body[data-phase="open"] .judge { background: var(--p); border-color: var(--p); color: #fff; }
+  body[data-phase="open"] .lock { background: rgba(255,255,255,.18); }
+  body[data-phase="open"] .lock .lbody { fill: #fff; }
+  body[data-phase="open"] .lock .shackle { transform: translateY(-4px) rotate(-16deg); }
+  body[data-phase="open"] .jt span { color: #fff; }
+  body[data-phase="open"] .db { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.4); }
+  body[data-phase="open"] .db:hover { background: rgba(255,255,255,.24); }
+  body[data-phase="open"] .db[data-k="추천"] { background: #fff; color: var(--p-d); border-color: #fff; }
+  body[data-phase="open"] .db[data-k="추천"]:hover { background: var(--p-50); }
+  body[data-phase="open"] .judge :focus-visible, body[data-phase="done"] .judge :focus-visible { outline-color: #fff; }
+  .judge.pop .lock { animation: pop .6s var(--ease); }
+  @keyframes pop { 40% { transform: scale(1.18); } }
+
+  body[data-phase="done"] .judge { background: var(--ink); border-color: var(--ink); color: #fff; }
+  body[data-phase="done"] .lock { background: rgba(255,255,255,.12); }
+  body[data-phase="done"] .lock svg.l { display: none; }
+  body[data-phase="done"] .lock svg.c { display: block; }
+  .lock svg.c { display: none; color: #fff; }
+  body[data-phase="done"] .jt span { color: rgba(255,255,255,.8); }
+  body[data-phase="done"] .dec { display: none; }
+  body[data-phase="done"] .undo-dec { display: inline-flex; }
+
+  /* 확인 창 */
+  dialog { margin: auto auto 7.2rem; width: min(40rem, 92vw); border: 0; border-radius: 22px; padding: 1.4rem 1.5rem 1.2rem; box-shadow: 0 20px 60px rgba(20, 30, 50, .22); color: var(--ink); }
+  dialog::backdrop { background: rgba(21, 24, 28, .28); }
+  dialog h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .9rem; display: flex; align-items: center; gap: .5rem; }
+  dialog h3 i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--p); }
+  dialog[data-k="보류"] h3 i { background: var(--amb); }
+  dialog[data-k="탈락"] h3 i { background: var(--red); }
+  dialog label { font-size: .82rem; font-weight: 600; color: var(--g1); display: block; margin-bottom: .4rem; }
+  dialog textarea { width: 100%; resize: none; padding: .75rem .9rem; border-radius: 12px; border: 1px solid #d5dae1; font-size: .95rem; line-height: 1.5; height: 4.9rem; }
+  dialog textarea:focus { outline: 2px solid var(--p); outline-offset: 0; border-color: transparent; }
+  .dfoot { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+  .btn2 { padding: .72rem 1.15rem; border-radius: 12px; font-weight: 600; font-size: .92rem; }
+  .btn2.ghost { color: var(--g1); }
+  .btn2.ghost:hover { background: #eef0f3; color: var(--ink); }
+  .btn2.pri { background: var(--p); color: #fff; }
+  .btn2.pri:hover { background: var(--p-d); }
+  .btn2.pri[aria-disabled="true"] { background: #e2e6eb; color: var(--g1); cursor: not-allowed; }
+
+  @media (max-height: 860px) {
+    .pv { grid-template-columns: 19rem minmax(0, 1fr); }
+    .head { padding-block: .72rem; }
+    .check { padding-top: 1.25rem; }
+    .segw { margin: .8rem 0 .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body data-phase="lock">
+
+<header class="top wrap">
+  <img class="face" src="../sheet2/img/c1.jpg" alt="윤태오 사진">
+  <div class="who"><b>윤태오</b><span>데이터 분석가 · 6년</span></div>
+  <div class="score"><b>82</b><span>종합 · 48명 중 6등 · 상위 12%</span></div>
+  <div class="top-r">
+    <span class="verdict-tag" id="vtag"><i></i><span>판정 전</span></span>
+    <button class="reset" id="reset" type="button">처음부터</button>
+  </div>
+</header>
+
+<main class="main wrap">
+  <section class="check card" aria-labelledby="ck-h">
+    <div class="ph">
+      <div>
+        <h1 id="ck-h">판정 전에 확인할 것</h1>
+        <div class="count" id="count" aria-live="polite"><span id="cn">0</span><span class="of"> / 5</span><small>확인</small></div>
+      </div>
+      <div class="legend" id="legend">
+        <span><i data-r="video"></i>영상 확인 <b data-c="video">0</b></span>
+        <span><i data-r="ok"></i>문제없음 <b data-c="ok">0</b></span>
+        <span><i data-r="ask"></i>2차로 넘김 <b data-c="ask">0</b></span>
+      </div>
+    </div>
+    <div class="segw"><div class="seg" id="seg" role="progressbar" aria-label="확인한 항목" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i></div><svg class="seg-lock" viewBox="0 0 34 34" aria-hidden="true"><path class="shackle" d="M10.5 15v-4.2a6.5 6.5 0 0 1 13 0V15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><rect x="7" y="14.5" width="20" height="14.5" rx="4" fill="currentColor"/></svg></div>
+    <ol class="list" id="list"></ol>
+    <section class="memo" aria-labelledby="memo-h" aria-live="polite"><h2 id="memo-h">판정 메모 초안</h2><p id="memo"></p></section>
+  </section>
+
+  <aside class="side" aria-label="참고">
+    <section class="box card" aria-labelledby="h-comp">
+      <h2 id="h-comp">역량 <span>요구 수준 70</span></h2>
+      <ul class="comps" id="comps"></ul>
+    </section>
+    <section class="box card" aria-labelledby="h-tl">
+      <h2 id="h-tl">근거 장면 <span>면접 18:24</span></h2>
+      <div class="track" id="track" aria-hidden="true"></div>
+      <div class="tl-ax" aria-hidden="true"><span>0:00</span><span>18:24</span></div>
+      <ul class="scenes" id="scenes"></ul>
+    </section>
+    <section class="box card" aria-labelledby="h-ask">
+      <h2 id="h-ask">2차에서 물을 것 <span id="askn">0개</span></h2>
+      <div class="meet"><img src="../sheet2/img/c2.jpg" alt="김도윤"><img src="../sheet2/img/c3.jpg" alt="문서아"><span>12월 22일(화) 오후 2:00 · 김도윤 · 문서아</span></div>
+      <ol class="askl" id="askl"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="judge" id="judge">
+  <div class="judge-in wrap">
+    <div class="lock" aria-hidden="true">
+      <svg class="l" viewBox="0 0 34 34"><path class="shackle" d="M10.5 15v-4.2a6.5 6.5 0 0 1 13 0V15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lbody" x="7" y="14.5" width="20" height="14.5" rx="4" fill="#15181c"/><circle cx="17" cy="21.2" r="1.9" fill="#e9ecf0"/></svg>
+      <svg class="c" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="jt">
+      <b id="jtitle">확인할 것 <em>5개</em> 남았어요</b>
+      <span id="jsub" aria-live="polite"></span>
+    </div>
+    <div class="dec" role="group" aria-label="판정">
+      <button class="db" type="button" data-k="추천"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>추천</button>
+      <button class="db" type="button" data-k="보류"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>보류</button>
+      <button class="db" type="button" data-k="탈락"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>탈락</button>
+    </div>
+    <button class="undo-dec" id="undoDec" type="button">판정 되돌리기</button>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h3 id="dlg-h"><i></i><span id="dlg-t">추천으로 기록할까요?</span></h3>
+  <label for="dlg-s">한 줄 요약</label>
+  <textarea id="dlg-s" maxlength="200"></textarea>
+  <div class="dfoot">
+    <button class="btn2 ghost" type="button" id="dlg-x">취소</button>
+    <button class="btn2 pri" type="button" id="dlg-ok">기록하기</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const KEY = 'sheet12-lock-v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 데이터 ───────────────── */
+  const SCENES = [
+    { t: '04:12', s: 252, q: '수치가 튀면 수집부터 다시 봐요', c: '분석력', k: 'sure' },
+    { t: '07:42', s: 462, q: '쿼리는 분석팀에 요청했어요', c: '협업', k: 'check' },
+    { t: '09:30', s: 570, q: 'A/B 테스트를 2주 만에 끝냈어요', c: '실행력', k: 'sure' },
+    { t: '12:30', s: 750, q: '원인을 세 갈래로 나눠 봤어요', c: '문제해결', k: 'sure' },
+    { t: '16:40', s: 1000, q: '디자이너와 지표를 같이 정했어요', c: '소통', k: 'check' },
+  ];
+  const sc = t => SCENES.find(x => x.t === t);
+  const COMPS = [['분석력', 82], ['문제해결', 76], ['실행력', 71], ['적응', 72], ['소통', 68], ['협업', 64]];
+  const QS = {
+    1: ['약점 보완', '혼자 결론을 냈다가 팀과 부딪힌 적이 있나요?', '그때 누구와 어떻게 풀었나요?', '상대 입장을 먼저 말함', '남 탓'],
+    2: ['이력서 검증', '실험 분석에서 직접 맡은 범위는 어디까지였나요?', '설계부터 했나요, 분석만 했나요?', '본인 몫을 구체적으로 구분', '"우리 팀이" 만 반복'],
+    3: ['강점 검증', '가장 오래 붙잡은 데이터 문제는 무엇이었나요?', '왜 포기하지 않았나요?', '가설·검증 순서가 분명', '결과만 말함'],
+    4: ['추가 확인', '분석팀과 일을 나누는 기준이 있나요?', '경계가 애매할 땐요?', '기준을 말로 설명', '그때그때 다름'],
+    5: ['강점 검증', '숫자를 모르는 사람에게 설명한 경험은?', '상대가 이해했는지 어떻게 알았나요?', '비유·그림 사용', '전문 용어 고집'],
+    7: ['이력서 검증', '팀 리드 2년 동안 몇 명과 일했나요?', '가장 어려웠던 팀원은?', '숫자·역할 구체', '모호'],
+  };
+  const ITEMS = [
+    { id: 'c1', title: '협업 <em>64</em>', name: '협업 64', sub: '요구 수준보다 6점 낮아요', short: '협업', comp: '협업', ev: '07:42', clips: ['07:42'], qs: [4, 1] },
+    { id: 'c2', title: '소통 <em>68</em>', name: '소통 68', sub: '요구 수준보다 2점 낮아요', short: '소통', comp: '소통', ev: '16:40', clips: ['16:40'], qs: [5] },
+    { id: 'c3', title: '이력서', name: '이력서', sub: '실험 분석에서 직접 맡은 범위 미확인', short: '실험 분석 범위', ev: '09:30', evTag: '관련 장면', clips: ['09:30'], qs: [2, 7] },
+    { id: 'c4', title: '확인할 것 장면 다시 보기', name: '07:42 장면', sub: '07:42 · 협업 근거', short: '07:42 장면', ev: '07:42', clips: ['07:42'], qs: [4], first: 'video' },
+    { id: 'c5', title: '확실한 것 3장면 훑어보기', name: '확실한 것 3장면', sub: '04:12 · 09:30 · 12:30', short: '확실한 장면 3개', ev: null, clips: ['04:12', '09:30', '12:30'], qs: [3], first: 'video' },
+  ];
+  const RES_NAME = { video: '영상 보고 확인', ask: '2차에서 묻기', ok: '문제없음' };
+
+  /* ── 상태 ───────────────── */
+  const blank = () => ({ items: {}, decision: null });
+  let S = blank();
+  let persist = true;
+  try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) {}
+  const save = () => { if (persist) localStorage.setItem(KEY, JSON.stringify(S)); };
+
+  // 테스트 훅 (?demo=0|3|5|done|ask|ok|video) — 화면 표시 없음, 저장 안 함
+  const qp = new URLSearchParams(location.search);
+  if (qp.has('demo')) {
+    persist = false; S = blank();
+    const d = qp.get('demo'), now = Date.now();
+    const put = (id, r) => { S.items[id] = r; };
+    if (['3', '5', 'done'].includes(d)) {
+      put('c1', { type: 'video', at: now - 400000 });
+      put('c3', { type: 'ask', q: 2, at: now - 200000 });
+      put('c5', { type: 'video', at: now - 30000 });
+    }
+    if (['5', 'done'].includes(d)) {
+      put('c2', { type: 'ok', reason: '이력서 2건에서 디자이너와 협업 확인', at: now - 20000 });
+      put('c4', { type: 'video', at: now - 5000 });
+    }
+    if (d === 'done') S.decision = { k: '추천', summary: '', at: now - 60000 };
+  }
+
+  const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return w + b; return w + ((c - 0xAC00) % 28 ? a : b); };
+  const rel = at => {
+    const d = (Date.now() - at) / 1000;
+    if (d < 60) return '방금';
+    if (d < 3600) return Math.floor(d / 60) + '분 전';
+    return clock(at);
+  };
+  const clock = at => {
+    const t = new Date(at), h = t.getHours(), m = String(t.getMinutes()).padStart(2, '0');
+    return `${t.getMonth() + 1}월 ${t.getDate()}일 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${m}`;
+  };
+  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ── 아이콘 ───────────────── */
+  const IC = {
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z" fill="currentColor"/></svg>',
+    vid: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="11.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 8.5l4.5-2.5v8l-4.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    ask: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h10m-4-4.5L14.5 10 10 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+
+  /* ── 목록 그리기 ───────────────── */
+  const list = $('#list');
+  list.innerHTML = ITEMS.map((it, i) => {
+    const e = it.ev ? sc(it.ev) : null;
+    const ev = e ? `<span class="ev">${it.evTag ? `<span>${it.evTag}</span>` : ''}<time>${e.t}</time><q>${e.q}</q></span>` : `<span class="ev"><span>${it.clips.length}장면 · 분석력 · 실행력 · 문제해결</span></span>`;
+    const clipLis = it.clips.map(t => { const s = sc(t); return `<li data-t="${t}"><time>${t}</time><span>${s.q}</span><span class="tag">${s.c} · ${s.k === 'sure' ? '확실한 것' : '확인할 것'}</span></li>`; }).join('');
+    const qBtns = it.qs.map((n, j) => { const q = QS[n]; return `<button type="button" class="q" data-q="${n}" aria-pressed="${j === 0}"><span class="qt">${q[0]}</span><span class="qq">${q[1]}</span><span class="qf">꼬리 · ${q[2]}</span><span class="qs2"><span class="good">${q[3]}</span><span class="bad">${q[4]}</span></span></button>`; }).join('');
+    return `<li class="item" data-id="${it.id}" data-open="0">
+      <div class="row">
+        <button type="button" class="head" id="h-${it.id}" aria-expanded="false" aria-controls="b-${it.id}">
+          <span class="ico"><span>${i + 1}</span><svg class="i-ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.8 3.8 7.2-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-ask" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h10.5M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="tx"><span class="tt">${it.title}</span><span class="sub">${it.sub}</span><span class="res"></span></span>
+          ${ev}
+          ${IC.chev}
+        </button>
+        <button type="button" class="undo" aria-label="${it.name} 확인 되돌리기">되돌리기</button>
+      </div>
+      <div class="body" id="b-${it.id}" role="region" aria-labelledby="h-${it.id}" hidden>
+        <div class="acts" role="group" aria-label="${it.name} 확인 방법">
+          <button type="button" class="act" data-act="video" aria-pressed="false">${IC.vid}영상 보고 확인</button>
+          <button type="button" class="act" data-act="ask" aria-pressed="false">${IC.ask}2차에서 묻기</button>
+          <button type="button" class="act" data-act="ok" aria-pressed="false">${IC.ok}문제없음 — 사유 쓰기</button>
+        </div>
+        <div class="pane" data-pane="video" hidden>
+          <div class="pv">
+            <div class="player" data-s="idle">
+              <img src="../sheet2/img/c1.jpg" alt="">
+              <span class="pl-time">${it.clips[0]}</span>
+              <span class="pl-cap">“${sc(it.clips[0]).q}”</span>
+              <span class="pl-bar">${it.clips.map(() => '<i><b></b></i>').join('')}</span>
+              <button type="button" class="pl-btn" aria-label="${it.clips.join(', ')} 장면 재생"><span>${IC.play}</span></button>
+            </div>
+            <div class="pv-side">
+              <ul class="clips">${clipLis}</ul>
+              <button type="button" class="go" data-go="video" aria-disabled="true">끝까지 보면 확인돼요</button>
+            </div>
+          </div>
+        </div>
+        <div class="pane" data-pane="ask" hidden>
+          <div class="qs" role="group" aria-label="넣을 질문">${qBtns}</div>
+          <div class="pane-foot"><button type="button" class="go amb" data-go="ask">2차 질문에 넣기</button></div>
+        </div>
+        <div class="pane" data-pane="ok" hidden>
+          <div class="why">
+            <label for="w-${it.id}">사유</label>
+            <input id="w-${it.id}" type="text" maxlength="60" autocomplete="off" aria-describedby="wh-${it.id}" placeholder="5자 이상">
+            <button type="button" class="go" data-go="ok" aria-disabled="true">문제없음으로 기록</button>
+          </div>
+          <p class="hint" id="wh-${it.id}">0자</p>
+        </div>
+        <div class="pane donep" data-pane="done" hidden></div>
+      </div>
+    </li>`;
+  }).join('');
+
+  // 옆: 역량
+  $('#comps').innerHTML = COMPS.map(([n, v]) => `<li class="comp" data-c="${n}" data-low="${v < 70 ? 1 : 0}"><span>${n}</span><span class="bar"><i style="width:${v}%"></i><u></u></span><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${v}</b></li>`).join('');
+  // 옆: 타임라인
+  $('#track').innerHTML = SCENES.map(s => `<i class="mk" data-t="${s.t}" data-k="${s.k}" style="left:${(s.s / 1104 * 100).toFixed(2)}%"></i>`).join('');
+  $('#scenes').innerHTML = SCENES.map(s => `<li class="scene" data-t="${s.t}" data-k="${s.k}"><i></i><time>${s.t}</time><q>${s.q}</q></li>`).join('');
+
+  /* ── 상태 반영 ───────────────── */
+  let openId = null;
+  const itemEl = id => $(`.item[data-id="${id}"]`);
+  const remaining = () => ITEMS.filter(it => !S.items[it.id]);
+  let prevPhase = null;
+
+  const restLine = () => '남은 것 · ' + remaining().map(it => it.name).join(' · ');
+  function resLine(it, r) {
+    let tail = '';
+    if (r.type === 'ask') tail = ` · ${esc(QS[r.q][1])}`;
+    if (r.type === 'ok') tail = ` · “${esc(r.reason)}”`;
+    return `<b>${RES_NAME[r.type]}</b> · 리뷰어 · ${rel(r.at)}${tail}`;
+  }
+
+  function render() {
+    const done = ITEMS.filter(it => S.items[it.id]);
+    const n = done.length;
+    $('#cn').textContent = n;
+    const seg = $('#seg');
+    seg.setAttribute('aria-valuenow', n);
+    seg.setAttribute('aria-valuetext', `5개 중 ${n}개 확인`);
+    $$('i', seg).forEach((el, i) => { const r = done[i] && S.items[done[i].id]; el.dataset.r = r ? r.type : ''; });
+    // 범례: 순서대로 영상 → 문제없음 → 넘김 으로 칸 채우기
+    const order = ['video', 'ok', 'ask'];
+    const types = done.map(it => S.items[it.id].type).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    $$('i', seg).forEach((el, i) => { el.dataset.r = types[i] || ''; });
+    order.forEach(t => { $(`[data-c="${t}"]`, $('#legend')).textContent = types.filter(x => x === t).length; });
+
+    ITEMS.forEach(it => {
+      const el = itemEl(it.id), r = S.items[it.id];
+      if (r) el.dataset.res = r.type; else delete el.dataset.res;
+      $('.res', el).innerHTML = r ? resLine(it, r) : '';
+      const head = $('.head', el);
+      head.setAttribute('aria-label', `${it.name}, ${r ? RES_NAME[r.type] + '로 확인함' : '확인 전'}`);
+      const dp = $('[data-pane="done"]', el);
+      if (r) {
+        dp.innerHTML = `<span><b>${RES_NAME[r.type]}</b> · 리뷰어 · ${clock(r.at)}</span>` +
+          (r.type === 'ask' ? `<span>2차 질문 · ${esc(QS[r.q][1])}</span><span>꼬리 · ${esc(QS[r.q][2])}</span>` : '') +
+          (r.type === 'ok' ? `<span>사유 · “${esc(r.reason)}”</span>` : '') +
+          (r.type === 'video' ? `<span>${it.clips.join(' · ')} 장면을 끝까지 봤어요</span>` : '');
+      }
+    });
+
+    // 옆 반영
+    const comp = {};
+    ITEMS.forEach(it => { if (it.comp && S.items[it.id]) comp[it.comp] = 1; });
+    $$('.comp').forEach(el => { el.dataset.seen = comp[el.dataset.c] ? 1 : 0; });
+    const lit = {};
+    ITEMS.forEach(it => { if (S.items[it.id]) it.clips.forEach(t => lit[t] = 1); });
+    $$('.mk, .scene').forEach(el => { el.dataset.lit = lit[el.dataset.t] ? 1 : 0; });
+    const asks = ITEMS.filter(it => S.items[it.id] && S.items[it.id].type === 'ask');
+    const uniq = [...new Set(asks.map(it => S.items[it.id].q))];
+    $('#askn').textContent = uniq.length + '개';
+    $('#askl').innerHTML = uniq.length ? uniq.map(q => `<li><span>${esc(QS[q][1])}<small>꼬리 · ${esc(QS[q][2])}</small></span></li>`).join('') : '<li class="none">아직 없어요</li>';
+
+    const mb = draft(null), memo = $('#memo');
+    memo.textContent = S.decision ? (S.decision.summary || draft(S.decision.k)) : (mb || '아직 없어요');
+    memo.className = !S.decision && !mb ? 'none' : '';
+    $('#memo-h').textContent = S.decision ? `판정 메모 · ${S.decision.k}` : '판정 메모 초안';
+    // 판정 바
+    const left = 5 - n;
+    const phase = S.decision ? 'done' : left === 0 ? 'open' : 'lock';
+    document.body.dataset.phase = phase;
+    const jt = $('#jtitle'), js = $('#jsub');
+    $$('.db').forEach(b => {
+      const locked = phase !== 'open';
+      b.setAttribute('aria-disabled', locked ? 'true' : 'false');
+      b.setAttribute('aria-label', locked ? `${b.dataset.k} · 잠김, 확인할 것 ${left}개 남음` : b.dataset.k);
+    });
+    if (phase === 'lock') {
+      jt.innerHTML = `확인할 것 <em>${left}개</em> 남았어요`;
+      if (!js.classList.contains('msg')) js.textContent = restLine();
+    } else if (phase === 'open') {
+      jt.textContent = '판정할 수 있어요';
+      js.classList.remove('msg');
+      js.textContent = `확인할 것 5개 모두 확인 · ${order.map(t => `${RES_NAME[t]} ${types.filter(x => x === t).length}`).filter(s => !/ 0$/.test(s)).join(' · ')}`;
+    } else {
+      const d = S.decision;
+      jt.textContent = `${d.k}으로 기록됨`.replace('추천으로', '추천으로').replace('보류으로', '보류로');
+      js.classList.remove('msg');
+      js.textContent = `${clock(d.at)} · 리뷰어 · 확인할 것 5개 확인 · 2차 질문 ${uniq.length}개`;
+      js.title = d.summary || draft(d.k);
+    }
+    const vt = $('#vtag');
+    vt.dataset.k = S.decision ? S.decision.k : '';
+    $('span', vt).innerHTML = S.decision ? `<b>${S.decision.k}</b> · 기록됨` : phase === 'open' ? '판정 대기' : '판정 잠김';
+
+    if (prevPhase === 'lock' && phase === 'open' && !reduce) {
+      const j = $('#judge'); j.classList.remove('pop'); void j.offsetWidth; j.classList.add('pop');
+    }
+    prevPhase = phase;
+    fit();
+  }
+
+  /* ── 펼치기 ───────────────── */
+  function fit() {
+    const m = $('.memo'), l = $('#list');
+    m.dataset.hide = 0;
+    if (l.scrollHeight > l.clientHeight + 1) m.dataset.hide = 1;
+  }
+  addEventListener('resize', fit);
+  function setOpen(id, focusHead) {
+    openId = id;
+    ITEMS.forEach(it => {
+      const el = itemEl(it.id), on = it.id === id;
+      el.dataset.open = on ? 1 : 0;
+      $('.head', el).setAttribute('aria-expanded', on);
+      $('.body', el).hidden = !on;
+      if (!on) stopPlayer(el);
+      if (on) syncPanes(el);
+    });
+    fit();
+    if (id) {
+      const el = itemEl(id);
+      if (focusHead) $('.head', el).focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  function syncPanes(el) {
+    const r = S.items[el.dataset.id];
+    $('.acts', el).hidden = !!r;
+    const cur = el.dataset.act;
+    $$('.pane', el).forEach(p => { p.hidden = r ? p.dataset.pane !== 'done' : p.dataset.pane !== cur; });
+    $$('.act', el).forEach(b => b.setAttribute('aria-pressed', !r && b.dataset.act === cur));
+  }
+  function choose(el, act, focusIn) {
+    el.dataset.act = act;
+    syncPanes(el);
+    if (focusIn) {
+      const p = $(`[data-pane="${act}"]`, el);
+      const f = act === 'video' ? $('.pl-btn', p) : act === 'ask' ? $('.q[aria-pressed="true"]', p) : $('input', p);
+      f && f.focus();
+    }
+    if (act === 'ok') validate(el);
+  }
+
+  /* ── 가짜 플레이어 ───────────────── */
+  const timers = new WeakMap();
+  function stopPlayer(el) {
+    const p = $('.player', el); if (!p) return;
+    const t = timers.get(p); if (t) clearInterval(t.iv);
+    timers.delete(p);
+    if (p.dataset.s === 'playing') resetPlayer(el);
+  }
+  function resetPlayer(el) {
+    const p = $('.player', el), it = ITEMS.find(x => x.id === el.dataset.id);
+    p.dataset.s = 'idle';
+    $$('.pl-bar b', p).forEach(b => b.style.width = '0');
+    $$('.clips li', el).forEach(li => { li.dataset.on = 0; li.dataset.seen = 0; });
+    $('.pl-time', p).textContent = it.clips[0];
+    $('.pl-cap', p).textContent = `“${sc(it.clips[0]).q}”`;
+    const go = $('[data-go="video"]', el);
+    go.setAttribute('aria-disabled', 'true'); go.textContent = '끝까지 보면 확인돼요';
+  }
+  function play(el) {
+    const p = $('.player', el), it = ITEMS.find(x => x.id === el.dataset.id);
+    if (p.dataset.s === 'playing') return;
+    resetPlayer(el);
+    p.dataset.s = 'playing';
+    const n = it.clips.length, per = n > 1 ? 1300 : 3000, total = per * n, t0 = performance.now();
+    const bars = $$('.pl-bar b', p), lis = $$('.clips li', el);
+    $('.pl-btn', p).setAttribute('aria-label', '재생 중');
+    const tick = () => {
+      const e = Math.min(performance.now() - t0, total), k = Math.min(Math.floor(e / per), n - 1), f = (e - k * per) / per;
+      bars.forEach((b, i) => b.style.width = (i < k ? 100 : i === k ? f * 100 : 0) + '%');
+      lis.forEach((li, i) => { li.dataset.on = i === k ? 1 : 0; if (i < k) li.dataset.seen = 1; });
+      const s = sc(it.clips[k]);
+      $('.pl-time', p).textContent = fmt(s.s + Math.floor(f * 15));
+      $('.pl-cap', p).textContent = `“${s.q}”`;
+      if (e >= total) {
+        clearInterval(timers.get(p).iv);
+        p.dataset.s = 'done'; timers.delete(p);
+        lis.forEach(li => { li.dataset.seen = 1; li.dataset.on = 0; });
+        $('.pl-btn', p).setAttribute('aria-label', '다시 재생');
+        const go = $('[data-go="video"]', el);
+        go.setAttribute('aria-disabled', 'false'); go.textContent = '확인했어요';
+        if (el.contains(document.activeElement) || document.activeElement === document.body) go.focus();
+      }
+    };
+    timers.set(p, { iv: setInterval(tick, 40) });
+  }
+
+  /* ── 사유 검사 ───────────────── */
+  function validate(el, tried) {
+    const inp = $('input', el), go = $('[data-go="ok"]', el), h = $('.hint', el);
+    const len = inp.value.trim().length, ok = len >= 5;
+    go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    h.textContent = ok ? `${len}자` : tried ? `5자 이상 써 주세요 · 지금 ${len}자` : `${len}자 · 5자 이상`;
+    h.dataset.bad = !ok && tried ? 1 : 0;
+    inp.setAttribute('aria-invalid', !ok && tried ? 'true' : 'false');
+    return ok;
+  }
+
+  /* ── 확정 ───────────────── */
+  function resolve(el, rec) {
+    const id = el.dataset.id;
+    S.items[id] = Object.assign({ at: Date.now() }, rec);
+    save();
+    stopPlayer(el); resetPlayer(el);
+    delete el.dataset.act;
+    $('input', el).value = '';
+    const rest = remaining();
+    render();
+    if (rest.length) {
+      const idx = ITEMS.findIndex(x => x.id === id);
+      const next = ITEMS.slice(idx + 1).concat(ITEMS.slice(0, idx)).find(x => !S.items[x.id]);
+      setOpen(next.id, true);
+      announce(`${ITEMS.find(x => x.id === id).name} 확인. 남은 것 ${rest.length}개`);
+    } else {
+      setOpen(null);
+      announce('모두 확인했어요. 판정 버튼이 열렸어요');
+      $('.db[data-k="추천"]').focus({ preventScroll: true });
+    }
+  }
+  function undoItem(id) {
+    if (S.decision) return;
+    delete S.items[id]; save(); render();
+    setOpen(id, true);
+  }
+  let annT;
+  function announce(t, asMsg) {
+    const js = $('#jsub');
+    if (document.body.dataset.phase === 'lock') {
+      js.textContent = t; js.classList.toggle('msg', !!asMsg);
+      clearTimeout(annT); annT = setTimeout(() => { if (document.body.dataset.phase === 'lock') { js.textContent = restLine(); js.classList.remove('msg'); } }, 4000);
+    } else { $('#sr').textContent = t; }
+  }
+
+  /* ── 한 줄 요약 초안 ───────────────── */
+  function draft(k) {
+    const by = t => ITEMS.filter(it => S.items[it.id] && S.items[it.id].type === t);
+    const join = arr => arr.map(it => it.short).join('·');
+    const parts = [];
+    const v = by('video'), o = by('ok'), a = by('ask');
+    if (v.length) parts.push(`${josa(join(v), '은', '는')} 영상으로 확인했어요.`);
+    if (o.length) parts.push(`${josa(join(o), '은', '는')} 문제없다고 봤어요(${o.map(it => S.items[it.id].reason).join(' / ')}).`);
+    if (a.length) parts.push(`${josa(join(a), '은', '는')} 2차에서 물을게요.`);
+    if (!k) return parts.join(' ');
+    const head = { '추천': '추천해요.', '보류': '보류해요.', '탈락': '탈락으로 정해요.' }[k];
+    return [head, ...parts].join(' ');
+  }
+
+  /* ── 이벤트 ───────────────── */
+  list.addEventListener('click', e => {
+    const el = e.target.closest('.item'); if (!el) return;
+    const id = el.dataset.id;
+    if (e.target.closest('.head')) { setOpen(openId === id ? null : id); return; }
+    if (e.target.closest('.undo')) { undoItem(id); return; }
+    const act = e.target.closest('.act'); if (act) { choose(el, act.dataset.act, true); return; }
+    if (e.target.closest('.pl-btn')) { play(el); return; }
+    const q = e.target.closest('.q');
+    if (q) { $$('.q', el).forEach(b => b.setAttribute('aria-pressed', b === q)); return; }
+    const go = e.target.closest('.go'); if (!go) return;
+    const kind = go.dataset.go;
+    if (kind === 'video') {
+      if (go.getAttribute('aria-disabled') === 'true') { const pb = $('.pl-btn', el); pb.focus(); if ($('.player', el).dataset.s === 'idle') play(el); return; }
+      resolve(el, { type: 'video' });
+    } else if (kind === 'ask') {
+      resolve(el, { type: 'ask', q: +$('.q[aria-pressed="true"]', el).dataset.q });
+    } else if (kind === 'ok') {
+      if (!validate(el, true)) { $('input', el).focus(); return; }
+      resolve(el, { type: 'ok', reason: $('input', el).value.trim() });
+    }
+  });
+  list.addEventListener('input', e => { const el = e.target.closest('.item'); if (el && e.target.matches('input')) validate(el, $('.hint', el).dataset.bad === '1'); });
+  list.addEventListener('keydown', e => {
+    if (e.target.matches('input') && e.key === 'Enter') { e.preventDefault(); $('[data-go="ok"]', e.target.closest('.item')).click(); return; }
+    if (e.target.matches('.head') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      const hs = $$('.head', list), i = hs.indexOf(e.target);
+      hs[(i + (e.key === 'ArrowDown' ? 1 : -1) + hs.length) % hs.length].focus();
+    }
+    if (e.key === 'Escape' && openId) { const id = openId; setOpen(null); $('.head', itemEl(id)).focus(); }
+  });
+
+  // 판정 버튼
+  const dlg = $('#dlg'), ta = $('#dlg-s');
+  let pending = null;
+  $$('.db').forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') {
+      const j = $('#judge');
+      if (!reduce) { j.classList.remove('shake'); void j.offsetWidth; j.classList.add('shake'); }
+      const first = remaining()[0];
+      announce(`잠겨 있어요 · ${first.name}부터 확인해요`, true);
+      setOpen(first.id, true);
+      const el = itemEl(first.id);
+      if (!reduce) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+      return;
+    }
+    pending = b.dataset.k;
+    dlg.dataset.k = pending;
+    $('#dlg-t').textContent = `${pending}${pending === '추천' ? '으로' : '로'} 기록할까요?`;
+    ta.value = draft(pending);
+    syncDlg();
+    dlg.showModal();
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }));
+  const syncDlg = () => $('#dlg-ok').setAttribute('aria-disabled', ta.value.trim() ? 'false' : 'true');
+  ta.addEventListener('input', syncDlg);
+  $('#dlg-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { if (!S.decision && pending) { const b = $(`.db[data-k="${pending}"]`); b && b.focus(); } pending = null; });
+  $('#dlg-ok').addEventListener('click', () => {
+    if (!ta.value.trim()) { ta.focus(); return; }
+    S.decision = { k: pending, summary: ta.value.trim(), at: Date.now() };
+    save(); dlg.close(); render();
+    $('#undoDec').focus();
+  });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#dlg-ok').click(); } });
+  $('#undoDec').addEventListener('click', () => {
+    S.decision = null; save(); render();
+    $('.db[data-k="추천"]').focus();
+  });
+
+  // 처음부터 (두 번 눌러야 지워짐)
+  const rs = $('#reset'); let armT;
+  rs.addEventListener('click', () => {
+    if (rs.dataset.arm !== '1') { rs.dataset.arm = '1'; rs.textContent = '한 번 더 누르면 지워요'; clearTimeout(armT); armT = setTimeout(() => { rs.dataset.arm = '0'; rs.textContent = '처음부터'; }, 3000); return; }
+    clearTimeout(armT); rs.dataset.arm = '0'; rs.textContent = '처음부터';
+    S = blank(); save();
+    $$('.item').forEach(el => { stopPlayer(el); resetPlayer(el); delete el.dataset.act; $('input', el).value = ''; });
+    prevPhase = null; render(); setOpen(ITEMS[0].id, true);
+  });
+
+  /* ── 시작 ───────────────── */
+  const sr = document.createElement('div'); sr.id = 'sr'; sr.className = 'sr'; sr.setAttribute('aria-live', 'polite'); document.body.appendChild(sr);
+  ITEMS.forEach(it => { if (it.first) itemEl(it.id).dataset.act = it.first; else itemEl(it.id).dataset.act = 'video'; });
+  render();
+  const firstOpen = remaining()[0];
+  if (!S.decision && firstOpen) setOpen(firstOpen.id, false);
+  if (qp.has('demo') && ['ask', 'ok'].includes(qp.get('demo'))) choose(itemEl(firstOpen.id), qp.get('demo'));
+  if (qp.get('demo') === 'shake') { $('.db').click(); }
+  if (qp.get('demo') === 'dlg') { /* 5개 확인 + 확인 창 */ }
+  setInterval(() => { if (document.visibilityState === 'visible') render(); }, 30000);
+
+  if (qp.has('check')) {
+    const de = document.documentElement;
+    requestAnimationFrame(() => de.dataset.ov = `${de.scrollWidth}x${de.scrollHeight} vs ${innerWidth}x${innerHeight} list=${$('#list').scrollHeight}/${$('#list').clientHeight} side=${$('.side').scrollHeight}/${$('.side').clientHeight}`);
+  }
+})();
+</script>
+</body>
+</html>

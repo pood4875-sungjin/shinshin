@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤태오 · 2차 면접 근거</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --page:#ececec; --panel:#ffffff; --line:#e8e8e8; --line-strong:#dedede;
+  --ink:#2b2b2b; --ink2:#3f3f3f; --mute:#6e6e6e; --low:#c93a3a;
+  --tc:4.6rem; --dur:1104;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(13px, .55vw + 6px, 20px);height:100%}
+body{height:100dvh;overflow:hidden;background:var(--page);color:var(--ink);
+  font-family:Pretendard,-apple-system,sans-serif;font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+  padding:.85rem 1.25rem 1.25rem;gap:.7rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #1d1d1d;outline-offset:2px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ── 상단 한 줄 ── */
+.top{display:flex;align-items:center;justify-content:space-between;height:2.3rem;padding:0 .35rem;flex:none}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:#2b2b2b}
+.me{display:flex;align-items:center;gap:.55rem;font-size:.86rem;font-weight:600;color:var(--ink2)}
+.me img{width:1.9rem;height:1.9rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
+.me b{font-weight:800;color:var(--ink)}
+
+/* ── 흰 패널 ── */
+.panel{flex:1;min-height:0;background:var(--panel);border-radius:1.6rem;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 .6rem 2rem -1.2rem rgba(0,0,0,.18);
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.head{flex:none;display:flex;align-items:center;gap:1.2rem;padding:1.05rem 1.5rem 1.05rem 2rem;border-bottom:1px solid var(--line)}
+.ttl{display:flex;align-items:baseline;gap:.7rem;white-space:nowrap;flex:none}
+.ttl h1{font-size:1.5rem;font-weight:800;color:#3a3a3a;letter-spacing:-.02em}
+.ttl span{font-size:.84rem;font-weight:500;color:var(--mute)}
+
+/* 선택 구간 요약 */
+.pick{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--ink2);
+  opacity:0;transform:translateY(.2rem);transition:opacity .25s,transform .25s var(--ease)}
+.pick.on{opacity:1;transform:none}
+.pick .tag{flex:none;display:inline-flex;align-items:center;gap:.35rem;height:1.6rem;padding:0 .65rem;border-radius:99px;
+  background:var(--bg);border:1px solid var(--bd);color:var(--fg);font-weight:700;font-size:.78rem}
+.pick .q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink)}
+.pick .m{flex:none;color:var(--mute);font-weight:500;white-space:nowrap}
+
+.tools{flex:none;display:flex;align-items:center;gap:.6rem;margin-left:auto;position:relative}
+.seg{position:relative;display:flex;padding:.22rem;border-radius:99px;background:#f3f3f3;border:1px solid #e4e4e4}
+.seg .thumb{position:absolute;top:.22rem;bottom:.22rem;left:.22rem;width:calc(50% - .22rem);border-radius:99px;
+  background:#fff;border:1px solid #dcdcdc;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .35s var(--ease)}
+.seg[data-mode="q"] .thumb{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;width:4.9rem;height:1.95rem;border-radius:99px;font-size:.84rem;font-weight:600;color:#626262;transition:color .2s}
+.seg button[aria-pressed="true"]{color:#2b2b2b;font-weight:700}
+.judge{height:2.5rem;padding:0 1.15rem;border-radius:99px;background:#232323;color:#fff;font-size:.86rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:.45rem;transition:background .2s}
+.judge:hover{background:#000}
+.judge .st{display:none;height:1.25rem;padding:0 .5rem;border-radius:99px;font-size:.72rem;align-items:center;background:var(--bg);color:var(--fg)}
+.judge.done .st{display:inline-flex}
+
+.pop{position:absolute;top:calc(100% + .5rem);right:0;z-index:20;width:14.5rem;padding:.85rem;border-radius:1.1rem;
+  background:#fff;border:1px solid #e3e3e3;box-shadow:0 1rem 2.2rem -1rem rgba(0,0,0,.28);
+  opacity:0;transform:translateY(-.3rem) scale(.98);transform-origin:top right;pointer-events:none;visibility:hidden;
+  transition:opacity .18s,transform .22s var(--ease),visibility 0s .22s}
+.pop.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .18s,transform .22s var(--ease),visibility 0s}
+.pop h2{font-size:.8rem;font-weight:700;color:var(--mute);margin:0 .15rem .6rem}
+.pop .opts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.pop .opt{height:2.6rem;border-radius:.8rem;font-weight:800;font-size:.95rem;background:var(--bg);border:1px solid var(--bd);color:var(--fg);transition:transform .15s,box-shadow .15s}
+.pop .opt:hover{transform:translateY(-1px);box-shadow:0 .35rem .8rem -.45rem var(--fg)}
+.pop .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--fg)}
+
+/* ── 캘린더 ── */
+.colhead{flex:none;display:grid;grid-template-columns:var(--tc) repeat(var(--n),1fr);height:3.1rem;border-bottom:1px solid var(--line)}
+.colhead > div{display:flex;align-items:center;justify-content:center;gap:.5rem;border-left:1px solid var(--line);
+  animation:fadeIn .35s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+.colhead > div:first-child{border-left:0;animation:none}
+.colhead .nm{font-size:.86rem;font-weight:600;color:var(--mute)}
+.colhead .sc{font-size:.98rem;font-weight:800;color:#333}
+.colhead .sc.low{color:var(--low)}
+.colhead .dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--dt)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(.25rem)}to{opacity:1;transform:none}}
+
+.body{flex:1;min-height:0;position:relative}
+.vlines{position:absolute;inset:0 0 0 var(--tc);display:grid;grid-template-columns:repeat(var(--n),1fr);pointer-events:none}
+.vlines > i{border-left:1px solid var(--line)}
+.tl{position:absolute;inset:0 0 1.2rem 0}
+.rows{position:absolute;inset:0;display:grid;grid-template-rows:repeat(18,1fr) .4fr;pointer-events:none}
+.rows > div{border-top:1px solid var(--line);position:relative}
+.rows > div:nth-child(even){border-top-color:#f2f2f2}
+.rows > div:first-child{border-top-color:transparent}
+.rows > div:last-child{border-bottom:1px solid var(--line)}
+.rows span{position:absolute;left:0;width:var(--tc);bottom:100%;padding:0 .85rem .22rem 0;text-align:right;
+  font-size:.74rem;font-weight:700;color:#5c5c5c;line-height:1}
+.rows > div:last-child span.end{top:100%;bottom:auto;padding:.22rem .85rem 0 0;color:var(--mute);font-weight:600}
+
+/* 현재 구간 선 */
+.now{position:absolute;left:0;right:0;top:calc(var(--t) / var(--dur) * 100%);height:0;z-index:1;pointer-events:none;
+  border-top:1.5px solid #222;opacity:0;transition:top .45s var(--ease),opacity .2s}
+.now.on{opacity:1}
+.now b{position:absolute;left:.35rem;top:0;transform:translateY(-50%);height:1.3rem;padding:0 .5rem;border-radius:99px;
+  background:#222;color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center}
+.now i{position:absolute;left:calc(var(--tc) - .3rem);top:0;width:.6rem;height:.6rem;border-radius:50%;background:#222;transform:translateY(-50%)}
+
+.lane{position:absolute;top:0;bottom:0;left:var(--tc);right:0;z-index:2}
+.ev{position:absolute;container-type:size;padding:0;
+  top:calc(var(--s) / var(--dur) * 100% + 2px);
+  height:calc((var(--e) - var(--s)) / var(--dur) * 100% - 4px);
+  left:calc(var(--c) / var(--n) * 100% + .4rem);
+  width:calc(100% / var(--n) - .8rem);
+  background:var(--bg);border:1px solid var(--bd);border-radius:.8rem;color:var(--fg);text-align:left;overflow:hidden;
+  transition:left .55s var(--ease),width .55s var(--ease),transform .18s var(--ease),box-shadow .2s,border-color .2s;
+  transition-delay:calc(var(--i) * 22ms),calc(var(--i) * 22ms),0s,0s,0s}
+.ev .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;gap:.3rem;padding:.5rem .7rem}
+.ev{animation:evIn .5s var(--ease) backwards;animation-delay:calc(120ms + var(--i) * 35ms)}
+@keyframes evIn{from{opacity:0;transform:translateY(.4rem) scale(.98)}}
+.ev:hover{transform:translateY(-2px);box-shadow:0 .55rem 1.1rem -.6rem var(--sh)}
+.ev[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg),0 .7rem 1.4rem -.6rem var(--sh);z-index:3}
+.ev .t{flex:none;font-size:.9rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ev .chips{display:flex;gap:.3rem;flex:none;margin-top:auto}
+.chip{display:inline-flex;align-items:center;height:1.25rem;padding:0 .48rem;border-radius:99px;background:var(--cp);
+  font-size:.7rem;font-weight:700;color:var(--fg);flex:none}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:.35rem;flex:none}
+.foot .chips{margin:0}
+.av{display:flex;flex:none}
+.av img{width:1.45rem;height:1.45rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg)}
+.av img + img{margin-left:-.4rem}
+/* 한 줄 알약 */
+.ev.pill{border-radius:99px;height:max(calc((var(--e) - var(--s)) / var(--dur) * 100% - 4px), 1.85rem)}
+.ev.pill .in{flex-direction:row;align-items:center;gap:.4rem;padding:0 .7rem 0 .3rem}
+.ev.pill .chips{margin:0}
+.ev.pill .t,.ev .in[data-row] .t{flex:0 1 auto}
+@container (max-height: 5.6rem){ .foot{flex-direction:row;align-items:center} .foot .av{order:2;margin-left:auto} }
+@container (max-height: 3.65rem){
+  .ev:not(.pill) .in{padding:.26rem .55rem .28rem;gap:.12rem}
+  .ev:not(.pill) .t{font-size:.84rem;line-height:1.15}
+  .ev:not(.pill) .chip{height:1.08rem;font-size:.66rem}
+}
+@container (max-height: 2.75rem){
+  .ev:not(.pill) .in{flex-direction:row;align-items:center;gap:.4rem;padding:0 .6rem 0 .32rem}
+  .ev:not(.pill) .chips{order:-1;margin:0}
+  .ev:not(.pill) .t{flex:0 1 auto}
+  .ev:not(.pill) .chip{height:1.2rem;font-size:.68rem}
+  .ev:not(.pill) .chips .chip + .chip{display:none}
+}
+
+/* 색 (본문 대비 4.5:1 이상) */
+.h-blue  {--bg:#e8efff;--bd:#bdd0f9;--cp:#ccdbfa;--fg:#2f59b3;--sh:rgba(59,111,224,.55);--dt:#3b6fe0}
+.h-teal  {--bg:#e4f7f2;--bd:#a9e0d5;--cp:#c3eae2;--fg:#0e6f5f;--sh:rgba(20,163,139,.55);--dt:#14a38b}
+.h-orange{--bg:#fff0e6;--bd:#fbccaf;--cp:#fddcc8;--fg:#9e4a1c;--sh:rgba(240,112,42,.55);--dt:#f0702a}
+.h-green {--bg:#e6f8ec;--bd:#addfc0;--cp:#c7ebd4;--fg:#17703b;--sh:rgba(34,165,87,.55);--dt:#22a557}
+.h-sky   {--bg:#e3f4fd;--bd:#a8daf5;--cp:#c3e6f8;--fg:#146694;--sh:rgba(30,155,224,.55);--dt:#1e9be0}
+.h-pink  {--bg:#ffe8f0;--bd:#f7b9cf;--cp:#facedd;--fg:#a6335b;--sh:rgba(224,69,123,.55);--dt:#e0457b}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;transition-delay:0s !important;animation-duration:0s !important;animation-delay:0s !important}
+  .ev:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">신신역검</span>
+  <div class="me"><img src="../sheet2/img/c1.jpg" alt="윤태오"><span>종합 <b>82점</b> · 상위 12%</span></div>
+</header>
+
+<main class="panel" id="panel">
+  <div class="head">
+    <div class="ttl"><h1>윤태오 · 2차 면접 근거</h1><span>18분 24초 · 데이터 분석가</span></div>
+    <div class="pick" id="pick" aria-live="polite"></div>
+    <div class="tools">
+      <div class="seg" id="seg" data-mode="c" role="group" aria-label="보기 방식">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-mode="c" aria-pressed="true">역량별</button>
+        <button type="button" data-mode="q" aria-pressed="false">질문별</button>
+      </div>
+      <button type="button" class="judge" id="judge" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop"><span id="jtx">판정하기</span><span class="st" id="jst"></span></button>
+      <div class="pop" id="pop" role="dialog" aria-label="판정">
+        <h2>윤태오 판정</h2>
+        <div class="opts">
+          <button type="button" class="opt h-green" data-v="추천" aria-pressed="false">추천</button>
+          <button type="button" class="opt h-orange" data-v="보류" aria-pressed="false">보류</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="colhead" id="colhead"></div>
+  <div class="body" id="body">
+    <div class="vlines" id="vlines"></div>
+    <div class="tl">
+      <div class="rows" id="rows"></div>
+      <div class="now" id="now"><i></i><b id="nowt"></b></div>
+      <div class="lane" id="lane"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const COMPS = [
+  {k:'분석', name:'분석력',   score:82, hue:'blue'},
+  {k:'문제', name:'문제해결', score:76, hue:'teal'},
+  {k:'실행', name:'실행력',   score:71, hue:'orange'},
+  {k:'적응', name:'적응',     score:72, hue:'green'},
+  {k:'소통', name:'소통',     score:68, hue:'sky'},
+  {k:'협업', name:'협업',     score:64, hue:'pink'}
+];
+const QS = ['강점 검증','약점 보완','이력서 검증'];
+const BAR = 70;
+// 구간: 역량, 질문 유형(QS 인덱스), 시작, 끝, 문장
+const SEGS = [
+  {c:'소통', q:2, s:'00:24', e:'00:58', t:'지원 동기 한 줄로'},
+  {c:'소통', q:2, s:'01:10', e:'02:20', t:'자기소개 · 6년 분석 경력'},
+  {c:'분석', q:0, s:'02:40', e:'03:50', t:'지표 정의부터 맞췄어요'},
+  {c:'분석', q:0, s:'04:12', e:'05:30', t:'수치가 튀면 수집부터 다시 봐요'},
+  {c:'문제', q:2, s:'04:40', e:'06:10', t:'수집 로그 누락을 찾았어요'},
+  {c:'협업', q:1, s:'07:42', e:'08:50', t:'쿼리는 분석팀에 요청했어요'},
+  {c:'실행', q:2, s:'09:30', e:'11:50', t:'A/B 테스트를 2주 만에', av:['../sheet2/img/c2.jpg','../sheet2/img/c3.jpg']},
+  {c:'문제', q:0, s:'12:30', e:'14:10', t:'원인을 세 갈래로 나눠 봤어요'},
+  {c:'소통', q:1, s:'14:20', e:'14:50', t:'현업 언어로 풀어 설명'},
+  {c:'적응', q:2, s:'15:00', e:'16:30', t:'조직 개편 때 역할 바꿈'},
+  {c:'협업', q:1, s:'16:40', e:'17:50', t:'디자이너와 지표를 합의'}
+];
+const sec = m => { const [a,b] = m.split(':').map(Number); return a*60+b; };
+const span = (a,b) => { const d = sec(b)-sec(a); const m = Math.floor(d/60), s = d%60; return (m ? m+'분 ' : '') + (s ? s+'초' : '').trim(); };
+const compOf = k => COMPS.find(c => c.k === k);
+
+const $ = id => document.getElementById(id);
+const lane = $('lane'), colhead = $('colhead'), vlines = $('vlines'), panel = $('panel');
+let mode = 'c', sel = null;
+
+// 시간 칸: 2분 간격 + 마지막 24초
+// 1분마다 선, 2분마다 라벨, 마지막 24초 칸
+$('rows').innerHTML = Array.from({length:19}, (_,i) => {
+  const lab = i % 2 === 0 ? `<span>${String(i).padStart(2,'0')}:00</span>` : '';
+  return `<div>${lab}${i===18 ? '<span class="end">18:24</span>' : ''}</div>`;
+}).join('');
+
+// 블록
+SEGS.forEach((g, i) => {
+  const cp = compOf(g.c);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'ev h-' + cp.hue + (sec(g.e) - sec(g.s) < 50 ? ' pill' : '');
+  b.style.setProperty('--s', sec(g.s));
+  b.style.setProperty('--e', sec(g.e));
+  b.style.setProperty('--i', i);
+  b.dataset.i = i;
+  b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', `${cp.name}, ${g.s}부터 ${g.e}까지, ${g.t}`);
+  const chips = `<span class="chips"><span class="chip">${g.s}</span>${b.classList.contains('pill') ? '' : `<span class="chip">${g.e}</span>`}</span>`;
+  if (b.classList.contains('pill')) {
+    b.innerHTML = `<span class="in">${chips}<span class="t">${g.t}</span></span>`;
+  } else {
+    const av = g.av ? `<span class="av" aria-hidden="true">${g.av.map(s => `<img src="${s}" alt="">`).join('')}</span>` : '';
+    b.innerHTML = `<span class="in"><span class="t">${g.t}</span>${av ? `<span class="foot">${av}${chips}</span>` : chips}</span>`;
+  }
+  b.addEventListener('click', () => select(sel === i ? null : i));
+  lane.appendChild(b);
+});
+const evs = [...lane.children];
+
+function layout() {
+  const cols = mode === 'c'
+    ? COMPS.map(c => ({key:c.k, name:c.name, val:c.score, low:c.score < BAR, hue:c.hue}))
+    : QS.map((q, qi) => ({key:qi, name:q, val:SEGS.filter(g => g.q === qi).length}));
+  panel.style.setProperty('--n', cols.length);
+  colhead.innerHTML = '<div aria-hidden="true"></div>' + cols.map((c, i) =>
+    `<div style="--i:${i}" class="${c.hue ? 'h-' + c.hue : ''}">${c.hue ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="nm">${c.name}</span><span class="sc${c.low ? ' low' : ''}">${c.val}</span>${c.low ? `<span class="sr">, 요구 수준 ${BAR} 미만</span>` : ''}</div>`
+  ).join('');
+  vlines.innerHTML = cols.map(() => '<i></i>').join('');
+  evs.forEach((b, i) => {
+    const g = SEGS[i];
+    const c = mode === 'c' ? COMPS.findIndex(x => x.k === g.c) : g.q;
+    b.style.setProperty('--c', c);
+  });
+  // 키보드 순서: 열 → 시간
+  [...evs].sort((a, b) => (a.style.getPropertyValue('--c') - b.style.getPropertyValue('--c')) || (sec(SEGS[a.dataset.i].s) - sec(SEGS[b.dataset.i].s)))
+    .forEach(b => lane.appendChild(b));
+}
+
+function select(i) {
+  sel = i;
+  evs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  const now = $('now'), pick = $('pick');
+  if (i === null) { now.classList.remove('on'); pick.classList.remove('on'); return; }
+  const g = SEGS[i], cp = compOf(g.c);
+  now.style.setProperty('--t', sec(g.s));
+  $('nowt').textContent = g.s;
+  now.classList.add('on');
+  pick.className = 'pick on h-' + cp.hue;
+  pick.innerHTML = `<span class="tag">${cp.name} ${cp.score}</span><span class="q">${g.t}</span><span class="m">${g.s} – ${g.e} · ${span(g.s, g.e)} · ${QS[g.q]}</span>`;
+}
+
+// 역량별 / 질문별
+const seg = $('seg');
+seg.addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn || btn.dataset.mode === mode) return;
+  mode = btn.dataset.mode; seg.dataset.mode = mode;
+  seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  layout();
+});
+
+// 판정하기
+const judge = $('judge'), pop = $('pop');
+const openPop = open => {
+  pop.classList.toggle('open', open);
+  judge.setAttribute('aria-expanded', String(open));
+  if (open) (pop.querySelector('[aria-pressed="true"]') || pop.querySelector('.opt')).focus();
+};
+judge.addEventListener('click', () => openPop(!pop.classList.contains('open')));
+pop.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o) return;
+  pop.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === o)));
+  const st = $('jst');
+  st.textContent = o.dataset.v;
+  st.className = 'st ' + (o.dataset.v === '추천' ? 'h-green' : 'h-orange');
+  judge.classList.add('done');
+  $('jtx').textContent = '판정';
+  openPop(false); judge.focus();
+});
+document.addEventListener('click', e => {
+  if (pop.classList.contains('open') && !pop.contains(e.target) && !judge.contains(e.target)) openPop(false);
+});
+pop.addEventListener('focusout', e => {
+  if (!pop.contains(e.relatedTarget) && e.relatedTarget !== judge && e.relatedTarget) openPop(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (pop.classList.contains('open')) { openPop(false); judge.focus(); return; }
+  select(null);
+});
+
+layout();
+select(3);
+</script>
+</body>
+</html>
