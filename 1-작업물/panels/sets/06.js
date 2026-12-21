@@ -11,7 +11,7 @@ addCSS(`
 .d6-lg i.no{background:none;border:.12em dashed #b9c0c8}
 
 /* w1 팀 궁합 궤도 */
-.d6-orw{flex:1;display:grid;grid-template-columns:1fr 8.4em;gap:.8em;align-items:center;margin-top:.4em}
+.d6-orw{flex:1;display:grid;grid-template-columns:1fr 7.4em;gap:.6em;align-items:center;margin-top:.4em}
 .d6-orw>svg{width:100%;height:auto;display:block;overflow:visible}
 .d6-orw text{font-family:Pretendard,sans-serif}
 .d6-orb{transform-origin:200px 140px;animation:d6spin 90s linear infinite}
@@ -49,7 +49,7 @@ addCSS(`
 .d6-sh b{font-size:1.9em;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .d6-sh span{font-size:.62em;font-weight:600;margin-top:.45em}
 .d6-sh .rt{font-size:.54em;font-weight:500;color:var(--g2);margin-top:.2em}
-.d6-dp{position:absolute;right:0;top:.35em;transform:translateX(50%);z-index:2;font-style:normal;height:1.95em;padding:0 .75em;border-radius:99px;display:inline-flex;align-items:center;background:#fff;box-shadow:inset 0 0 0 1px #dfe4ea,0 .4em .8em -.5em rgba(21,24,28,.35);font-size:.56em;font-weight:700;color:var(--g1);white-space:nowrap;transition:background .2s,color .2s,transform .3s var(--sp)}
+.d6-dp{position:absolute;right:0;bottom:-1.5em;transform:translateX(50%);z-index:2;font-style:normal;height:1.95em;padding:0 .75em;border-radius:99px;display:inline-flex;align-items:center;background:#fff;box-shadow:inset 0 0 0 1px #dfe4ea,0 .4em .8em -.5em rgba(21,24,28,.35);font-size:.56em;font-weight:700;color:var(--g1);white-space:nowrap;transition:background .2s,color .2s,transform .3s var(--sp)}
 .d6-st:hover .d6-dp{background:var(--ink);color:#fff;box-shadow:none;transform:translateX(50%) scale(1.1)}
 .d6-fs{display:block;width:100%;height:auto;overflow:visible}
 .d6-sg{transition:clip-path .75s cubic-bezier(.45,0,.2,1)}
@@ -57,17 +57,17 @@ addCSS(`
 .d6-pt{animation:d6flow 2.6s linear infinite;opacity:0}
 @keyframes d6flow{0%{transform:translateX(0);opacity:0}25%{opacity:.95}85%{opacity:.95}100%{transform:translateX(100px);opacity:0}}
 .d6-fc{display:flex;align-items:center;padding:.55em .55em 0}
-.d6-fc img{width:1.45em;height:1.45em;transition:transform .45s var(--sp)}
-.d6-fc img+img,.d6-fc em{margin-left:-.42em}
+.d6-fc img{width:1.3em;height:1.3em;transition:transform .45s var(--sp)}
+.d6-fc img+img,.d6-fc em{margin-left:-.38em}
 .d6-fc img.me{box-shadow:0 0 0 .12em #fff,0 0 0 .24em var(--ink)}
-.d6-fc em{position:relative;font-style:normal;height:1.45em;min-width:1.45em;padding:0 .4em;border-radius:99px;background:#eef1f5;box-shadow:0 0 0 .12em #fff;display:grid;place-items:center}
+.d6-fc em{position:relative;font-style:normal;height:1.3em;min-width:1.3em;padding:0 .35em;border-radius:99px;background:#eef1f5;box-shadow:0 0 0 .12em #fff;display:grid;place-items:center}
 .d6-fc em span{font-size:.5em;font-weight:700;color:var(--g1)}
 .pn:not(.in) .d6-fc img{transform:scale(0)}
 .d6-ss{display:block;padding:.6em .55em 0;font-size:.54em;color:var(--g2);font-weight:500}
 
 /* w3 면접관 판정 모으기 */
 .d6-vw{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.35em;margin-top:.8em}
-.d6-vr{position:relative;display:grid;grid-template-columns:6.6em 1fr 6.4em;align-items:center;gap:.8em;padding:.5em .3em}
+.d6-vr{position:relative;display:grid;grid-template-columns:6.2em 1fr 4.6em;align-items:center;gap:.7em;padding:.5em .3em}
 .d6-vr.me{background:#fff;border-radius:.6em;margin:0 -.9em 0 -1.4em;padding:.6em 1.1em .6em 1.7em;transform:rotate(-.7deg);box-shadow:0 .2em .5em rgba(21,24,28,.06),0 1.4em 2.6em -.6em rgba(21,24,28,.22);z-index:2}
 .d6-vr.me::before{content:'';position:absolute;left:-.2em;top:50%;width:.25em;height:55%;transform:translateY(-50%);border-radius:1em;background:var(--ink)}
 .d6-vn{display:flex;align-items:center;gap:.55em;min-width:0}
@@ -83,13 +83,15 @@ addCSS(`
 .d6-sv span{font-size:.58em;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d6-sv.no{background:transparent;box-shadow:none;outline:.1em dashed #b9c0c8;outline-offset:-.1em}
 .d6-sv.no span{color:var(--g2);font-weight:550}
-.d6-ag{display:flex;align-items:center;gap:.5em}
-.d6-ag svg{width:2.4em;height:2.4em;flex:none;transform:rotate(-90deg)}
+.d6-ag{display:flex;flex-direction:column;align-items:center;gap:.25em;min-width:0}
+.d6-ag>div{position:relative;width:2.5em;height:2.5em}
+.d6-ag svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.d6-ag b{position:absolute;inset:0;display:grid;place-items:center}
 .d6-ag .a{transition:stroke-dasharray 1.3s var(--e)}
 .pn:not(.in) .d6-ag .a{stroke-dasharray:0 999!important}
-.d6-ag b{display:block;font-size:.72em;font-weight:650;font-variant-numeric:tabular-nums}
-.d6-ag small{display:block;font-size:.52em;color:var(--g2);font-weight:550;margin-top:.15em;white-space:nowrap}
-.d6-ag.sp b{color:var(--ink)}
+.d6-ag b span{font-size:.62em;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.d6-ag small{display:block;font-size:.52em;color:var(--g2);font-weight:550;white-space:nowrap}
+.d6-ag.sp small{color:var(--ink);font-weight:700}
 .d6-vs{display:flex;align-items:center;gap:.7em;margin-top:.3em;padding:.65em .85em;border-radius:.7em;background:var(--soft)}
 .d6-vs>span{font-size:.6em;font-weight:600;white-space:nowrap}
 .d6-vs>span em{font-style:normal;color:var(--g2);font-weight:500;margin-left:.35em}
@@ -273,7 +275,7 @@ function w2(){
       :last?`M0 ${t} L${100-r} ${t} A${r} ${r} 0 0 1 100 ${t+r} L100 ${b-r} A${r} ${r} 0 0 1 ${100-r} ${b} L0 ${b}Z`
       :`M0 ${t} L56 ${t} C79 ${t} 79 ${cy-hn} 100 ${cy-hn} L100 ${cy+hn} C79 ${cy+hn} 79 ${b} 56 ${b} L0 ${b}Z`;
     const pts=[-.45,0,.45].map((o,j)=>`<circle class="d6-pt" cx="0" cy="${cy+o*Math.min(hi,hn)}" r="${1.6-j*.2}" fill="#fff" style="animation-delay:${(i*.65+j*.8).toFixed(2)}s"/>`).join('');
-    const faces=f[3].map(c=>`<img class="d6-av ${c==='c1'?'me':''}" src="${W6_I(c)}" alt="">`).join('')+(n>f[3].length?`<em><span>+${n-f[3].length}</span></em>`:'');
+    const faces=f[3].slice(0,3).map(c=>`<img class="d6-av ${c==='c1'?'me':''}" src="${W6_I(c)}" alt="">`).join('')+(n>3?`<em><span>+${n-3}</span></em>`:'');
     return `<div class="d6-st hv" data-d="w2:${i}"${T(last?`<b>3명</b>2차 · 면접관 판정을 모아요`:`<b>${drop}명</b>빠졌어요 · ${W6_OUT[i]}`)}>
      <div class="d6-sh"><b>${n}</b><span>${f[0]}</span><span class="rt">${Math.round(n/48*100)}%</span>${last?'':`<em class="d6-dp">−${drop}</em>`}</div>
      <svg class="d6-fs" viewBox="0 0 100 124">
@@ -316,10 +318,10 @@ function w3(){
      <div class="d6-vn"><img src="${W6_I(r[1])}" alt=""><div><b>${r[0]}</b><small><i style="background:${r[3]}"></i>${r[2]}</small></div></div>
      <div class="d6-bar">${seg}</div>
      <div class="d6-ag hv ${ag.pct<50?'sp':''}" data-d="w3:${i}"${T(`<b>${ag.pct}%</b>${r[0]} · ${ag.lab}${ag.left?` · ${ag.left}명 남았어요`:''}`)}>
-      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e9ecf0" stroke-width="4"/>
+      <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#e9ecf0" stroke-width="4"/>
        ${ag.left?`<circle cx="18" cy="18" r="14" fill="none" stroke="#b9c0c8" stroke-width="1.4" stroke-dasharray="1.6 2.2" stroke-dashoffset="${-C*(1-ag.left/3)}"/>`:''}
-       <circle class="a" cx="18" cy="18" r="14" fill="none" stroke="${ag.pct<50?'#15181c':'#2468F2'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*ag.pct/100-2).toFixed(1)} ${C}"/></svg>
-      <div><b>${ag.pct}%</b><small>${ag.lab}</small></div></div>
+       <circle class="a" cx="18" cy="18" r="14" fill="none" stroke="${ag.pct<50?'#15181c':'#2468F2'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*ag.pct/100-2).toFixed(1)} ${C}"/></svg><b><span>${ag.pct}%</span></b></div>
+      <small>${ag.lab}</small></div>
     </div>`}).join('');
   return `<section class="pn" data-p="w3">
    <div class="ph">${si('<path d="M4 20h16"/><rect x="5" y="11" width="3.5" height="6" rx="1"/><rect x="10.25" y="7" width="3.5" height="10" rx="1"/><rect x="15.5" y="4" width="3.5" height="13" rx="1"/>','i ic')}<h3>면접관 판정 모으기</h3><div class="r">${Object.values(W6_VK).map(k=>`<span class="d6-lg"><i style="background:${heat(k[1])}"></i>${k[0]}</span>`).join('')}<span class="d6-lg"><i class="no"></i>판정 전</span></div></div>
