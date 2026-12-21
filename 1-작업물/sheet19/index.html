@@ -134,6 +134,35 @@ input[type=range]::-moz-range-thumb{width:1.35rem;height:1.35rem;border:0;border
 .steps li.no p{color:var(--dim)}
 .steps .by{font-size:.84rem;color:var(--dim);margin-top:.2rem}
 
+/* 일하는 화면 */
+.stage .flowrow{position:absolute;left:1.4rem;top:.9rem;display:flex;align-items:center;gap:.2rem;padding:0}
+.stage .flowrow .st{flex-direction:row;align-items:baseline;gap:.35rem;padding:.3rem .55rem}
+.stage .flowrow .st b{font-size:1.5rem}
+.stage .flowrow .ar{padding:0 .1rem}
+.diff{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.9rem;color:var(--dim);min-height:1.7rem}
+.save{height:2.9rem;border-radius:.95rem;background:var(--blue);color:#fff;font-weight:600;font-size:.95rem}
+.save:disabled{background:rgba(15,23,42,.05);color:var(--dim);cursor:default}
+.side .rev{flex:1 1 0;min-height:14rem;display:flex;flex-direction:column}
+.rlist{overflow:auto;padding:.6rem .8rem .9rem;flex:1;min-height:0}
+.rrow{display:flex;align-items:center;gap:.75rem;padding:.5rem .6rem;border-radius:.9rem;cursor:pointer;transition:background .15s}
+.rrow:hover{background:rgba(36,104,242,.05)}
+.rrow.on{background:rgba(36,104,242,.08);box-shadow:inset 0 0 0 1px rgba(36,104,242,.35)}
+.rrow .av{width:2.3rem;height:2.3rem;border-radius:.65rem;object-fit:cover;display:grid;place-items:center;font-size:.86rem;font-weight:700;flex:none}
+.rrow .n{flex:1;min-width:0;font-size:.95rem;font-weight:600}
+.rrow .n span{display:block;font-size:.84rem;color:var(--dim);font-weight:500;margin-top:.1rem}
+.rrow .s{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;width:2.2rem;text-align:right}
+.tag.o{background:#fff;box-shadow:inset 0 0 0 1px rgba(36,104,242,.45)}
+.tag.f{background:var(--blue);color:#fff}
+.side .path{flex:0 1 auto;max-height:48%}
+.dec{display:flex;gap:.5rem;padding:0 1.5rem 1rem}
+.dec button{flex:1;height:2.7rem;border-radius:.85rem;font-size:.92rem;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.dec button:hover{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.dec button.on{background:var(--blue);color:#fff;box-shadow:none}
+.dec button.on.g{background:var(--ink2)}
+.dec button.nx{flex:0 0 auto;padding:0 1rem;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:2.6rem;transform:translate(-50%,1rem);opacity:0;z-index:40;padding:.8rem 1.2rem;border-radius:1rem;background:var(--ink);color:#fff;font-size:.92rem;font-weight:500;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.blab small{font-size:.86rem;color:var(--blue);font-weight:600}
 /* 캔버스 위 요소 */
 #cv{position:fixed;inset:0;z-index:12;pointer-events:none}
 .blab{position:fixed;left:0;top:0;z-index:14;opacity:0;pointer-events:none;display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.9rem;color:var(--ink2);transition:opacity .3s;will-change:transform}
@@ -179,15 +208,13 @@ body.hand{cursor:pointer}
 <!-- 펼친 화면 -->
 <section class="lay L-full">
   <div class="stage" id="vFull">
-    <div class="legend" id="legend"></div>
+    <div class="flowrow" id="flowRow"></div>
   </div>
   <aside class="side">
-    <div class="pnl"><div class="flowrow" id="flowRow"></div></div>
     <div class="pnl ctl">
       <div>
-        <div class="lab"><span>1차 기준 점수<em id="cutDelta"></em></span><output id="cutOut">72<small>점</small></output></div>
+        <div class="lab"><span>1차 기준 점수</span><output id="cutOut">72<small>점</small></output></div>
         <input type="range" id="cut" min="60" max="84" step="1" value="72">
-        <div class="ticks"><span>60</span><span>84</span></div>
       </div>
       <div>
         <div class="lab"><span>역량 비중</span></div>
@@ -195,14 +222,14 @@ body.hand{cursor:pointer}
           <button data-w="0" class="on">균등</button><button data-w="1">직무</button><button data-w="2">협업</button><button data-w="3">소통</button>
         </div>
       </div>
-      <div>
-        <div class="lab"><span>회전</span></div>
-        <div class="seg" id="rSeg"><button data-r="1" class="on">천천히</button><button data-r="0">멈춤</button></div>
-      </div>
+      <div class="diff" id="diff"></div>
+      <button class="save" id="save"></button>
     </div>
+    <div class="pnl rev"><div class="ph"><h2>기준 근처</h2><span class="sp"></span><span class="meta" id="revMeta"></span></div><div class="rlist" id="rList"></div></div>
     <div class="pnl path" id="path"></div>
   </aside>
 </section>
+<div class="toast" id="toast"></div>
 
 <canvas id="cv"></canvas>
 <div id="labels"></div>
@@ -246,12 +273,26 @@ people.forEach((p,i)=>{p.id=i;p.ini=p.n.slice(-2)});
 const JUDGE=['','이도현 · 최민서 면접관','강지후 리드','오세린 외 2명'];
 
 /* ───────── 상태 ───────── */
-const S={cut:72,w:0,auto:true,sel:0,hover:-1,mode:'full'};
-const score=p=>Math.round(p.s[0]*WEIGHTS[S.w][0]+p.s[1]*WEIGHTS[S.w][1]+p.s[2]*WEIGHTS[S.w][2]);
-function reach(p){ // 지금 기준에서 도달한 단계
-  const sc=score(p); if(sc<S.cut) return 0;
-  return Math.max(1,p.stage);
+const S={cut:72,w:0,auto:false,sel:0,hover:-1,mode:'full',saved:{cut:72,w:0}};
+const WN=['균등','직무 중심','협업 중심','소통 중심'];
+const scoreW=(p,w)=>Math.round(p.s[0]*WEIGHTS[w][0]+p.s[1]*WEIGHTS[w][1]+p.s[2]*WEIGHTS[w][2]);
+const score=p=>scoreW(p,S.w);
+const baseReach=(p,cut,w)=>scoreW(p,w)<cut?0:Math.max(1,p.stage);
+function reach(p){ // 지금 기준 + HR 결정으로 도달한 단계
+  if(p.dec==='up')return Math.max(1,p.stage);
+  if(p.dec==='down')return 0;
+  return baseReach(p,S.cut,S.w);
 }
+// 기준 근처: 1차 문턱에서 사람이 봐야 할 지원자 (2차 이상 간 사람은 제외)
+const near=p=>p.stage<=1&&score(p)>=S.cut-3&&score(p)<=S.cut+2;
+// 저장한 기준과 비교한 변화
+function change(p){if(p.dec)return '';const a=baseReach(p,S.cut,S.w)>0,b=baseReach(p,S.saved.cut,S.saved.w)>0;return a===b?'':a?'in':'out'}
+// 저장 상태
+const KEY='sheet19-v2';
+const q0=new URLSearchParams(location.search);
+if(q0.has('fresh'))localStorage.removeItem(KEY);
+function persist(){const dec={};people.forEach(p=>{if(p.dec)dec[p.id]=p.dec});localStorage.setItem(KEY,JSON.stringify({saved:S.saved,dec}))}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.saved=d.saved||S.saved;S.cut=S.saved.cut;S.w=S.saved.w;Object.entries(d.dec||{}).forEach(([id,v])=>{if(people[id])people[id].dec=v})}}catch(e){}
 
 /* ───────── 이미지 · 카드 그리기 ───────── */
 const CW=360,CH=216,CS=1.6;
@@ -284,6 +325,11 @@ function drawCard(p){
   }
   // 성향 점 (사람 표시)
   c.fillStyle=col;c.beginPath();c.arc(CW-26,26,8,0,7);c.fill();
+  // 상태 표시: HR 결정 > 검토 > 기준 변화
+  const ch=change(p);
+  const st=p.dec==='up'?['올림','#2468F2','#fff',0]:p.dec==='down'?['멈춤','#334155','#fff',0]:near(p)?['검토','#fff','#2468F2',1]:ch==='in'?['새로 들어옴','#fff','#2468F2',0]:ch==='out'?['빠짐','#fff','#475569',0]:null;
+  if(st){c.font='600 22px Pretendard, sans-serif';const tw=c.measureText(st[0]).width+28;rr(c,16,14,tw,38,19);c.fillStyle=st[1];c.fill();
+    if(st[3]){c.lineWidth=2.5;c.strokeStyle='#2468F2';c.stroke()}c.fillStyle=st[2];c.fillText(st[0],30,41)}
   c.restore();
   if(p.id===S.sel||p.id===S.hover){
     rr(c,3,3,CW-6,CH-6,7);c.lineWidth=p.id===S.sel?6:3;c.strokeStyle=p.id===S.sel?'#2468F2':'rgba(36,104,242,.55)';c.stroke();
@@ -349,7 +395,6 @@ const ease=t=>1-Math.pow(1-t,3);
 const labWrap=document.getElementById('labels');
 const labEls=STAGES.map((s,k)=>{const d=document.createElement('div');d.className='blab'+(k===4?' last':'');labWrap.appendChild(d);return d});
 // 범례
-document.getElementById('legend').innerHTML=TYPES.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('');
 
 let hits=[],lastClear=null;
 function frame(dt){
@@ -413,7 +458,7 @@ function frame(dt){
 let curCounts=[];
 function updateLabels(){
   const c=counts();curCounts=c;
-  labEls.forEach((el,k)=>el.innerHTML=`${STAGES[k]} <b>${c[k]}</b>`);
+  labEls.forEach((el,k)=>el.innerHTML=`${STAGES[k]} <b>${c[k]}</b>`+(k===1?` <small>기준 ${S.cut}점</small>`:''));
 }
 
 /* ───────── 화면 정보 ───────── */
@@ -422,13 +467,26 @@ function avatar(p,cls){return p.photo?`<img class="${cls}" src="${p.photo}" alt=
 function renderInfo(){
   const c=counts();
   $('flowRow').innerHTML=c.map((v,k)=>`${k?'<span class="ar">→</span>':''}<div class="st${k===4?' last':''}" data-st="${k}"><b>${v}</b><span>${STAGES[k]}</span></div>`).join('');
-  const d=c[1]-12;
   $('cutOut').innerHTML=`${S.cut}<small>점</small>`;
-  $('cutDelta').textContent=d===0?'':`1차 ${c[1]}명 (${d>0?'+':''}${d})`;
-  const cut=$('cut');cut.style.setProperty('--p',((S.cut-cut.min)/(cut.max-cut.min)*100)+'%');
+  const cut=$('cut');cut.value=S.cut;cut.style.setProperty('--p',((S.cut-cut.min)/(cut.max-cut.min)*100)+'%');
+  document.querySelectorAll('#wSeg button').forEach(x=>x.classList.toggle('on',+x.dataset.w===S.w));
+  // 저장한 기준과 비교
+  const ins=people.filter(p=>change(p)==='in'),outs=people.filter(p=>change(p)==='out');
+  const same=S.cut===S.saved.cut&&S.w===S.saved.w;
+  $('diff').innerHTML=same?`저장한 기준이에요 · ${S.saved.cut}점 · ${WN[S.saved.w]}`
+    :`저장한 ${S.saved.cut}점 · ${WN[S.saved.w]}과 비교`+(ins.length?` <span class="tag">${ins.length}명 들어와요</span>`:'')+(outs.length?` <span class="tag g">${outs.length}명 빠져요</span>`:'')+(!ins.length&&!outs.length?' <span class="tag g">달라지는 사람 없어요</span>':'');
+  const sv=$('save');sv.disabled=same;sv.textContent=same?`1차 대상 ${c[1]}명 · 저장됨`:`이 기준으로 저장 · 1차 ${c[1]}명`;
+  // 기준 근처 목록
+  const list=people.filter(near).sort((a,b)=>score(b)-score(a));
+  const left=list.filter(p=>!p.dec).length;
+  $('revMeta').innerHTML=list.length?(left?`<b>${left}명</b> 남았어요`:'모두 결정했어요'):'';
+  $('rList').innerHTML=list.length?list.map(p=>{const g=score(p)-S.cut;const chip=p.dec==='up'?'<span class="tag f">올림</span>':p.dec==='down'?'<span class="tag g">멈춤</span>':'<span class="tag o">검토</span>';
+    return `<div class="rrow${p.id===S.sel?' on':''}" data-id="${p.id}">${avatar(p,'av')}<div class="n">${p.n}<span>기준보다 ${g>=0?'+'+g:g}점${p.stage===1?' · 1차 면접 봄':''}</span></div>${chip}<span class="s">${score(p)}</span></div>`}).join('')
+    :'<div class="rrow" style="cursor:default;color:var(--dim)">기준 ±3점 안에 있는 사람이 없어요.</div>';
+  // 결과표 패널
   $('pMeta').innerHTML=c.map((v,k)=>k===4?`<b>${v}</b>`:v).join(' → ');
   $('pCut').innerHTML=`${S.cut}<small>점</small>`;
-  $('pCutTxt').innerHTML=`48명 중 <b>${c[1]}명</b>이 1차 면접 대상이에요.<br>역량 비중 ${['균등','직무 중심','협업 중심','소통 중심'][S.w]}`;
+  $('pCutTxt').innerHTML=`48명 중 <b>${c[1]}명</b>이 1차 면접 대상이에요.<br>`+(left?`기준 근처 <b>${left}명</b>을 아직 결정하지 않았어요.`:`역량 비중 ${WN[S.w]}`);
   $('pCnt').innerHTML=c.map((v,k)=>`<div class="row"><span>${STAGES[k]}</span><div class="bar"><i style="width:${v/48*100}%"></i></div><b>${v}</b></div>`).join('');
   const fin=people.filter(p=>p.stage>=3).sort((a,b)=>b.stage-a.stage||score(b)-score(a));
   $('pFin').innerHTML=fin.map(p=>`<div class="who" data-id="${p.id}">${avatar(p,'')}<div class="n"><b>${p.n}</b><span>${p.stage===4?'최종 합격 · '+JUDGE[3]:'최종 보류 · '+JUDGE[3]}</span></div><span class="s">${score(p)}</span></div>`).join('');
@@ -436,10 +494,11 @@ function renderInfo(){
 }
 function renderPath(){
   const p=people[S.sel],sc=score(p),r=reach(p),col=TYPES[p.t];
-  const steps=[];
-  // 지원 → 1차
-  if(sc>=S.cut) steps.push({c:'',t:'1차 기준',tag:`${sc}점 · 기준 ${S.cut}점`,txt:p.stage===0?'지금 기준이면 1차 면접 대상이에요.':'기준을 넘어 1차 면접에 올라갔어요.',by:'기준은 HR이 정해요'});
-  else steps.push({c:'stop',t:'1차 기준',tag:`${sc}점 · 기준 ${S.cut}점`,tg:'g',txt:`기준까지 ${S.cut-sc}점이 모자라요.`+(p.stage>0?` 지금 기준이 아니었을 때는 ${STAGES[p.stage]}까지 갔어요.`:''),by:'기준은 HR이 정해요'});
+  const steps=[],tagT=`${sc}점 · 기준 ${S.cut}점`;
+  if(p.dec==='up') steps.push({c:'',t:'1차 기준',tag:tagT,txt:sc>=S.cut?'기준을 넘었고 HR이 1차 면접에 올렸어요.':'기준에는 못 미치지만 HR이 1차 면접에 올렸어요.',by:'HR 결정'});
+  else if(p.dec==='down') steps.push({c:'stop',t:'1차 기준',tag:tagT,tg:'g',txt:'HR이 지원 단계에서 멈췄어요.',by:'HR 결정'});
+  else if(sc>=S.cut) steps.push({c:'',t:'1차 기준',tag:tagT,txt:p.stage===0?'지금 기준이면 1차 면접 대상이에요.':'기준을 넘어 1차 면접에 올라갔어요.',by:'기준은 HR이 정해요'});
+  else steps.push({c:'stop',t:'1차 기준',tag:tagT,tg:'g',txt:`기준까지 ${S.cut-sc}점이 모자라요.`+(p.stage>0?` 이전 기준에서는 ${STAGES[p.stage]}까지 갔어요.`:''),by:'기준은 HR이 정해요'});
   if(r>=1){
     const names=['1차 면접','2차 면접','최종 면접'];
     for(let k=1;k<=3;k++){
@@ -448,9 +507,22 @@ function renderPath(){
       else if(p.stage===k){steps.push({c:'stop',t:names[k-1],tag:'여기서 멈췄어요',tg:'g',txt:p.why,by:JUDGE[k]+' 판정'});break}
     }
   }
+  const canDec=near(p)||p.dec;
   $('path').innerHTML=`<div class="pp">${avatar(p,'av')}<div class="nm"><b>${p.n}</b><div class="k"><i style="background:${col[1]}"></i>${col[0]} · ${STAGE_TAG[r]}</div></div><div class="sc"><b>${sc}</b><span>AI 점수</span></div></div>
   <div class="cmp">${p.s.map((v,i)=>`<div>${COMP[i]}<b>${v}</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
+  ${canDec?`<div class="dec"><button data-d="up" class="${p.dec==='up'?'on':''}">1차에 올려요</button><button data-d="down" class="${p.dec==='down'?'on g':''}">여기서 멈춰요</button><button class="nx" data-d="next">다음 →</button></div>`:''}
   <ul class="steps">${steps.map(s=>`<li class="${s.c}"><span class="d"></span><div class="t">${s.t}${s.tag?`<span class="tag ${s.tg||''}">${s.tag}</span>`:''}</div>${s.txt?`<p>${s.txt}</p>`:''}${s.by?`<div class="by">${s.by}</div>`:''}</li>`).join('')}</ul>`;
+}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+function nextReview(){
+  const list=people.filter(near).sort((a,b)=>score(b)-score(a));if(!list.length)return;
+  const i=list.findIndex(p=>p.id===S.sel);
+  const rest=list.slice(i+1).concat(list.slice(0,i+1));
+  const n=rest.find(p=>!p.dec)||rest[0];select(n.id);
+}
+function decide(v){
+  const p=people[S.sel];p.dec=p.dec===v?null:v;persist();recompute(0);
+  toast(p.dec==='up'?`${p.n} · 1차 면접에 올렸어요`:p.dec==='down'?`${p.n} · 지원 단계에서 멈췄어요`:`${p.n} · 결정을 되돌렸어요`);
 }
 
 /* ───────── 선택 · 갱신 ───────── */
@@ -460,6 +532,7 @@ function focusRot(p){ // 그 사람을 정면으로
 function select(id,focus=true){
   const prev=S.sel;S.sel=id;drawCard(people[prev]);drawCard(people[id]);
   if(focus){focusRot(people[id]);setAuto(false)}
+  document.querySelectorAll('.rrow').forEach(r=>r.classList.toggle('on',+r.dataset.id===id));
   renderPath();
 }
 function setAuto(v){S.auto=v;document.querySelectorAll('#rSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===v))}
@@ -521,9 +594,11 @@ addEventListener('keydown',e=>{
   const p=people[S.sel],i=p.ord+(e.key==='ArrowRight'?1:-1);
   if(order[i])select(order[i].id);
 });
-$('cut').addEventListener('input',e=>{S.cut=+e.target.value;recompute(.35)});
-$('wSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.w=+b.dataset.w;document.querySelectorAll('#wSeg button').forEach(x=>x.classList.toggle('on',x===b));recompute(1.4)});
-$('rSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setAuto(b.dataset.r==='1');posTarget=null});
+$('cut').addEventListener('input',e=>{S.cut=+e.target.value;recompute(0)});
+$('wSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.w=+b.dataset.w;recompute(0)});
+$('rList').addEventListener('click',e=>{const r=e.target.closest('.rrow[data-id]');if(r)select(+r.dataset.id)});
+$('path').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;if(b.dataset.d==='next')nextReview();else decide(b.dataset.d)});
+$('save').addEventListener('click',()=>{S.saved={cut:S.cut,w:S.w};persist();recompute(0);toast(`기준을 저장했어요 · 1차 면접 ${counts()[1]}명`)});
 $('flowRow').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const st=+b.dataset.st;
   const cand=order.filter(p=>reach(p)>=st);const p=st===0?order[0]:cand.sort((a,b)=>score(b)-score(a))[0];if(p)select(p.id)});
 $('pFin').addEventListener('click',e=>{const w=e.target.closest('.who');if(!w)return;setMode('full');select(+w.dataset.id)});
@@ -541,7 +616,7 @@ $('expand').addEventListener('click',()=>setMode('full'));
 const q=new URLSearchParams(location.search);
 if(q.get('m')==='panel'){S.mode='panel';document.body.classList.remove('full');document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==='panel'))}
 resize();layout();updateLabels();renderInfo();redrawAll();rects();view={...(S.mode==='full'?RF:RP)};
-pos=people[0].tth;
+{const f=people.filter(near).sort((a,b)=>score(b)-score(a));const p0=f.find(p=>!p.dec)||f[0]||people[0];S.sel=p0.id;renderInfo();redrawAll();pos=p0.tth;posTarget=null}
 document.fonts&&document.fonts.ready.then(()=>{redrawAll();rects()});
 let last=performance.now(),fps=[],ft=[];window.__ft=()=>+(ft.reduce((x,y)=>x+y,0)/Math.max(1,ft.length)).toFixed(2);
 window.__fps=()=>{const a=fps.slice(-120);return a.length?Math.round(a.length/(a.reduce((x,y)=>x+y,0))):0};

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
-  --ink:#111418;--g1:#4a515a;--g2:#8b929c;--g3:#b9bfc7;--ln:rgba(17,20,24,.07);
-  --blue:#3d7fe6;--bl2:#2f6fd8;--card:#fff;--soft:#f5f6f8;
+  --ink:#16213a;--g1:#3c4558;--g2:#667085;--g3:#a6adba;--ln:rgba(22,33,58,.08);
+  --blue:#1f5eff;--bl2:#0f2a66;--card:#fff;--soft:#f3f6fb;
   --e:cubic-bezier(.2,.7,.1,1);--sp:cubic-bezier(.34,1.3,.4,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,7 +86,7 @@ h1{margin-top:.3rem;font-size:2.05rem;font-weight:400;letter-spacing:-.045em;lin
 
 /* 큰 파랑 카드 */
 .hero{position:relative;min-height:0;border-radius:1.5rem;overflow:hidden;color:#fff;padding:1.3rem 1.5rem 1.2rem;display:flex;flex-direction:column;
-  background:radial-gradient(70% 55% at 10% 0%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),radial-gradient(60% 70% at 100% 100%,rgba(30,90,210,.45),rgba(30,90,210,0) 70%),linear-gradient(172deg,#a6c6f3 0%,#79a6ec 32%,#5690e6 66%,#4682e2 100%);
+  background:linear-gradient(168deg,#8fb0fb 0%,#5b8af7 34%,#3570fa 70%,#1f5eff 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.6),0 1.6rem 2.6rem -2rem rgba(20,60,150,.8)}
 .hero .top{display:flex;align-items:flex-start;gap:1rem}
 .hero .lb{display:flex;align-items:center;gap:.55rem;font-size:1.04rem;font-weight:550;color:rgba(255,255,255,.82)}
@@ -276,8 +276,8 @@ h1{margin-top:.3rem;font-size:2.05rem;font-weight:400;letter-spacing:-.045em;lin
 .w .bd.trait{flex-direction:row;flex-wrap:wrap;gap:.4rem;align-content:center;justify-content:flex-start}
 .trait span{padding:.4rem .7rem;border-radius:99px;font-size:.96rem;font-weight:600;background:var(--soft);color:var(--g1)}
 .trait span b{font-weight:700;color:var(--ink);margin-left:.3rem}
-.trait span.x{background:var(--ink);color:#fff}
-.trait span.x b{color:#fff}
+.trait span.x{background:#eef3ff;color:#1f4fd0;box-shadow:inset 0 0 0 1px rgba(31,94,255,.25)}
+.trait span.x b{color:#1f4fd0}
 .rv2{display:flex;flex-direction:column;gap:.45rem}
 .rv2 div{display:flex;justify-content:space-between;align-items:center;font-size:.96rem;font-weight:600;padding:.5rem .6rem;border-radius:.65rem;background:var(--soft)}
 .rv2 em{font-style:normal;font-size:.9rem;font-weight:700;padding:.12rem .4rem;border-radius:99px;background:#fff}
@@ -585,6 +585,24 @@ button.w{text-align:left;cursor:zoom-in}
 .card .oth{display:flex;gap:.5rem;margin-top:.8rem}
 .card .oth span{display:flex;align-items:center;gap:.35rem;font-size:1.04rem;font-weight:600;padding:.2rem .6rem .2rem .2rem;border-radius:99px;background:rgba(255,255,255,.18)}
 .card .oth img{width:1.3rem;height:1.3rem;border-radius:50%;object-fit:cover}
+
+.L-prep .panel .rt b,.L-judge .panel .rt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+/* v3: 보기 편하게 · 블루 중심 · 평평한 표식 */
+.cb .tr{background:#edf1f8;height:.5rem}
+.cb .tr i{background:var(--blue)}
+.cb .tr i.lo{background:#b8cbff}
+.cd .pg i,.pr .mini i,.past div.me i,.fitm .tr i,.tls i,.dg .why li::before,.row.on .ri{background:var(--blue)}
+.tls::before{background:linear-gradient(90deg,var(--blue) 80%,#dbe6ff 80%)}
+.cd.on,.sc.on,.cand.on{background:#f8faff;box-shadow:0 0 0 1px rgba(31,94,255,.5),0 .9rem 1.6rem -1.3rem rgba(15,42,102,.35)}
+.pr.on{background:#eef3ff;box-shadow:inset 0 0 0 1px rgba(31,94,255,.4)}
+.q2{border-left:0;padding:.55rem .75rem;border-radius:.75rem;background:#eef3ff;color:var(--ink)}
+.q2 small{color:#1f4fd0}
+.jp.j0{background:var(--blue);color:#fff}
+.jp.j1{background:#efeefe;color:#5b5bd6}
+.hero .lb{color:rgba(255,255,255,.92)}
+.lt small,.ls div,.qt,.evb,.trade div{line-height:1.5}
+.lt b{font-weight:650}
+.box h3,.panel h2{letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -611,6 +629,6 @@ button.w{text-align:left;cursor:zoom-in}
     <div class="toast" id="toast"><i><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div>
   </div>
 </div>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>

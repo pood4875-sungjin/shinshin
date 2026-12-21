@@ -14,18 +14,18 @@
 }
 *{box-sizing:border-box}
 html{font-size:clamp(14px,calc(8px + .47vw),20px);scroll-behavior:auto}
-body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.01em}
+body{margin:0;background:#1a1917!important;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.01em}
 img{display:block}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
 
 /* ── 흐르는 그라데이션 바탕 ── */
-.bg{position:fixed;inset:0;z-index:-1;background:#eef0ec;overflow:hidden}
-.bg i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
-.bg .b1{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:radial-gradient(closest-side,rgba(116,196,252,1),rgba(130,202,252,.75) 40%,rgba(160,214,250,0) 100%)}
-.bg .b2{width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;background:radial-gradient(closest-side,rgba(250,240,80,1),rgba(250,242,120,.7) 35%,rgba(248,240,170,0) 100%)}
-.bg .b3{width:80vmax;height:80vmax;margin:-40vmax 0 0 -40vmax;background:radial-gradient(closest-side,rgba(246,240,226,1),rgba(246,240,226,0) 100%)}
-.bg .b4{width:55vmax;height:55vmax;margin:-27.5vmax 0 0 -27.5vmax;background:radial-gradient(closest-side,rgba(255,252,236,.62),rgba(255,252,236,0) 100%)}
+.grad{position:absolute;inset:0;background:#eef0ec;overflow:hidden;pointer-events:none}
+.grad i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+.grad .b1{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:radial-gradient(closest-side,rgba(116,196,252,1),rgba(130,202,252,.75) 40%,rgba(160,214,250,0) 100%)}
+.grad .b2{width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;background:radial-gradient(closest-side,rgba(250,240,80,1),rgba(250,242,120,.7) 35%,rgba(248,240,170,0) 100%)}
+.grad .b3{width:80vmax;height:80vmax;margin:-40vmax 0 0 -40vmax;background:radial-gradient(closest-side,rgba(246,240,226,1),rgba(246,240,226,0) 100%)}
+.grad .b4{width:55vmax;height:55vmax;margin:-27.5vmax 0 0 -27.5vmax;background:radial-gradient(closest-side,rgba(255,252,236,.62),rgba(255,252,236,0) 100%)}
 
 /* ── 십자선 ── */
 .cross{position:fixed;inset:0;z-index:5;pointer-events:none}
@@ -34,6 +34,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cross .h{left:0;right:0;top:0;height:1px;transform-origin:var(--ox,50%) 50%}
 .cross .mk{position:absolute;left:0;top:0;width:1.7rem;height:1.7rem;margin:-.85rem 0 0 -.85rem;will-change:transform;color:var(--lc)}
 .cross .mk svg{width:100%;height:100%;display:block}
+.cross .cr{position:absolute;left:0;top:0;width:12rem;height:12rem;margin:-6rem 0 0 -6rem;color:var(--lc);will-change:transform,opacity}
+.cross .cr svg{width:100%;height:100%;overflow:visible;display:block}
+.cross .cr text{font-family:Pretendard,sans-serif;font-size:15.5px;fill:currentColor;letter-spacing:.5px}
 .cross .v i,.cross .h i{display:none}
 body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 .cross .v,.cross .h{transition:none}
@@ -60,7 +63,8 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 .pdf.done .fill{opacity:0}
 
 /* ── 장면 공통 ── */
-.sc{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.sc{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;will-change:transform;transform-origin:50% 50%}
+.sc>.dim{position:absolute;inset:0;background:#0b0b0a;opacity:0;pointer-events:none;z-index:60}
 .over{position:relative;z-index:6}
 .rv{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rv>span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,.84,.24,1)}
@@ -76,7 +80,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 /* 1. 표지 */
 #s1 .title{position:absolute;left:var(--pad);bottom:7.5vh;font-size:min(9.4vw,17vh);margin:0}
 #s1 .c1{left:calc(64vw + 1.6rem);top:calc(var(--tb) + 3vh)}
-#s1 .c2{left:calc(64vw + 1.6rem);top:calc(50vh + 6vh)}
+#s1 .c2{left:calc(64vw + 1.6rem);top:calc(50vh + 7.4rem)}
 #s1 .c3{left:calc(64vw + 1.6rem);bottom:7.5vh}
 #s1 .c4{left:var(--pad);top:calc(var(--tb) + 3vh)}
 #s1 .faces{position:absolute;right:var(--pad);bottom:7.5vh;display:flex;align-items:center}
@@ -88,7 +92,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 #s1 .scroll{left:var(--pad);top:calc(50vh + 1.4rem)}
 
 /* 2. 퍼널 (노랑) */
-#s2{height:520vh;background:var(--yel);overflow:visible}
+#s2{height:520vh;top:-420vh;background:var(--yel);overflow:clip}
 #s2 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 #s2 .big{position:absolute;left:var(--pad);top:calc(14vh + 2.4vh);font-size:min(31vh,19vw);font-variant-numeric:tabular-nums;margin:0}
 #s2 .stage{position:absolute;left:var(--pad);top:calc(14vh + 2.6vh + min(31vh,19vw)*.98);font-size:1.6rem;font-weight:400;letter-spacing:-.02em}
@@ -105,7 +109,8 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 #s2 .row .n{font-size:min(9vh,5.2rem);font-weight:300;letter-spacing:-.04em;line-height:.9}
 #s2 .row p{margin:.35rem 0 0;font-size:1.15rem;line-height:1.55;max-width:30rem}
 #s2 .row .d{margin-top:.5rem}
-#s2 .row{opacity:.28}
+#s2 .row{opacity:.28;cursor:pointer}
+#s2 .row:hover{opacity:.7}
 #s2 .row.on{opacity:1}
 #s2 .row.past{opacity:.5}
 #s2 .head{position:absolute;left:calc(38vw + 2.6vw);top:calc(14vh - 2.2rem)}
@@ -132,7 +137,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 
 /* 4. 역량 원 (크림) */
 #s4{background:var(--cream)}
-#s4 .ring{position:absolute;top:52vh;width:var(--D);height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);--D:min(44vw,80vh)}
+#s4 .ring{position:absolute;top:52vh;width:var(--D);height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);--D:min(40vw,76vh)}
 #s4 .ring.a{left:25vw}
 #s4 .ring.b{left:75vw}
 #s4 svg{width:100%;height:100%;overflow:visible;display:block}
@@ -141,7 +146,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 #s4 svg .vl{font-size:44px;font-weight:200;letter-spacing:-1px}
 #s4 svg .sel .nm{font-weight:600}
 #s4 svg .sel .vl{font-weight:400}
-#s4 .who{position:absolute;top:calc(52vh + min(44vw,80vh)*.5 - .5rem);transform:translateX(-50%);display:flex;align-items:center;gap:.7rem;font-size:1.15rem;white-space:nowrap}
+#s4 .who{position:absolute;top:calc(52vh + min(40vw,76vh)*.5 - .2rem);transform:translateX(-50%);display:flex;align-items:center;gap:.7rem;font-size:1.15rem;white-space:nowrap}
 #s4 .who img{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover}
 #s4 .who i{width:.6rem;height:.6rem;border-radius:50%;display:block}
 #s4 .who.a{left:25vw}
@@ -149,9 +154,15 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 #s4 .who.b .pill{height:2.3rem;font-size:.95rem;padding:0 .9rem;gap:.5rem;border-color:rgba(18,18,18,.3)}
 #s4 .who.b .pill.on{border-color:var(--ink);background:var(--ink);color:var(--cream)}
 #s4 .who.b .pill img{width:1.5rem;height:1.5rem}
-#s4 .read{position:absolute;left:50vw;top:calc(52vh + 2.4rem);transform:translateX(-50%);background:var(--cream);text-align:center;padding:.6rem .8rem;width:min(13vw,15rem)}
+#s4 .read{position:absolute;left:50vw;top:calc(52vh + 1.6rem);transform:translateX(-50%);display:grid;grid-template-columns:min(6.4vw,8.5rem) min(6.4vw,8.5rem);column-gap:1.6rem}
+#s4 .read .l{text-align:right}
+#s4 .read .r{display:flex;flex-direction:column;gap:.55rem;padding-top:.2rem}
+#s4 .read .r div{display:flex;align-items:center;gap:.4rem;font-size:.85rem;white-space:nowrap}
+#s4 .read .r div i{width:.55rem;height:.55rem;border-radius:50%;display:block;flex:none}
+#s4 .read .r div b{font-weight:300;font-size:1.4rem;letter-spacing:-.03em;margin-left:auto;font-variant-numeric:tabular-nums}
+#s4 .read .r div.lo{opacity:.55}
 #s4 .read .k{font-size:1.15rem}
-#s4 .read .d{font-size:min(6vw,10vh);font-weight:200;letter-spacing:-.05em;line-height:1;margin:.3rem 0 .4rem;font-variant-numeric:tabular-nums}
+#s4 .read .d{font-size:min(5vw,9vh);font-weight:200;letter-spacing:-.05em;line-height:1;margin:.3rem 0 .4rem;font-variant-numeric:tabular-nums}
 #s4 .read .s{font-size:.95rem;line-height:1.5;opacity:.7;word-break:keep-all}
 #s4 .c1{left:var(--pad);top:calc(var(--tb) + 3vh)}
 #s4 .c2{right:var(--pad);top:calc(var(--tb) + 3vh);text-align:right}
@@ -182,6 +193,11 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 #s5 .still .tc{position:absolute;left:1rem;bottom:.9rem;color:#fff;display:flex;gap:1rem;align-items:center}
 #s5 .still .tc i{width:.5rem;height:.5rem;background:#fff;border-radius:50%;display:block}
 #s5 .still .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+#s5 .still .tk{position:absolute;bottom:-.55rem;width:1.4rem;height:1.4rem;margin-left:-.7rem;cursor:pointer;z-index:2}
+#s5 .still .tk::after{content:"";position:absolute;left:50%;bottom:.55rem;width:2px;height:.75rem;margin-left:-1px;background:rgba(255,255,255,.55);transition:height .3s,background .3s}
+#s5 .still .tk:hover::after{height:1.1rem;background:#fff}
+#s5 .still .tk.on::after{height:1.25rem;background:var(--yel)}
+#s5 .still .bar{overflow:visible}
 #s5 .still .bar b{position:absolute;left:0;top:0;bottom:0;background:#fff;width:var(--t,40%);transition:width .6s}
 #s5 .q{font-size:min(1.55rem,3.4vh);line-height:1.45;font-weight:400;letter-spacing:-.02em;margin:0;word-break:keep-all}
 #s5 .note{display:flex;gap:.8rem;align-items:flex-start;font-size:1rem;line-height:1.55}
@@ -215,7 +231,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 /* 7. 받기 (그라데이션) */
 #s7 .title{position:absolute;left:var(--pad);bottom:7.5vh;font-size:min(8.2vw,15vh);margin:0}
 #s7 .c1{left:calc(64vw + 1.6rem);top:calc(var(--tb) + 3vh)}
-#s7 .c2{left:calc(64vw + 1.6rem);top:calc(50vh + 6vh)}
+#s7 .c2{left:calc(64vw + 1.6rem);top:calc(50vh + 7.4rem)}
 #s7 .c3{left:calc(64vw + 1.6rem);bottom:7.5vh}
 #s7 .get{position:absolute;left:var(--pad);top:calc(var(--tb) + 3vh)}
 #s7 .get .pill{height:3.6rem;padding:0 1.8rem;font-size:1.15rem;gap:.8rem;background:rgba(244,241,234,.0)}
@@ -233,11 +249,11 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 </head>
 <body class="boot">
 
-<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 
 <div class="cross" aria-hidden="true">
   <div class="v" id="vx"></div>
   <div class="h" id="hx"></div>
+  <div class="cr" id="cring"><svg viewBox="0 0 200 200"><defs><path id="cpath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#cpath" textLength="512" lengthAdjust="spacing">데이터 분석가 채용 리캡 · 48명 중 1명 · 2026. 12. 26 · </textPath></text></svg></div>
   <div class="mk" id="mk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="6.5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/></svg></div>
 </div>
 
@@ -249,7 +265,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
 
 <main>
   <!-- 1. 표지 -->
-  <section class="sc" id="s1" data-x="64" data-y="50" data-l="18,18,18" data-t="l" data-n="표지">
+  <section class="sc" id="s1" data-r="1" data-x="64" data-y="50" data-l="18,18,18" data-t="l" data-n="표지">
     <div class="corner c4 fd"><small>데이터 분석가 공고</small>2026. 12. 04 — 12. 26</div>
     <div class="corner c1 fd">48명 중 1명을<br>뽑았어요</div>
     <div class="corner c2 fd">지원 48 · 1차 12 · 2차 5<br>최종 3 · 합격 1</div>
@@ -295,7 +311,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
     <div class="ring b"><svg viewBox="0 0 1000 1000" id="ringB"></svg></div>
     <div class="who a over"><i style="background:#3b82f6"></i><img src="../sheet2/img/c1.jpg" alt="">윤태오 · 합격</div>
     <div class="who b over" id="cmp"></div>
-    <div class="read over" id="read"><div class="k"></div><div class="d"></div><div class="s"></div></div>
+    <div class="read over" id="read"><div class="l"><div class="k"></div><div class="d"></div></div><div class="r"></div></div>
   </section>
 
   <!-- 5. 판정 기록 -->
@@ -304,7 +320,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
     <div class="corner c1 fd"><small>면접관 4명</small>판정은 사람이 내렸어요</div>
     <div class="corner c2 fd"><small>갈린 곳</small>2곳 · 노랑 밑줄</div>
     <div class="ev" id="ev">
-      <div class="still sw"><img src="../sheet2/img/c1.jpg" alt="" id="evImg"><div class="tc mono"><i></i><span id="evTc">2차 면접 · 18:40</span></div><div class="bar"><b id="evBar"></b></div></div>
+      <div class="still sw"><img src="../sheet2/img/c1.jpg" alt="" id="evImg"><div class="tc mono"><i></i><span id="evTc">2차 면접 · 18:40</span></div><div class="bar"><b id="evBar"></b><span id="evTk"></span></div></div>
       <p class="q sw" id="evQ"></p>
       <div class="note sw" id="evN"></div>
     </div>
@@ -331,7 +347,7 @@ body.boot .cross .v{transform:translate3d(var(--x),0,0) scaleY(0)}
   </section>
 
   <!-- 7. 받기 -->
-  <section class="sc" id="s7" data-x="64" data-y="50" data-l="18,18,18" data-t="l" data-n="받기">
+  <section class="sc" id="s7" data-r="1" data-x="64" data-y="50" data-l="18,18,18" data-t="l" data-n="받기">
     <div class="get fd">
       <button class="pill pdf" data-pdf><span class="fill"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg><span class="lb">PDF 받기</span></button>
       <div class="file" id="file">리캡_데이터분석가_1226.pdf · 6쪽</div>
@@ -397,8 +413,8 @@ const nav = $('#nav');
 nav.innerHTML = SC.map((s, i) => `<button data-go="${i}"><b>0${i + 1}</b>${s.dataset.n}</button>`).join('');
 nav.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const s = SC[+b.dataset.go];
-  scrollTo({ top: s.offsetTop + (s.id === 's2' ? 0 : 0), behavior: 'smooth' });
+  const m = meta[+b.dataset.go];
+  scrollTo({ top: m.top, behavior: 'smooth' });
 });
 
 /* ── 퍼널 ── */
@@ -415,6 +431,7 @@ const face = document.createElement('div'); face.className = 'face'; face.innerH
 $('#s2 .stick').appendChild(face);
 $('#flist').innerHTML = STEPS.map((s, i) => `<div class="row"><div class="n">${s.v}</div><div><p>${s.p}</p></div><div class="d mono">${s.d}</div></div>`).join('');
 const rows = $$('#flist .row');
+rows.forEach((r, i) => r.addEventListener('click', () => { const f = meta[1], raw = i < 4 ? i + .2 : 4.2; scrollTo({ top: f.top + (f.h - VH) * ((raw + .2) / 4.7), behavior: 'smooth' }); }));
 let lastAlive = -1, lastStep = -1;
 function setAlive(n) {
   if (n === lastAlive) return; lastAlive = n;
@@ -505,7 +522,7 @@ function renderRead() {
   const r = $('#read');
   r.querySelector('.k').textContent = COMP[sel];
   r.querySelector('.d').textContent = (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d);
-  r.querySelector('.s').textContent = d === 0 ? `${CAND[cmp].name}와 같아요` : `윤태오가 ${CAND[cmp].name}보다 ${Math.abs(d)}점 ${d > 0 ? '높아요' : '낮아요'}`;
+  r.querySelector('.r').innerHTML = [0, cmp].map(i => `<div class="${CAND[i].s[sel] < (i ? a : b) ? 'lo' : ''}"><i style="background:${CAND[i].col}"></i>${CAND[i].name}<b>${CAND[i].s[sel]}</b></div>`).join('');
 }
 renderRead();
 [RA, RB].forEach(R => {
@@ -539,16 +556,19 @@ function showEv() {
       $('#evQ').textContent = ci === 0 ? '“분석 깊이를 가장 크게 봤어요. 협업은 온보딩에서 잡아요.”' : ci === 1 ? '“팀을 엮는 힘이 가장 좋아요. 분석 깊이는 더 키워야 해요.”' : '“합류는 가장 빨라요. 리드 경험이 짧아요.”';
       $('#evN').innerHTML = `<img src="${IMG(10)}" alt=""><div>${c.name} · ${FINAL[ci]}<small>오세린 · HR · 최종 확정</small></div>`;
       $('#evBar').style.setProperty('--t', '100%');
+      $('#evTk').innerHTML = '';
     } else {
       const v = V[ci][ji], j = JUDGES[ji];
       $('#evImg').src = IMG(c.img); $('#evTc').textContent = v[1];
       $('#evQ').textContent = v[2];
       $('#evN').innerHTML = `<img src="${IMG(j.img)}" alt=""><div>${v[3]}<small>${j.name} · ${j.role} · ${v[0]}</small></div>`;
       $('#evBar').style.setProperty('--t', v[4] + '%');
+      $('#evTk').innerHTML = V[ci].map((w, j) => `<span class="tk ${j === ji ? 'on' : ''}" data-j="${j}" style="left:${w[4]}%" title="${JUDGES[j].name} · ${w[1]}"></span>`).join('');
     }
     ev.classList.remove('chg');
   }, 260);
 }
+$('#evTk').addEventListener('click', e => { const t = e.target.closest('.tk'); if (!t || pick[1] === 'f') return; pick = [pick[0], +t.dataset.j]; showEv(); });
 mx.addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; pick = [+c.dataset.c, c.dataset.j === 'f' ? 'f' : +c.dataset.j]; showEv(); });
 showEv();
 
@@ -591,10 +611,20 @@ SC.forEach(s => io.observe(s));
 let VW, VH, meta = [], vennW = 0, vennD = 0;
 const fnum = $('#fnum'), meterEl = $('#meter');
 const VN = { a: $('#vA'), b: $('#vB'), sim: $('#vSim'), comp: $('#vComp'), cl: $('#vCompL'), na: $('#vnA'), nb: $('#vnB') };
-const bgEls = $$('.bg i');
+const GRADS = ['s1', 's5', 's7'].map(id => {
+  const sc = $('#' + id), g = document.createElement('div');
+  g.className = 'grad'; g.setAttribute('aria-hidden', 'true');
+  g.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>';
+  sc.prepend(g);
+  return { i: SC.indexOf(sc), els: [...g.children] };
+});
+SC.forEach(s => { const d = document.createElement('div'); d.className = 'dim'; s.appendChild(d); });
+const cring = $('#cring');
+let ringA = 1;
 function measure() {
   VW = innerWidth; VH = innerHeight;
-  meta = SC.map(s => ({ el: s, top: s.offsetTop, h: s.offsetHeight, x: +s.dataset.x, y: +s.dataset.y, l: s.dataset.l.split(',').map(Number), t: s.dataset.t }));
+  let acc = SC[0].parentElement.offsetTop;
+  meta = SC.map(s => { const h = s.offsetHeight, m = { el: s, dim: s.querySelector(':scope>.dim'), top: acc, h, x: +s.dataset.x, y: +s.dataset.y, r: +(s.dataset.r || 0), l: s.dataset.l.split(',').map(Number), t: s.dataset.t, e: -1, hid: null }; acc += h; s.style.transformOrigin = `50% ${h - VH / 2}px`; return m; });
   placeFace();
   vennW = $('#venn').clientWidth; vennD = $('#vA').offsetWidth;
 }
@@ -603,10 +633,10 @@ addEventListener('resize', measure);
 function target(y) {
   for (let i = 0; i < meta.length; i++) {
     const m = meta[i], n = meta[i + 1], hold = m.top + m.h - VH;
-    if (!n || y <= hold) return { x: m.x, y: m.y, l: m.l };
+    if (!n || y <= hold) return { x: m.x, y: m.y, l: m.l, r: m.r };
     if (y < n.top) {
       const t = ss(cl((y - hold) / (n.top - hold)));
-      return { x: lerp(m.x, n.x, t), y: lerp(m.y, n.y, t), l: m.l.map((c, k) => lerp(c, n.l[k], t)) };
+      return { x: lerp(m.x, n.x, t), y: lerp(m.y, n.y, t), l: m.l.map((c, k) => lerp(c, n.l[k], t)), r: lerp(m.r, n.r, t) };
     }
   }
 }
@@ -640,6 +670,24 @@ function frame(now) {
   hx.style.transform = `translate3d(0,${py}px,0) scaleX(${boot})`;
   mk.style.transform = `translate3d(${px}px,${py}px,0) rotate(${y * .06}deg) scale(${boot})`;
   cross.style.setProperty('--lc', `rgba(${T.l.map(Math.round).join(',')},.62)`);
+  // 표지·받기에서만 교차점 둘레 글자가 돌아요
+  ringA += (T.r - ringA) * k;
+  cring.style.opacity = (ringA * boot).toFixed(3);
+  cring.style.transform = ringA > .01 ? `translate3d(${px}px,${py}px,0) rotate(${(reduce ? 0 : now * .004) + y * .05}deg) scale(${.8 + .2 * ringA})` : 'translate3d(-999px,0,0)';
+
+  // 다음 장면이 덮을 때 앞 장면은 카드처럼 작아지고 어두워져요
+  for (let i = 0; i < meta.length - 1; i++) {
+    const m = meta[i], nt = meta[i + 1].top;
+    const e = reduce ? 0 : Math.round(ss(cl((y - (nt - VH)) / VH)) * 1000) / 1000;
+    if (e !== m.e) {
+      m.e = e;
+      m.el.style.transform = e > 0 ? `scale(${1 - .075 * e})` : '';
+      m.el.style.borderRadius = e > 0 ? `${e * 1.8}rem` : '';
+      m.dim.style.opacity = (e * .6).toFixed(3);
+    }
+    const hid = y >= nt + 2;
+    if (hid !== m.hid) { m.hid = hid; m.el.style.visibility = hid ? 'hidden' : ''; }
+  }
 
   // 상단 바 색과 내비
   let cur = 0; for (let i = 0; i < meta.length; i++) if (y + VH * .5 >= meta[i].top) cur = i;
@@ -659,7 +707,11 @@ function frame(now) {
     [.86 + .04 * Math.cos(P * 5), .9 - .1 * Math.sin(P * 4)],
     [mxs, mys]
   ];
-  bgEls.forEach((b, i) => b.style.transform = `translate3d(${pos[i][0] * VW}px,${pos[i][1] * VH}px,0)`);
+  GRADS.forEach(G => {
+    const m = meta[G.i], off = Math.max(0, m.top - y);
+    if (off >= VH || m.hid) return;
+    G.els.forEach((b, i) => b.style.transform = `translate3d(${pos[i][0] * VW}px,${pos[i][1] * VH - off}px,0)`);
+  });
 
   // 퍼널
   const f = meta[1];
@@ -695,8 +747,8 @@ function frame(now) {
   if (y > r4.top - VH && y < r4.top + r4.h) {
     const vis = cl(1 - Math.abs(y - r4.top) / VH);
     ringIn += (ss(cl(vis * 1.4)) - ringIn) * k * .7;
-    if (!hover && !reduce) spin += dt * .00006;
-    const ang = spin + (y - r4.top) / VH * .5;
+    if (!hover && !reduce) spin += dt * .00022;
+    const ang = .3 * Math.sin(spin) + cl((y - r4.top) / VH, -1, 1) * .12;
     RA.cur = RA.cur.map((v, i) => v + (CAND[0].s[i] - v) * k * .6);
     RB.cur = RB.cur.map((v, i) => v + (CAND[cmp].s[i] - v) * k * .6);
     drawRing(RA, RA.cur, RB.cur, ang);

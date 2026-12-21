@@ -331,6 +331,35 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .qt.has b{background:#d4ff3f;color:#0c0d0f}
 .top .qt.has{box-shadow:0 0 0 1.5px #0c0d0f,0 8px 24px rgba(15,20,30,.06)}
 #dEv{overflow:auto}
+
+.chk{background:#16181b;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;flex:none}
+.chh{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:2px 4px 8px}
+.chh b{font-size:15px;font-weight:700}
+.chh span{justify-self:end;font-size:12px;font-weight:700;color:#ff8a94}.chh span.ok{color:#d4ff3f}
+.pg{display:flex;gap:3px}
+.chh .pg{grid-column:1/3}
+.chh .pg i{flex:1;height:4px;border-radius:4px;background:#2a2d33}
+.pg i.ok{background:#d4ff3f}
+.ci{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 8px 8px 10px;border-radius:14px;background:#1c1e22;border:1px solid transparent;transition:background .2s,border-color .2s}
+.ci:hover{background:#212328}
+.ci .go{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.ci svg{width:18px;height:18px;flex:none;border-radius:50%;background:rgba(255,77,94,.14);fill:none;stroke:#ff6b78;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:1px}
+.ci.ok svg{background:rgba(212,255,63,.14);stroke:#d4ff3f}
+.ci b{display:block;font-size:14px;font-weight:700}
+.ci small{display:block;font-size:12px;color:#8b9098;margin-top:1px}
+.ci .pk{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;color:#0c0d0f;white-space:nowrap}
+.ci.ok .pk{background:transparent;color:#d4ff3f;border:1px solid rgba(212,255,63,.4)}
+.ci.ok{border-color:rgba(212,255,63,.18)}
+#rail .fl{display:flex;align-items:center;gap:8px;background:none;color:#ff8a94;padding:2px 0 0;border-radius:0}
+#rail .fl.ok{color:#d4ff3f}
+#rail .fl .pg i{width:14px;height:4px;border-radius:4px;background:#2d3036}
+#rail .fl .pg i.ok{background:#d4ff3f}
+.wn{font-size:13px;color:#ff8a94;background:rgba(255,77,94,.08);border:1px solid rgba(255,77,94,.25);border-radius:12px;padding:10px 12px;line-height:1.45}
+.dt-r{overflow:hidden}
+
+#rail .fl{grid-column:2/4;justify-self:stretch;white-space:nowrap;font-size:12px}
+#rail .fl .pg{flex:1;max-width:96px}
+#rail .fl .pg i{flex:1;width:auto}
 </style>
 </head>
 <body>
@@ -352,7 +381,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
    <div class="dt-c"><canvas id="cvD"></canvas><div class="lg"><span><i style="background:#d4ff3f"></i>근거가 분명해요</span><span><i style="background:#ff4d5e"></i>확인이 필요해요</span><span><i class="d"></i>사람이 갈 길</span><span><i style="background:#eab308"></i>사람이 간 길</span></div></div>
    <footer class="dt-b"><button class="pb" id="pbD" aria-label="재생"></button><div class="lbars" id="brD"></div></footer>
   </div>
-  <aside class="dt-r"><ol class="stp" id="dStops"></ol><div id="dEv"></div></aside>
+  <aside class="dt-r"><ol class="stp" id="dStops"></ol><div class="chk" id="chk"></div><div id="dEv"></div></aside>
  </section>
 </div>
 <div id="tip"></div>
@@ -561,7 +590,6 @@ class View{
      segs.push({a,b,v,hum,pl,done,solid,df,col:hum?`rgb(${HUM})`:evCol(v,1),glo:hum?`rgba(${HUM},.1)`:evCol(v,.1)})}
     const line=g=>{ctx.beginPath();ctx.moveTo(g.a.x,g.a.y);ctx.lineTo(g.b.x,g.b.y)};
     ctx.lineCap='round';ctx.setLineDash([]);
-    if(!this.mini)for(const g of segs)if(g.solid){line(g);ctx.strokeStyle=g.glo;ctx.lineWidth=core*g.df*3.2;ctx.stroke()}
     if(!this.mini){ctx.strokeStyle='rgba(10,11,13,.78)';for(const g of segs)if(g.solid){line(g);ctx.lineWidth=core*g.df+3*sq;ctx.stroke()}}
     for(const g of segs){line(g);
      if(g.solid){ctx.setLineDash([]);ctx.strokeStyle=g.col;ctx.lineWidth=core*g.df;ctx.stroke()}
@@ -680,8 +708,19 @@ const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?
 const AXQ=['데이터를 보고 처음 생각한 결론을 뒤집은 경험이 있나요?','막힌 문제를 다시 정의해서 푼 사례를 말해 주세요.','분석 결과를 비전문가에게 설명해 설득한 경험을 들려주세요.','의견이 갈린 동료와 함께 결론을 낸 과정을 말해 주세요.','계획보다 늦어진 일을 끝까지 마무리한 방법을 말해 주세요.'];
 const PICK=C.map(()=>[]);
 const picked=(q)=>PICK[cur].some(x=>x.q===q);
+const gapQ=c=>`이력서의 "${c.gap.res}"에서 본인이 직접 맡은 부분은 어디까지였나요?`;
+const clipQ=x=>`${x[0]}에 말한 방식을 실제 업무에서 쓴 사례가 있나요?`;
+function risksOf(i){const c=C[i],R=[];
+ c.ax.forEach((v,k)=>{if(v<REQ)R.push({id:'ax'+k,t:`${AX[k]} ${v}`,s:'요구 70 미달',q:AXQ[k],src:`요구 수준 · ${AX[k]} ${v}`,l:1,ax:k})});
+ R.push({id:'gap',t:`${c.gap.t} 답변`,s:'이력서와 어긋남',q:gapQ(c),src:`근거 · ${c.gap.t} 이력서와 어긋남`,l:2,ax:c.gap.ax});
+ c.clips.forEach(x=>{if(x[2]==='감점')R.push({id:'c'+x[0],t:`${x[0]} 답변`,s:'감점 장면',q:clipQ(x),src:`근거 · 영상 ${x[0]} ${x[2]}`,l:2})});
+ return R.map(r=>({...r,ok:PICK[i].some(p=>p.q===r.q)}))}
+function paintChk(){const R=risksOf(cur),n=R.filter(r=>r.ok).length,el=$('#chk');
+ el.innerHTML=`<div class="chh"><b>확인할 것</b><span class="${n===R.length?'ok':''}">${n}/${R.length} 질문에 담음</span><div class="pg">${R.map(r=>`<i class="${r.ok?'ok':''}"></i>`).join('')}</div></div>${R.map(r=>`<div class="ci${r.ok?' ok':''}"><button class="go" data-l="${r.l}" data-ax="${r.ax??-1}"><svg viewBox="0 0 16 16"><path d="${r.ok?'M3.5 8.5l3 3 6-7':'M8 3.5v5.5M8 11.6v.9'}"/></svg><span><b>${r.t}</b><small>${r.s}</small></span></button><button class="pk" data-q="${encodeURIComponent(r.q)}" data-s="${encodeURIComponent(r.src)}">${r.ok?'담음':'질문 담기'}</button></div>`).join('')}`;
+ el.querySelectorAll('.go').forEach(b=>b.onclick=()=>{const L=+b.dataset.l,ax=+b.dataset.ax;if(lens!==L)setLens(L);if(ax>=0){vD.hlAxis=ax;setTimeout(()=>{if(vD.hlAxis===ax&&lens!==2)vD.hlAxis=-1},2200)}});
+ el.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{togglePick(decodeURIComponent(b.dataset.q),decodeURIComponent(b.dataset.s));if(lens===0)showStop(pD.cur);else renderLens()})}
 function qCard(q,src,lab){const on=picked(q);if(on&&lens===0&&pD.cur===4)lab='빼기';return `<div class="${on?'on':''}"><div><p>${q}</p><small>${src}</small></div><button class="${on?'on':''}" data-q="${encodeURIComponent(q)}" data-s="${encodeURIComponent(src)}">${on?(lab==='빼기'?'빼기':'담았어요'):(lab||'담기')}</button></div>`}
-function togglePick(q,src){const L=PICK[cur],i=L.findIndex(x=>x.q===q);if(i>=0)L.splice(i,1);else L.push({q,src});paintTray();paintRail(true)}
+function togglePick(q,src){const L=PICK[cur],i=L.findIndex(x=>x.q===q);if(i>=0)L.splice(i,1);else L.push({q,src});paintTray();paintRail(true);paintChk();paintQ()}
 function paintTray(){const n=PICK[cur].length;$('#qTray b').textContent=n;$('#qTray').classList.toggle('has',n>0)}
 const underOf=c=>c.ax.map((v,k)=>v<REQ?k:-1).filter(k=>k>=0);
 
@@ -694,12 +733,12 @@ function markList(sel,i){document.querySelectorAll(sel+' li').forEach((li,j)=>li
 vD.onPick=g=>setCand(g);
 vD.onStop=(i,cl)=>{if(lens===1||lens===3)return;if(lens!==0&&!(lens===2&&cl!=null))setLens(0);if(lens===2){selClip(cl);return}pD.jump(i);if(cl!=null){const b=document.querySelector(`#dEv .clips button[data-j="${cl}"]`);b&&b.click()}};
 
-function railHTML(){const val=c=>cmpM<0?c.score:c.ax[cmpM],ord=C.map((c,i)=>i);if(lens===3)ord.sort((a,b)=>val(C[b])-val(C[a]));return ord.map((i,rk)=>{const c=C[i];const d=DEC[i],g=c.gap;return `<button data-i="${i}" class="${i===cur?'on':''}" style="--tone:${c.tone}"><img src="${IMG(c.img)}" alt=""><div><b>${c.name}</b><small class="${d?'dc':''}">${d?DECT[d]:'판단 대기'}${PICK[i].length?` · 질문 ${PICK[i].length}`:''}</small></div><em>${lens===3?`<i>${rk+1}위</i>${val(c)}`:c.score}</em><span class="fl">${AX[g.ax]} ${c.ax[g.ax]} 확인</span></button>`}).join('')}
+function railHTML(){const val=c=>cmpM<0?c.score:c.ax[cmpM],ord=C.map((c,i)=>i);if(lens===3)ord.sort((a,b)=>val(C[b])-val(C[a]));return ord.map((i,rk)=>{const c=C[i];const d=DEC[i],g=c.gap;return `<button data-i="${i}" class="${i===cur?'on':''}" style="--tone:${c.tone}"><img src="${IMG(c.img)}" alt=""><div><b>${c.name}</b><small class="${d?'dc':''}">${d?DECT[d]:'판단 대기'}${PICK[i].length?` · 질문 ${PICK[i].length}`:''}</small></div><em>${lens===3?`<i>${rk+1}위</i>${val(c)}`:c.score}</em>${(()=>{const R=risksOf(i),n=R.filter(r=>r.ok).length;return `<span class="fl${n===R.length?' ok':''}"><span class="pg">${R.map(r=>`<i class="${r.ok?'ok':''}"></i>`).join('')}</span>확인 ${n}/${R.length}</span>`})()}</button>`}).join('')}
 function paintRail(force){const r=$('#rail'),hx=railHTML().replace(/ class="on"/g,' class=""');if(!force&&r.dataset.k===hx){r.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));return}r.dataset.k=hx;r.innerHTML=railHTML();
  r.querySelectorAll('button').forEach(b=>{b.onmouseenter=()=>{if(lens===3)vD.ghHi=+b.dataset.i};b.onmouseleave=()=>vD.ghHi=null;b.onclick=()=>{vD.ghHi=null;setCand(+b.dataset.i)}})}
 
 function paintQ(){const c=C[cur],q=$('#qQ'),a=$('#qA');a.classList.remove('r');
- if(lens===0){q.textContent=`${c.name} · 전형을 어떻게 올라왔나요`;const d=DEC[cur];a.textContent=d?`2차 면접 · ${DECT[d]}`:`확인할 것 1곳 · 2차 면접 판단 대기`}
+ if(lens===0){q.textContent=`${c.name} · 전형을 어떻게 올라왔나요`;const d=DEC[cur];const R=risksOf(cur),n=R.filter(r=>r.ok).length;a.textContent=d?`2차 면접 · ${DECT[d]}`:n<R.length?(n?`확인할 것 ${R.length}개 중 ${R.length-n}개가 아직 질문에 없어요`:`확인할 것 ${R.length}개가 아직 질문에 없어요`):`확인할 것을 모두 질문에 담았어요 · 판단 대기`}
  if(lens===1){const u=underOf(c);q.textContent=`${c.name} · 요구 수준 ${REQ}에 못 미친 역량`;a.textContent=u.length?u.map(k=>`${AX[k]} ${c.ax[k]}`).join(' · '):'모두 넘어요';a.classList.toggle('r',u.length>0)}
  if(lens===2){q.textContent=`${c.name} · 근거가 흔들린 곳`;a.textContent=`${c.gap.t} 답변이 이력서와 어긋나요`;a.classList.add('r')}
  if(lens===3){const val=x=>cmpM<0?x.score:x.ax[cmpM],rk=C.map(val).sort((x,y)=>y-x).indexOf(val(c))+1;q.textContent=`${c.name} · ${cmpM<0?'종합':AX[cmpM]} 기준 같은 공고 4명 중`;a.textContent=`${rk}위 · ${val(c)}`}
@@ -727,7 +766,7 @@ function setCand(i,instant){
  cur=(i+C.length)%C.length;const c=C[cur];
  document.documentElement.style.setProperty('--tone',c.tone);
  vD.setCand(c,instant);
- paintDec();paintTray();
+ paintDec();paintTray();paintChk();
  setLens(lens,true);
  if(!instant)['#dEv','.qa','#dStops'].forEach(q=>{const el=$(q);el.classList.remove('sw');el.offsetWidth;el.classList.add('sw')});
 }
@@ -749,7 +788,7 @@ function renderReq(){const c=C[cur],u=underOf(c),ev=$('#dEv');
 function selClip(j){const c=C[cur],x=c.clips[j];vD.hl=10+j;$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];document.querySelectorAll('#dEv .clips button').forEach(o=>o.classList.toggle('on',+o.dataset.j===j))}
 function renderEvid(){const c=C[cur],ev=$('#dEv'),E=evProfile(c),d=DEC[cur];
  const strip=`<div class="strip">${[0,1,2,3].map(j=>`<div class="lg2" style="--g:${legGrad(E,j,'90deg',d)}">${j===3&&!d?'<i class="h"></i>':'<i></i>'}${E.beads.filter(b=>b.s>=SS[j]&&b.s<SS[j+1]).map(b=>`<b class="${b.v<0?'m':''}" style="left:${(b.s-SS[j])/(SS[j+1]-SS[j])*100}%"></b>`).join('')}<span>${LEG[j]}</span></div>`).join('')}</div>`;
- ev.innerHTML=`<div class="ev">${strip}<div class="vid sm"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div><h4>어긋난 곳</h4>${gapCard(c)}<h4>2차 면접에서 확인해요</h4><div class="qs">${qCard(`이력서의 "${c.gap.res}"에서 본인이 직접 맡은 부분은 어디까지였나요?`,`근거 · ${c.gap.t} 이력서와 어긋남`)}${c.clips.filter(x=>x[2]!=='가점').map(x=>qCard(`${x[0]}에 말한 방식을 실제 업무에서 쓴 사례가 있나요?`,`근거 · 영상 ${x[0]} ${x[2]}`)).join('')}</div></div>`;
+ ev.innerHTML=`<div class="ev">${strip}<div class="vid sm"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div><h4>어긋난 곳</h4>${gapCard(c)}<h4>2차 면접에서 확인해요</h4><div class="qs">${qCard(gapQ(c),`근거 · ${c.gap.t} 이력서와 어긋남`)}${c.clips.filter(x=>x[2]!=='가점').map(x=>qCard(clipQ(x),`근거 · 영상 ${x[0]} ${x[2]}`)).join('')}</div></div>`;
  ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>selClip(+b.dataset.j));wire(ev,-1);vD.hl=-1}
 function renderCompare(){
  const m=cmpM,val=c=>m<0?c.score:c.ax[m];
@@ -778,7 +817,7 @@ function showStop(i){
  if(i===1)body=`<div class="req">요구 ${REQ}</div>${bars(c,[0,1,2,3,4])}`;
  if(i===2)body=`<div class="vid"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div>`;
  if(i===3)body=gapCard(c)+`<div><div class="req">요구 ${REQ}</div>${bars(c,[c.gap.ax])}</div>`;
- if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div><div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div>${PICK[cur].length?`<h4>담은 질문 ${PICK[cur].length}개</h4><div class="qs">${PICK[cur].map(x=>qCard(x.q,x.src)).join('')}</div>`:`<p class="emp">렌즈에서 확인할 것을 질문으로 담으면 여기에 모여요</p>`}${c.qs.filter(q=>!picked(q)).length?`<h4>추천 질문</h4><div class="qs">${c.qs.filter(q=>!picked(q)).map(q=>qCard(q,'역검 결과 기반 추천')).join('')}</div>`:''}`}
+ if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div>${(()=>{const R=risksOf(cur).filter(r=>!r.ok);return R.length&&!d?`<p class="wn">질문에 없는 확인할 것 · ${R.map(r=>r.t).join(', ')}</p>`:''})()}<div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div>${PICK[cur].length?`<h4>담은 질문 ${PICK[cur].length}개</h4><div class="qs">${PICK[cur].map(x=>qCard(x.q,x.src)).join('')}</div>`:`<p class="emp">렌즈에서 확인할 것을 질문으로 담으면 여기에 모여요</p>`}${c.qs.filter(q=>!picked(q)).length?`<h4>추천 질문</h4><div class="qs">${c.qs.filter(q=>!picked(q)).map(q=>qCard(q,'역검 결과 기반 추천')).join('')}</div>`:''}`}
  const ev=$('#dEv');ev.innerHTML=`<div class="ev">${head}${body}</div>`;
  const base=i===3?c.gap.ax:-1;vD.hlAxis=base;wire(ev,base);
  ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>{const x=c.clips[+b.dataset.j];$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];ev.querySelectorAll('.clips button').forEach(o=>o.classList.toggle('on',o===b))});

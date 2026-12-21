@@ -6,6 +6,9 @@
 <title>결과표 폴더</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style id="fo-css">
+@property --t1{syntax:'<color>';inherits:true;initial-value:#6f9bff}
+@property --t2{syntax:'<color>';inherits:true;initial-value:#1f5eff}
+@property --tk{syntax:'<color>';inherits:true;initial-value:#1f5eff}
 /* 결과표 폴더 · 라이브러리 스타일(iframe에서 복사) 뒤에 붙어요. 클래스는 모두 fo- 로 시작해요. */
 html{font-size:clamp(13px,calc(6px + .55vw),20px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,9 +49,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;outlin
  box-shadow:inset 1px 1px 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.3);display:flex;align-items:center;gap:.45em;font-size:.86em;font-weight:700;color:#fff;white-space:nowrap;transition:transform .45s var(--fsp),background .3s}
 .fo-tab::after,.fo-tab::before{content:'';position:absolute;bottom:0;width:.9em;height:.9em;pointer-events:none}
 .fo-tab::after{right:-.9em;background:radial-gradient(circle at 100% 0,transparent .9em,var(--t1) calc(.9em + .6px))}
-.fo-sf .fo-tab::before{left:-.9em;background:radial-gradient(circle at 0 0,transparent .9em,var(--t1) calc(.9em + .6px))}
-.fo-sf.fo-tl .fo-tab::before,.fo-sf.fo-tr .fo-tab::after{display:none}
-.fo-sf.fo-tl .fo-back{border-top-left-radius:0}.fo-sf.fo-tr .fo-back{border-top-right-radius:0}
 .fo-tab b{margin-left:auto;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}
 .fo-tab .fo-i{font-size:1.05em;stroke-width:2.2}
 .fo-papers{position:absolute;left:6%;right:6%;top:2.35em;height:58%}
@@ -146,25 +146,6 @@ body:not(.iv) .fo-shw{display:none}
 .fo-bh{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .fo-nf{display:inline-flex;align-items:center;gap:.35rem;height:2.2rem;padding:0 .9rem 0 .7rem;border-radius:99px;font-size:.88rem;font-weight:650;color:#50575f;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(31,94,255,.14);transition:.2s}
 .fo-nf:hover{color:#1f5eff}
-.fo-stack{position:relative;flex:none;font-size:1rem}
-.fo-sbox{position:relative;aspect-ratio:1/.62}
-.fo-sf{position:absolute;inset:0;aspect-ratio:auto;transform:translateY(calc(var(--r) * -1.15em)) scale(calc(1 - var(--r) * .035));transform-origin:50% 0;z-index:calc(20 - var(--r));transition:transform .6s var(--fsp)}
-.fo-sf{pointer-events:none}.fo-sf>*{pointer-events:auto}
-.fo-sf .fo-back{border-radius:1.15em;top:1.6em}
-.fo-sf .fo-tab{left:var(--x);min-width:0;width:var(--tw);border-radius:.95em .95em 0 0}
-.fo-sf:not(.on) .fo-back{filter:saturate(.9) brightness(.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 1px 0 rgba(255,255,255,.45)}
-.fo-sf:not(.on) .fo-papers,.fo-sf:not(.on) .fo-front{opacity:0;pointer-events:none}
-.fo-sf:not(.on) .fo-front{transform:translateY(1em)}
-.fo-sf:not(.on):hover .fo-tab,.fo-sf.over:not(.on) .fo-tab{transform:translateY(-.3em)}
-.fo-sf.over:not(.on) .fo-tab{box-shadow:inset 0 0 0 1.5px #fff}
-.fo-sf .fo-papers{transition:opacity .35s .1s}
-.fo-sf .fo-front{height:46%}
-.fo-sf .fo-papers{top:2.5em;left:9%;right:9%;height:64%}
-.fo-sf .fo-paper[data-i="0"]{transform:translateY(.9em)}
-.fo-sf .fo-paper[data-i="1"]{transform:translate(4%,.3em) rotate(2.2deg)}
-.fo-sf .fo-paper[data-i="2"]{transform:translate(-4%,-.2em) rotate(-2.6deg)}
-.fo-sf:not(.on) .fo-back{opacity:.5}
-.fo-sf:not(.on) .fo-tab{box-shadow:inset 1px 1px 0 rgba(255,255,255,.4),0 .4em .8em -.6em rgba(var(--ts),.6)}
 .fo-map{flex:1;min-height:0;display:flex;flex-direction:column;gap:.7rem}
 .fo-mh{display:flex;align-items:baseline;gap:.5rem}
 .fo-mh h4{font-size:1rem;font-weight:750;letter-spacing:-.03em}
@@ -175,7 +156,7 @@ body:not(.iv) .fo-shw{display:none}
 .fo-mb.w2{grid-column:span 2}
 .fo-mb .fo-fit{flex:1;min-height:0;background:linear-gradient(150deg,#f7f9ff,#e6edff)}
 .fo-mb:hover{box-shadow:0 0 0 1.5px rgba(var(--ts),.55)}
-.fo-mbl{flex:none;display:flex;align-items:center;gap:.45rem;padding:.4rem .55rem;background:#fff;font-size:.85rem;font-weight:650}
+.fo-mbl{flex:none;color:#16213a;display:flex;align-items:center;gap:.45rem;padding:.4rem .55rem;background:#fff;font-size:.85rem;font-weight:650}
 .fo-mbl i{flex:none;width:1.4rem;height:1.4rem;border-radius:.4rem;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--t2);font-variant-numeric:tabular-nums}
 .fo-mbl span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fo-mx{position:absolute;top:.35rem;right:.35rem;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#50575f;box-shadow:0 0 0 1px rgba(22,33,58,.08);opacity:0;transition:.2s;font-size:.9rem}
@@ -187,6 +168,95 @@ body:not(.iv) .fo-shw{display:none}
 .fo-mb.fo-hold>*{opacity:0}
 .fo-mb.fo-hold{background:rgba(var(--ts),.06);box-shadow:inset 0 0 0 1.5px rgba(var(--ts),.4)}
 .fo-mempty{grid-column:1/-1;grid-row:span 2;display:grid;place-items:center;border-radius:.75rem;border:1px dashed rgba(var(--ts),.4);font-size:.9rem;font-weight:600;color:#858c96}
+
+/* ── 폴더 레일 (3D 칸막이) ── */
+:root{--rw:clamp(190px,12.5vw,360px)}
+.fo-hero{position:relative;padding:1.4rem var(--px) 0;border-bottom:1px solid rgba(31,94,255,.08);
+ background:radial-gradient(60% 90% at 50% 100%,rgba(var(--ts),.13),rgba(var(--ts),0) 70%),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.35));transition:background .6s}
+.fo-hh{position:absolute;left:var(--px);top:1.4rem;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.fo-hh h2{display:flex;align-items:baseline;gap:.45rem;font-size:1.3rem;font-weight:800;letter-spacing:-.04em}
+.fo-hh h2 b{font-size:.95rem;font-weight:700;color:#1f5eff}
+.fo-hh p{font-size:.92rem;font-weight:550;color:#50575f;max-width:15em;line-height:1.45}
+.fo-rail{position:relative;height:calc(var(--rw) / .74 + 4.6rem);perspective:1800px;perspective-origin:50% 30%}
+.fo-rd{position:absolute;left:50%;bottom:1.6rem;width:var(--rw);aspect-ratio:.74;margin-left:calc(var(--rw) / -2);font-size:max(13px,calc(var(--rw) * .066));
+ transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s;cursor:pointer;user-select:none;-webkit-user-select:none;--ts:31,94,255}
+.fo-rt{position:absolute;left:0;top:0;height:1.75em;width:52%;padding:0 .8em;display:flex;align-items:center;gap:.4em;border-radius:.8em .8em 0 0;
+ background:rgba(var(--ts),.34);color:var(--tk);font-size:.86em;font-weight:750;white-space:nowrap;transition:background .5s,color .5s,transform .4s var(--fsp)}
+.fo-rt::after{content:'';position:absolute;right:-.8em;bottom:0;width:.8em;height:.8em;background:radial-gradient(circle at 100% 0,transparent .8em,rgba(var(--ts),.34) calc(.8em + .6px));transition:background .5s}
+.fo-rt b{margin-left:auto;font-weight:650;opacity:.75;font-variant-numeric:tabular-nums}
+.fo-rbk{position:absolute;inset:1.75em 0 0 0;border-radius:0 1em 1em 1em;background:linear-gradient(176deg,rgba(var(--ts),.34),rgba(var(--ts),.5));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 #fff;transition:background .5s}
+.fo-rbk::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(176deg,var(--t1),var(--t2));opacity:0;transition:opacity .5s}
+.fo-rpp{position:absolute;left:9%;right:9%;top:2.6em;height:46%}
+.fo-rpp .fo-paper{border-radius:.55em}
+.fo-rfr{position:absolute;left:0;right:0;bottom:0;height:54%;padding:.9em 1em;display:flex;flex-direction:column;border-radius:1em;
+ background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.62));-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);transform-origin:50% 100%;transition:transform .6s var(--fsp)}
+.fo-rfr::before{content:'';position:absolute;left:1em;right:1em;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
+.fo-rfr h3{font-size:1.18em;font-weight:780;letter-spacing:-.045em;line-height:1.22}
+.fo-rfr p{font-size:.86em;font-weight:560;color:#50575f;margin-top:.25em}
+.fo-rff{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.fo-rff .fo-av img{width:1.7em;height:1.7em}
+.fo-rd .fo-ob{font-size:max(11.2px,.84em);opacity:0;pointer-events:none;transition:opacity .4s}
+.fo-rd.on{cursor:default}
+.fo-rd:not(.on) .fo-rfr{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.74))}
+.fo-rd:not(.on) .fo-rfr>*{opacity:0;transition:opacity .3s}
+.fo-rd.on .fo-rfr>*{transition:opacity .4s .25s}
+.fo-rd,.fo-rd *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fo-rd.on .fo-rt{background:var(--t1);color:#fff}
+.fo-rd.on .fo-rt::after{background:radial-gradient(circle at 100% 0,transparent .8em,var(--t1) calc(.8em + .6px))}
+.fo-rd.on .fo-rbk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.5),0 2.4em 3em -2.2em rgba(var(--ts),.75)}
+.fo-rd.on .fo-rbk::after{opacity:1}
+.fo-rd.on .fo-ob{opacity:1;pointer-events:auto}
+.fo-rd.on:hover .fo-rfr,.fo-rd.over .fo-rfr{transform:rotateX(-14deg)}
+.fo-rd.on:hover .fo-paper[data-i="0"],.fo-rd.over .fo-paper[data-i="0"]{transform:translateY(-.5em)}
+.fo-rd.on:hover .fo-paper[data-i="1"],.fo-rd.over .fo-paper[data-i="1"]{transform:translate(10%,-1em) rotate(5deg)}
+.fo-rd.on:hover .fo-paper[data-i="2"],.fo-rd.over .fo-paper[data-i="2"]{transform:translate(-10%,-1.3em) rotate(-6deg)}
+.fo-rd:not(.on):hover .fo-rt,.fo-rd.over:not(.on) .fo-rt{transform:translateY(-.35em)}
+.fo-rd.over:not(.on) .fo-rbk{background:linear-gradient(176deg,rgba(var(--ts),.55),rgba(var(--ts),.75))}
+.fo-rd.recv .fo-rpp{animation:fo-recv .55s var(--fsp)}
+.fo-radd{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5em;border-radius:1em;border:1.5px dashed rgba(31,94,255,.35);background:rgba(255,255,255,.4);
+ color:#1f5eff;font-weight:700;font-size:max(13px,calc(var(--rw) * .06));top:1.75em;aspect-ratio:auto;height:calc(var(--rw) / .74 - 1.75em)}
+.fo-radd .fo-i{font-size:1.8em}
+.fo-radd:hover{background:rgba(255,255,255,.75)}
+
+/* ── 펼친 폴더 (작업대) ── */
+.fo-bench{background:none;border-left:0;padding:1.2rem var(--px) 1.3rem 1.2rem;gap:0}
+.fo-tabs{flex:none;display:flex;gap:.3rem;padding:0 .2rem;position:relative;z-index:2}
+.fo-tb{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:.35rem;height:2.35rem;padding:0 .7rem;border-radius:.8rem .8rem 0 0;font-size:.85rem;font-weight:700;
+ color:var(--tk);background:rgba(var(--ts),.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:background .3s,color .3s,transform .35s var(--fsp),flex-grow .4s var(--fe)}
+.fo-tb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-tb b{margin-left:auto;font-weight:650;opacity:.7;font-variant-numeric:tabular-nums}
+.fo-tb:hover,.fo-tb.over{background:rgba(var(--ts),.3);transform:translateY(-3px)}
+.fo-tb:not(.on){justify-content:center;padding:0 .4rem}.fo-tb:not(.on) b{display:none}
+.fo-tb.on{flex-grow:2.6;background:var(--t1);color:#fff;transform:none}
+.fo-desk{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:1rem;padding:1.3rem 1.3rem 1.1rem;border-radius:1.4rem;color:#fff;
+ background:linear-gradient(172deg,var(--t1) 0%,var(--t2) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.45),0 2rem 3rem -2.4rem rgba(var(--ts),.8);transition:box-shadow .3s}
+.fo-desk.over{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 2rem 3rem -2.2rem rgba(var(--ts),.9)}
+.fo-dh{display:flex;flex-direction:column;gap:.35rem}
+.fo-dh h3{font-size:1.7rem;font-weight:800;letter-spacing:-.05em;line-height:1.15}
+.fo-dh p{font-size:.9rem;font-weight:560;opacity:.85}
+.fo-dr{display:flex;align-items:center;gap:.7rem;margin-top:.5rem}
+.fo-dr .fo-av img{width:2rem;height:2rem;box-shadow:0 0 0 1.5px var(--t1)}
+.fo-dr small{font-size:.85rem;font-weight:600;opacity:.85}
+.fo-dopen{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;height:2.5rem;padding:0 1rem 0 1.15rem;border-radius:99px;background:#fff;color:var(--tk);font-size:.92rem;font-weight:750;transition:.25s var(--fe)}
+.fo-dopen:hover{transform:translateX(2px)}
+.fo-desk .fo-map{gap:.6rem}
+.fo-desk .fo-mh h4{color:#fff}
+.fo-desk .fo-mh b{color:#fff;opacity:.75}
+.fo-desk .fo-mh span{color:#fff;opacity:.72}
+.fo-desk .fo-mg{padding:.5rem;margin:0;border-radius:1rem;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);scrollbar-color:rgba(255,255,255,.5) transparent}
+.fo-desk .fo-mb{box-shadow:0 .4rem 1rem -.7rem rgba(10,20,60,.45)}
+.fo-desk .fo-mb:hover{box-shadow:0 0 0 2px #fff,0 .6rem 1.2rem -.7rem rgba(10,20,60,.5)}
+.fo-desk .fo-mempty{border-color:rgba(255,255,255,.5);color:#fff}
+.fo-desk .fo-mb.fo-hold{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+
+/* 면접관: 라이브러리 없이 펼친 폴더만 넓게 */
+.iv .fo-wb{display:grid;grid-template-columns:1fr}
+.iv .fo-lib,.iv .fo-mx,.iv .fo-ms,.iv .fo-mh span,.iv .fo-radd{display:none}
+.iv .fo-bench{position:relative;top:0;height:auto;padding:1.6rem var(--px) 4rem}
+.iv .fo-desk .fo-mg{grid-template-columns:repeat(4,1fr);overflow:visible}
+.iv .fo-mb{cursor:pointer}
 
 /* 끌기·날기 */
 .fo-ghost{position:fixed;z-index:80;pointer-events:none;transform-origin:0 0;border-radius:.8rem;overflow:hidden;box-shadow:0 1.6rem 2.6rem -1.4rem rgba(22,40,120,.5),0 0 0 1px rgba(255,255,255,.9);will-change:transform}
@@ -252,6 +322,46 @@ body.fo-drag,body.fo-drag *{cursor:grabbing!important}
 .fo-cell.fo-hold::after{content:'';position:absolute;inset:0;border-radius:1.05em;border:1.5px dashed rgba(var(--ts),.5);background:rgba(var(--ts),.05)}
 .fo-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em;min-height:22em;border-radius:1.05em;border:1px dashed rgba(var(--ts),.4);font-size:max(12px,.9em);font-weight:600;color:#50575f}
 .fo-empty button{height:2.4em;padding:0 1.2em;border-radius:99px;background:var(--t2);color:#fff;font-weight:700}
+
+/* 열린 폴더: 옆판을 폴더 색 그대로 */
+.fo-side{color:#fff;border-right:0;background:linear-gradient(172deg,var(--t1) 0%,var(--t2) 68%);box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
+.fo-side .fo-bk{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.fo-side .fo-bk:hover{background:rgba(255,255,255,.28);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.fo-side .fo-sid{display:flex;flex-direction:column;align-items:flex-start;background:none;padding:0;margin-top:.2rem;border-radius:0}.fo-side .fo-sid .fo-sn{order:3}
+.fo-side .fo-sid::before{position:static;display:inline-flex;height:1.7rem;min-width:0;margin-bottom:.8rem;border-radius:.55rem;background:rgba(255,255,255,.2)}
+.fo-side .fo-sid h2{font-size:2rem}
+.fo-side .fo-sid .fo-sn{position:static;display:block;margin-top:1rem;opacity:.9}
+.fo-side .fo-sid .fo-sn b{font-size:2.4rem}
+.fo-side h4{color:rgba(255,255,255,.72)}.fo-side h4 b{color:#fff}
+.fo-side .fo-ppl small{color:rgba(255,255,255,.72)}
+.fo-side .fo-ppl img{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.fo-side .fo-ppl span{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.fo-side .fo-ppl span.ed{background:#fff;color:var(--tk)}
+.fo-side .fo-ord{padding:.35rem;border-radius:1rem;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.fo-side .fo-ord li{margin:0}
+.fo-side .fo-ord li i{background:rgba(255,255,255,.2);color:#fff}
+.fo-side .fo-ord li small{color:rgba(255,255,255,.72)}
+.fo-side .fo-ord li.hl{background:rgba(255,255,255,.2)}
+.fo-side .fo-more{color:#fff;border-color:rgba(255,255,255,.55)}
+.fo-side .fo-more:hover{background:rgba(255,255,255,.14)}
+
+/* ── 모션 다듬기 ── */
+#bench,#hero,#open{transition:--t1 .7s cubic-bezier(.4,0,.2,1),--t2 .7s cubic-bezier(.4,0,.2,1),--tk .7s cubic-bezier(.4,0,.2,1)}
+.fo-rail.still .fo-rd,.fo-rail.still .fo-rd *{transition:none!important}
+.fo-rd{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s}
+.fo-cb b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.fo-open{background:none}
+.fo-open::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#f5f8ff 0%,#e8eefe 55%,#e1e9ff 100%)}
+.fo-open .fo-cell{will-change:transform}
+.fo-mb.fo-new{visibility:hidden}
+.fo-put{transition:background .25s,color .25s,box-shadow .25s}
+
+/* 레일은 라이브러리 위, 펼친 폴더는 처음부터 화면 높이 전체 */
+.fo-lib .fo-hero{padding:1.4rem 0 0;margin-right:-.4rem}
+.fo-lib .fo-hh{left:0}
+.iv .fo-lib{display:block;padding-bottom:0}
+.iv .fo-lib>:not(.fo-hero){display:none}
+.fo-board.stage{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -266,20 +376,22 @@ body.fo-drag,body.fo-drag *{cursor:grabbing!important}
   <button class="fo-rs" id="reset">처음으로</button>
 </header>
 
-<section class="fo-shw">
-  <h2>공유받은 폴더 <b id="shn"></b></h2>
-  <div class="fo-shelf" id="shelf"></div>
-</section>
 
 <div class="fo-wb" id="wb">
   <section class="fo-lib" id="lib">
+    <section class="fo-hero" id="hero">
+  <div class="fo-hh"><h2>폴더 <b id="fdn"></b></h2><p id="hp">패널을 담아 단계별 결과표를 만들어요.</p></div>
+  <div class="fo-rail" id="rail"></div>
+</section>
     <div class="fo-lh"><h2>패널 <b id="libn"></b></h2><div class="fo-chips" id="chips"></div></div>
     <div id="grid"><p class="fo-load">패널을 불러오고 있어요</p></div>
   </section>
   <aside class="fo-bench" id="bench">
-    <div class="fo-bh"><h2>폴더 <b id="fdn"></b></h2><button class="fo-nf" id="newf"><svg class="fo-i" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>새 폴더</button></div>
-    <div class="fo-stack" id="stack"><div class="fo-sbox" id="sbox"></div></div>
-    <div class="fo-map"><div class="fo-mh"><h4>결과표 구성</h4><b id="mapn"></b><span>끌어서 순서 바꾸기</span></div><div class="fo-mg" id="map"></div></div>
+    <div class="fo-tabs" id="tabs"></div>
+    <div class="fo-desk" id="desk" data-drop>
+      <div class="fo-dh" id="dh"></div>
+      <div class="fo-map"><div class="fo-mh"><h4>결과표 구성</h4><b id="mapn"></b><span>끌어서 순서 바꾸기</span></div><div class="fo-mg" id="map"></div></div>
+    </div>
   </aside>
 </div>
 
@@ -302,13 +414,16 @@ const I={
 
 /* ── 사람과 기본 폴더 (가상) ── */
 const PEOPLE={hr:['김도윤','c9','HR 담당자'],j1:['이정민','c6','면접관'],j2:['오세훈','c7','면접관'],j3:['강다은','c8','면접관'],ex:['최민서','c10','경영진']};
-const TINT=['--t1:#6f9bff;--t2:#1f5eff;--tk:#1f5eff;--ts:31,94,255','--t1:#a596ff;--t2:#6b4ff0;--tk:#5b3fe0;--ts:107,79,240','--t1:#6fd0fb;--t2:#1497dc;--tk:#0b84c6;--ts:20,151,220','--t1:#5fd6c6;--t2:#0e9f96;--tk:#0b8a82;--ts:14,159,150','--t1:#4d6fc0;--t2:#0f2a66;--tk:#0f2a66;--ts:15,42,102'];
+const TINT=['--t1:#8d8cff;--t2:#4338ca;--tk:#3730a3;--ts:67,56,202','--t1:#6f9bff;--t2:#1f5eff;--tk:#1f5eff;--ts:31,94,255','--t1:#a596ff;--t2:#6b4ff0;--tk:#5b3fe0;--ts:107,79,240','--t1:#6fd0fb;--t2:#1497dc;--tk:#0b84c6;--ts:20,151,220','--t1:#5fd6c6;--t2:#0e9f96;--tk:#0b8a82;--ts:14,159,150','--t1:#4d6fc0;--t2:#0f2a66;--tk:#0f2a66;--ts:15,42,102'];
 const DEF=[
- {id:'f1',tab:'1차',name:'1차 빠르게 보기',stage:'1차 · 서류와 역검',tint:0,who:['hr','j1','j2','j3'],items:[['r1',1],['r3',1],['q1',1],['r2',1],['s1',1],['q6',1]]},
- {id:'f2',tab:'2차',name:'2차 면접 준비',stage:'2차 · 면접 전',tint:1,who:['hr','j1','j2'],items:[['u1',2],['r3',1],['q4',1],['u5',1],['q5',1]]},
- {id:'f3',tab:'리캡',name:'경영진 리캡',stage:'최종 · 결정 보고',tint:2,who:['hr','ex'],items:[['s5',2],['w2',1],['w3',1],['w4',1],['w1',1]]},
- {id:'f4',tab:'직무',name:'데이터 분석가 세트',stage:'직무별 · 데이터 분석가',tint:3,who:['hr','j1','j3'],items:[['q1',1],['s2',1],['s3',1],['r4',1],['u4',1],['s4',1]]}];
-const KEY='fo-folders-v2';
+ {id:'f1',tab:'1차',name:'1차 빠르게 보기',stage:'1차 · 서류와 역검',tint:1,who:['hr','j1','j2','j3'],items:[['r1',1],['r3',1],['q1',1],['r2',1],['s1',1],['q6',1]]},
+ {id:'f2',tab:'2차',name:'2차 면접 준비',stage:'2차 · 면접 전',tint:2,who:['hr','j1','j2'],items:[['u1',2],['r3',1],['q4',1],['u5',1],['q5',1]]},
+ {id:'f3',tab:'리캡',name:'경영진 리캡',stage:'최종 · 결정 보고',tint:3,who:['hr','ex'],items:[['s5',2],['w2',1],['w3',1],['w4',1],['w1',1]]},
+ {id:'f4',tab:'직무',name:'데이터 분석가 세트',stage:'직무별 · 데이터 분석가',tint:4,who:['hr','j1','j3'],items:[['q1',1],['s2',1],['s3',1],['r4',1],['u4',1],['s4',1]]},
+ {id:'f5',tab:'보류',name:'보류 지원자 다시 보기',stage:'1차 · 보류 검토',tint:0,who:['hr','j2'],items:[['p1',1],['c1',1],['c3',1],['q2',1]]},
+ {id:'f6',tab:'개발',name:'백엔드 개발자 세트',stage:'직무별 · 백엔드',tint:5,who:['hr','j1'],items:[['q3',1],['c2',1],['s2',1],['u2',1],['r5',1]]},
+ {id:'f7',tab:'처우',name:'처우 협의 전 확인',stage:'최종 · 처우 협의',tint:2,who:['hr','ex'],items:[['w5',2],['c4',1],['p2',1]]}];
+const KEY='fo-folders-v3';
 let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.folders)&&s.folders.length)return s}catch(e){}return{folders:JSON.parse(JSON.stringify(DEF)),tgt:'f1'}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let ROLE='hr',CUR=null,L=null;const P={},ORDER=[],SETS=[];
@@ -351,36 +466,47 @@ const fits=root=>$$('.fo-fit',root).forEach(b=>{ro.observe(b);fit(b)});
 
 /* ── 폴더 한 장 ── */
 const papersHTML=f=>items(f).slice(-3).reverse().map((it,i)=>`<div class="fo-paper" data-i="${i}"><div class="fo-fit" data-fit="w">${thumb(it[0])}</div></div>`).reverse().join('')||'<div class="fo-paper fo-blank" data-i="0"></div>';
-function folderHTML(f,cls='',style=''){const n=items(f).length;
-  return `<div class="fo-fd ${cls}" data-f="${f.id}" data-drop style="${tintOf(f)};${style}">
-  <div class="fo-tab">${f.tab}<b>${n}</b></div><div class="fo-back"></div>
-  <div class="fo-papers">${papersHTML(f)}</div>
-  <div class="fo-front"><div class="fo-fh"><h3>${f.name}</h3><span class="fo-n"><b>${n}</b>패널</span></div>
-   <div class="fo-fs">${f.stage}</div>
-   <div class="fo-ff"><span class="fo-av">${f.who.map(w=>`<img src="../sheet2/img/${PEOPLE[w][1]}.jpg" alt="${PEOPLE[w][0]}">`).join('')}</span>
-   <button class="fo-ob" data-open="${f.id}">열기${sv(I.out)}</button></div></div></div>`}
+const avs=f=>`<span class="fo-av">${f.who.map(w=>`<img src="../sheet2/img/${PEOPLE[w][1]}.jpg" alt="${PEOPLE[w][0]}" title="${PEOPLE[w][0]}">`).join('')}</span>`;
+function railHTML(f){const n=items(f).length;
+  return `<div class="fo-rd" data-f="${f.id}" data-drop style="${tintOf(f)}"><div class="fo-rt"><span>${f.tab}</span><b>${n}</b></div><div class="fo-rbk"></div>
+  <div class="fo-rpp">${papersHTML(f)}</div>
+  <div class="fo-rfr"><h3>${f.name}</h3><p>${f.stage}</p><div class="fo-rff">${avs(f)}<button class="fo-ob" data-open="${f.id}">열기${sv(I.out)}</button></div></div></div>`}
+let railIn=false;
+function renderRail(){const v=vis(),rl=$('#rail');rl.classList.add('still');
+  rl.innerHTML=v.map(railHTML).join('')+(ROLE==='hr'?`<button class="fo-rd fo-radd" id="newf">${sv(I.plus)}새 폴더</button>`:'');
+  $('#fdn').textContent=v.length;$('#hp').textContent=ROLE==='hr'?'패널을 담아 단계별 결과표를 만들어요.':'HR이 공유한 폴더예요. 열면 결과표로 볼 수 있어요.';fits(rl);railPos();void rl.offsetWidth;rl.classList.remove('still');
+  if(!railIn){railIn=true;$$('.fo-rd',rl).forEach((el,i)=>el.animate([{translate:'0 2.5rem',opacity:0},{translate:'0 0',opacity:1}],{duration:900,delay:80+i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}}
+function renderTabs(){$('#tabs').innerHTML=vis().map(f=>`<button class="fo-tb" data-f="${f.id}" data-drop style="${tintOf(f)}"><span>${f.tab}</span><b>${items(f).length}</b></button>`).join('')}
+function railPos(){const els=$$('#rail .fo-rd'),N=els.length,ids=els.map(e=>e.dataset.f),c=Math.max(0,ids.indexOf(S.tgt)),W=$('#rail').clientWidth,rw=els[0]?.offsetWidth||200;
+  const gap=rw*.62,step=Math.min(rw*.3,Math.max(rw*.14,(W*.7-rw-2*gap)/Math.max(N-1,1)));
+  els.forEach((el,i)=>{const o=i-c,a=Math.abs(o),sg=Math.sign(o),on=o===0&&!!el.dataset.f;el.classList.toggle('on',on);
+    const x=(i-(N-1)/2)*step+sg*gap;el.style.transform=on?`translateX(${x}px) translateZ(70px)`:`translateX(${x}px) translateZ(${-40-a*22}px) rotateY(${-sg*60}deg)`;el.style.zIndex=50-a})}
 function paint(fid){const f=FD(fid);if(!f)return;const n=items(f).length;
-  $$(`.fo-fd[data-f="${fid}"]`).forEach(el=>{$('.fo-papers',el).innerHTML=papersHTML(f);$('.fo-n b',el).textContent=n;$('.fo-tab b',el).textContent=n;fits(el)})}
-function pulse(fid){$$(`.fo-fd[data-f="${fid}"]`).forEach(el=>{el.classList.remove('recv');void el.offsetWidth;el.classList.add('recv')})}
-
-/* ── 작업대: 서류함처럼 겹친 폴더 ── */
-function renderStack(){const fs=S.folders,n=fs.length,tw=Math.min(30,100/Math.max(n,1)+6);
-  $('#sbox').innerHTML=fs.map((f,i)=>folderHTML(f,'fo-sf'+(i===0?' fo-tl':'')+(i===n-1&&n>1?' fo-tr':''),`--x:${n>1?(100-tw)*i/(n-1):0}%;--tw:${tw}%`)).join('');
-  $('#stack').style.paddingTop=`${(n-1)*1.15}em`;$('#fdn').textContent=n;arrange();fits($('#sbox'))}
-function arrange(){const fs=S.folders;let r=1;
-  fs.forEach(f=>{const el=$(`#sbox .fo-fd[data-f="${f.id}"]`);if(!el)return;const on=f.id===S.tgt;el.classList.toggle('on',on);el.style.setProperty('--r',on?0:r++)});
-  const f=FD(S.tgt);if(f)$('#bench').setAttribute('style',tintOf(f));renderMap();syncPut()}
-function setTarget(fid){if(S.tgt===fid)return;S.tgt=fid;save();arrange()}
+  $$(`#rail .fo-rd[data-f="${fid}"]`).forEach(el=>{$('.fo-rpp',el).innerHTML=papersHTML(f);$('.fo-rt b',el).textContent=n;$('.fo-rfr h3',el).textContent=f.name;fits(el)});
+  $$(`#tabs .fo-tb[data-f="${fid}"] b`).forEach(b=>b.textContent=n);if(fid===S.tgt)$('#mapn').textContent=n}
+function pulse(fid){$$(`#rail .fo-rd[data-f="${fid}"]`).forEach(el=>{el.classList.remove('recv');void el.offsetWidth;el.classList.add('recv')});
+  $$(`#tabs .fo-tb[data-f="${fid}"]`).forEach(t=>t.animate([{translate:'0 0'},{translate:'0 -5px'},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.34,1.4,.5,1)'}))}
+function markTabs(){$$('#tabs .fo-tb').forEach(t=>t.classList.toggle('on',t.dataset.f===S.tgt))}
+let anim=false;
+function renderDesk(){const f=FD(S.tgt);if(!f)return;const t=tintOf(f);$('#desk').dataset.f=f.id;$('#bench').setAttribute('style',t);$('#hero').setAttribute('style',t);
+  const dh=$('#dh'),same=dh.dataset.f===f.id;dh.dataset.f=f.id;
+  dh.innerHTML=`<h3>${f.name}</h3><p>${f.stage}</p><div class="fo-dr">${avs(f)}<small>${f.who.length}명이 함께 봐요</small><button class="fo-dopen" data-open="${f.id}">결과표로 열기${sv(I.out)}</button></div>`;
+  if(!same&&anim)[...dh.children].forEach((c,i)=>c.animate([{opacity:0,translate:'0 .6rem'},{opacity:1,translate:'0 0'}],{duration:520,delay:i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}
+function arrange(){if(!vis().some(f=>f.id===S.tgt)&&vis()[0])S.tgt=vis()[0].id;railPos();markTabs();renderDesk();renderMap();syncPut()}
+function setTarget(fid,focusK){if(S.tgt===fid)return;S.tgt=fid;save();anim=true;arrange();anim=false;
+  const bs=$$('#map .fo-mb');bs.forEach((b,i)=>b.animate([{opacity:0,translate:'0 .9rem',scale:'.97'},{opacity:1,translate:'0 0',scale:'1'}],{duration:560,delay:120+Math.min(i,10)*40,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  const fb=focusK&&$(`#map .fo-mb[data-k="${focusK}"]`);if(fb){$('#map').scrollTop=$('#map').scrollHeight;popBlock(fb,520)}}
+function popBlock(b,delay=0){b.animate([{boxShadow:'0 0 0 0 rgba(255,255,255,0)'},{boxShadow:'0 0 0 3px #fff'},{boxShadow:'0 0 0 0 rgba(255,255,255,0)'}],{duration:900,delay,easing:'ease-out'})}
 
 /* 결과표 구성 지도 */
 function renderMap(){const f=FD(S.tgt);if(!f)return;const its=items(f);$('#mapn').textContent=its.length;
-  $('#map').innerHTML=its.map(([k,w],i)=>`<div class="fo-mb ${w===2?'w2':''}" data-k="${k}"><div class="fo-fit" data-fit="c">${thumb(k)}</div><div class="fo-mbl"><i>${i+1}</i><span>${P[k].t}</span></div><span class="fo-ms"><button data-msize="1" class="${w===2?'':'on'}">1칸</button><button data-msize="2" class="${w===2?'on':''}">2칸</button></span><button class="fo-mx" data-unput="${k}" title="빼기">${sv(I.x)}</button></div>`).join('')
+  $('#map').innerHTML=its.map((it,i)=>mbHTML(it,i)).join('')
     ||'<div class="fo-mempty">비어 있어요</div>';fits($('#map'))}
+const mbHTML=([k,w],i)=>`<div class="fo-mb ${w===2?'w2':''}" data-k="${k}"><div class="fo-fit" data-fit="c">${thumb(k)}</div><div class="fo-mbl"><i>${i+1}</i><span>${P[k].t}</span></div><span class="fo-ms"><button data-msize="1" class="${w===2?'':'on'}">1칸</button><button data-msize="2" class="${w===2?'on':''}">2칸</button></span><button class="fo-mx" data-unput="${k}" title="빼기">${sv(I.x)}</button></div>`;
 function renum(){$$('#map .fo-mb').forEach((b,i)=>$('.fo-mbl i',b).textContent=i+1)}
 
-/* 면접관 선반 */
-function renderShelf(){const v=vis();$('#shelf').innerHTML=v.map(f=>folderHTML(f)).join('');$('#shn').textContent=v.length;fits($('#shelf'))}
-function renderAll(){if(ROLE==='hr')renderStack();else renderShelf()}
+function renderAll(){renderRail();renderTabs();arrange()}
+addEventListener('resize',()=>railPos());
 
 /* ── 라이브러리 ── */
 function renderLib(){
@@ -399,17 +525,27 @@ function syncPut(){const f=FD(S.tgt);if(!f||!$('.fo-card'))return;const has=new 
 /* 담기: 고스트가 폴더로 날아가요 */
 function ghostFrom(card){const cv=$('.fo-cv',card),r=cv.getBoundingClientRect(),g=cv.cloneNode(true);g.classList.add('fo-ghost');
   Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});g._t={x:0,y:0,s:1};document.body.append(g);return g}
-function dropEl(fid){const el=$(`#sbox .fo-fd[data-f="${fid}"]`);if(!el)return $('#stack');return fid===S.tgt?$('.fo-papers',el):$('.fo-tab',el)}
+function dropEl(fid){if(fid===S.tgt){const l=$$('#map .fo-mb').at(-1);if(l){const r=l.getBoundingClientRect();return{getBoundingClientRect:()=>r}}return $('#map')}
+  return $(`#tabs [data-f="${fid}"]`)||$(`#rail [data-f="${fid}"]`)}
 function fly(g,tEl,done){const t=tEl.getBoundingClientRect(),L0=parseFloat(g.style.left),T0=parseFloat(g.style.top),W=parseFloat(g.style.width),c=g._t;
   const s=Math.max(.06,t.width*.78/W),ex=t.left+t.width*.11-L0,ey=t.top+t.height*.1-T0,mx=(c.x+ex)/2,my=Math.min(c.y,ey)-Math.min(160,Math.abs(ey-c.y)*.3+70);
   const a=g.animate([{transform:`translate(${c.x}px,${c.y}px) scale(${c.s})`,opacity:1},
     {transform:`translate(${mx}px,${my}px) scale(${(c.s+s)/2}) rotate(-4deg)`,opacity:1,offset:.55},
     {transform:`translate(${ex}px,${ey}px) scale(${s}) rotate(-1deg)`,opacity:0}],{duration:720,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});after(a,800,()=>{g.remove();done()})}
-function addTo(fid,k,g){const f=FD(fid);if(!f)return;
-  fly(g,dropEl(fid),()=>{const isNew=!f.items.some(i=>i[0]===k);if(isNew)f.items.push([k,P[k].wide?2:1]);save();paint(fid);
-    if(S.tgt!==fid){S.tgt=fid;save();arrange()}else{renderMap();syncPut()}pulse(fid);
-    const b=$(`#map .fo-mb[data-k="${k}"]`);if(b&&isNew){b.scrollIntoView({block:'nearest',behavior:'smooth'});b.animate([{transform:'translateY(-30%) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.34,1.3,.5,1)'})}})}
-function removeFrom(fid,k){const f=FD(fid);const b=$(`#map .fo-mb[data-k="${k}"]`);const go=()=>{f.items=f.items.filter(i=>i[0]!==k);save();paint(fid);
+function land(g,b,done){const t=b.getBoundingClientRect(),L0=parseFloat(g.style.left),T0=parseFloat(g.style.top),W=parseFloat(g.style.width),H=parseFloat(g.style.height),c=g._t;
+  const s=t.width/W,ex=t.left-L0,ey=t.top+Math.max(0,(t.height-H*s)/2)-T0,mx=(c.x+ex)/2,my=Math.min(c.y,ey)-Math.min(140,Math.abs(ex-c.x)*.18+50);
+  const a=g.animate([{transform:`translate(${c.x}px,${c.y}px) scale(${c.s}) rotate(-2deg)`},
+    {transform:`translate(${mx}px,${my}px) scale(${(c.s+s)/2}) rotate(-3deg)`,offset:.5},
+    {transform:`translate(${ex}px,${ey}px) scale(${s}) rotate(0deg)`}],{duration:680,easing:'cubic-bezier(.5,0,.15,1)',fill:'forwards'});
+  after(a,760,()=>{done();g.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});setTimeout(()=>g.remove(),180)})}
+function addTo(fid,k,g){const f=FD(fid);if(!f)return;const isNew=!f.items.some(i=>i[0]===k);
+  if(fid===S.tgt&&isNew){const it=[k,P[k].wide?2:1];f.items.push(it);save();const m=$('#map');$('.fo-mempty',m)?.remove();
+    m.insertAdjacentHTML('beforeend',mbHTML(it,items(f).length-1));const b=m.lastElementChild;b.classList.add('fo-new');fits(b);
+    m.scrollTo({top:m.scrollHeight,behavior:'instant'});paint(fid);syncPut();
+    land(g,b,()=>{b.classList.remove('fo-new');popBlock(b);pulse(fid)});return}
+  if(fid===S.tgt){const b=$(`#map .fo-mb[data-k="${k}"]`);if(b){land(g,b,()=>popBlock(b));return}}
+  fly(g,dropEl(fid),()=>{if(isNew)f.items.push([k,P[k].wide?2:1]);save();paint(fid);pulse(fid);setTarget(fid,k);syncPut()})}
+function removeFrom(fid,k){const f=FD(fid);const b=$(`#map .fo-mb[data-k="${k}"]`);if(b)b.style.pointerEvents='none';const go=()=>{f.items=f.items.filter(i=>i[0]!==k);save();paint(fid);
     if(b)flip($('#map'),'.fo-mb',()=>{b.remove();if(!$('#map .fo-mb'))renderMap()}),renum(),$('#mapn').textContent=items(f).length;else renderMap();syncPut()};
   if(b)b.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:200,fill:'forwards'}),after(b.getAnimations()[0],260,go);else go()}
 
@@ -423,7 +559,7 @@ addEventListener('pointermove',e=>{
   if(!dg.on){if(Math.hypot(e.clientX-dg.x0,e.clientY-dg.y0)<6)return;dg.on=true;dg.g=ghostFrom(dg.card);const r=dg.g.getBoundingClientRect();dg.r=r;dg.ox=dg.x0-r.left;dg.oy=dg.y0-r.top;
     dg.card.classList.add('lift');document.body.classList.add('fo-drag');tip.classList.remove('on')}
   const s=.55,x=e.clientX-dg.ox*s-dg.r.left,y=e.clientY-dg.oy*s-dg.r.top;dg.g._t={x,y,s};dg.g.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(-2deg)`;
-  let o=document.elementFromPoint(e.clientX,e.clientY);o=o?.closest('[data-drop]')||(o?.closest('#map,.fo-map')?$(`#sbox .fo-fd[data-f="${S.tgt}"]`):null);
+  let o=document.elementFromPoint(e.clientX,e.clientY);o=o?.closest('[data-drop]')||null;
   if(o!==dg.over){dg.over?.classList.remove('over');o?.classList.add('over');dg.over=o}});
 addEventListener('pointerup',()=>{
   if(rd)return endReorder();
@@ -458,7 +594,7 @@ function endReorder(){const d=rd;rd=null;document.body.classList.remove('fo-drag
   if(d.root.id==='board')renderOrd();else{renum();paint(fid)}
   if(!d.moved&&d.root.id==='map')openFolder(fid,d.cell.dataset.k)}
 $('#board').addEventListener('pointerdown',e=>{const gp=e.target.closest('[data-grip]');if(!gp||ROLE!=='hr')return;e.preventDefault();startReorder(e,gp.closest('.fo-cell'),$('#board'),'.fo-cell')});
-$('#map').addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('[data-unput],[data-msize]'))return;const b=e.target.closest('.fo-mb');if(!b)return;e.preventDefault();startReorder(e,b,$('#map'),'.fo-mb')});
+$('#map').addEventListener('pointerdown',e=>{if(ROLE!=='hr'||e.button!==0||e.target.closest('[data-unput],[data-msize]'))return;const b=e.target.closest('.fo-mb');if(!b)return;e.preventDefault();startReorder(e,b,$('#map'),'.fo-mb')});
 
 /* ── 폴더 열기: 카드가 솟아 결과표 격자로 자리 잡아요 ── */
 const cellHTML=([k,w])=>`<div class="fo-cell ${w===2?'w2':''}" data-k="${k}"><div class="fo-tools"><button class="fo-grip" data-grip title="끌어서 순서 바꾸기">${sv(I.grip,'f')}</button><span class="fo-seg"><button data-size="1" class="${w===1?'on':''}">1칸</button><button data-size="2" class="${w===2?'on':''}">2칸</button></span><button class="fo-rm" data-rm title="빼기">${sv(I.x)}</button></div>${P[k].html}</div>`;
@@ -475,38 +611,46 @@ function buildOpen(f){const its=items(f),me=ROLE==='hr';
 function renderOrd(){const cs=$$('#board .fo-cell');$('#ocnt').textContent=cs.length;
   $('#ord').innerHTML=cs.map((c,i)=>`<li data-k="${c.dataset.k}"><i>${i+1}</i><span>${P[c.dataset.k].t}</span><small>${c.classList.contains('w2')?2:1}칸</small></li>`).join('')}
 function commit(){const f=FD(CUR);f.items=$$('#board .fo-cell').map(c=>[c.dataset.k,c.classList.contains('w2')?2:1]);save();renderOrd()}
-const srcOf=id=>(ROLE==='hr'?$(`#sbox .fo-fd[data-f="${id}"] .fo-papers`):$(`#shelf .fo-fd[data-f="${id}"] .fo-papers`));
+const srcOf=id=>{const r=$(`#rail .fo-rd[data-f="${id}"] .fo-rpp`),b=r?.getBoundingClientRect();return b&&b.bottom>80&&b.top<innerHeight?r:$('#map')};
 function openFolder(id,focusK){const f=FD(id);if(!f)return;CUR=id;if(ROLE==='hr'&&S.tgt!==id){S.tgt=id;save();arrange()}buildOpen(f);
-  const src=(srcOf(id)||$('#stack')).getBoundingClientRect();
+  const blocks=new Map($$('#map .fo-mb').map(b=>[b.dataset.k,b.getBoundingClientRect()])),src=srcOf(id).getBoundingClientRect();
   const ov=$('#open');ov.classList.add('on');$('#main').scrollTop=0;
   const fc=focusK&&$(`#board .fo-cell[data-k="${focusK}"]`);if(fc)$('#main').scrollTop=fc.offsetTop-80;
-  ov.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
+  ov.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',pseudoElement:'::before'});
   $('#side').animate([{transform:'translateX(-1.5rem)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
   $('.fo-who').animate([{transform:'translateY(-.8rem)',opacity:0},{transform:'none',opacity:1}],{duration:480,delay:140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
-  $$('#board .fo-cell').forEach((c,i)=>{const r=c.getBoundingClientRect(),s=Math.min(src.width/r.width,.45),
-    dx=src.left+src.width/2-(r.left+r.width/2),dy=src.top+src.height*.35-(r.top+r.height/2);
-    c.animate([{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(${i%2?4:-4}deg)`,opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],
-      {duration:820,delay:140+i*75,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
-    setTimeout(()=>c.querySelector('.pn')?.classList.add('in'),520+i*75)});
+  $$('#board .fo-cell').forEach((c,i)=>{const r=c.getBoundingClientRect(),b=blocks.get(c.dataset.k),ok=b&&b.width&&b.bottom>0&&b.top<innerHeight&&r.top<innerHeight+200;
+    const pn=c.querySelector('.pn');if(r.top>innerHeight+200){pn?.classList.add('in');return}
+    let fr;if(ok){const sc=b.width/r.width;fr={transform:`translate(${b.left-r.left}px,${b.top+(b.height-r.height*sc)/2-r.top}px) scale(${sc})`,opacity:.85}}
+    else{const sc=Math.min(src.width/r.width,.4);fr={transform:`translate(${src.left+src.width/2-r.left-r.width*sc/2}px,${src.top+src.height*.3-r.top}px) scale(${sc})`,opacity:0}}
+    c.animate([{transformOrigin:'0 0',...fr},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:820,delay:40+i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+    setTimeout(()=>pn?.classList.add('in'),420+i*45)});
   if(fc)setTimeout(()=>{fc.classList.add('hl');setTimeout(()=>fc.classList.remove('hl'),1600)},900);
   setTimeout(()=>floor($('#board')),60)}
 function closeOpen(then){if(!CUR)return;const id=CUR;CUR=null;
-  if(ROLE==='hr'){paint(id);renderMap();syncPut()}else renderShelf();
-  const t=srcOf(id)?.getBoundingClientRect(),cs=$$('#board .fo-cell'),ov=$('#open');
-  if(t)cs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const s=Math.min(t.width/r.width,.45);
-    c.animate([{transform:'none',opacity:1},{transform:`translate(${t.left+t.width/2-(r.left+r.width/2)}px,${t.top+t.height*.35-(r.top+r.height/2)}px) scale(${s})`,opacity:0}],
-      {duration:420,delay:(cs.length-1-i)*30,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})});
-  after(ov.animate([{opacity:1},{opacity:0}],{duration:300,delay:220,easing:'ease-in',fill:'forwards'}),600,()=>{ov.classList.remove('on');ov.getAnimations().forEach(x=>x.cancel());$$('#board .fo-cell').forEach(c=>c.getAnimations().forEach(x=>x.cancel()));pulse(id);then&&then()})}
+  paint(id);renderMap();syncPut();
+  const blocks=new Map($$('#map .fo-mb').map(b=>[b.dataset.k,b.getBoundingClientRect()])),t=srcOf(id).getBoundingClientRect(),cs=$$('#board .fo-cell'),ov=$('#open');
+  cs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){c.style.opacity=0;return}
+    const b=blocks.get(c.dataset.k),ok=b&&b.width&&b.bottom>0&&b.top<innerHeight;let to;
+    if(ok){const sc=b.width/r.width;to={transform:`translate(${b.left-r.left}px,${b.top+(b.height-r.height*sc)/2-r.top}px) scale(${sc})`,opacity:.6}}
+    else{const sc=Math.min(t.width/r.width,.4);to={transform:`translate(${t.left+t.width/2-r.left-r.width*sc/2}px,${t.top+t.height*.3-r.top}px) scale(${sc})`,opacity:0}}
+    c.animate([{transformOrigin:'0 0',transform:'none',opacity:1},{transformOrigin:'0 0',...to}],{duration:520,delay:i*25,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})});
+  $('#side').animate([{transform:'none',opacity:1},{transform:'translateX(-1.5rem)',opacity:0}],{duration:300,easing:'ease-in',fill:'forwards'});
+  $('.fo-who')?.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+  after(ov.animate([{opacity:1},{opacity:0}],{duration:380,delay:180,easing:'ease-in',fill:'forwards',pseudoElement:'::before'}),720,()=>{
+    ov.classList.remove('on');[ov,...$$('#open *')].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));cs.forEach(c=>c.style.opacity='');
+    $$('#map .fo-mb').forEach((b,i)=>b.animate([{opacity:.6},{opacity:1}],{duration:260}));pulse(id);then&&then()})}
 
 /* ── 클릭 ── */
 document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='dlg'||t.closest('#dx')){$('#dlg').classList.remove('on');return}
-  const rl=t.closest('#role button');if(rl){ROLE=rl.dataset.r;$$('#role button').forEach(b=>b.classList.toggle('on',b===rl));document.body.classList.toggle('iv',ROLE==='iv');renderAll();return}
+  const rl=t.closest('#role button');if(rl){ROLE=rl.dataset.r;$$('#role button').forEach(b=>b.classList.toggle('on',b===rl));document.body.classList.toggle('iv',ROLE==='iv');renderAll();scrollTo({top:0,behavior:'smooth'});return}
   if(t.closest('#reset')){S={folders:JSON.parse(JSON.stringify(DEF)),tgt:'f1'};S.folders.forEach(f=>f.items=f.items.filter(i=>P[i[0]]));save();renderAll();return}
   const ob=t.closest('[data-open]');if(ob){openFolder(ob.dataset.open);return}
-  if(t.closest('#newf')){const id='f'+Date.now(),n=S.folders.length;S.folders.push({id,tab:'새 폴더',name:'새 폴더 '+(n-3>0?n-3:''),stage:'단계 정하기',tint:n%TINT.length,who:['hr'],items:[]});S.tgt=id;save();renderStack();pulse(id);return}
-  const sf=t.closest('#sbox .fo-fd');if(sf){if(sf.dataset.f===S.tgt){if(!t.closest('.fo-tab'))openFolder(sf.dataset.f)}else setTarget(sf.dataset.f);return}
-  const shf=t.closest('#shelf .fo-fd');if(shf){openFolder(shf.dataset.f);return}
+  if(t.closest('#newf')){const id='f'+Date.now(),n=S.folders.length;S.folders.push({id,tab:'새 폴더',name:'새 폴더 '+(n-3>0?n-3:''),stage:'단계 정하기',tint:n%TINT.length,who:['hr'],items:[]});S.tgt=id;save();renderAll();pulse(id);return}
+  const rf=t.closest('#rail .fo-rd[data-f]');if(rf){if(rf.dataset.f===S.tgt)openFolder(rf.dataset.f);else setTarget(rf.dataset.f);return}
+  const tb=t.closest('#tabs .fo-tb');if(tb){setTarget(tb.dataset.f);return}
+  const mb=t.closest('#map .fo-mb');if(mb&&ROLE!=='hr'){openFolder(S.tgt,mb.dataset.k);return}
   const ch=t.closest('.fo-chip');if(ch){$(`#set-${ch.dataset.go}`).scrollIntoView({behavior:'smooth'});return}
   const ms=t.closest('[data-msize]');if(ms){const b=ms.closest('.fo-mb'),w=+ms.dataset.msize,f=FD(S.tgt);flip($('#map'),'.fo-mb',()=>{b.classList.toggle('w2',w===2);$$('[data-msize]',b).forEach(x=>x.classList.toggle('on',x===ms))});
     f.items=$$('#map .fo-mb').map(c=>[c.dataset.k,c.classList.contains('w2')?2:1]);save();return}
@@ -520,7 +664,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('.fo-tools'))return;
   const dd=t.closest('#board [data-d]');if(dd)openDetail(dd.dataset.d)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#dlg').classList.contains('on'))$('#dlg').classList.remove('on');else if(CUR)closeOpen()});
-document.addEventListener('focusout',e=>{if(e.target.id!=='fname'||!CUR)return;const v=e.target.textContent.trim(),f=FD(CUR);if(v){f.name=v;save();$$(`.fo-fd[data-f="${CUR}"] .fo-fh h3`).forEach(h=>h.textContent=v)}else e.target.textContent=f.name});
+document.addEventListener('focusout',e=>{if(e.target.id!=='fname'||!CUR)return;const v=e.target.textContent.trim(),f=FD(CUR);if(v){f.name=v;save();paint(CUR);$('#dh h3')&&($('#dh h3').textContent=v)}else e.target.textContent=f.name});
 document.addEventListener('keydown',e=>{if(e.target.id==='fname'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('mouseover',e=>{if(!CUR||rd)return;const h=e.target.closest('#ord li,#board .fo-cell'),k=h?.dataset.k;
   $$('#ord li,#board .fo-cell').forEach(x=>x.classList.toggle('hl',!!k&&x.dataset.k===k&&x!==h))});

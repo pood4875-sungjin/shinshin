@@ -283,23 +283,37 @@ addCSS(`
   const legend=g=>`<div class="gq"><small>이 그림이 답하는 질문</small><b>${g.q}</b></div><div><h5>표식의 뜻</h5><ul>${g.r.map(r=>`<li>${sw(r[0])}<span>${r[1]}</span></li>`).join('')}</ul></div>${g.f?`<div class="gf"><i>먼저 볼 곳</i><span>${g.f}</span></div>`:''}`;
   const body=g=>g.t?`<div class="gd"><div class="gt"><small>이 데이터는요</small><p class="g1">${g.t[0]}</p>${g.t.length>1?`<ul class="gl">${g.t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>${g.n?`<div class="gn"><i>그래서</i><span>${g.n}</span></div>`:''}${g.c?`<div class="gc"><i>주의</i><span>${g.c}</span></div>`:''}<details class="gr"><summary>그림 읽는 법</summary><div class="gd">${legend(g)}</div></details></div>`:`<div class="gd">${legend(g)}${g.c?`<div class="gc"><i>주의</i><span>${g.c}</span></div>`:''}</div>`;
   window.guideHTML=body;
+  const FLIP='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>';
+  /* 카드 뒤집기: 반 바퀴 돌아 옆면이 된 순간 앞뒤를 바꾸고, 나머지 반 바퀴로 마저 돌아요 */
+  function flip(pn,on){
+    if(pn._fl||pn.classList.contains('gon')===on)return;pn._fl=1;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!pn.animate){pn.classList.toggle('gon',on);pn._fl=0;return}
+    const d=on?1:-1,P='perspective(1600px)';
+    const a=pn.animate([{transform:P+' rotateY(0deg)'},{transform:P+` rotateY(${90*d}deg)`}],{duration:230,easing:'cubic-bezier(.55,0,.9,.4)',fill:'forwards'});
+    a.onfinish=()=>{pn.classList.toggle('gon',on);
+      const b=pn.animate([{transform:P+` rotateY(${-90*d}deg)`},{transform:P+' rotateY(0deg)'}],{duration:340,easing:'cubic-bezier(.15,.7,.25,1)',fill:'forwards'});
+      b.onfinish=()=>{a.cancel();b.cancel();pn._fl=0}};
+  }
+  window.flipPanel=flip;
   function mount(){
     const GD=window.GUIDE||{};
     document.querySelectorAll('.pn[data-p]').forEach(pn=>{
       const g=GD[pn.dataset.p];if(!g||pn.querySelector(':scope>.gsh'))return;
       const h=pn.querySelector('.ph h3');if(!h)return;
       h.insertAdjacentHTML('afterend',`<button class="gbt" type="button" aria-label="데이터 해석" data-tip="<b>해석</b>이 그림이 말하는 것을 쉽게 풀어요">${G}</button>`);
-      pn.insertAdjacentHTML('beforeend',`<div class="gsh" role="dialog" aria-label="데이터 해석"><button class="gx" type="button" aria-label="닫기">${X}</button>${body(g)}</div>`);
+      const ic=pn.querySelector('.ph>svg.ic');
+      pn.insertAdjacentHTML('beforeend',`<div class="gsh" role="dialog" aria-label="데이터 해석"><div class="gbh">${ic?`<span class="gbi">${ic.outerHTML.replace(/class="[^"]*"/,'')}</span>`:''}<div><small>데이터 해석</small><b>${h.textContent}</b></div><button class="gx" type="button" aria-label="그래프로 돌아가기">${FLIP}그래프</button></div>${body(g)}</div>`);
     });
   }
   addEventListener('load',()=>setTimeout(mount,120));
   new MutationObserver(()=>setTimeout(mount,60)).observe(document.getElementById('lib'),{childList:true});
   document.addEventListener('click',e=>{
     const b=e.target.closest('.gbt,.gx');
-    if(b){e.stopPropagation();e.preventDefault();const pn=b.closest('.pn');const on=!pn.classList.contains('gon');document.querySelectorAll('.pn.gon').forEach(p=>p.classList.remove('gon'));pn.classList.toggle('gon',on&&b.classList.contains('gbt'));return}
+    if(b){e.stopPropagation();e.preventDefault();const pn=b.closest('.pn');const on=b.classList.contains('gbt')&&!pn.classList.contains('gon');document.querySelectorAll('.pn.gon').forEach(p=>{if(p!==pn)flip(p,false)});flip(pn,on);return}
     if(e.target.closest('.gsh')){e.stopPropagation();return}
   },true);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.pn.gon').forEach(p=>p.classList.remove('gon'))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.pn.gon').forEach(p=>flip(p,false))});
   /* 상세 창: 머리 아이콘 + 본문 + 오른쪽 읽는 법 */
   const BOOK='<svg viewBox="0 0 24 24"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2V19a1.6 1.6 0 0 1 1.6-1.6H20z"/></svg>';
   const STEP='<svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/></svg>';
@@ -402,4 +416,23 @@ addCSS(`
 .gd details.gr summary:hover{color:#1f5eff}
 .gd details.gr>.gd{margin-top:.75em}
 .dside .dcard .gd .g1{font-size:1.02rem}
+`);
+
+addCSS(`
+/* 뒤집힌 카드: 해석이 카드 전체를 채워요 */
+.pn.gon .gsh{inset:0;top:0;left:0;right:0;bottom:0;border-radius:inherit;padding:1.25em 1.45em 1.3em;background:linear-gradient(160deg,#ffffff 0%,#f6f9ff 55%,#eef3ff 100%);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(31,94,255,.14);transform:none;transition:none}
+.gsh{transition:none}
+.pn.gon>:not(.gsh){visibility:hidden;filter:none!important;opacity:1!important}
+.gsh .gbh{display:flex;align-items:center;gap:.6em;margin:0 0 1.05em;padding-bottom:.85em;border-bottom:1px solid #e4eaf6}
+.gsh .gbh>div{flex:1;min-width:0}
+.gsh .gbh small{display:block;font-size:.72em;font-weight:650;color:#1f5eff;letter-spacing:-.01em}
+.gsh .gbh b{display:block;font-size:1.12em;font-weight:700;letter-spacing:-.04em;color:#16213a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsh .gbi{width:2em;height:2em;border-radius:.6em;display:grid;place-items:center;flex:none;background:linear-gradient(160deg,#fff,#eef3ff);box-shadow:inset 0 0 0 1px rgba(31,94,255,.16)}
+.gsh .gbi svg{width:1.1em;height:1.1em;stroke:#1f5eff;stroke-width:1.5;fill:none}
+.gsh .gbi svg [fill="currentColor"]{fill:#22a7f0;stroke:none}
+.gsh .gx{position:static;width:auto;height:1.9em;padding:0 .75em 0 .6em;border-radius:99px;display:inline-flex;align-items:center;gap:.35em;font-size:.78em;font-weight:650;color:#4a5a7a;background:#fff;box-shadow:inset 0 0 0 1px #dfe6f2}
+.gsh .gx svg{width:1.05em;height:1.05em;stroke:currentColor;stroke-width:1.5;fill:none}
+.gsh .gx:hover{color:#1f5eff;box-shadow:inset 0 0 0 1px rgba(31,94,255,.45)}
+.gsh>.gd{gap:1em}
+.gsh .g1{font-size:1.22em!important}
 `);

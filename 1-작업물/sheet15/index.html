@@ -59,6 +59,17 @@ section::before{content:"";position:absolute;inset:0;pointer-events:none;backgro
 .d b{font-weight:800}
 .d .cr,.cr{display:inline-block;width:3px;height:1.05em;margin-left:.3em;vertical-align:-.15em;background:#ffffffc0;border-radius:1px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .9s var(--e)}
+section.in .rv{opacity:1;transform:none}
+section.in .rv.r2{transition-delay:.12s}section.in .rv.r3{transition-delay:.5s}section.in .rv.r4{transition-delay:.7s}
+.h .hl{transition:background .35s,color .35s,box-shadow .35s}
+.h .hl:not(.pop),section:not(.in) .h .hl{background:transparent;color:transparent!important;box-shadow:inset 0 -.06em 0 #ffffffb0}
+@keyframes chip{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.h .hl.bump{animation:chip .5s var(--sp)}
+@keyframes tick{0%{transform:translateY(-.25em);opacity:.3}100%{transform:none;opacity:1}}
+.h .hl.tic{animation:tick .18s var(--e)}
+.ck.done b::after{display:inline-block;animation:chip .45s var(--sp)}
+@media (prefers-reduced-motion:reduce){.rv,.h .hl{transition:none!important;opacity:1!important;transform:none!important}.h .hl.bump,.h .hl.tic{animation:none}}
 .btn{display:inline-flex;align-items:center;gap:.6em;padding:.72em 1.15em;border-radius:.6rem;font-size:var(--fs-s);font-weight:650;background:#fff;color:var(--p1);box-shadow:0 6px 16px -10px rgba(8,52,160,.7);transition:.3s var(--e);white-space:nowrap}
 .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(8,52,160,.8)}
 .btn.ghost{background:rgba(255,255,255,.8);color:#353c44;box-shadow:inset 0 0 0 1px #dee3ea,0 6px 16px -10px rgba(15,108,248,.3)}
@@ -166,7 +177,9 @@ section::before{content:"";position:absolute;inset:0;pointer-events:none;backgro
 .seg button.on{background:#fff;color:var(--p1);box-shadow:0 6px 16px -10px rgba(8,52,160,.7)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:9px;background:linear-gradient(90deg,#fff var(--p,50%),#ffffff40 var(--p,50%));outline:none;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3),0 4px 10px rgba(8,52,160,.4)}
-.me{position:absolute;z-index:4;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;transition:left .6s var(--e),top .6s var(--e)}
+.me{position:absolute;z-index:4;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;transition:left .6s var(--e),top .6s var(--e),opacity .5s var(--e)}
+.din{animation:din .6s var(--sp) both;transform-box:fill-box;transform-origin:center}
+@keyframes din{from{opacity:0;transform:translateY(-26px) scale(.4)}}
 .me .cd{display:flex;align-items:center;gap:.7rem;padding:.5rem .9rem .5rem .5rem;border-radius:.8rem;background:#fff;color:var(--ink);box-shadow:var(--panel);transition:transform .45s var(--sp)}
 .me:hover .cd{transform:translateY(-6px) scale(1.03)}
 .me img{width:2.5rem;height:2.5rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #7ee0c3}
@@ -318,10 +331,10 @@ button.ev:hover{background:#eaf1ff}
   <canvas id="c1"></canvas>
   <div class="ov" id="ov1"></div>
   <div class="s1-copy">
-   <div class="eyebrow"><i></i>애매한 10명 중 3번째 · 데이터 분석가</div>
-   <h1 class="h" id="s1h"></h1>
-   <p class="d" id="s1d"></p>
-   <div class="legend"><span><i></i>윤태오</span><span><i class="av"></i>48명 평균</span><span><i class="rq"></i><em id="lgq" style="font-style:normal">직무 기준 70</em></span></div>
+   <div class="eyebrow rv"><i></i>애매한 10명 중 3번째 · 데이터 분석가</div>
+   <h1 class="h rv r2" id="s1h"></h1>
+   <p class="d rv r3" id="s1d"></p>
+   <div class="legend rv r4"><span><i></i>윤태오</span><span><i class="av"></i>48명 평균</span><span><i class="rq"></i><em id="lgq" style="font-style:normal">직무 기준 70</em></span></div>
   </div>
   <div class="tip" id="tip1"></div>
  </section>
@@ -329,9 +342,9 @@ button.ev:hover{background:#eaf1ff}
  <section id="s2">
   <div class="st2"><div class="stage" id="stage2"><svg id="sv2"></svg><div id="steps"></div></div></div>
   <div class="s2-copy">
-   <div class="eyebrow"><i></i>1차 AI 영상면접 · 12.09</div>
-   <h2 class="h">영상면접 18분에서<br>근거 <span class="hl">15개</span>가 나왔어요.</h2>
-   <p class="d" id="s2d"></p>
+   <div class="eyebrow rv"><i></i>1차 AI 영상면접 · 12.09</div>
+   <h2 class="h rv r2">영상면접 18분에서<br>근거 <span class="hl" id="evn">0개</span>가 나왔어요.</h2>
+   <p class="d rv r3" id="s2d"></p>
   </div>
   <div class="chips" id="chips"></div>
   <div class="etip" id="etip"></div>
@@ -344,10 +357,10 @@ button.ev:hover{background:#eaf1ff}
   </div>
   <div class="dtip" id="dtip"></div>
   <div class="s3-left">
-   <div class="eyebrow"><i></i>종합 점수 · <span id="pct"></span></div>
-   <h2 class="h" id="s3h"></h2>
-   <p class="d" id="s3d"></p>
-   <div class="ctl">
+   <div class="eyebrow rv"><i></i>종합 점수 · <span id="pct"></span></div>
+   <h2 class="h rv r2" id="s3h"></h2>
+   <p class="d rv r3" id="s3d"></p>
+   <div class="ctl rv r4">
     <div><label>비교 집단</label><div class="seg" id="seg"></div></div>
     <div><label><span>직무 기준<b id="rqv">70</b></span><span id="rqn">박준서 리드가 정했어요</span></label><input type="range" id="rq" min="60" max="80" step="1" value="70"></div>
    </div>
@@ -364,10 +377,10 @@ button.ev:hover{background:#eaf1ff}
  <section id="s4">
   <svg id="sv4"></svg>
   <div class="s4-left">
-   <div class="eyebrow"><i></i>1차 거르기 판정</div>
-   <h2 class="h">윤태오 님은<br><span id="vblank" class="bl"></span><span id="vjosa">로</span> 할게요.</h2>
-   <p class="d">판정은 사람이 해요. AI는 근거만 정리해요.</p>
-   <div class="chk" id="chk"></div>
+   <div class="eyebrow rv"><i></i>1차 거르기 판정</div>
+   <h2 class="h rv r2">윤태오 님은<br><span id="vblank" class="bl"></span><span id="vjosa">로</span> 할게요.</h2>
+   <p class="d rv r3">판정은 사람이 해요. AI는 근거만 정리해요.</p>
+   <div class="chk rv r4" id="chk"></div>
   </div>
   <div class="vcard" id="vcard">
    <div class="sec-h"><b>2차 면접 질문</b><span id="qn"></span></div>
@@ -488,9 +501,9 @@ function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({b
 $('#vchip').onclick=()=>go(3);
 function setCur(i){cur=i;seen.add(i);tabs.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j!==i&&(seen.has(j)&&j<3||j===3&&!!S.verdict))});
  rails.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});
- if(i===1)s2enter();if(i===3)s4enter()}
+ if(i===1)s2enter();if(i===2)s3enter();if(i===3)s4enter()}
 const vis={s1:true,s2:false,s3:false,s4:false};
-const io=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isIntersecting;if(e.isIntersecting&&e.intersectionRatio>.55)setCur(secs.indexOf(e.target))}),{threshold:[0,.55]});
+const io=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isIntersecting;if(e.intersectionRatio>=.5)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in');if(e.isIntersecting&&e.intersectionRatio>.55)setCur(secs.indexOf(e.target))}),{threshold:[0,.5,.9]});
 secs.forEach(s=>io.observe(s));
 addEventListener('keydown',e=>{const tg=e.target;if(tg.closest&&tg.closest('textarea'))return;if(tg.type==='range'&&!/^[1-4]$|Escape/.test(e.key))return;
  if(e.key==='Escape'){closeDet();return}
@@ -640,11 +653,12 @@ COMP.forEach((c,i)=>{const l=document.createElement('button');l.className='cl';o
 const rqL=document.createElement('div');rqL.className='rqlab';ov1.appendChild(rqL);
 const giz=document.createElement('div');giz.className='giz';giz.innerHTML='<svg viewBox="-32 -32 64 64"><g id="gz"></g></svg>';ov1.appendChild(giz);
 const coord=document.createElement('div');coord.className='coord';ov1.appendChild(coord);
+let s1hit=false;const HC=()=>s1hit?'hl pop bump':'hl';
 function paintReq1(){const r=S.req,lo=COMP.filter(c=>c.s<r),nOver=5-lo.length;
  COMP.forEach((c,i)=>{const L=ovEls.cl[i];L.classList.toggle('lo',c.s<r);L.innerHTML=`<b>${c.k}</b><span>${c.s} · ${sg(c.s-r)}</span>`;ovEls.mk[i].classList.toggle('lo',c.s<r)});
  rqL.textContent='기준 '+r;$('#lgq').textContent='직무 기준 '+r;
  const top=COMP.reduce((a,c)=>c.s>a.s?c:a);
- $('#s1h').innerHTML=!lo.length?`다섯 역량 모두<br>기준 <span class="hl">${r}</span>을 넘었어요.`:lo.length===1?`${top.k.slice(0,2)}은 앞서고,<br>${lo[0].k}은 <span class="hl">${r-lo[0].s}점</span> 모자라요.`:`${top.k.slice(0,2)}은 앞서고,<br>역량 <span class="hl">${lo.length}개</span>가 기준 아래예요.`;
+ $('#s1h').innerHTML=!lo.length?`다섯 역량 모두<br>기준 <span class="${HC()}">${r}</span>을 넘었어요.`:lo.length===1?`${top.k.slice(0,2)}은 앞서고,<br>${lo[0].k}은 <span class="${HC()}">${r-lo[0].s}점</span> 모자라요.`:`${top.k.slice(0,2)}은 앞서고,<br>역량 <span class="${HC()}">${lo.length}개</span>가 기준 아래예요.`;
  typeTo($('#s1d'),!lo.length?`가장 낮은 ${COMP.reduce((a,c)=>c.s<a.s?c:a).k}도 기준을 넘었어요.`:lo.some(c=>c===COMP[3])?`협업 근거 ${cnt(3)}개가 모두 혼자 해결한 사례예요.`:`${lo.map(c=>c.k).join(', ')}이 기준 ${r}보다 낮아요.`)}
 let hover=-1,hx=0;
 function setHover(i){hover=i;ovEls.mk.forEach((m,j)=>m.classList.toggle('on',j===i||j===S.focus));
@@ -663,17 +677,18 @@ size1();addEventListener('resize',size1);
 const V=new THREE.Vector3();
 function P(x,y,z){V.set(x,y,z).applyMatrix4(world.matrixWorld).project(camera);return[(V.x*.5+.5)*W1,(-V.y*.5+.5)*H1]}
 const place=(e,[x,y])=>{e.style.left=x+'px';e.style.top=y+'px'};
-let introStart=null,reqY=ys(70);
+let introStart=null,reqY=ys(SMIN);
 function loop1(now){
  if(vis.s1){
   if(introStart===null)introStart=now;
-  const intro=Math.min(1,(now-introStart)/2400),ei=1-Math.pow(1-intro,3);
+  const el1=now-introStart,rk=Math.min(1,el1/900),er=1-Math.pow(1-rk,3),intro=Math.max(0,Math.min(1,(el1-700)/2600)),ei=intro<1?intro*(2-intro)*.98+intro*.02:1;
+  if(!s1hit){const lo=COMP.findIndex(c=>c.s<S.req),at=lo<0?.98:(lo+1)/6;if(ei>=at||lo<0&&ei>=.98){s1hit=true;$('#s1h').querySelectorAll('.hl').forEach(h=>h.classList.add('pop','bump'))}}
   uni.uTime.value=now/1000;uni.uIntro.value=ei*1.08;
   tubeC.geometry.setDrawRange(0,Math.floor(tubeIdx*ei/3)*3);glowC.geometry.setDrawRange(0,Math.floor(glowIdx*ei/3)*3);haloC.geometry.setDrawRange(0,Math.floor(haloIdx*ei/3)*3);finish.uniforms.uT.value=now/1000;
   const idle=drag?0:1,t=now/1000;
   rot.yaw+=(rot.ty+mouse.x*.14*idle+Math.sin(t*.25)*.04*idle-rot.yaw)*.06;rot.pitch+=(rot.tp+mouse.y*.06*idle-rot.pitch)*.06;
   world.rotation.set(rot.pitch,rot.yaw,0);world.updateMatrixWorld();
-  reqY+=(ys(S.req)-reqY)*.12;rqG.position.y=reqY;uni.uReqY.value=reqY;
+  const rqT=rk<1?ys(SMIN+(S.req-SMIN)*er):ys(S.req);reqY=rk<1?rqT:reqY+(rqT-reqY)*.12;rqL.style.opacity=rk;rqG.position.y=reqY;uni.uReqY.value=reqY;
   const hi=hover>=0?hover:S.focus;if(hi>=0)hx=xs(hi);
   uni.uHon.value+=((hi>=0?1:0)-uni.uHon.value)*.12;uni.uHx.value+=(hx-uni.uHx.value)*.15;
   scanMat.uniforms.uO.value=uni.uHon.value;scan.position.x=uni.uHx.value;
@@ -723,7 +738,7 @@ function layout2(){const w=innerWidth,h=innerHeight;sv2.setAttribute('viewBox',`
  const f2=STEPS[1].f,f3=STEPS[2].f,lane=Math.max(8,w*.0058),fs=Math.max(10,w*.0064);let g='';
  EVID.forEach((e,j)=>{const L=len2*(f2+(e.m/18)*(f3-f2)),p=path2.getPointAtLength(L),q=path2.getPointAtLength(L+1);let nx=-(q.y-p.y),ny=q.x-p.x;const n=Math.hypot(nx,ny)||1;nx/=n;ny/=n;
   const off=(e.c+1.3)*lane;e.x=p.x+nx*off;e.y=p.y+ny*off;
-  g+=`<line class="evl" data-j="${j}" x1="${p.x}" y1="${p.y}" x2="${e.x}" y2="${e.y}" stroke="#ffffff" stroke-opacity=".45"/><circle class="evh" data-j="${j}" cx="${e.x}" cy="${e.y}" r="${lane*.9}" fill="#ffffff" opacity=".28" filter="url(#b2)" pointer-events="none"/><circle class="evd" data-j="${j}" cx="${e.x}" cy="${e.y}" r="3.2" fill="#ffffff"/><text class="evt" data-j="${j}" x="${e.x+nx*20}" y="${e.y+ny*20}" fill="#ffffff" font-weight="600" font-family="ui-monospace,Menlo,monospace" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" opacity="0">${e.t}</text>`});
+  e.f=f2+(e.m/18)*(f3-f2);g+=`<g class="eg" data-j="${j}" style="opacity:0;transition:opacity .5s"><line class="evl" data-j="${j}" x1="${p.x}" y1="${p.y}" x2="${e.x}" y2="${e.y}" stroke="#ffffff" stroke-opacity=".45"/><circle class="evh" data-j="${j}" cx="${e.x}" cy="${e.y}" r="${lane*.9}" fill="#ffffff" opacity=".28" filter="url(#b2)" pointer-events="none"/><circle class="evd" data-j="${j}" cx="${e.x}" cy="${e.y}" r="3.2" fill="#ffffff"/><text class="evt" data-j="${j}" x="${e.x+nx*20}" y="${e.y+ny*20}" fill="#ffffff" font-weight="600" font-family="ui-monospace,Menlo,monospace" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" opacity="0">${e.t}</text></g>`});
  sv2.querySelector('#evg').innerHTML=g;
  sv2.querySelectorAll('.evd').forEach(c=>{const j=+c.dataset.j;
   c.addEventListener('pointerenter',()=>{const e=EVID[j],r=c.getBoundingClientRect();etip.innerHTML=`<b>${COMP[e.c].k}</b><em>${e.t}</em>${e.s}`;etip.style.left=(r.left+r.width/2)+'px';etip.style.top=r.top+'px';etip.style.opacity=1;c.setAttribute('r',7)});
@@ -747,7 +762,8 @@ function drawProg(){if(!path2)return;const L=len2*prog;
  ['#p2g1','#p2g2','#p2g3'].forEach(id=>sv2.querySelector(id).setAttribute('stroke-dasharray',`${L} ${len2+10}`));
  const pt=path2.getPointAtLength(Math.max(.01,L));['#p2head','#p2halo','#p2ring'].forEach(id=>{const e=sv2.querySelector(id);e.setAttribute('cx',pt.x);e.setAttribute('cy',pt.y)});
  const pv=sv2.querySelector('#p2pv');if(preview>=0&&STEPS[preview].f>prog+.01){pv.setAttribute('stroke-dasharray',`0 ${L} ${len2*(STEPS[preview].f-prog)} ${len2*2}`);pv.style.opacity=1}else pv.style.opacity=0;
- sv2.querySelector('#evg').style.opacity=Math.min(1,Math.max(0,(prog-STEPS[1].f)/(STEPS[2].f-STEPS[1].f)*1.4))}
+ let n=0;sv2.querySelectorAll('.eg').forEach(g=>{const on=prog>=EVID[+g.dataset.j].f-.002;if(on)n++;if(g._on!==on){g._on=on;g.style.opacity=on?1:0;if(on){const c=g.querySelector('.evd');c.animate([{r:12},{r:c.getAttribute('r')}],{duration:500,easing:'cubic-bezier(.34,1.25,.4,1)'})}}});
+ const ev=$('#evn');if(ev._n!==n){ev._n=n;ev.textContent=n+'개';ev.classList.toggle('pop',n>0);ev.classList.remove('tic','bump');void ev.offsetWidth;ev.classList.add(n===EVID.length?'bump':'tic')}}
 function s2enter(){if(entered)return;entered=true;s2t0=performance.now()}
 function s2verdict(){const v=S.verdict?.v,t=v==='pass'?STEPS[3].f:STEPS[2].f;STEPS[3].li[0]=v==='pass'?'내 판정 통과 · 진행 예정':v==='fail'?'진행하지 않아요':'통과하면 진행';
  if(t!==progT){s2from=prog;progT=t;s2t0=performance.now()}layout2();const b=sv2.querySelector('#p2base');if(b)b.style.opacity=v==='fail'?.2:1}
@@ -761,7 +777,9 @@ const segEls=[...document.querySelectorAll('#seg button')];segEls.forEach(b=>b.o
 rqIn.addEventListener('input',()=>{S.req=+rqIn.value;emit('req')});rqIn.addEventListener('pointerup',()=>rqIn.blur());
 me.onclick=rankDetail;
 let geo3={};const mono='ui-monospace,Menlo,monospace';
-function layout3(){const w=innerWidth,h=innerHeight,st=groupStat();sv3.setAttribute('viewBox',`0 0 ${w} ${h}`);
+let s3play=false,s3seen=false;
+function s3enter(){if(s3seen)return;s3seen=true;s3play=true;layout3();s3play=false}
+function layout3(){const w=innerWidth,h=innerHeight,st=groupStat();const ord=[...st.mem].sort((a,b)=>b.s-a.s||(a.i===ME?-1:b.i===ME?1:0)),oi=new Map(ord.map((o,k)=>[o.i,k])),DT=.2,dl=k=>k<st.rank?k*DT:(st.rank-1)*DT+.5+(k-st.rank)*.025;sv3.setAttribute('viewBox',`0 0 ${w} ${h}`);
  const Ax=.04*w,Ay=1.05*h,Mx=.44*w,My=.53*h,Bx=1.02*w,By=.17*h;
  const D=2*(Ax*(My-By)+Mx*(By-Ay)+Bx*(Ay-My)),a2=Ax*Ax+Ay*Ay,m2=Mx*Mx+My*My,b2=Bx*Bx+By*By;
  const cx=(a2*(My-By)+m2*(By-Ay)+b2*(Ay-My))/D,cy=(a2*(Bx-Mx)+m2*(Ax-Bx)+b2*(Mx-Ax))/D,R=Math.hypot(cx-Ax,cy-Ay);
@@ -770,7 +788,7 @@ function layout3(){const w=innerWidth,h=innerHeight,st=groupStat();sv3.setAttrib
  const sx=s=>xA+(s-52)/(88-52)*(xB-xA),sp=Math.max(10,w*.0074),fs=Math.max(10,w*.0068);
  const cnt3={};let dots='',hits='';
  st.mem.forEach(({s,i})=>{const k=cnt3[s]=(cnt3[s]||0)+1,p=pt(sx(s),sp*.9+(k-1)*sp),mine=i===ME,r=mine?Math.max(5,w*.0036):Math.max(3,w*.0023),below=s<S.req;
-  dots+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" opacity="${mine?1:below?.32:.85}" ${mine?'filter="url(#g3d)"':''}/>`;
+  dots+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#fff" opacity="${mine?1:below?.32:.85}" ${mine?'filter="url(#g3d)"':''} ${s3play?`class="din" style="animation-delay:${dl(oi.get(i)).toFixed(3)}s"`:''}/>`;
   hits+=`<circle class="hit" data-i="${i}" cx="${p.x}" cy="${p.y}" r="${sp*.55}" fill="transparent" style="cursor:pointer"/>`;if(mine)geo3.me=p});
  const end={x:w*1.02,y:cy-Math.sqrt(Math.max(0,R*R-(w*1.02-cx)**2))};
  const rqa=pt(sx(S.req),-3),rqb=pt(sx(S.req),-sp*3.4);
@@ -798,7 +816,10 @@ function layout3(){const w=innerWidth,h=innerHeight,st=groupStat();sv3.setAttrib
    dtip.innerHTML=i===ME?`<b>윤태오</b><span>${MYS}점 · ${st.rank}위</span>`:`<b>지원자 ${String(i+1).padStart(2,'0')}</b><span>${POOL[i]}점 · ${rk}위${POOL[i]<S.req?' · 기준 미달':''}</span>`;
    dtip.style.left=(r.left+r.width/2)+'px';dtip.style.top=r.top+'px';dtip.style.opacity=1});
   c.addEventListener('pointerleave',()=>dtip.style.opacity=0);c.addEventListener('click',rankDetail)});
- $('#s3h').innerHTML=`${st.g.id==='all'?'':st.g.n+' '}${st.N}명 중<br><span class="hl">${st.rank}</span>번째예요.`;
+ $('#s3h').innerHTML=`${st.g.id==='all'?'':st.g.n+' '}${st.N}명 중<br><span class="hl pop" id="rkn">${s3play?1:st.rank}</span>번째예요.`;
+ if(s3play){const t0=performance.now(),meAt=(st.rank-1)*DT*1000+350,rk=$('#rkn');me.style.opacity=0;clearInterval(layout3._t);
+  layout3._t=setInterval(()=>{const el=performance.now()-t0,k=Math.min(st.rank,1+Math.floor(el/(DT*1000)));if(rk.textContent!=k){rk.textContent=k;rk.classList.remove('tic');void rk.offsetWidth;rk.classList.add('tic')}
+   if(el>=meAt){clearInterval(layout3._t);rk.classList.remove('tic');void rk.offsetWidth;rk.classList.add('bump');me.style.opacity=1}},30)}
  $('#pct').textContent=`${MYS}점 · 상위 ${st.pct}%`;
  typeTo($('#s3d'),MYS>=S.req?`평균보다 ${MYS-st.avg}점 높고, 기준 ${S.req} 이상 ${st.above}명 안에 들어요.`:`기준 ${S.req}에 ${S.req-MYS}점 모자라요.`);
  $('#rqn').innerHTML=S.req===70?'박준서 리드가 정했어요':'<button id="rqr">70으로 되돌리기</button>';const rr=$('#rqr');if(rr)rr.onclick=()=>{S.req=70;emit('req')};
@@ -859,7 +880,7 @@ function paint4(){const chk=checks();
  $('#chk').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>addQ(+b.dataset.q));
  $('#qn').textContent=`${S.basket.length}개 · 통과하면 질문지로 가요`;
  {const po=S.verdict?VOPT.find(o=>o.id===S.verdict.v):S.pick?VOPT.find(o=>o.id===S.pick):null,vb=$('#vblank');
-  vb.className=po?'hl':'bl';vb.textContent=po?po.n:'';vb.style.color=po?po.c:'';$('#vjosa').textContent=po?po.j:'로'}
+  const was=vb.className,wt=vb.textContent;vb.className=po?'hl pop':'bl';if(po&&(!was.includes('hl')||wt!==po.n))vb.classList.add('bump');vb.textContent=po?po.n:'';vb.style.color=po?po.c:'';$('#vjosa').textContent=po?po.j:'로'}
  const sug=COMP.map((c,i)=>({i,g:c.s-S.req,q:nextQ(i)})).filter(o=>o.q).sort((a,b)=>a.g-b.g).slice(0,Math.max(0,3-Math.floor(S.basket.length/2)));
  $('#qs').innerHTML=S.basket.map((b,i)=>`<div class="q"><em>${COMP[b.c].k}</em><span>${esc(b.q)}</span><button data-d="${i}" title="빼기">×</button></div>`).join('')+
   (sug.length?`<div class="q-sh">추천</div>`+sug.map(o=>`<button class="q sg" data-a="${o.i}"><em>${COMP[o.i].k}${o.g<0?` ${o.g}`:''}</em><span>${esc(o.q)}</span><i>+</i></button>`).join(''):'');
@@ -886,7 +907,8 @@ function paint4bg(){const w=innerWidth,h=innerHeight,v=S.verdict,o=v?VOPT.find(o
  <path class="p4g" d="${d}" fill="none" stroke="#fff" stroke-width="3" filter="url(#q2)" opacity=".55"/>
  <path class="p4g" d="${d}" fill="none" stroke="#fff" stroke-width="1.3"/>
  <circle id="p4halo" cx="${nx}" cy="${ny}" r="${v?100:40}" fill="#fff" opacity="${v?.6:.25}" filter="url(#q3)"/>
- <circle cx="${nx}" cy="${ny}" r="8" fill="${o?o.c:'#2b8dff'}" stroke="#fff" stroke-width="2.5"/>`;
+ <circle cx="${nx}" cy="${ny}" r="8" fill="${o?o.c:'#2b8dff'}" stroke="#fff" stroke-width="2.5"/>${v&&!paint4bg._rung?`<circle cx="${nx}" cy="${ny}" r="8" fill="none" stroke="#fff" stroke-width="1.5"><animate attributeName="r" values="8;${w*.045}" dur="1.2s" begin="1.6s" fill="freeze"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;.01;1" dur="1.2s" begin="1.6s" fill="freeze"/></circle>`:''}`;
+ paint4bg._rung=!!v;
  drawP4()}
 function drawP4(){const p=sv4.querySelector('#p4');if(!p)return;const L=p.getTotalLength();sv4.querySelectorAll('.p4g').forEach(g=>g.setAttribute('stroke-dasharray',`${L*s4p} ${L+10}`))}
 function s4state(){const ck=checks(),done=ck.filter(k=>S.viewed.has(k.c)||S.basket.some(b=>b.c===k.c)).length;return{n:ck.length,done}}

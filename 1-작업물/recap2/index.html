@@ -121,18 +121,30 @@ button{font:inherit;cursor:pointer}
 
 /* 6 마무리 */
 #s6 .stage{background:var(--cream)}
-.wr-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:5;width:min(31vw,700px)}
+.wr-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:5;width:min(34vw,760px)}
 .wr-copy .mono{color:var(--orange);margin-bottom:22px}
 .wr-copy .lede{margin-top:24px;color:#4c4843}
 .wr-act{margin-top:44px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .wr-act .btn-sq{height:64px;padding:0 30px;font-size:15px}
 .wr-act .btn-sq span{font-size:19px}
 .wr-act .mono{color:#7a746b;margin:0}
-.wr-right{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);z-index:5;text-align:right;width:min(28vw,700px)}
-.wr-right .bignum{font-size:clamp(130px,12vw,330px)}
-.wr-right .mono{color:#6c675f;margin-top:8px}
-.wr-right .sm{margin-top:clamp(28px,4vh,60px);padding-top:clamp(20px,3vh,40px);border-top:1px solid rgba(18,17,16,.2)}
-.wr-right .sm .bignum{font-size:clamp(64px,5.4vw,150px);color:#8a7a72}
+.card{position:absolute;right:var(--pad);top:50%;translate:0 -50%;z-index:5;width:min(46vw,1060px);background:#121110;color:#f3f1ea;padding:clamp(28px,2.4vw,56px);overflow:hidden}
+.card-top{display:flex;align-items:center;gap:16px;padding-bottom:clamp(20px,2vw,40px);border-bottom:1px solid rgba(243,241,234,.18)}
+.card-top img{width:clamp(48px,3.2vw,76px);height:clamp(48px,3.2vw,76px);border-radius:50%;object-fit:cover}
+.card-top b{display:block;font-size:clamp(20px,1.4vw,34px);font-weight:700;letter-spacing:-.02em}
+.card-top span{display:block;font-size:clamp(14px,.85vw,19px);color:#a8a39a;margin-top:2px}
+.card-top i{margin-left:auto;font-style:normal;color:var(--orange)}
+.card-grid{display:grid;grid-template-columns:1fr 1fr}
+.card-grid>div{padding:clamp(20px,2vw,44px) 0 clamp(16px,1.6vw,36px)}
+.card-grid>div:nth-child(odd){padding-right:clamp(20px,2vw,44px);border-right:1px solid rgba(243,241,234,.18)}
+.card-grid>div:nth-child(even){padding-left:clamp(20px,2vw,44px)}
+.card-grid>div:nth-child(-n+2){border-bottom:1px solid rgba(243,241,234,.18)}
+.cn{font-size:clamp(64px,5.6vw,156px);font-weight:200;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start}
+.cn small{font-size:.32em;font-weight:300;letter-spacing:-.02em;margin:.2em 0 0 .1em;color:#a8a39a}
+.card-grid p{margin:clamp(10px,1vw,18px) 0 0;font-size:clamp(14px,.9vw,20px);color:#c9c6be}
+.card-bars{position:absolute;left:0;right:0;bottom:0;height:6px;display:flex;gap:2px}
+.card-bars i{flex:1;background:#3a3836;transform-origin:bottom}
+.card-bars i.on{background:var(--orange)}
 .fade-up{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .in .fade-up{opacity:1;transform:none}
 .in .fade-up.d1{transition-delay:.15s}.in .fade-up.d2{transition-delay:.3s}.in .fade-up.d3{transition-delay:.45s}.in .fade-up.d4{transition-delay:.6s}
@@ -174,7 +186,7 @@ button{font:inherit;cursor:pointer}
     <div class="stage">
       <canvas></canvas>
       <div class="cv-copy">
-        <div class="mono">Hiring Recap — 2026.12.19</div>
+        <div class="mono">01 — Hiring Recap 2026.12</div>
         <h1 class="h1" id="cvTitle"></h1>
         <p class="lede" id="cvLede"></p>
       </div>
@@ -198,11 +210,11 @@ button{font:inherit;cursor:pointer}
   </section>
 
   <!-- 3 합격자 -->
-  <section class="scene" id="s3" style="--len:280vh" data-dark="1" data-name="합격자">
+  <section class="scene" id="s3" style="--len:200vh" data-dark="1" data-name="합격자">
     <div class="stage">
       <canvas></canvas>
       <div class="hr-copy">
-        <div class="mono">합격 · Data Analyst</div>
+        <div class="mono">03 — 합격자</div>
         <h1 class="h1" id="hrTitle"></h1>
         <p class="lede" id="hrLede"></p>
       </div>
@@ -212,11 +224,11 @@ button{font:inherit;cursor:pointer}
   </section>
 
   <!-- 4 분포 -->
-  <section class="scene" id="s4" style="--len:380vh" data-name="48명">
+  <section class="scene" id="s4" style="--len:240vh" data-name="48명">
     <div class="stage">
       <canvas></canvas>
       <div class="ds-copy">
-        <div class="mono">48 Applicants · 역검 점수</div>
+        <div class="mono">04 — 지원자 48명</div>
         <h1 class="h1" id="dsTitle"></h1>
         <p class="lede" id="dsLede"></p>
       </div>
@@ -231,7 +243,7 @@ button{font:inherit;cursor:pointer}
     <div class="stage">
       <canvas></canvas>
       <div class="dc-copy">
-        <div class="mono">Decision Log · 면접관 4명</div>
+        <div class="mono">05 — 판정 기록</div>
         <h1 class="h1" id="dcTitle"></h1>
         <p class="lede" id="dcLede"></p>
       </div>
@@ -249,21 +261,23 @@ button{font:inherit;cursor:pointer}
     <div class="stage">
       <canvas></canvas>
       <div class="wr-copy">
-        <div class="mono fade-up">입사 뒤 챙길 것</div>
+        <div class="mono fade-up">06 — 입사 뒤</div>
         <h1 class="h1" id="wrTitle"></h1>
-        <p class="lede fade-up d2">협업이 64점으로 가장 낮았어요. 첫 달은 짝 업무로 시작해 주세요.</p>
+        <p class="lede fade-up d2">협업이 64점으로 가장 낮았어요.</p>
         <div class="wr-act fade-up d3">
           <button class="btn-sq" data-pdf><span>리캡 PDF 받기</span><em>↓</em></button>
-          <p class="mono">HR 확정 · 최서연 · 2026.12.19</p>
+          <p class="mono">HR 확정 · 2026.12.19</p>
         </div>
       </div>
-      <div class="wr-right">
-        <div class="bignum fade-up d1"><span id="wrA">0</span><small>%</small></div>
-        <div class="mono fade-up d2">Team Fit · 팀을 채워 주는 정도</div>
-        <div class="sm fade-up d3">
-          <div class="bignum"><span id="wrB">0</span><small>%</small></div>
-          <div class="mono">지금 팀과 닮은 정도</div>
+      <div class="card fade-up d1">
+        <div class="card-top"><img src="../sheet2/img/c1.jpg" alt=""><div><b>윤태오</b><span>데이터 분석가 · 합격</span></div><i class="mono">Recap</i></div>
+        <div class="card-grid">
+          <div><div class="cn"><span data-n="48">0</span><small>→1</small></div><p>지원에서 합격까지</p></div>
+          <div><div class="cn"><span data-n="3">0</span><small>주</small></div><p>전형 기간 · 평소 6주</p></div>
+          <div><div class="cn"><span data-n="82">0</span></div><p>분석력 · 가장 높은 역량</p></div>
+          <div><div class="cn"><span data-n="81">0</span><small>%</small></div><p>팀을 채워 주는 정도</p></div>
         </div>
+        <div class="card-bars" id="cardBars"></div>
       </div>
     </div>
   </section>
@@ -435,7 +449,7 @@ const fnNum=$('#fnNum'),fnUnit=$('#fnUnit'),fnLabel=$('#fnLabel'),fnSub=$('#fnSu
 let fnShown=48, fnIdx=-1;
 function fnSet(i){
   if(i===fnIdx) return; fnIdx=i; const d=FN[i];
-  fnStep.textContent=i<5?`Stage 0${i+1} / 05`:'Duration';
+  fnStep.textContent=i<5?`02 — 전형 ${i+1}/5`:'02 — 전형 기간';
   if(fnUnit.textContent!==d[1]){fnUnit.textContent=d[1]; fnShown=i===5?6:fnShown}
   setWords(fnLabel,d[2]); setFade(fnSub,d[3]);
   fnNum.parentElement.animate([{transform:'translateY(-18px)',opacity:.4},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,1.3,.3,1)'});
@@ -497,11 +511,10 @@ const COMP=[['분석력',82,63],['문제해결',76,60],['실행력',72,64],['학
 const NR=34, RAYS=COMP.length*NR, ext=new Float32Array(RAYS), vel=new Float32Array(RAYS);
 const hrTitle=$('#hrTitle'), hrLede=$('#hrLede'), hrPhoto=$('#hrPhoto');
 const s3=scene('s3',{
-  enter(){setWords(hrTitle,'윤태오 님');setFade(hrLede,'분석력 82, 문제해결 76. 두 역량이 가장 높았어요.')},
+  enter(){setWords(hrTitle,'윤태오 님');setFade(hrLede,'분석력과 문제해결이 가장 높았어요.')},
   draw(ctx,W,H,t,p,m){
     ctx.fillStyle='#0e0e0e'; ctx.fillRect(0,0,W,H);
-    const pc=clamp(p/.86), B=ss(.4,.56,pc);
-    if(this.t0!==null){ if(pc>.45) setFade(hrLede,'48명 평균과 겹치면 분석력이 19점 앞서요. 협업은 평균보다 3점 낮아요.'); else setFade(hrLede,'분석력 82, 문제해결 76. 두 역량이 가장 높았어요.'); }
+    const pc=clamp(p/.86), B=0;
     const cx=W*.665, cy=H*.54, R0=Math.min(W*.072,H*.13), L=Math.min(W*.15,H*.27);
     const sec=Math.PI*2/6, gapA=.12;
     const mAng=Math.atan2(m.y-cy,m.x-cx), mD=Math.hypot(m.x-cx,m.y-cy), prox=m.in?Math.exp(-1*((mD-(R0+L*.6))/(L*.9))**2):0;
@@ -556,7 +569,7 @@ const LV=new Array(48).fill(0);
 const P1=ORD.slice(0,12).filter(i=>i!==ORD[9]).concat(ORD[14]);
 P1.forEach(i=>LV[i]=1);[ORD[0],ORD[1],ORD[3],ORD[5],ORD[14]].forEach(i=>LV[i]=2);[ORD[0],ORD[3],ORD[5]].forEach(i=>LV[i]=3);LV[K]=4;
 const RANK=ORD.indexOf(K)+1;
-const DS=[['48명의\n역검 점수예요.','막대 하나가 지원자 한 명이에요.'],['1차는\n12명이 통과했어요.','점수 10위는 서류 근거로 내려갔고, 15위가 올라왔어요.'],['2차 5명,\n최종 3명이 남았어요.','면접 기록이 쌓이면서 순서가 바뀌었어요.'],[`윤태오 님은\n점수 ${RANK}위였어요.`,'AI 점수 순서가 아니라 면접 근거로 골랐어요.']];
+const DS=[['48명의\n역검 점수예요.','막대 하나가 한 사람이에요.'],[`윤태오 님은\n점수 ${RANK}위였어요.`,'면접 근거로 골랐어요.']];
 const dsTitle=$('#dsTitle'),dsLede=$('#dsLede'),dsTip=$('#dsTip'),dsPick=$('#dsPick');
 const dsA=new Float32Array(48).fill(1), dsO=new Float32Array(48), lift=new Float32Array(48), liftV=new Float32Array(48);
 let pats=null;
@@ -568,7 +581,7 @@ const s4=scene('s4',{
   draw(ctx,W,H,t,p,m){
     if(!pats) pats={pale:stripe(ctx,'#c4c0b6'),dark:stripe(ctx,'#1d1c1a'),or:stripe(ctx,'#ff5b14')};
     ctx.fillStyle='#ecebe6'; ctx.fillRect(0,0,W,H);
-    const pc=clamp(p/.86), step=Math.min(3,Math.floor(pc*4));
+    const pc=clamp(p/.86), step=pc<.45?0:1;
     if(step!==dsStep && this.t0!==null){dsStep=step;setWords(dsTitle,DS[step][0]);setFade(dsLede,DS[step][1])}
     const x0=W*.045, span=W*.91, st=span/48, bw=st*.62, base=H*.9, maxH=H*.5;
     ctx.fillStyle='#121110'; ctx.fillRect(x0-st*.3,base,span+st*.2,2);
@@ -579,8 +592,8 @@ const s4=scene('s4',{
       const d=m.in?(m.x-(x0+i*st+bw/2))/(st*2.2):99;
       const tg=m.in&&m.y>H*.25?Math.exp(-d*d)*H*.035:0;
       liftV[i]+=(tg-lift[i])*.18; liftV[i]*=.72; lift[i]+=liftV[i];
-      const focus=step===0?1:step===3?(LV[i]>=1?.3:0):(LV[i]>=step?1:0);
-      const k10=1-Math.pow(.9,DT*60); dsA[i]+=(focus-dsA[i])*k10; dsO[i]+=((step===3&&i===K?1:0)-dsO[i])*k10;
+      const focus=step===0?1:0;
+      const k10=1-Math.pow(.9,DT*60); dsA[i]+=(focus-dsA[i])*k10; dsO[i]+=((step===1&&i===K?1:0)-dsO[i])*k10;
       const g=eback((t-.2-i*.022)/.8);
       const h=Math.max(2,maxH*((SC[i]-30)/65)*g+lift[i]), x=x0+i*st;
       const sway=lift[i]*.05*Math.sin(t*9+i);
@@ -592,7 +605,7 @@ const s4=scene('s4',{
       if(i===K){const o=dsO[i];dsPick.style.opacity=o;dsPick.style.transform=`translate(${x+bw/2}px,${base-h-18}px) translate(-50%,-100%) scale(${.7+.3*eback(o)})`}
       if(i===hov){dsTip.style.left=x+bw/2+'px';dsTip.style.top=base-h-16+'px'}
     }
-    if(hov>=0&&!(step===3&&hov===K)){
+    if(hov>=0&&!(step===1&&hov===K)){
       const lv=['1차까지','1차 통과','2차까지','최종까지','합격'][LV[hov]];
       const nm=hov===K?'윤태오':`지원자 ${String(hov+1).padStart(2,'0')}`;
       const html=`${nm} · ${SC[hov]}점<span class="mono">${ORD.indexOf(hov)+1}위 · ${lv}</span>`;
@@ -607,7 +620,7 @@ const IV=[['박지현','HR 담당'],['이도윤','실무 리더'],['최서연','
 const DASH=[[2,6],[20,8],[5,5]];
 const dcTitle=$('#dcTitle'),dcLede=$('#dcLede');
 const lanes=$('#dcLanes'), chips=$('#dcChips');
-IV.forEach(v=>{const d=document.createElement('div');d.className='lane';d.innerHTML=`${v[0]}<small>${v[1]}</small>`;lanes.appendChild(d)});
+IV.forEach(v=>{const d=document.createElement('div');d.className='lane';d.innerHTML=v[0];lanes.appendChild(d)});
 [['보류',1],['합격 4/4',9]].forEach(c=>{const d=document.createElement('div');d.className='chip'+(c[0]==='보류'?' hold':'');d.textContent=c[0];chips.appendChild(d)});
 function laneY(k,x,W,H){
   const rw=H*.056, y0=H*(.44+k*.13), bundle=H*.62+(k-1.5)*rw*1.25;
@@ -659,28 +672,14 @@ const s5=scene('s5',{
 });
 
 /* ---------- 6 마무리: 팀 궁합 아이소 막대 ---------- */
-const wrTitle=$('#wrTitle'), wrA=$('#wrA'), wrB=$('#wrB');
-let wa=0,wb=0;
+const wrTitle=$('#wrTitle');
+{const cb=$('#cardBars');for(let i=0;i<48;i++){const e=document.createElement('i');if(i===K)e.className='on';cb.appendChild(e)}}
 const s6=scene('s6',{
   enter(){setWords(wrTitle,'첫 달에는\n협업을 챙겨 주세요.');this.st.classList.add('in')},
+  nums:[...document.querySelectorAll('#s6 [data-n]')],
   draw(ctx,W,H,t,p,m){
     ctx.fillStyle='#f1eee6'; ctx.fillRect(0,0,W,H); rules(ctx,W,H,'rgba(18,17,16,.07)');
-    const run=t>.2;
-    const kk=1-Math.pow(.95,DT*60); wa+=((run?81:0)-wa)*kk; wb+=((run?58:0)-wb)*kk;
-    wrA.textContent=Math.round(wa); wrB.textContent=Math.round(wb);
-    const w=Math.min(W*.062,H*.11), cellH=Math.max(7,H*.0115), gap=w*1.6;
-    const hMax=H*.62, rows=[Math.round(hMax*.58/cellH),Math.round(hMax*.81/cellH)];
-    const ox=W*.5-gap*IC*.5, oy=H*.2+hMax*.81+gap*IS-w*IS;
-    const fs=Math.max(15,W/1920*20);
-    [[1,'보완 81%'],[0,'닮음 58%']].forEach(([i,lab])=>{
-      const g=eback((t-.2-i*.25)/1.2);
-      const peel=.95*eo((t-1-i*.3)/2.2)*(.97+.03*Math.sin(t*1.5+i));
-      const wob=m.in?Math.exp(-1*((m.x-(ox+i*gap*IC))/(W*.07))**2)*.015*Math.sin(t*7+i):0;
-      const bx=ox+i*gap*IC, by=oy-i*gap*IS;
-      isoBar(ctx,bx,by,0,w,cellH,rows[i],10,g*(1+wob),peel,11+i,t);
-      const lx=bx, ly=by+2*w*IS+fs*1.9;
-      ctx.globalAlpha=clamp(g); ctx.textAlign='center'; ctx.fillStyle='#121110'; ctx.font=`600 ${fs}px ${FONT}`; ctx.fillText(lab,lx,ly); ctx.globalAlpha=1;
-    });
+    this.nums.forEach((el,n)=>{const v=Math.round(+el.dataset.n*eo((t-.7-n*.18)/1.4));if(el.textContent!=v)el.textContent=v});
   }
 });
 

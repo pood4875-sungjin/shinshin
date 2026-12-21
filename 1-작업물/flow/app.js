@@ -24,16 +24,16 @@ const P = {
   doc: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   print: '<path d="M7 9V3.5h10V9"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v6.5H7z"/>',
-  bolt: '<path d="M13 3L5.5 13.5H12L11 21l7.5-10.5H12z"/>',
+  bolt: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h5"/>',
   team: '<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 19a4.5 4.5 0 0 1 7-3.7"/>',
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
-  star: '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
+  star: '<path d="M4 20h16M7 16v-4M11 16V8M15 16v-6M19 16V5"/>',
   play: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
   file: '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6"/>',
   people: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   gauge: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/>',
-  heart: '<path d="M12 19s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7.4a3.8 3.8 0 0 1 7 2.1C19 14.6 12 19 12 19z"/>',
+  heart: '<path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.3"/><circle cx="12" cy="9" r="1.3"/><circle cx="16" cy="12" r="1.3"/><circle cx="18" cy="7" r="1.3" fill="currentColor"/>',
   history: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/><path d="M12 8v4l2.5 1.5"/>'
 };
 const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24">${P[n] || ''}</svg>`;
@@ -414,7 +414,7 @@ function widgets(p) {
     comp: () => `<div class="bd">${NAMES.map((n, i) => `<div class="cb"><span>${n}</span><div class="tr"><i class="${p.s[i] < req(i) ? 'lo' : ''}" style="width:${pct(p.s[i], 40, 100)}%"></i><u style="left:${pct(req(i), 40, 100)}%"></u></div><b>${p.s[i]}</b></div>`).join('')}</div>`,
     sure: () => `<div class="bd ls">${sure.map(i => `<div><i></i>${NAMES[i]} ${p.s[i]} · ${QUOTE[NAMES[i]][0]}</div>`).join('')}${check.map(i => `<div><i class="c"></i>${NAMES[i]} ${p.s[i]} · ${QUOTE[NAMES[i]][1]}</div>`).join('')}</div>`,
     pred: () => { const a = pred / 100 * 180; const rad = (180 - a) * Math.PI / 180; const x = 60 + 48 * Math.cos(rad), y = 62 - 48 * Math.sin(rad);
-      return `<div class="bd"><div class="gauge"><svg viewBox="0 0 120 70"><path d="M12 62a48 48 0 0 1 96 0" fill="none" stroke="#eef0f3" stroke-width="9" stroke-linecap="round"/><path d="M12 62A48 48 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#111418" stroke-width="9" stroke-linecap="round"/></svg><b>${pred}<span>%</span></b></div>
+      return `<div class="bd"><div class="gauge"><svg viewBox="0 0 120 70"><path d="M12 62a48 48 0 0 1 96 0" fill="none" stroke="#edf1f8" stroke-width="7" stroke-linecap="round"/><path d="M12 62A48 48 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#1f5eff" stroke-width="7" stroke-linecap="round"/></svg><b>${pred}<span>%</span></b></div>
         <div class="gk"><div>적응<b>${p.s[3]}</b></div><div>성과<b>${Math.round((p.s[0] + p.s[2]) / 2)}</b></div><div>유지<b>${Math.round((p.s[4] + p.s[5]) / 2)}</b></div></div></div>`; },
     fit: () => { const team = [[COL.파랑, 24, 30, 4], [COL.초록, 40, 22, 2], [COL.파랑, 30, 62, 3], [COL.노랑, 62, 70, 5], [COL.주황, 78, 40, 0]];
       return `<div class="bd fit"><span style="left:.6rem">닮음</span><span style="right:.6rem">보완</span>${team.map(t => `<div class="p" style="left:${t[1]}%;top:${t[2]}%"><img class="fc pc" style="--pc:${t[0]}" src="${IMG(t[3])}" alt=""></div>`).join('')}<div class="p me" style="left:58%;top:48%">${face(p, 'pc')}</div></div>`; },
@@ -517,7 +517,7 @@ V.prep = () => {
         <div class="hl" style="bottom:calc(2.6rem + (100% - 4.5rem) * ${pct(70, 40, 100) / 100})"><span>요구 70</span></div>
         ${groups.map((g, gi) => `<div class="gl ${S.focus === g.n ? 'on' : ''}" style="left:${gx(gi)}%"><b>${p.s[g.i]}</b>${g.n}</div>`).join('')}
       </div></section>
-      <div class="ev2">${[{ t: '이력서 확인', s: '실험 분석 담당 범위', v: '면접에서 확인' }, { t: '이력서 확인', s: '팀 리드 2년', v: '확인됨' }, { t: '1차 면접관 메모', s: '“협업 질문에 답이 짧았어요”', v: '이도현' }].map(e => `<div class="box"><h3>${e.t}<small>${e.v}</small></h3><b class="evb">${e.s}</b></div>`).join('')}</div>
+      <div class="ev2">${[{ t: '이력서', s: '실험 분석 담당 범위', v: '면접에서 확인' }, { t: '이력서', s: '팀 리드 2년', v: '확인됨' }, { t: '1차 메모', s: '“협업 질문에 답이 짧았어요”', v: '이도현' }].map(e => `<div class="box"><h3>${e.t} · ${e.v}</h3><b class="evb">${e.s}</b></div>`).join('')}</div>
       <div class="paper"><div class="pp-h"><div><small>2차 면접 질문지</small><b>${p.name} · 데이터 분석가 ${p.yrs}년</b><span>${SLOT[S.p2]} · ${PEOPLE.i2.name} · ${PEOPLE.lead.name}</span></div><div class="pp-t"><b data-n="${total}">${total}</b><span>/ 40분</span></div></div>
         <div class="pp-bar"><i class="${total > 40 ? 'o' : ''}" style="width:${Math.min(100, total / 40 * 100)}%"></i></div>
         <div class="qs">${items || '<div class="empty" style="height:8rem">오른쪽에서 질문을 넣어요</div>'}</div>
