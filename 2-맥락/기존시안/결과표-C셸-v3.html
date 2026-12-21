@@ -1391,6 +1391,28 @@ setTimeout(()=>typeof XBOOT==='function'?XBOOT():go('hi'),500);
 .xlb li strong{font-weight:800;color:#15181c;font-variant-numeric:tabular-nums}
 .xlb small{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:#858c96}
 .xd2 .xkg.h .xkr{grid-template-columns:1fr auto auto!important;grid-template-areas:"b e n" "s s s"!important;column-gap:6px}.xd2 .xkg.h .xkr em{grid-area:e!important}.xd2 .xkg.h .xkr strong{grid-area:n!important}
+.xpg.x5{grid-template-columns:repeat(5,1fr)}
+.xfin{display:grid;place-items:center;min-height:100%}
+.xfb{width:min(560px,90%);text-align:center;padding:clamp(24px,3vw,56px) 0}
+.xfk{font-size:13px;font-weight:650;color:#2468F2;margin:0 0 10px}
+.xfb h2{font-size:clamp(28px,2.3vw,38px);font-weight:780;letter-spacing:-.02em;margin:0 0 clamp(24px,2.6vw,40px)}
+.xfc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.xfc>div{position:relative;background:#f4f6f8;border-radius:16px;padding:20px 12px 22px;overflow:hidden}
+.xfc b{display:block;font-size:clamp(34px,2.8vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.xfc b small{font-size:15px;font-weight:650;margin-left:2px;color:#6b7280}
+.xfc span{display:block;font-size:13px;font-weight:600;color:#4b5563;margin-top:8px}
+.xfc i{position:absolute;left:0;bottom:0;height:4px;width:var(--w);border-radius:0 2px 2px 0}
+.xfc .i b{color:#2468F2}.xfc .i i{background:#2468F2}.xfc .x b{color:#ef4444}.xfc .x i{background:#ef4444}.xfc .g i{background:#9aa2ad}
+.xfs{font-size:14px;color:#6b7280;margin:0 0 26px}
+.xgo{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;background:#15181c;color:#fff;font-size:15px;font-weight:650;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.xgo:hover{background:#000;transform:translateY(-1px)}.xgo span{transition:transform .2s}.xgo:hover span{transform:translateX(3px)}
+.xg3 .xpk{flex:0 0 auto}.xdm i.e.x{background:#ef444438}
+@keyframes xgrow{from{width:0}}@keyframes xup{from{opacity:0;transform:translateY(10px)}}@keyframes xpop{0%{transform:scaleY(1)}40%{transform:scaleY(2.2)}100%{transform:scaleY(1)}}
+.xfc i{animation:xgrow .9s cubic-bezier(.2,.7,.1,1) .35s both}
+.xfc>div{animation:xup .5s cubic-bezier(.2,.7,.1,1) both}.xfc>div:nth-child(2){animation-delay:.08s}.xfc>div:nth-child(3){animation-delay:.16s}
+.xfs,.xgo{animation:xup .5s cubic-bezier(.2,.7,.1,1) .3s both}
+.xpg i.nw{animation:xpop .45s ease-out}
+@media (prefers-reduced-motion:reduce){.xfc i,.xfc>div,.xfs,.xgo,.xpg i.nw{animation:none}}
 </style>
 <script>'use strict';
 /* ================= 7 · 결과 페이지: C 홈 셸 안의 결과표 ================= */
@@ -1428,7 +1450,7 @@ const STG2=[['x1','1차 거르기'],['x2','2차 면접'],['x3','최종']];
 const VW4=['면접관','실무 리더','HR','경영진'];let WHO='면접관';
 const MEET=[...new Set(Q2.map(q=>q.p))];
 let XP='x1',XV={},X1,X2,X3,typT=0;
-const xreset=()=>{X1={sel:0,v:[]};X2={sel:0,chk:{},v:{}};X3={pick:'',why:'',done:false}};xreset();
+const xreset=()=>{X1={sel:0,v:[],fin:0};X2={sel:0,chk:{},v:{},fin:0};X3={pick:'',why:'',done:false}};xreset();
 const who=()=>WHO;
 const VP={통과:'i',보류:'g',탈락:'x'};
 const xPill=v=>v?`<em class="pill e ${VP[v]}">${v}</em>`:'';
@@ -1436,8 +1458,8 @@ const xRing=(c,cls='')=>`<img class="xav ${cls}" style="--pc:${PC[c.c]}" src="as
 const xGrade=c=>`<div class="xg"><b>${GW[c.g]}</b><span>${[1,2,3,4,5].map(i=>`<i class="${i<=c.g?'on':''}"></i>`).join('')}</span><strong>${c.sc}</strong></div>`;
 const xOth=(o,on)=>`<div class="xo on"><h6>다른 판정</h6>${o.map((v,i)=>`<span>${OJ[i]}<b>${v}</b></span>`).join('')}</div>`;
 const vbtn=cur=>VD.map(v=>`<button class="bt ${cur===v?'on':''}" data-j="${v}" aria-pressed="${cur===v}">${v}</button>`).join('');
-const xSub=()=>WHO==='경영진'?'신입 공채 데이터 분석 · 링크로 받은 리캡':WHO==='실무 리더'&&XP==='x1'?(XLS.saved?'2차부터 이 기준으로 봐요':'1차는 면접관이 봐요. 리더는 직무 기준만 정해요'):WHO==='HR'?HSUB():({x1:()=>{const n=X1.v.filter(Boolean).length;return n?`애매한 10명 중 ${n}명을 봤어요`:'확실한 38명은 묶어 두고, 애매한 10명만 모았어요'},
- x2:()=>who()==='실무 리더'?'만날 분 5명, 우리 팀에서 자주 생기는 장면으로 물어요':'만날 분 5명, 물어볼 것 7개예요',
+const xSub=()=>WHO==='경영진'?'신입 공채 데이터 분석 · 링크로 받은 리캡':WHO==='실무 리더'&&XP==='x1'?(XLS.saved?'2차부터 이 기준으로 봐요':'1차는 면접관이 봐요. 리더는 직무 기준만 정해요'):WHO==='HR'?HSUB():({x1:()=>{const n=X1.v.filter(Boolean).length;return n>=C1.length?'애매한 10명을 다 봤어요':n?`애매한 10명 중 ${n}명을 봤어요`:'확실한 38명은 묶어 두고, 애매한 10명만 모았어요'},
+ x2:()=>MEET.every(x=>X2.v[x])?'만날 5명을 다 만났어요':who()==='실무 리더'?'만날 분 5명, 우리 팀에서 자주 생기는 장면으로 물어요':'만날 분 5명, 물어볼 것 7개예요',
  x3:()=>X3.done?`${X3.pick} 님으로 확정했어요`:'셋은 분석력에서 갈려요. 협업과 성실은 비슷해요'}[XP]());
 const left1=()=>C1.length-X1.v.filter(Boolean).length;
 function xbadge(){const b=$('[data-p=res]',SIDE);if(!b)return;let e=$('em',b);const t=X3.done?'완료':left1()?String(left1()):'';if(!t){if(e)e.remove();return}if(!e){e=document.createElement('em');b.append(e)}e.textContent=t}
@@ -1450,6 +1472,12 @@ function RPAGE(an){hvClear();if(XI)return INTRO();head('결과',xSub(),`<div cla
  EX?EXB():(HRv?{x1:XHB1,x2:XHB2,x3:XHB3}:{x1:B1,x2:B2,x3:B3})[XP]();if(an)rise();menu();xbadge()}
 const swapIn=e=>!CALM&&e&&e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.7,.1,1)'});
 
+
+/* 단계 끝 장면: 판정 수를 모아 보여 주고 다음 단계로 넘겨요 */
+function xFin(html,cls,vs,t,sub,go){const k=html.indexOf('<section class="cd dt xdt '+cls+'"');const n=v=>vs.filter(x=>x===v).length,T=vs.length;
+ return html.slice(0,k)+`<section class="cd xfin"><div class="xfb"><p class="xfk">${t[0]}</p><h2>${t[1]}</h2>
+ <div class="xfc">${[['통과','i'],['보류','g'],['탈락','x']].map(([l,c])=>`<div class="${c}"><b>${n(l)}<small>명</small></b><span>${l}</span><i style="--w:${T?n(l)/T*100:0}%"></i></div>`).join('')}</div>
+ <p class="xfs">${sub}</p><button class="xgo" id="xgo">${go}<span aria-hidden="true">→</span></button></div></section></div>`}
 /* ================= 1차 거르기: 목록 + 넓은 상세 ================= */
 const XKN=['분석력','실행','협업','성실'],KO={p:[8,1,-13,3],g:[4,-9,1,9],b:[-10,9,3,-2],o:[-2,9,-12,2],y:[-5,-8,10,4]},REQ={x1:75,x2:78};
 const comps=c=>XKN.map((k,i)=>{const v=Math.max(40,Math.min(96,c.sc+KO[c.c][i]));return{k,v,g:v>=88?5:v>=80?4:v>=72?3:v>=64?2:1,ev:1+((c.sc+i*3)%3)}});
@@ -1460,7 +1488,7 @@ const seg=g=>`<span class="xsg5">${[1,2,3,4,5].map(i=>`<i class="${i<=g?'on hf':
 function xKgrid(c,st,h){const K=comps(c),op=opened(c,st);
  return `<div class="xkg ${h?'h':''}" style="--pc:${PC[c.c]}"><div class="xkr xk0 hv" tabindex="0" data-tip="g:${c.n}:${st}"><b>종합</b>${seg(c.g)}<em>${GW[c.g]}</em><strong>${op?c.sc:''}</strong></div>
  ${K.map((k,i)=>`<div class="xkr hv" tabindex="0" data-tip="k:${c.n}:${st}:${i}"><b>${k.k}</b>${seg(k.g)}<em>${GW[k.g]}</em><strong>${op?k.v:''}</strong></div>`).join('')}</div>`}
-function P1(){if(WHO==='실무 리더')return XLD();const c=C1[X1.sel],cur=X1.v[X1.sel];return `<div class="two">
+function P1(){if(WHO==='실무 리더')return XLD();if(X1.fin){X1.fin=0;const h=P1();X1.fin=1;return xFin(h,'xd1',X1.v,['1차 거르기','애매한 10명을 다 봤어요'],'면접관 두 분의 판정을 모아 2차에서 만날 5명을 정했어요','2차 면접 보기')}const c=C1[X1.sel],cur=X1.v[X1.sel];return `<div class="two">
  <section class="cd"><h6>애매한 10명${left1()?`<i>${left1()}</i>`:''}</h6><div class="xpg" aria-hidden="true">${C1.map((p,i)=>`<i class="${X1.v[i]?'v '+VP[X1.v[i]]:''}"></i>`).join('')}</div><ul class="pk xpk">${C1.map((p,i)=>`<li><button data-s="${i}" class="${i===X1.sel?'on':''} ${X1.v[i]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${p.n}<i></i></b><small>${GW[p.g]} · ${p.sc}</small></span>${xPill(X1.v[i])}</button></li>`).join('')}</ul></section>
  <section class="cd dt xdt xd1" style="--pc:${PC[c.c]}"><div class="xd1b">
   <div class="xhd">${xRing(c,'xl')}<div><h2>${c.n}</h2><p class="m"><i style="background:${PC[c.c]}"></i>${PN[c.c]}</p></div>
@@ -1469,15 +1497,15 @@ function P1(){if(WHO==='실무 리더')return XLD();const c=C1[X1.sel],cur=X1.v[
   <div class="xmid">${xKgrid(c,'x1')}<dl><div><dt>확실한 것</dt><dd>${esc(c.ok)}</dd></div><div><dt>확인할 것</dt><dd>${esc(c.ck)}</dd></div></dl></div>
   <div class="xev"><figure class="xevq"><figcaption>답변에서</figcaption><blockquote>${esc(c.q)}</blockquote></figure><div class="xevf"><h6>과제에서</h6><p>${esc(c.fit)}</p></div></div></div>
   <div class="ac">${vbtn(cur)}${xOth(c.o,!!cur)}</div></section></div>`}
-function B1(){if(WHO==='실무 리더')return XLDB();const c=C1[X1.sel];typeIn($('.xs1',BD),c.s);
+function B1(){if(WHO==='실무 리더')return XLDB();if(X1.fin){$$('[data-s]',BD).forEach(b=>b.onclick=()=>{X1.fin=0;X1.sel=+b.dataset.s;RPAGE();swapIn($('.xd1b',BD))});$('#xgo').onclick=()=>{X1.fin=0;XP='x2';RPAGE(1)};swapIn($('.xfb',BD));return}const c=C1[X1.sel];typeIn($('.xs1',BD),c.s);
  $$('[data-s]',BD).forEach(b=>b.onclick=()=>{X1.sel=+b.dataset.s;RPAGE();swapIn($('.xd1b',BD))});
  $$('.xdt [data-j]',BD).forEach(b=>b.onclick=()=>j1(b.dataset.j));
  $('#xim').onclick=()=>imOpen();
  $('#xmore').onclick=()=>xSheet(c)}
 function j1(v){if(BD.dataset.lock)return;BD.dataset.lock=1;const i=X1.sel;X1.v[i]=v;
  $$('.xdt [data-j]',BD).forEach(b=>{b.classList.toggle('on',b.dataset.j===v);b.setAttribute('aria-pressed',b.dataset.j===v)});$('.xdt .xo',BD).classList.add('on');
- const pg=$$('.xpg i',BD)[i];if(pg)pg.className='v '+VP[v];const li=$(`[data-s="${i}"]`,BD);li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));$('small',li).textContent=GW[C1[i].g]+' · '+C1[i].sc;const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(C1[i],'x1');const h=$('h6 i',BD);left1()?h&&(h.textContent=left1()):h&&h.remove();$('#hd p').textContent=xSub();xbadge();
- const t=TOK;setTimeout(()=>{delete BD.dataset.lock;if(t!==TOK||PG!=='res'||XP!=='x1')return;const n=C1.findIndex((x,k)=>k>i&&!X1.v[k]),m=n<0?C1.findIndex(x=>!X1.v[C1.indexOf(x)]):n;if(m<0){toast('1차 거르기를 끝냈어요');XP='x2';return RPAGE(1)}X1.sel=m;RPAGE();swapIn($('.xd1b',BD))},CALM?0:1300)}
+ const pg=$$('.xpg i',BD)[i];if(pg)pg.className='v '+VP[v]+' nw';const li=$(`[data-s="${i}"]`,BD);li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));$('small',li).textContent=GW[C1[i].g]+' · '+C1[i].sc;const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(C1[i],'x1');const h=$('h6 i',BD);left1()?h&&(h.textContent=left1()):h&&h.remove();$('#hd p').textContent=xSub();xbadge();
+ const t=TOK;setTimeout(()=>{delete BD.dataset.lock;if(t!==TOK||PG!=='res'||XP!=='x1')return;const n=C1.findIndex((x,k)=>k>i&&!X1.v[k]),m=n<0?C1.findIndex(x=>!X1.v[C1.indexOf(x)]):n;if(m<0){X1.fin=1;return RPAGE()}X1.sel=m;RPAGE();swapIn($('.xd1b',BD))},CALM?0:1300)}
 /* 자세히: C의 오른쪽 상세(DR)에서 기존 역검 위젯 4개가 열려요 */
 function xMore(c){const R=[['분석력',Math.min(96,c.sc+8),c.ok],['실행',c.sc+1,''],['협업',c.sc-13,c.ck],['성실',c.sc+3,'']];DRK='xd';
  show1(`<button class="cx" aria-label="닫기">${IX.x}</button><h2>${c.n}</h2><p class="m">1차 거르기 결과표</p><div class="xd"><section><h6>종합 결과</h6>${xGrade(c)}<p class="xs">${esc(c.s)}</p></section><section><h6>직무 수행 주요 평가</h6><ul class="xr">${R.map(r=>`<li><b>${r[0]}</b><span class="bar"><i style="width:${r[1]}%"></i></span><strong>${r[1]}</strong>${r[2]?`<small>${esc(r[2])}</small>`:''}</li>`).join('')}</ul></section><section><h6>함께 일하면 이런 모습</h6><ul class="xm"><li><i>✓</i>${esc(c.ok)}</li><li><i>✓</i>${esc(c.fit)}</li><li class="w"><i>!</i>${esc(c.ck)}</li></ul></section><section><h6>응답 신뢰</h6><p class="xs">안정 · 페이지 이탈 0회</p></section></div>`);
@@ -1494,18 +1522,18 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='sheet-close')xSheetClos
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#xsheet')){e.stopPropagation();xSheetClose()}},true);
 
 /* ================= 2차 면접 ================= */
-function P2(){const n=MEET[X2.sel],c=P(n),qs=Q2.map((q,i)=>[q,i]).filter(([q])=>q.p===n),cur=X2.v[n];return `<div class="two">
- <section class="cd"><h6>만날 5명</h6><ul class="pk xpk">${MEET.map((m,i)=>{const p=P(m);return `<li><button data-s="${i}" class="${i===X2.sel?'on':''} ${X2.v[m]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${m}<i></i></b><small>${Q2.filter(q=>q.p===m).map(q=>q.t).join(' · ')}</small></span>${xPill(X2.v[m])}</button></li>`}).join('')}</ul></section>
+function P2(){if(X2.fin){X2.fin=0;const h=P2();X2.fin=1;return xFin(h,'xd2',MEET.map(x=>X2.v[x]),['2차 면접','만날 5명을 다 만났어요'],'면접관 세 분의 판정을 모아 최종 3명을 추렸어요','최종 3명 보기')}const n=MEET[X2.sel],c=P(n),qs=Q2.map((q,i)=>[q,i]).filter(([q])=>q.p===n),cur=X2.v[n];return `<div class="two">
+ <section class="cd"><h6>만날 5명${MEET.filter(x=>!X2.v[x]).length?`<i>${MEET.filter(x=>!X2.v[x]).length}</i>`:''}</h6><div class="xpg x5" aria-hidden="true">${MEET.map(x=>`<i class="${X2.v[x]?'v '+VP[X2.v[x]]:''}"></i>`).join('')}</div><ul class="pk xpk">${MEET.map((m,i)=>{const p=P(m);return `<li><button data-s="${i}" class="${i===X2.sel?'on':''} ${X2.v[m]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${m}<i></i></b><small>${Q2.filter(q=>q.p===m).map(q=>q.t).join(' · ')}</small></span>${xPill(X2.v[m])}</button></li>`}).join('')}</ul></section>
  <section class="cd dt xdt xd2"><div class="xn2">${xRing(c,'lg')}<div><h2>${n}</h2><p class="m"><i style="background:${PC[c.c]}"></i>${PN[c.c]}</p></div>${xKgrid(c,'x2',1)}</div>
   ${who()==='실무 리더'?`<dl class="xl2"><div><dt>바로 일할 수 있나</dt><dd>${esc(c.fit)}</dd></div></dl>`:''}
   <div class="xqs">${qs.map(([q,i])=>`<div class="xq2"><h6>${q.t}</h6><b class="qq">${esc(q.q)}</b><p class="m">${esc(q.why)}</p><div class="xsg">${[['g','좋은 답',q.good],['b','걱정 답',q.bad]].map(([k,l,s])=>`<button data-q="${i}" data-a="${k}" class="${X2.chk[i]===k?'on':''}" aria-pressed="${X2.chk[i]===k}"><small>${l}</small>${esc(s)}</button>`).join('')}</div></div>`).join('')}</div>
   <div class="ac">${vbtn(cur)}${xOth(O2[n],!!cur)}</div></section></div>`}
-function B2(){$$('[data-s]',BD).forEach(b=>b.onclick=()=>{X2.sel=+b.dataset.s;RPAGE();swapIn($('.xdt',BD))});
+function B2(){if(X2.fin){$$('[data-s]',BD).forEach(b=>b.onclick=()=>{X2.fin=0;X2.sel=+b.dataset.s;RPAGE();swapIn($('.xdt',BD))});$('#xgo').onclick=()=>{X2.fin=0;XP='x3';RPAGE(1)};swapIn($('.xfb',BD));return}$$('[data-s]',BD).forEach(b=>b.onclick=()=>{X2.sel=+b.dataset.s;RPAGE();swapIn($('.xdt',BD))});
  $$('[data-a]',BD).forEach(b=>b.onclick=()=>{X2.chk[b.dataset.q]=b.dataset.a;$$(`[data-q="${b.dataset.q}"]`,BD).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
  $$('.xdt [data-j]',BD).forEach(b=>b.onclick=()=>j2(b.dataset.j))}
 function j2(v){if(BD.dataset.lock)return;BD.dataset.lock=1;const i=X2.sel,n=MEET[i];X2.v[n]=v;
  $$('.xdt [data-j]',BD).forEach(b=>b.classList.toggle('on',b.dataset.j===v));$('.xdt .xo',BD).classList.add('on');const li=$(`[data-s="${i}"]`,BD);li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));
- const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(P(n),'x2',1);const t=TOK;setTimeout(()=>{delete BD.dataset.lock;if(t!==TOK||PG!=='res'||XP!=='x2')return;const m=MEET.findIndex(x=>!X2.v[x]);if(m<0){toast('2차 면접 판정을 모았어요');XP='x3';return RPAGE(1)}X2.sel=m;RPAGE();swapIn($('.xdt',BD))},CALM?0:1300)}
+ const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(P(n),'x2',1);const pg2=$$('.xpg i',BD)[i];if(pg2)pg2.className='v '+VP[v]+' nw';const l2=MEET.filter(x=>!X2.v[x]).length,h2=$('h6 i',BD);l2?h2&&(h2.textContent=l2):h2&&h2.remove();const t=TOK;setTimeout(()=>{delete BD.dataset.lock;if(t!==TOK||PG!=='res'||XP!=='x2')return;const m=MEET.findIndex(x=>!X2.v[x]);if(m<0){X2.fin=1;return RPAGE()}X2.sel=m;RPAGE();swapIn($('.xdt',BD))},CALM?0:1300)}
 
 /* ================= 최종: 나란히 → 확정 → 보고 ================= */
 function P3(){const F=F3.map(f=>({...f,c:P(f.n)})),hi=j=>Math.max(...F.map(f=>f.k[j][0])),mine=who()==='면접관';
@@ -1632,7 +1660,7 @@ function imJudge(v){if(IMB)return;IMB=1;const o=$('#ximm'),f=$('.imc.fr',o),i=X1
  $$('.imc.bk',o).forEach((b,k)=>b.animate([{},{transform:k===$$('.imc.bk',o).length-1?'none':'translateY(-14px) scale(.95)',opacity:1}],{duration:CALM?1:480,delay:100,easing:XE,fill:'forwards'}));
  /* 뒤쪽 목록에도 바로 반영해요 */
  if(PG==='res'&&XP==='x1'&&WHO!=='실무 리더'){const li=$(`[data-s="${i}"]`,BD);if(li){li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));$('small',li).textContent=GW[C1[i].g]+' · '+C1[i].sc}$('#hd p').textContent=xSub()}
- setTimeout(()=>{IMB=0;if(!$('#ximm'))return;const m=imNext(i);if(m<0){imClose();toast('1차 거르기를 끝냈어요');return}X1.sel=m;imPaint();$('.imh span',o).textContent=`${X1.v.filter(Boolean).length} / ${C1.length}명 판정`},CALM?0:560)}
+ setTimeout(()=>{IMB=0;if(!$('#ximm'))return;const m=imNext(i);if(m<0){imClose();X1.fin=1;if(PG==='res'&&XP==='x1')RPAGE();return}X1.sel=m;imPaint();$('.imh span',o).textContent=`${X1.v.filter(Boolean).length} / ${C1.length}명 판정`},CALM?0:560)}
 function imDrag(f){let sx=0,sy=0,dx=0,dy=0,on=0;const st=$('.xst',f);
  const lab=()=>{const h=Math.abs(dx)>=-dy,v=h?(dx>24?'통과':dx<-24?'탈락':''):(dy<-24?'보류':'');const a=Math.min(1,(h?Math.abs(dx):-dy)/140);st.textContent=v;st.className='xst '+(VP[v]||'');st.style.opacity=v?a:0;return a>=1?v:''};
  f.onpointerdown=e=>{if(IMB||e.button)return;on=1;sx=e.clientX;sy=e.clientY;dx=dy=0;try{f.setPointerCapture(e.pointerId)}catch(_){}f.style.transition='none';f.classList.add('drag')};

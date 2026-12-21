@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#eceef1;color:#0c0d0f;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden;background:#eceef1;color:#0c0d0f;font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -208,64 +208,120 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .dc2 button:hover{background:#2a2c31}
 .dc2 button.on{background:#eab308;color:#0c0d0f}
 .qs button.on{background:#26282d;color:#d4ff3f}
+
+/* ── 지형 패널 하나 ── */
+.app{display:flex;flex-direction:column;height:100vh;min-height:740px;padding:0 clamp(16px,1.6vw,36px) clamp(16px,1.6vw,36px)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:clamp(14px,1.3vw,26px) 6px}
+.crumb small{display:block;font-size:13px;color:#7a7f88;font-weight:500}
+.crumb h1{font-size:clamp(24px,1.7vw,34px);font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.lens{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(15,20,30,.06)}
+.lens button{display:flex;align-items:center;gap:8px;padding:clamp(9px,.7vw,13px) clamp(14px,1.2vw,24px);border-radius:999px;font-size:clamp(14px,.9vw,16px);font-weight:600;color:#5d626b;transition:background .25s,color .25s}
+.lens button:hover{color:#0c0d0f}
+.lens button.on{background:#0c0d0f;color:#fff}
+.tools{display:flex;gap:8px;justify-content:flex-end}
+.top .hb{background:#fff;color:#3a3d43;box-shadow:0 8px 24px rgba(15,20,30,.06)}
+.top .hb:hover{background:#f4f5f7}.top .hb.on{background:#0c0d0f;color:#fff}
+.top .sg{background:#fff;box-shadow:0 8px 24px rgba(15,20,30,.06)}
+.top .sg button{color:#5d626b}.top .sg button.on{background:#0c0d0f;color:#fff}
+.tp{flex:1;min-height:0;background:#0c0d0f;color:#fff;border-radius:clamp(26px,2vw,38px);display:grid;grid-template-columns:clamp(236px,15.5vw,330px) minmax(0,1fr) clamp(340px,25vw,540px);overflow:hidden}
+.rail{padding:clamp(18px,1.4vw,28px) 12px clamp(18px,1.4vw,28px) clamp(14px,1.1vw,22px);border-right:1px solid #1a1c20;display:flex;flex-direction:column;gap:12px;min-height:0}
+.rh{font-size:12px;color:#7d828b;font-weight:600;letter-spacing:.02em;padding:0 10px}
+#rail{display:flex;flex-direction:column;gap:6px}
+#rail button{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;gap:4px 12px;align-items:center;text-align:left;padding:12px;border-radius:18px;transition:background .2s,box-shadow .2s}
+#rail button:hover{background:#15171a}
+#rail button.on{background:#1b1d21;box-shadow:inset 0 0 0 1.5px var(--tone)}
+#rail img{grid-row:1/3;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #0c0d0f,0 0 0 3.5px var(--tone)}
+#rail b{display:block;font-size:16px;font-weight:700}
+#rail small{display:block;font-size:12px;color:#8b9098;margin-top:2px}
+#rail small.dc{color:#eab308}
+#rail em{font-style:normal;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#rail .fl{grid-column:2/4;font-size:12px;font-weight:600;color:#ff6b78;background:rgba(255,77,94,.1);border-radius:999px;padding:4px 9px;justify-self:start}
+.stage{position:relative;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.qa{padding:clamp(20px,1.6vw,32px) clamp(22px,1.8vw,36px) 0;position:relative;z-index:2;pointer-events:none}
+.qa small{font-size:clamp(13px,.85vw,15px);color:#8b9098;font-weight:500}
+.qa h2{font-size:clamp(26px,2.1vw,44px);font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.15;transition:color .3s}
+.qa h2.r{color:#ff6b78}
+.stage .dt-c{grid-area:auto;position:relative;min-height:0}
+.stage .dt-b{grid-area:auto}
+.stage .qa{grid-area:auto}
+.stage .lg{top:auto;bottom:4px;left:clamp(22px,1.8vw,36px)}
+.tp[data-lens="1"] .lg,.tp[data-lens="3"] .lg{opacity:0}
+.tp:not([data-lens="0"]) .dt-b{opacity:.35}
+.stage .dt-b{padding:8px clamp(22px,1.8vw,36px) clamp(20px,1.6vw,30px)}
+.dt-r{grid-area:auto;flex-direction:column;gap:12px;padding:clamp(18px,1.4vw,28px) clamp(18px,1.4vw,28px) clamp(18px,1.4vw,28px) 0}
+#dEv{flex:1;min-height:0;display:flex}
+.tp:not([data-lens="0"]) .stp{display:none}
+.stp{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#16181b;border-radius:20px;padding:8px}
+.stp li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:14px;cursor:pointer;position:relative;text-align:center;transition:background .2s}
+.stp li:hover,.stp li.on{background:#22252a}
+.stp .mk{width:26px;height:26px;position:relative;z-index:1}
+.stp li:not(:last-child)::after{content:"";position:absolute;top:22px;left:calc(50% + 15px);width:calc(100% - 26px);height:2px;border-radius:2px;background:var(--g)}
+.stp li.sig::after{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px);opacity:.55}
+.stp li.sig.dc::after{background:var(--g);opacity:1}
+.stp b{font-size:12px;font-weight:600;color:#9aa0a8}
+.stp em{font-style:normal;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.stp li.sig em{color:#ff6b78}.stp li.top em{font-size:12px;color:#d4ff3f}.stp li.top.dc em{color:#eab308}
+.ev h4{font-size:13px;color:#8b9098;font-weight:600;margin-top:4px}
+.axr{grid-template-columns:64px 1fr 32px 30px}
+.axr small{font-size:12px;font-weight:700;color:#8b9098;text-align:right}
+.axr small.m{color:#ff6b78}
+.axr.u{background:rgba(255,77,94,.08)}
+.vid.sm{aspect-ratio:16/8}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 0 2px}
+.lg2{position:relative}
+.lg2>i{display:block;height:8px;border-radius:8px;background:var(--g)}
+.lg2>i.h{background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 8px);height:2px;margin:3px 0}
+.lg2>b{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:#d4ff3f;box-shadow:0 0 0 3px #16181b}
+.lg2>b.m{background:#ff4d5e}
+.lg2 span{display:block;margin-top:10px;font-size:12px;color:#8b9098;font-weight:600}
+.cv .chips{margin-bottom:2px}
+@media (max-width:1400px){.top{grid-template-columns:auto 1fr auto}.lens{justify-self:center}}
+
+#rail em i{font-style:normal;font-size:12px;color:#8b9098;font-weight:600;margin-right:6px}
+.tp:not([data-lens="0"]) .dt-b{opacity:0;pointer-events:none}
+.mx{display:flex;flex-direction:column;gap:2px}
+.mh{display:grid;grid-template-columns:64px 1fr 34px;gap:12px;padding:0 12px 6px}
+.mh>div{position:relative;height:14px}
+.mh>div small{position:absolute;transform:translateX(-50%);font-size:11px;color:#7d828b;white-space:nowrap}
+.mh>small{font-size:11px;color:#7d828b;text-align:right}
+.mr{display:grid;grid-template-columns:64px 1fr 34px;gap:12px;align-items:center;text-align:left;padding:14px 12px;border-radius:14px;transition:background .2s}
+.mr:hover{background:#1b1d21}.mr.on{background:#22252a}
+.mr>span{font-size:14px;color:#b9bdc4;font-weight:600}.mr.on>span{color:#fff}
+.mr>small{font-size:13px;font-weight:700;color:#8b9098;text-align:right;font-variant-numeric:tabular-nums}
+.mt{position:relative;height:22px}
+.mt::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#2a2c31;border-radius:2px}
+.mt>i{position:absolute;top:0;bottom:0;border-left:1.5px dashed rgba(255,255,255,.45)}
+.mt>b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 2.5px #16181b;transition:transform .2s;cursor:pointer}
+.mt>b:hover{transform:scale(1.4)}
+.mt>b.me{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2.5px #16181b,0 0 0 4.5px var(--tone);z-index:1}
+.mt>b em{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.pl4{display:flex;flex-wrap:wrap;gap:14px;padding:4px 12px 0}
+.pl4 span{display:flex;align-items:center;gap:6px;font-size:13px;color:#9aa0a8}
+.pl4 span.me{color:#fff;font-weight:600}
+.pl4 i{width:9px;height:9px;border-radius:50%;background:var(--tone)}
 </style>
 </head>
 <body>
-
-<header class="ph">
- <div class="who">
-  <img class="av" id="hImg" src="../sheet2/img/c1.jpg" alt="">
-  <div><small>하반기 데이터 분석가 공채</small><h1 id="hName">윤태오</h1><p><b id="hType">창의 · 탐색</b><span id="hJob"></span></p></div>
- </div>
- <div class="hs">
-  <div class="gr"><small>AI 분석 등급</small><b id="hScore">82<span>/100</span></b></div>
-  <div class="gr h"><small>판정</small><b id="hDec">판단 대기</b></div>
- </div>
-</header>
-
-<main class="grid">
- <section class="card w-s" id="wS">
-  <div class="ch"><h3>루트<span class="nm">윤태오</span></h3><div class="nav"><button class="rb" data-nav="-1" aria-label="이전 지원자"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb" data-nav="1" aria-label="다음 지원자"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-  <div class="cvw"><canvas id="cvS"></canvas></div>
-  <div class="cf"><button class="pb" id="pbS" aria-label="재생"></button><div class="bars" id="brS"><i></i><i></i><i></i><i></i></div></div>
+<div class="app">
+ <header class="top">
+  <div class="crumb"><small>하반기 데이터 분석가 공채 · 결과표</small><h1>지형</h1></div>
+  <nav class="lens" id="lens">
+   <button class="on" data-l="0"><svg class="i" viewBox="0 0 24 24"><path d="M4 19c3 0 4-4 7-4s3-6 6-6 3-4 3-4"/><circle cx="4" cy="19" r="1.6"/></svg>여정</button>
+   <button data-l="1"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 7v5l3 2"/></svg>요구 수준</button>
+   <button data-l="2"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h3l2-5 4 10 3-7 2 2h4"/></svg>근거</button>
+   <button data-l="3"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg>비교</button>
+  </nav>
+  <div class="tools"><button class="hb" id="dAnno">읽는 법</button><div class="sg" id="dSeg"><button class="on" data-v="0">입체</button><button data-v="1">평면</button></div></div>
+ </header>
+ <section class="tp" id="tp" data-lens="0">
+  <aside class="rail"><small class="rh">같은 공고 4명</small><div id="rail"></div></aside>
+  <div class="stage">
+   <div class="qa"><small id="qQ"></small><h2 id="qA"></h2></div>
+   <div class="dt-c"><canvas id="cvD"></canvas><div class="lg"><span><i style="background:#d4ff3f"></i>근거가 분명해요</span><span><i style="background:#ff4d5e"></i>확인이 필요해요</span><span><i class="d"></i>사람이 갈 길</span><span><i style="background:#eab308"></i>사람이 간 길</span></div></div>
+   <footer class="dt-b"><button class="pb" id="pbD" aria-label="재생"></button><div class="lbars" id="brD"></div></footer>
+  </div>
+  <aside class="dt-r"><ol class="stp" id="dStops"></ol><div id="dEv"></div></aside>
  </section>
-
- <section class="card w-m" id="wM">
-  <div class="ch"><h3>루트<span class="nm">윤태오</span></h3><button class="rb" data-open="1" aria-label="크게 보기"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
-  <div class="mb"><div class="cvw"><canvas id="cvM"></canvas></div><ol class="stops" id="mStops"></ol></div>
-  <div class="cf"><button class="pb" id="pbM" aria-label="재생"></button><div class="bars" id="brM"><i></i><i></i><i></i><i></i></div></div>
- </section>
-
- <section class="card w-t" id="wT">
-  <div class="ch"><h3>지형<span class="nm">윤태오</span></h3><button class="rb" data-open="2" aria-label="크게 보기"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
-  <div class="cvw"><canvas id="cvT"></canvas></div>
- </section>
-
- <div class="cmp" id="cmp"></div>
- <div class="ucr">
-  <section class="card uc" data-u="0"><div class="uh"><h3>요구 수준에 못 미친 역량</h3><em id="u0"></em></div><div class="cvw"><canvas id="cvU0"></canvas></div></section>
-  <section class="card uc" data-u="1"><div class="uh"><h3>근거가 흔들리는 구간</h3><em id="u1"></em></div><div class="cvw"><canvas id="cvU1"></canvas></div></section>
-  <section class="card uc" data-u="2"><div class="uh"><h3>같은 공고에서의 높이</h3><em id="u2"></em></div><div class="cvw"><canvas id="cvU2"></canvas></div></section>
- </div>
-</main>
-
-<div id="scrim"></div>
-<div class="dt" id="dt">
- <div class="dt-in">
-  <header class="dt-top">
-   <h2>루트<span id="dName">윤태오</span></h2>
-   <button class="hb" id="dAnno">읽는 법</button><div class="sg" id="dSeg"><button class="on" data-v="0">입체</button><button data-v="1">평면</button><button data-v="2">4명 비교</button></div>
-   <div class="nav"><button class="rb" data-nav="-1" aria-label="이전 지원자"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rb" data-nav="1" aria-label="다음 지원자"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="rb" id="dClose" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  </header>
-  <aside class="dt-l">
-   <div class="pp"><img id="dImg" src="../sheet2/img/c1.jpg" alt=""><div><b id="dPN">윤태오</b><small id="dPT">창의 · 탐색</small></div></div>
-   <div class="big"><b id="dScore">82</b><span>AI 분석 등급<br>판정은 사람이 남겨요</span></div>
-   <ol class="stops" id="dStops"></ol>
-  </aside>
-  <div class="dt-c"><canvas id="cvD"></canvas><div class="lg"><span><i style="background:#d4ff3f"></i>근거가 분명해요</span><span><i style="background:#ff4d5e"></i>확인이 필요해요</span><span><i class="d"></i>사람이 갈 길</span><span><i style="background:#eab308"></i>사람이 간 길</span></div></div>
-  <aside class="dt-r" id="dEv"></aside>
-  <footer class="dt-b"><button class="pb" id="pbD" aria-label="재생"></button><div class="lbars" id="brD"></div></footer>
- </div>
 </div>
 <div id="tip"></div>
 
@@ -570,147 +626,125 @@ class Player{
  }
 }
 
-/* ── 페이지 ── */
-let cur=0;
+/* ── 지형 패널 ── */
+let cur=0,lens=0,viewMode=0,cmpM=-1;
+const dOpen=true;
 const $=s=>document.querySelector(s);
-const vS=new View($('#cvS'),{bubble:true,N:34,live:()=>!dOpen});
-const vM=new View($('#cvM'),{N:34,live:()=>!dOpen});
-const vT=new View($('#cvT'),{e:Math.PI/2,eT:Math.PI/2,N:30,swayA:.25,live:()=>!dOpen});
-const vD=new View($('#cvD'),{big:true,N:45,bubble:true,swayA:.06,live:()=>dOpen});
-const pS=new Player({views:[vS],btn:$('#pbS'),segs:[...document.querySelectorAll('#brS i')],pauseT:1});
-const pM=new Player({views:[vM],btn:$('#pbM'),segs:[...document.querySelectorAll('#brM i')],onStop:i=>markList('#mStops',i)});
+const vD=new View($('#cvD'),{big:true,N:45,bubble:true,swayA:.06});
 $('#brD').innerHTML=LEG.map((l,j)=>`<div data-j="${j}"><i></i><span>${l}</span></div>`).join('');
 const pD=new Player({views:[vD],btn:$('#pbD'),segs:[...document.querySelectorAll('#brD i')],leg:2.3,pauseT:2.2,onStop:i=>showStop(i)});
-const PL=[pS,pM,pD];
-pS.btn.onclick=()=>pS.toggle();pM.btn.onclick=()=>pM.toggle();pD.btn.onclick=()=>pD.toggle();
-
-function listHTML(c){const E=evProfile(c),dc=DEC[C.indexOf(c)]?' dc':'';return stopsOf(c).map((s,i)=>`<li class="${s.k}${dc}" data-i="${i}" style="--g:${i<4?legGrad(E,i,'180deg',DEC[C.indexOf(c)]):'none'}">${mkSVG(s.k)}<div><b>${s.t}</b><small>${s.sub}</small></div><em>${s.v}</em></li>`).join('')}
-function markList(sel,i){document.querySelectorAll(sel+' li').forEach((li,j)=>li.classList.toggle('on',j===i))}
-function bindList(sel,view,onClick){const el=$(sel);
- el.addEventListener('mouseover',e=>{const li=e.target.closest('li');view.hl=li?+li.dataset.i:-1});
- el.addEventListener('mouseleave',()=>view.hl=-1);
- el.addEventListener('click',e=>{const li=e.target.closest('li');if(li)onClick(+li.dataset.i)});}
-bindList('#mStops',vM,i=>openDetail($('#wM'),i));
-bindList('#dStops',vD,i=>pD.jump(i));
-vM.onHover=i=>markList('#mStops',i>=0?i:pM.s>0?vM.active:-1);
-vS.onClick=()=>openDetail($('#wS'),vS.active>=0?vS.active:null);
-vS.onStop=i=>openDetail($('#wS'),i);
-vM.onClick=()=>openDetail($('#wM'),vM.active>=0?vM.active:null);
-vM.onStop=i=>openDetail($('#wM'),i);
-vT.onClick=()=>openDetail($('#wT'),null,1);
-vT.onStop=i=>openDetail($('#wT'),i,1);
-vD.onPick=g=>setCand(g);
-vD.onStop=(i,cl)=>{pD.jump(i);if(cl!=null){const b=document.querySelector(`#dEv .clips button[data-j="${cl}"]`);b&&b.click()}};
-
-// 비교 카드
-const cmp=$('#cmp');
-cmp.innerHTML=C.map((c,i)=>`<section class="card mc" data-i="${i}" style="--tone:${c.tone}"><div class="ch"><span class="l"><img src="${IMG(c.img)}" alt="">${c.name}</span><em>${c.score}</em></div><div class="cvw"><canvas></canvas></div></section>`).join('');
-const vC=[...cmp.querySelectorAll('.mc')].map((el,i)=>{const v=new View(el.querySelector('canvas'),{mini:true,labels:false,ticks:false,N:22,yaw:.3+i*.4,swayA:.18,live:()=>!dOpen});v.setCand(C[i],true);v.onClick=()=>setCand(i);v.onStop=()=>setCand(i);return v});
-
+const PL=[pD];
+pD.btn.onclick=()=>{if(lens!==0)setLens(0);pD.toggle()};
 const GH=C.map(c=>build(params(c)));
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?a:b)};
+const underOf=c=>c.ax.map((v,k)=>v<REQ?k:-1).filter(k=>k>=0);
+
+function stepHTML(c){const E=evProfile(c),d=DEC[C.indexOf(c)],dc=d?' dc':'';return stopsOf(c).map((s,i)=>`<li class="${s.k}${dc}" data-i="${i}" style="--g:${i<4?legGrad(E,i,'90deg',d):'none'}">${mkSVG(s.k)}<b>${s.t}</b><em>${s.v}</em></li>`).join('')}
+function markList(sel,i){document.querySelectorAll(sel+' li').forEach((li,j)=>li.classList.toggle('on',j===i))}
+{const el=$('#dStops');
+ el.addEventListener('mouseover',e=>{const li=e.target.closest('li');vD.hl=li?+li.dataset.i:-1});
+ el.addEventListener('mouseleave',()=>vD.hl=-1);
+ el.addEventListener('click',e=>{const li=e.target.closest('li');if(li){if(lens!==0)setLens(0);pD.jump(+li.dataset.i)}});}
+vD.onPick=g=>setCand(g);
+vD.onStop=(i,cl)=>{if(lens===1||lens===3)return;if(lens!==0&&!(lens===2&&cl!=null))setLens(0);if(lens===2){selClip(cl);return}pD.jump(i);if(cl!=null){const b=document.querySelector(`#dEv .clips button[data-j="${cl}"]`);b&&b.click()}};
+
+function railHTML(){const val=c=>cmpM<0?c.score:c.ax[cmpM],ord=C.map((c,i)=>i);if(lens===3)ord.sort((a,b)=>val(C[b])-val(C[a]));return ord.map((i,rk)=>{const c=C[i];const d=DEC[i],g=c.gap;return `<button data-i="${i}" class="${i===cur?'on':''}" style="--tone:${c.tone}"><img src="${IMG(c.img)}" alt=""><div><b>${c.name}</b><small class="${d?'dc':''}">${d?DECT[d]:'판단 대기'}</small></div><em>${lens===3?`<i>${rk+1}위</i>${val(c)}`:c.score}</em><span class="fl">${AX[g.ax]} ${c.ax[g.ax]} 확인</span></button>`}).join('')}
+function paintRail(){const r=$('#rail');r.innerHTML=railHTML();
+ r.querySelectorAll('button').forEach(b=>{b.onmouseenter=()=>{if(lens===3)vD.ghHi=+b.dataset.i};b.onmouseleave=()=>vD.ghHi=null;b.onclick=()=>{vD.ghHi=null;setCand(+b.dataset.i)}})}
+
+function paintQ(){const c=C[cur],q=$('#qQ'),a=$('#qA');a.classList.remove('r');
+ if(lens===0){q.textContent=`${c.name} · 전형을 어떻게 올라왔나요`;const d=DEC[cur];a.textContent=d?`2차 면접 · ${DECT[d]}`:`확인할 것 1곳 · 2차 면접 판단 대기`}
+ if(lens===1){const u=underOf(c);q.textContent=`${c.name} · 요구 수준 ${REQ}에 못 미친 역량`;a.textContent=u.length?u.map(k=>`${AX[k]} ${c.ax[k]}`).join(' · '):'모두 넘어요';a.classList.toggle('r',u.length>0)}
+ if(lens===2){q.textContent=`${c.name} · 근거가 흔들린 곳`;a.textContent=`${c.gap.t} 답변이 이력서와 어긋나요`;a.classList.add('r')}
+ if(lens===3){const val=x=>cmpM<0?x.score:x.ax[cmpM],rk=C.map(val).sort((x,y)=>y-x).indexOf(val(c))+1;q.textContent=`${c.name} · ${cmpM<0?'종합':AX[cmpM]} 기준 같은 공고 4명 중`;a.textContent=`${rk}위 · ${val(c)}`}
+}
+function setLens(L){
+ lens=L;$('#tp').dataset.lens=L;document.querySelectorAll('#lens button').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
+ const c=C[cur];
+ vD.ghost=L===1||L===3;vD.only=L===1?cur:null;vD.selAxes=L===1?underOf(c):null;vD.selAx=L===3?cmpM:-1;vD.hlAxis=-1;
+ vD.eT=viewMode===1?Math.PI/2:(L===1||L===3)?.95:.3;
+ if(vD.ghost)setAnno(false);paintRail();
+ if(L===0){pD.jump(pD.cur>=0?pD.cur:0)}
+ else{pD.pause();if(L===2){pD.s=SS[3];pD.next=4;pD.cur=3;vD.active=3;vD.ripple(3)}else vD.active=-1;renderLens()}
+ paintQ();
+}
+function renderLens(){if(lens===1)renderReq();if(lens===2)renderEvid();if(lens===3)renderCompare()}
+document.querySelectorAll('#lens button').forEach(b=>b.onclick=()=>setLens(+b.dataset.l));
+
 function paintDec(){const c=C[cur],d=DEC[cur],E=evProfile(c);
- [pS,pM,pD].forEach(pl=>pl.segs.forEach((el,j)=>el.style.setProperty('--g',legGrad(E,j,'90deg',d))));
- $('#hDec').textContent=d?DECT[d]:'판단 대기';
- $('#mStops').innerHTML=listHTML(c);$('#dStops').innerHTML=listHTML(c);markList('#dStops',pD.cur??-1);
- [vS,vM,vT,vD].forEach(v=>v.stops=stopsOf(c));}
-function decide(k){if(DEC[cur]===k)delete DEC[cur];else DEC[cur]=k;paintDec();showStop(4);[vD,vS,vM,vT].forEach(v=>v.ripple(4));
- const pl=pD;pl.s=1;pl.next=5;pl.segs.forEach((el,j)=>el.style.setProperty('--f',1))}
-const vU0=new View($('#cvU0'),{e:Math.PI/2,eT:Math.PI/2,N:24,ghost:true,swayA:.2,live:()=>!dOpen});
-const vU1=new View($('#cvU1'),{N:30,bubble:true,swayA:.08,live:()=>!dOpen});
-const vU2=new View($('#cvU2'),{e:.95,eT:.95,N:24,ghost:true,labels:false,ticks:false,swayA:.15,live:()=>!dOpen});
-const UV=[vU0,vU1,vU2];
-document.querySelectorAll('.uc').forEach(el=>el.onclick=()=>{const u=+el.dataset.u;u===0?openDetail(el,1,0,true):u===1?openDetail(el,3):openDetail(el,0,2)});
-UV.forEach((v,u)=>{v.onClick=()=>document.querySelectorAll('.uc')[u].click();v.onStop=v.onClick;v.onPick=v.onClick});
-function paintUse(){const c=C[cur],under=c.ax.map((v,k)=>v<REQ?k:-1).filter(k=>k>=0);
- vU0.only=cur;vU0.selAxes=under;$('#u0').textContent=under.length?under.map(k=>`${AX[k]} ${c.ax[k]}`).join(' · '):'모두 넘어요';$('#u0').classList.toggle('r',under.length>0);
- vU1.progress=SS[3];vU1.active=3;$('#u1').textContent=`${c.gap.t} 답변이 이력서와 어긋나요`;
- const rk=C.map(x=>x.score).sort((a,b)=>b-a).indexOf(c.score)+1;$('#u2').textContent=`4명 중 ${rk}위 · ${c.score}`;}
+ pD.segs.forEach((el,j)=>el.style.setProperty('--g',legGrad(E,j,'90deg',d)));
+ $('#dStops').innerHTML=stepHTML(c);markList('#dStops',pD.cur??-1);vD.stops=stopsOf(c);paintRail();paintQ()}
+function decide(k){if(DEC[cur]===k)delete DEC[cur];else DEC[cur]=k;paintDec();showStop(4);vD.ripple(4);
+ pD.s=1;pD.next=5;pD.segs.forEach(el=>el.style.setProperty('--f',1))}
+
 function setCand(i,instant){
  cur=(i+C.length)%C.length;const c=C[cur];
  document.documentElement.style.setProperty('--tone',c.tone);
- $('#hImg').src=$('#dImg').src=IMG(c.img);
- $('#hName').textContent=$('#dPN').textContent=c.name;
- $('#hType').textContent=$('#dPT').textContent=c.type;
- $('#hJob').textContent=c.job;
- $('#hScore').innerHTML=`${c.score}<span>/100</span>`;$('#dScore').textContent=c.score;
- document.querySelectorAll('.nm').forEach(n=>n.textContent=c.name);$('#dName').textContent=c.name;
- $('#mStops').innerHTML=listHTML(c);$('#dStops').innerHTML=listHTML(c);
- [vS,vM,vT,vD,vU0,vU1,vU2].forEach(v=>v.setCand(c,instant));paintUse();
- cmp.querySelectorAll('.mc').forEach((el,j)=>el.classList.toggle('on',j===cur));
- pS.reset();pM.reset();
+ vD.setCand(c,instant);
  paintDec();
- if(dOpen){pD.jump(pD.cur??0)}
+ setLens(lens);
 }
-document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=e=>{e.stopPropagation();setCand(cur+ +b.dataset.nav)});
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.closest('.card'),null,b.dataset.open==='2'?1:0));
 
-/* ── 근거 패널 ── */
-let cmpM=-1;
-const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?a:b)};
+/* ── 렌즈별 답 패널 ── */
+function bars(c,ks,hl){return `<div class="axl">${ks.map(k=>{const v=c.ax[k],d=v-REQ;return `<div class="axr${hl&&hl.includes(k)?' u':''}" data-ax="${k}"><span>${AX[k]}</span><div class="tr"><i class="${v<REQ?'lo':''}" data-w="${v}"></i><b style="left:${REQ}%"></b></div><em>${v}</em><small class="${d<0?'m':''}">${d<0?d:'+'+d}</small></div>`}).join('')}</div>`}
+function gapCard(c){const g=c.gap;return `<div class="gp"><small>이력서</small><q>${g.res}</q></div><span class="gx">어긋나요</span><div class="gp a"><div><small>1차 영상 · ${g.t}</small><q>${g.ans}</q></div><img src="${IMG(c.img)}" alt=""></div>`}
+function wire(ev,base){
+ requestAnimationFrame(()=>ev.querySelectorAll('.tr i').forEach(x=>x.style.width=x.dataset.w+'%'));
+ ev.querySelectorAll('.axr').forEach(r=>{r.onmouseenter=()=>vD.hlAxis=+r.dataset.ax;r.onmouseleave=()=>vD.hlAxis=base})}
+function renderReq(){const c=C[cur],u=underOf(c),ev=$('#dEv');
+ const tail=u.includes(c.gap.ax)?`<h4>${AX[c.gap.ax]}의 근거</h4>${gapCard(c)}`:`<h4>2차 면접에서 물어볼 것</h4><div class="qs">${c.qs.map(q=>`<div><p>${q}</p></div>`).join('')}</div>`;
+ ev.innerHTML=`<div class="ev"><div class="req">요구 ${REQ}</div>${bars(c,[0,1,2,3,4],u)}${tail}</div>`;wire(ev,-1)}
+function selClip(j){const c=C[cur],x=c.clips[j];vD.hl=10+j;$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];document.querySelectorAll('#dEv .clips button').forEach(o=>o.classList.toggle('on',+o.dataset.j===j))}
+function renderEvid(){const c=C[cur],ev=$('#dEv'),E=evProfile(c),d=DEC[cur];
+ const strip=`<div class="strip">${[0,1,2,3].map(j=>`<div class="lg2" style="--g:${legGrad(E,j,'90deg',d)}">${j===3&&!d?'<i class="h"></i>':'<i></i>'}${E.beads.filter(b=>b.s>=SS[j]&&b.s<SS[j+1]).map(b=>`<b class="${b.v<0?'m':''}" style="left:${(b.s-SS[j])/(SS[j+1]-SS[j])*100}%"></b>`).join('')}<span>${LEG[j]}</span></div>`).join('')}</div>`;
+ ev.innerHTML=`<div class="ev">${strip}<div class="vid sm"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div><h4>어긋난 곳</h4>${gapCard(c)}</div>`;
+ ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>selClip(+b.dataset.j));wire(ev,-1);vD.hl=-1}
 function renderCompare(){
  const m=cmpM,val=c=>m<0?c.score:c.ax[m];
  const rows=C.map((c,i)=>({c,i,v:val(c)})).sort((a,b)=>b.v-a.v),hi=rows[0],lo=rows[rows.length-1],under=rows.filter(r=>r.v<REQ);
  const line=m<0?`${jo(hi.c.name,'이','가')} 가장 높고, ${jo(lo.c.name,'과','와')} ${hi.v-lo.v}점 차이예요`
-  :`${jo(AX[m],'은','는')} ${jo(hi.c.name,'이','가')} 가장 높아요. `+(under.length?`${under.map(r=>r.c.name).join(' · ')}은 요구 수준보다 낮아요`:'모두 요구 수준을 넘어요');
- $('#dEv').innerHTML=`<div class="ev cv"><div class="evh"><div><small>같은 공고 4명</small><h3>비교 기준</h3></div></div>
-  <div class="chips"><button data-m="-1" class="${m<0?'on':''}">종합</button>${AX.map((a,k)=>`<button data-m="${k}" class="${m===k?'on':''}">${a}</button>`).join('')}</div>
-  <p class="cl">${line}</p>
-  <div class="rk">${rows.map((r,k)=>{const g=r.c.gap;return `<button data-i="${r.i}" class="${r.i===cur?'me':''}" style="--tone:${r.c.tone}"><span class="n">${k+1}</span><img src="${IMG(r.c.img)}" alt=""><div class="b"><b>${r.c.name}</b><small>${AX[g.ax]} ${r.c.ax[g.ax]} 확인</small><div class="tr"><i data-w="${r.v}" class="${r.v<REQ?'lo':''}"></i><b style="left:${REQ}%"></b></div></div><em>${r.v}</em></button>`}).join('')}</div></div>`;
- const ev=$('#dEv');requestAnimationFrame(()=>ev.querySelectorAll('.tr i').forEach(x=>x.style.width=x.dataset.w+'%'));
- ev.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cmpM=+b.dataset.m;vD.selAx=cmpM;renderCompare()});
- ev.querySelectorAll('.rk button').forEach(b=>{b.onmouseenter=()=>vD.ghHi=+b.dataset.i;b.onmouseleave=()=>vD.ghHi=null;b.onclick=()=>{vD.ghHi=null;setCand(+b.dataset.i)}});
+  :`${jo(hi.c.name,'이','가')} 가장 높아요. `+(under.length?`${under.map(r=>r.c.name).join(' · ')}은 요구 수준보다 낮아요`:'모두 요구 수준을 넘어요');
+ const X=v=>clamp((v-50)/50)*100;
+ const mat=[-1,0,1,2,3,4].map(k=>{const vs=C.map(c=>k<0?c.score:c.ax[k]);return `<button class="mr${k===m?' on':''}" data-m="${k}"><span>${k<0?'종합':AX[k]}</span><div class="mt"><i style="left:${X(REQ)}%"></i>${C.map((c,i)=>`<b class="${i===cur?'me':''}" style="left:${X(vs[i])}%;--tone:${c.tone}" data-i="${i}">${i===cur?`<em>${vs[i]}</em>`:''}</b>`).join('')}</div><small>${Math.max(...vs)-Math.min(...vs)}</small></button>`}).join('');
+ $('#dEv').innerHTML=`<div class="ev cv"><p class="cl">${line}</p><div class="mx"><div class="mh"><span></span><div><small style="left:0">50</small><small style="left:${X(REQ)}%">요구 ${REQ}</small><small style="left:100%">100</small></div><small>차이</small></div>${mat}</div>
+  <div class="pl4">${C.map((c,i)=>`<span style="--tone:${c.tone}" class="${i===cur?'me':''}"><i></i>${c.name}</span>`).join('')}</div></div>`;
+ const ev=$('#dEv');
+ ev.querySelectorAll('.mr').forEach(b=>b.onclick=()=>{cmpM=+b.dataset.m;vD.selAx=cmpM;renderCompare();paintQ();paintRail()});
+ ev.querySelectorAll('.mt b').forEach(b=>{b.onmouseenter=()=>vD.ghHi=+b.dataset.i;b.onmouseleave=()=>vD.ghHi=null});
 }
 function showStop(i){
  pD.cur=i;markList('#dStops',i);
- if(vD.ghost){renderCompare();return}
+ if(lens!==0)return;
  document.querySelectorAll('#brD>div').forEach((d,j)=>d.classList.toggle('on',j===i-1));
  if(i<0)return;
  const c=C[cur],st=stopsOf(c)[i];
- const head=`<div class="evh">${mkSVG(st.k)}<div><small>${i} / 4</small><h3>${st.t}<em>${st.v}</em></h3></div></div>`;
+ const head=`<div class="evh"><div><small>${i} / 4</small><h3>${st.t}<em>${st.v}</em></h3></div></div>`;
  let body='';
  if(i===0)body=`<div class="cvl">${c.cv.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
- if(i===1)body=`<div class="req">요구 ${REQ}</div><div class="axl">${c.ax.map((v,k)=>`<div class="axr" data-ax="${k}"><span>${AX[k]}</span><div class="tr"><i class="${v<REQ?'lo':''}" data-w="${v}"></i><b style="left:${REQ}%"></b></div><em>${v}</em></div>`).join('')}</div>`;
+ if(i===1)body=`<div class="req">요구 ${REQ}</div>${bars(c,[0,1,2,3,4])}`;
  if(i===2)body=`<div class="vid"><img src="${IMG(c.img)}" alt=""><span class="tc" id="vTc">${c.clips[0][0]}</span><span class="pl"></span><p id="vSub">${c.clips[0][1]}</p></div><div class="clips">${c.clips.map((x,j)=>`<button class="${j?'':'on'}" data-j="${j}"><time>${x[0]}</time><span>${x[1]}</span><b class="tg ${x[2]==='감점'?'m':''}">${x[2]}</b></button>`).join('')}</div>`;
- if(i===3){const g=c.gap,v=c.ax[g.ax];body=`<div class="gp"><small>이력서</small><q>${g.res}</q></div><span class="gx">어긋나요</span><div class="gp a"><div><small>1차 영상 · ${g.t}</small><q>${g.ans}</q></div><img src="${IMG(c.img)}" alt=""></div><div><div class="req">요구 ${REQ}</div><div class="axr" data-ax="${g.ax}"><span>${AX[g.ax]}</span><div class="tr"><i class="${v<REQ?'lo':''}" data-w="${v}"></i><b style="left:${REQ}%"></b></div><em>${v}</em></div></div>`}
- if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div><div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div><p class="hm">${d?'사람이 정상까지 길을 냈어요':'판정은 면접관이 남겨요'}<span>2차 면접에서 물어볼 것</span></p><div class="qs">${c.qs.map(q=>`<div><p>${q}</p><button>담기</button></div>`).join('')}</div>`}
+ if(i===3)body=gapCard(c)+`<div><div class="req">요구 ${REQ}</div>${bars(c,[c.gap.ax])}</div>`;
+ if(i===4){const d=DEC[cur];body=`<div class="iv"><img src="${IMG(IV.img)}" alt=""><div><b>${IV.name} 면접관</b><small>${d?DECT[d]+'을 남겼어요':'2차 면접 담당'}</small></div></div><div class="dc2"><button class="${d==='go'?'on':''}" data-k="go">다음 단계로</button><button class="${d==='hold'?'on':''}" data-k="hold">보류</button></div><h4>2차 면접에서 물어볼 것</h4><div class="qs">${c.qs.map(q=>`<div><p>${q}</p><button>담기</button></div>`).join('')}</div>`}
  const ev=$('#dEv');ev.innerHTML=`<div class="ev">${head}${body}</div>`;
- requestAnimationFrame(()=>ev.querySelectorAll('.tr i').forEach(x=>x.style.width=x.dataset.w+'%'));
- vD.hlAxis=i===3?c.gap.ax:-1;
- ev.querySelectorAll('.axr').forEach(r=>{r.onmouseenter=()=>vD.hlAxis=+r.dataset.ax;r.onmouseleave=()=>vD.hlAxis=i===3?c.gap.ax:-1});
+ const base=i===3?c.gap.ax:-1;vD.hlAxis=base;wire(ev,base);
  ev.querySelectorAll('.clips button').forEach(b=>b.onclick=()=>{const x=c.clips[+b.dataset.j];$('#vTc').textContent=x[0];$('#vSub').textContent=x[1];ev.querySelectorAll('.clips button').forEach(o=>o.classList.toggle('on',o===b))});
  ev.querySelectorAll('.dc2 button').forEach(b=>b.onclick=()=>decide(b.dataset.k));
  ev.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'담았어요':'담기'});
 }
-document.getElementById('brD').addEventListener('click',e=>{const d=e.target.closest('[data-j]');if(d)pD.jump(+d.dataset.j+1)});
+document.getElementById('brD').addEventListener('click',e=>{const d=e.target.closest('[data-j]');if(d){if(lens!==0)setLens(0);pD.jump(+d.dataset.j+1)}});
 
-/* ── 상세 열기 ── */
-let dOpen=false,srcEl=null;
-const dt=$('#dt'),scrim=$('#scrim');
-function insetOf(el){const r=el.getBoundingClientRect(),W=innerWidth-32,H=innerHeight-32;return `inset(${r.top-16}px ${W-(r.right-16)}px ${H-(r.bottom-16)}px ${r.left-16}px round 32px)`}
 function setAnno(on){vD.anno=on;$('#dAnno').classList.toggle('on',on)}
-function openDetail(el,stop,mode=0,anno=false){
- if(dOpen)return;srcEl=el;dOpen=true;tip.classList.remove('on');
- pS.pause();pM.pause();
- dt.style.transition='none';dt.style.clipPath=insetOf(el);dt.classList.add('show');scrim.classList.add('on');
- vD.fit();setView(mode,true);setAnno(anno);vD.yaw=mode?.3:(el.id==='wM'?vM.yaw:vS.yaw);
- pD.jump(stop??0);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{dt.style.transition='';dt.style.clipPath='inset(0px 0px 0px 0px round 30px)';dt.classList.add('open')}));
-}
-function closeDetail(){
- if(!dOpen)return;pD.pause();dt.classList.remove('open');dt.style.clipPath=insetOf(srcEl);scrim.classList.remove('on');
- setTimeout(()=>{dt.classList.remove('show');dOpen=false},560);
-}
-$('#dClose').onclick=closeDetail;$('#dAnno').onclick=()=>{if(vD.ghost)setView(0);setAnno(!vD.anno)};scrim.onclick=closeDetail;
-function setView(m,instant){const was=vD.ghost;$('.dt-c').classList.toggle('cmp',m===2);vD.eT=m===1?Math.PI/2:m===2?.95:.3;vD.ghost=m===2;vD.selAx=cmpM;if(m===2)renderCompare();else if(was)showStop(pD.cur??0);if(instant)vD.e=vD.eT;document.querySelectorAll('#dSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===m))}
+$('#dAnno').onclick=()=>{if(vD.ghost)setLens(0);setAnno(!vD.anno)};
+function setView(m){viewMode=m;document.querySelectorAll('#dSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===m));setLens(lens)}
 document.querySelectorAll('#dSeg button').forEach(b=>b.onclick=()=>setView(+b.dataset.v));
-addEventListener('keydown',e=>{if(!dOpen)return;if(e.key==='Escape')closeDetail();if(e.key==='ArrowRight')setCand(cur+1);if(e.key==='ArrowLeft')setCand(cur-1);if(e.key===' '){e.preventDefault();pD.toggle()}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')setCand(cur+1);if(e.key==='ArrowLeft')setCand(cur-1);if(e.key===' '){e.preventDefault();pD.btn.click()}if('1234'.includes(e.key)&&e.key.length===1)setLens(+e.key-1)});
 
 /* ── 루프 ── */
 setCand(0,true);
 let last=performance.now();
 function loop(now){const dt_=Math.min(.05,(now-last)/1000);last=now;
  PL.forEach(p=>p.step(dt_));
- for(const v of VIEWS){if(!v.live())continue;v.tick(dt_,now/1000);v.draw()}
+ for(const v of VIEWS){v.tick(dt_,now/1000);v.draw()}
  requestAnimationFrame(loop)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(loop));
 </script>

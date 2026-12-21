@@ -144,6 +144,7 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 .off .sw i{background:#c8cdd4}.off .sw i::after{left:.15em}
 .flt{display:inline-flex;align-items:center;gap:.4em;height:2.1em;padding:0 .9em;border-radius:99px;background:#fff;font-size:.62em;font-weight:500;color:var(--g1)}
 
+.pn.wide{grid-column:1/-1}
 /* 다음 아이디어 자리(링크 카드) */
 .lnk{display:grid;place-items:center;min-height:16rem;border-radius:1.5rem;background:#b7c2cf;color:var(--ink);font-size:1.25rem;font-weight:700;text-decoration:none;transition:transform .35s var(--sp),box-shadow .25s}
 .lnk span{padding:1rem 1.75rem;border-radius:99px;background:#fff;box-shadow:0 1rem 2rem -1.25rem #15181c88}
@@ -306,6 +307,42 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 /* 역량 범위: 줄 가리키면 배지 키우기 */
 .rgr:hover .me{transform:translate(-50%,-50%) scale(1.25)}
 .rgt .me{transition:left 1s var(--e),opacity .4s .5s,transform .3s var(--sp)}
+
+/* ══ 상세 창 큰 시각화 ══ */
+.vz{background:#fff;border-radius:1.125rem;box-shadow:inset 0 0 0 1px var(--ln);padding:1.25rem 1.5rem 1rem;margin-bottom:1.25rem}
+.vz h4{font-size:.8rem;font-weight:750;color:var(--g1);margin-bottom:.75rem;display:flex;justify-content:space-between}
+.vz h4 small{font-weight:650;color:var(--g3)}
+.bee2{position:relative;height:11rem;margin:0 .5rem}
+.bee2 .bnd{position:absolute;top:0;bottom:1.6rem;border-radius:.75rem;background:linear-gradient(180deg,rgba(200,236,152,.0),rgba(200,236,152,.45))}
+.bee2 .rqx{position:absolute;top:0;bottom:1.6rem;border-left:1.5px dashed rgba(21,24,28,.45)}
+.bee2 .rqx em,.bee2 .ax em{position:absolute;font-style:normal;font-size:.68rem;font-weight:650;color:var(--g2);white-space:nowrap}
+.bee2 .rqx em{top:-.1rem;left:.35rem}
+.bee2 .ax{position:absolute;left:0;right:0;bottom:0;height:1.2rem;border-top:1px solid var(--ln)}
+.bee2 .ax em{top:.3rem;transform:translateX(-50%)}
+.bee2 i.d{position:absolute;width:.62rem;height:.62rem;margin-left:-.31rem;border-radius:50%;background:#d5dbe1;animation:pop .5s var(--sp) both}
+.bee2 i.d.up{background:#8fd9a0}
+.bee2 i.me{width:1rem;height:1rem;margin-left:-.5rem;background:var(--ink);box-shadow:0 0 0 .25rem #fff,0 .5rem 1rem -.3rem rgba(21,24,28,.5);z-index:2}
+.bee2 .tg2{position:absolute;transform:translateX(-50%);padding:.3rem .6rem;border-radius:99px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap;z-index:2}
+@keyframes pop{from{transform:scale(0)}}
+.wav{display:flex;align-items:flex-end;gap:.25rem;height:7rem;padding-bottom:.25rem;border-bottom:1px solid var(--ln)}
+.wav i{flex:1;border-radius:.3rem .3rem .15rem .15rem;background:linear-gradient(0deg,#22a05a,#a8e6b4);animation:grow .6s var(--e) both;transform-origin:bottom;position:relative}
+.wav i.z{background:#e6eaee}
+.wav i.ev{background:var(--ink)}
+.wav i.ev::after{content:'근거';position:absolute;left:50%;top:-1.5rem;transform:translateX(-50%);font-size:.62rem;font-weight:750;color:var(--ink)}
+.wav.sm{gap:.1rem;height:5rem}
+.wav.sm i.ev::after{content:''}
+@keyframes grow{from{transform:scaleY(0)}}
+.wl{display:flex;justify-content:space-between;font-size:.68rem;font-weight:650;color:var(--g3);margin-top:.35rem}
+.quote{margin-top:1rem;padding:.9rem 1.1rem;border-radius:.875rem;background:#f5f7fa;font-size:.88rem;font-weight:550;line-height:1.55;color:var(--g1)}
+.quote b{color:var(--ink);font-weight:750;margin-right:.4rem}
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.memo div{padding:1rem;border-radius:1rem;background:#f5f7fa;display:grid;grid-template-columns:2.5rem 1fr auto;gap:.25rem .75rem;align-items:center;animation:pop .5s var(--sp) both}
+.memo img{width:2.5rem;height:2.5rem;border-radius:50%;object-fit:cover;grid-row:span 2}
+.memo b{font-size:.88rem;font-weight:750}
+.memo strong{grid-row:span 2;font-size:1.75rem;font-weight:800;letter-spacing:-.04em}
+.memo strong small{font-size:.75rem;color:var(--g2);font-weight:650;margin-left:.1rem}
+.memo span{font-size:.75rem;color:var(--g2);font-weight:550}
+.memo p{grid-column:1/-1;margin-top:.6rem;font-size:.85rem;font-weight:600;line-height:1.5}
 </style>
 </head>
 <body>
@@ -545,9 +582,25 @@ Object.assign(D,{
    +tbl(['항목','안정 정도','점'],TRU.map((t,j)=>[t[0]+` <small style="color:var(--g3);font-weight:600">· ${t[2]}</small>`,t[1],t[1],j===i]),100)}}
 });
 
+/* ══ 상세 창 큰 시각화 ══ */
+const QUOTE=['데이터 분석가로 3년 동안 커머스 지표를 맡았어요.','대시보드 숫자가 하루씩 밀린 걸 보고, 시간대 변환이 두 번 된 걸 찾았어요.','근거 표를 먼저 보여 드리고 반대 의견을 하나씩 실험으로 확인했어요.','그때는 제가 혼자 처리하는 게 빠르다고 생각했어요.','같은 실험을 다시 설계해서 표본 크기부터 바꿨어요.','데이터로 결정하는 문화가 있는 팀에서 일하고 싶어요.'];
+const spread=(a,p25,p75)=>{const lo=a-17,hi=a+15,v=[];for(let i=0;i<48;i++){const q=(i+.5)/48;v.push(Math.round(q<.25?lo+(p25-lo)*q/.25:q<.75?p25+(p75-p25)*(q-.25)/.5:p75+(hi-p75)*(q-.75)/.25))}return v};
+const VZ={
+ q1:k=>{const r=RNG[+k],v=spread(r[2],r[3],r[4]),tg=COMP.find(c=>c[0]===r[0])[2],_f=(()=>{v.sort((a,b)=>a-b);let n=v.filter(x=>x>=REQ).length;while(n<tg){const i=v.findLastIndex(x=>x<REQ);v[i]=REQ;n++}while(n>tg){const i=v.findIndex(x=>x>=REQ);v[i]=REQ-1;n--}})(),X=x=>(x-40)/60*100,st={};const up=v.filter(x=>x>=REQ).length;
+  const dots=v.map((x,i)=>{const b=Math.round(x/2);st[b]=(st[b]||0)+1;return `<i class="d ${x>=REQ?'up':''}" style="left:${X(x)}%;bottom:calc(1.6rem + ${(st[b]-1)*.72}rem);animation-delay:${i*12}ms"></i>`}).join('');
+  const b=Math.round(r[1]/2),h=(st[b]||0);
+  return `<div class="vz"><h4>${r[0]} · 48명 중 위치<small>요구를 넘은 사람 ${up}명</small></h4><div class="bee2"><span class="bnd" style="left:${X(r[3])}%;width:${X(r[4])-X(r[3])}%"></span><span class="rqx" style="left:${X(REQ)}%"><em>요구 ${REQ}</em></span>${dots}
+   <i class="d me" style="left:${X(r[1])}%;bottom:calc(1.6rem + ${h*.72}rem)"></i><span class="tg2" style="left:${X(r[1])}%;bottom:calc(3rem + ${h*.72}rem)">윤태오 ${r[1]}</span>
+   <div class="ax">${[40,50,60,70,80,90,100].map(x=>`<em style="left:${X(x)}%">${x}</em>`).join('')}</div></div></div>`},
+ q3:k=>{if(k==='all'){return `<div class="vz"><h4>18분 전체<small>막대 하나 = 15초</small></h4><div class="wav sm">${FLOW.map((q,qi)=>q.flat().map((v,i)=>{const mi=Math.floor(i/4),bi=i%4;return `<i class="${v?'':'z'} ${EVI[qi+'-'+mi+'-'+bi]?'ev':''}" style="height:${v?25+v*25:8}%;animation-delay:${(qi*12+i)*10}ms"></i>`}).join('')).join('')}</div><div class="wl">${QS.map((q,i)=>`<span>Q${i+1}</span>`).join('')}</div></div>`}
+  const qi=+k,cells=FLOW[qi].flat();
+  return `<div class="vz"><h4>Q${qi+1} ${QS[qi]}<small>${qi*3}분 ~ ${qi*3+3}분</small></h4><div class="wav">${cells.map((v,i)=>{const mi=Math.floor(i/4),bi=i%4;return `<i class="${v?'':'z'} ${EVI[qi+'-'+mi+'-'+bi]?'ev':''}" style="height:${v?25+v*25:8}%;animation-delay:${i*30}ms"></i>`}).join('')}</div><div class="wl"><span>${qi*3}분</span><span>${qi*3+1}분</span><span>${qi*3+2}분</span><span>${qi*3+3}분</span></div><div class="quote"><b>윤태오</b>“${QUOTE[qi]}”</div></div>`},
+ q5:k=>{const r=JS[+k];return `<div class="vz"><h4>${r[0]} · 면접관 메모<small>차이 ${Math.max(...r[1])-Math.min(...r[1])}점</small></h4><div class="memo">${JUD.map((j,i)=>`<div style="animation-delay:${i*80}ms"><img src="../sheet2/img/${j[1]}.jpg" alt=""><b>${j[0]}</b><strong>${r[1][i]}<small>점</small></strong><span>1차 면접관</span><p>${MEMO[r[0]+'-'+i]||['','더 확인해야 해요','더 확인해야 해요','예시가 더 필요해요','근거가 구체적이에요','근거가 구체적이에요'][r[1][i]]}</p></div>`).join('')}</div></div>`}
+};
+
 function openD(key){
   const [p,k]=key.split(':'); const d=D[p](k);
-  $('#dbox').innerHTML=`<div class="dtop"><div><small>${d.s}</small><h3>${d.t}</h3></div><button class="x" id="dx">✕</button></div>${d.h}`;
+  $('#dbox').innerHTML=`<div class="dtop"><div><small>${d.s}</small><h3>${d.t}</h3></div><button class="x" id="dx">✕</button></div>${VZ[p]?VZ[p](k):''}${d.h}`;
   $('#dlg').classList.add('on'); tip.classList.remove('on');
 }
 
@@ -559,13 +612,15 @@ const IDEAS=[
  {no:'01',id:'edu',name:'교육 대시보드 카드 4장',img:'../../3-레퍼런스/패널아이디어/01-교육대시보드.png',
   desc:'큰 숫자와 목표 막대 · 순위 목록과 지표 카드 · 들린 사람 줄 · 꽃잎 히트 차트',
   body:()=>`<div class="stage">${p1()}${p2()}${p3()}${p4()}</div>`}
- ,{no:'02',id:'dev',name:'디벨롭 · 같은 문법으로 6장',isNew:true,
+ ,{no:'02',id:'dev',name:'디벨롭 · 같은 문법으로 6장',
   desc:'01의 막대 · 꽃 · 점 격자 · 목록 · 들린 줄 · 링을 역검 장면에 옮겼어요',
   from:[['막대','역량 범위'],['꽃','꽃 나란히'],['점 격자','영상 흐름'],['목록','질문 바구니'],['들린 줄','면접관 평가'],['링','응시 신뢰']],
   body:()=>`<div class="stage">${q1()}${q2()}${q3()}${q4()}${q5()}${q6()}</div>`}
 ];
-$('#nav').innerHTML=IDEAS.map(d=>`<a href="#${d.id}"><b>${d.no}</b>${d.name}${d.isNew?'<span class="new">새로</span>':''}</a>`).join('');
-$('#lib').innerHTML=IDEAS.map(d=>`<section class="idea" id="${d.id}"><aside class="ref"><div class="no">${d.no}</div><h2>${d.name}${d.isNew?'<span class="new">새로</span>':''}</h2><p>${d.desc}</p>${d.img?`<button class="th" data-img="${d.img}"><img src="${d.img}" alt="레퍼런스 ${d.no}"></button><small>레퍼런스 · 누르면 크게</small>`:`<div class="from">${d.from.map(f=>`<span><b>${f[0]}</b>→ ${f[1]}</span>`).join('')}</div>`}</aside><div class="stw">${d.body()}</div></section>`).join('');
+const navItem=d=>`<a href="#${d.id}"><b>${d.no}</b>${d.name}${d.isNew?'<span class="new">새로</span>':''}</a>`;
+const ideaHTML=d=>`<section class="idea" id="${d.id}"><aside class="ref"><div class="no">${d.no}</div><h2>${d.name}${d.isNew?'<span class="new">새로</span>':''}</h2><p>${d.desc}</p>${d.img?`<button class="th" data-img="${d.img}"><img src="${d.img}" alt="레퍼런스 ${d.no}"></button><small>레퍼런스 · 누르면 크게</small>`:`<div class="from">${(d.from||[]).map(f=>`<span><b>${f[0]}</b>→ ${f[1]}</span>`).join('')}</div>`}</aside><div class="stw">${d.body()}</div></section>`;
+$('#nav').innerHTML=IDEAS.map(navItem).join('');
+$('#lib').innerHTML=IDEAS.map(ideaHTML).join('');
 
 /* ── 상호작용 ── */
 const tip=$('#tip');
@@ -591,13 +646,22 @@ document.addEventListener('input',e=>{if(e.target.id!=='qq')return;const q=e.tar
 $$('.dots i,.fdots i').forEach((x,i)=>x.style.transitionDelay=(i%72)*9+'ms');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const pn=e.target;pn.classList.add('in');io.unobserve(pn);
   setTimeout(()=>$$('.dots i,.fdots i',pn).forEach(x=>x.style.transitionDelay=''),1400);
-  $$('.big>div>b',pn).forEach(b=>{const n=b.firstChild;const to=parseInt(n.textContent);if(isNaN(to))return;const t0=performance.now();
+  $$('.big>div:first-child>b',pn).forEach(b=>{const n=b.firstChild;const to=parseInt(n.textContent);if(isNaN(to))return;const t0=performance.now();
     const f=t=>{const k=Math.min(1,(t-t0)/900);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.25});
 $$('.pn').forEach(pn=>io.observe(pn));
 // 영상 흐름: 가리킨 질문 제목
 document.addEventListener('mouseover',e=>{const q=e.target.closest('.qg');const el=$('#qtt');if(el)el.textContent=q?q.dataset.qt:''});
+// ══ 세트 파일(sets/NN.js)이 부르는 함수
+function addCSS(c){const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)}
+function addIdea(d){try{IDEAS.push(d);$('#nav').insertAdjacentHTML('beforeend',navItem(d));$('#lib').insertAdjacentHTML('beforeend',ideaHTML(d));
+  const sec=$('#'+d.id);$$('.dots i,.fdots i',sec).forEach((x,i)=>x.style.transitionDelay=(i%72)*9+'ms');$$('.pn',sec).forEach(pn=>io.observe(pn));if(d.init)d.init(sec);
+  if(location.hash==='#'+d.id)sec.scrollIntoView()}catch(err){console.error('세트 '+d.no+' 오류',err)}}
 // 역량 찾기
 document.addEventListener('input',e=>{if(e.target.id!=='cq')return;const q=e.target.value.trim();$$('#rkl .rk').forEach(r=>r.style.opacity=!q||r.textContent.includes(q)?'':'.2')});
 </script>
+<script src="sets/03.js"></script>
+<script src="sets/04.js"></script>
+<script src="sets/05.js"></script>
+<script src="sets/06.js"></script>
 </body>
 </html>

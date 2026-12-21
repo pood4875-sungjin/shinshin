@@ -218,7 +218,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .q em{font-style:normal;font-family:var(--mono);color:#9db3ff;white-space:nowrap}
 .q button{width:1.6rem;height:1.6rem;border-radius:50%;color:#ffffff60}
 .q button:hover{background:#ffffff18;color:#fff}
-.q-empty{font-size:var(--fs-s);color:#ffffff50;padding:.6rem 0}
+.q-sh{font-size:var(--fs-s);color:#ffffff55;padding:.6rem .2rem .1rem;font-family:var(--mono);letter-spacing:.04em}
+.q.sg{background:transparent;box-shadow:inset 0 0 0 1px #ffffff1a;text-align:left;color:#ffffffa8;cursor:pointer;transition:.25s var(--e)}
+.q.sg em{color:#ffffff70}.q.sg i{font-style:normal;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff30;color:#fff}
+.q.sg:hover{background:#4d6dff1f;box-shadow:inset 0 0 0 1px #4d6dff80;color:#fff}.q.sg:hover i{background:#4d6dff;box-shadow:none}
 .vopt{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .vopt button{padding:1rem .5rem;border-radius:.9rem;font-size:calc(var(--fs-d)*1.05);font-weight:650;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff18;transition:.3s var(--e);display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .vopt button i{width:.6rem;height:.6rem;border-radius:50%;background:var(--vc);box-shadow:0 0 10px var(--vc)}
@@ -242,10 +245,6 @@ textarea:focus{box-shadow:inset 0 0 0 1px #7ea0ff}
 .oth .vv{font-weight:650;display:flex;align-items:center;gap:.4em;white-space:nowrap}
 .oth .vv i{width:.5em;height:.5em;border-radius:50%;background:var(--vc)}
 .oth .list{transition:filter .6s,opacity .6s}
-.oth.lock .list{filter:blur(6px);opacity:.4}
-.oth .lk{position:absolute;inset:2.4rem 0 0;display:grid;place-items:center;font-size:var(--fs-s);color:#ffffffc0;transition:opacity .4s}
-.oth:not(.lock) .lk{opacity:0;pointer-events:none}
-.oth .lk span{padding:.5em .9em;border-radius:99px;background:#000a;box-shadow:inset 0 0 0 1px #ffffff20}
 
 /* 상세 패널 */
 .scrim{position:fixed;inset:0;z-index:50;background:#00000066;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -369,7 +368,7 @@ button.ev:hover{background:#ffffff12}
   <div class="s4-left">
    <div class="eyebrow"><i></i>04 · 어떻게 판단하나</div>
    <h2 class="h">확인할 것을 담고<br>판정해요</h2>
-   <p class="d">판정은 사람이 해요. 다른 면접관 판정은 내 판정 뒤에 열려요.</p>
+   <p class="d">판정은 사람이 해요. AI는 근거만 정리해요.</p>
    <div class="chk" id="chk"></div>
   </div>
   <div class="vcard" id="vcard">
@@ -382,7 +381,7 @@ button.ev:hover{background:#ffffff12}
     <button class="btn" id="vsave" style="margin-top:.6rem;width:100%;justify-content:center" disabled>판정 기록하기</button>
    </div>
    <div class="rec" id="rec"></div>
-   <div class="oth lock" id="oth"><div class="sec-h"><b>다른 면접관</b><span>2명</span></div><div class="list" id="othl"></div><div class="lk"><span>내 판정 뒤에 열려요</span></div></div>
+   <div class="oth" id="oth"><div class="sec-h"><b>다른 면접관</b><span>2명</span></div><div class="list" id="othl"></div></div>
   </div>
  </section>
 </main>
@@ -699,20 +698,24 @@ function layout2(){const w=innerWidth,h=innerHeight;sv2.setAttribute('viewBox',`
   <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
   <filter id="b4" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  </defs>
- <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".05" transform="translate(${w*.03} ${h*.035})"/>
- <path id="p2base" d="${d}" fill="none" stroke="#fff" stroke-width="${Math.max(2,w*.0014)}" stroke-linecap="round"/>
+ <defs><radialGradient id="amb2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".22"/><stop offset=".6" stop-color="#ff4a0a" stop-opacity=".05"/><stop offset="1" stop-color="#ff4a0a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="flr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0a03" stop-opacity=".9"/></linearGradient></defs>
+ <rect x="0" y="${h*.62}" width="${w}" height="${h*.38}" fill="url(#flr2)"/>
+ <ellipse cx="${.2*w}" cy="${.55*h}" rx="${.34*w}" ry="${.42*h}" fill="url(#amb2)"/>
+ <path d="${d}" fill="none" stroke="#ff8a3d" stroke-opacity=".06" stroke-width="2" transform="translate(${w*.03} ${h*.035})"/>
+ <path id="p2base" d="${d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="${Math.max(2,w*.0014)}" stroke-linecap="round" stroke-dasharray="0.1 ${Math.max(7,w*.0055)}"/>
  <path id="p2pv" d="${d}" fill="none" stroke="#ffc59a" stroke-width="3.5" filter="url(#b2)" style="transition:opacity .3s"/>
  <path id="p2g1" d="${d}" fill="none" stroke="#ff6a1a" stroke-width="${w*.03}" filter="url(#b1)" opacity=".42" stroke-linecap="round"/>
  <path id="p2g2" d="${d}" fill="none" stroke="#ff8a3d" stroke-width="7" filter="url(#b2)" stroke-linecap="round"/>
  <path id="p2g3" d="${d}" fill="none" stroke="#ffb27a" stroke-width="${Math.max(2.4,w*.0016)}" stroke-linecap="round"/>
  <g id="evg"></g>
- <circle id="p2head" r="5" fill="#fff"/><circle id="p2halo" r="38" fill="#ff7a2f" opacity=".45" filter="url(#b3)"/>`;
+ <circle id="p2ring" r="6" fill="none" stroke="#ffc59a" stroke-width="1.4"><animate attributeName="r" values="6;30" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle><circle id="p2head" r="5" fill="#fff"/><circle id="p2halo" r="38" fill="#ff7a2f" opacity=".45" filter="url(#b3)"/>`;
  path2=sv2.querySelector('#p2base');len2=path2.getTotalLength();
  /* 1차 면접 18분 = 2단계와 3단계 사이 구간. 근거를 역량별 차선에 놓아요 */
  const f2=STEPS[1].f,f3=STEPS[2].f,lane=Math.max(8,w*.0058),fs=Math.max(10,w*.0064);let g='';
  EVID.forEach((e,j)=>{const L=len2*(f2+(e.m/18)*(f3-f2)),p=path2.getPointAtLength(L),q=path2.getPointAtLength(L+1);let nx=-(q.y-p.y),ny=q.x-p.x;const n=Math.hypot(nx,ny)||1;nx/=n;ny/=n;
   const off=(e.c+1.3)*lane;e.x=p.x+nx*off;e.y=p.y+ny*off;
-  g+=`<line class="evl" data-j="${j}" x1="${p.x}" y1="${p.y}" x2="${e.x}" y2="${e.y}" stroke="#ffb27a" stroke-opacity=".25"/><circle class="evd" data-j="${j}" cx="${e.x}" cy="${e.y}" r="3.2" fill="#ffd9bf"/><text class="evt" data-j="${j}" x="${e.x+nx*20}" y="${e.y+ny*20}" fill="#ffe7d6" font-family="ui-monospace,Menlo,monospace" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" opacity="0">${e.t}</text>`});
+  g+=`<line class="evl" data-j="${j}" x1="${p.x}" y1="${p.y}" x2="${e.x}" y2="${e.y}" stroke="#ffb27a" stroke-opacity=".25"/><circle class="evh" data-j="${j}" cx="${e.x}" cy="${e.y}" r="${lane*.9}" fill="#ff7a2f" opacity=".28" filter="url(#b2)" pointer-events="none"/><circle class="evd" data-j="${j}" cx="${e.x}" cy="${e.y}" r="3.2" fill="#ffd9bf"/><text class="evt" data-j="${j}" x="${e.x+nx*20}" y="${e.y+ny*20}" fill="#ffe7d6" font-family="ui-monospace,Menlo,monospace" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" opacity="0">${e.t}</text>`});
  sv2.querySelector('#evg').innerHTML=g;
  sv2.querySelectorAll('.evd').forEach(c=>{const j=+c.dataset.j;
   c.addEventListener('pointerenter',()=>{const e=EVID[j],r=c.getBoundingClientRect();etip.innerHTML=`<b>${COMP[e.c].k}</b><em>${e.t}</em>${e.s}`;etip.style.left=(r.left+r.width/2)+'px';etip.style.top=r.top+'px';etip.style.opacity=1;c.setAttribute('r',7)});
@@ -727,13 +730,14 @@ function layout2(){const w=innerWidth,h=innerHeight;sv2.setAttribute('viewBox',`
  paintEvid();drawProg()}
 function paintEvid(){if(!path2)return;const f=S.focus;
  sv2.querySelectorAll('.evd').forEach(c=>{const e=EVID[+c.dataset.j],F=f>=0&&e.c===f;c.setAttribute('r',F?6:3.2);c.style.opacity=f<0||F?1:.16;c.setAttribute('fill',F?'#fff':'#ffd9bf');if(F)c.setAttribute('filter','url(#b4)');else c.removeAttribute('filter')});
+ sv2.querySelectorAll('.evh').forEach(c=>{const e=EVID[+c.dataset.j],F=f>=0&&e.c===f;c.style.opacity=f<0?.28:F?.6:.04});
  sv2.querySelectorAll('.evl').forEach(l=>{const e=EVID[+l.dataset.j];l.setAttribute('stroke-opacity',f>=0&&e.c===f?.85:f<0?.25:.05)});
  sv2.querySelectorAll('.evt').forEach(t=>{const e=EVID[+t.dataset.j];t.setAttribute('opacity',f>=0&&e.c===f?1:0)});
  chipEls.forEach(b=>{const c=+b.dataset.c;b.classList.toggle('on',c===f);b.classList.toggle('lo',c>=0&&COMP[c].s<S.req)});
  $('#s2d').innerHTML=f<0?`1차 면접 18분에서 근거 ${EVID.length}개가 나왔어요.`:`<b>${COMP[f].k} ${COMP[f].s}</b> · 근거 ${cnt(f)}개 · ${COMP[f].sum}`}
 function drawProg(){if(!path2)return;const L=len2*prog;
  ['#p2g1','#p2g2','#p2g3'].forEach(id=>sv2.querySelector(id).setAttribute('stroke-dasharray',`${L} ${len2+10}`));
- const pt=path2.getPointAtLength(Math.max(.01,L));['#p2head','#p2halo'].forEach(id=>{const e=sv2.querySelector(id);e.setAttribute('cx',pt.x);e.setAttribute('cy',pt.y)});
+ const pt=path2.getPointAtLength(Math.max(.01,L));['#p2head','#p2halo','#p2ring'].forEach(id=>{const e=sv2.querySelector(id);e.setAttribute('cx',pt.x);e.setAttribute('cy',pt.y)});
  const pv=sv2.querySelector('#p2pv');if(preview>=0&&STEPS[preview].f>prog+.01){pv.setAttribute('stroke-dasharray',`0 ${L} ${len2*(STEPS[preview].f-prog)} ${len2*2}`);pv.style.opacity=1}else pv.style.opacity=0;
  sv2.querySelector('#evg').style.opacity=Math.min(1,Math.max(0,(prog-STEPS[1].f)/(STEPS[2].f-STEPS[1].f)*1.4))}
 function s2enter(){if(entered)return;entered=true;s2t0=performance.now()}
@@ -767,16 +771,17 @@ function layout3(){const w=innerWidth,h=innerHeight,st=groupStat();sv3.setAttrib
   <filter id="g2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="g3d" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  </defs>
- ${Array.from({length:46},(_,i)=>`<circle cx="${(i*137.5%100)/100*w}" cy="${((i*61.8)%100)/100*h*.8}" r="${(i%3)*.4+.5}" fill="#fff" opacity="${.08+(i%5)*.05}"/>`).join('')}
+ ${Array.from({length:140},(_,i)=>{const hx=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,hy=Math.abs(Math.sin(i*78.233)*12543.17)%1,hz=Math.abs(Math.sin(i*39.42)*9431.7)%1;return`<circle cx="${hx*w}" cy="${hy*h*.85}" r="${hz>.93?1.3:hz*.7+.35}" fill="${hz>.8?'#c9d6ff':'#fff'}" opacity="${.06+hz*.32}"/>`}).join('')}
  <circle cx="${cx}" cy="${cy}" r="${R+w*.02}" fill="none" stroke="#3b63ff" stroke-width="${w*.035}" opacity=".28" filter="url(#g1)"/>
  <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#pl)"/>
+ ${[.985,.962,.93,.89].map((k,j)=>`<circle cx="${cx}" cy="${cy}" r="${R*k}" fill="none" stroke="#4a6bff" stroke-opacity="${.13-j*.028}" stroke-width="1"/>`).join('')}
  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#rim)" stroke-width="8" filter="url(#g2)" opacity=".9"/>
  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#rim)" stroke-width="${Math.max(1.6,w*.0012)}"/>
  ${[56,64,72,80,88].map(s=>{const a=pt(sx(s),2),b=pt(sx(s),sp*.45),c=pt(sx(s),-w*.016);return`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fff" stroke-opacity=".5"/><text x="${c.x}" y="${c.y}" fill="#ffffff55" font-family="${mono}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle">${s}</text>`}).join('')}
  ${(()=>{const a=pt(sx(st.avg),2),b=pt(sx(st.avg),sp*4.6);return`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#9db6ff" stroke-opacity=".6" stroke-dasharray="2 4"/><text x="${b.x}" y="${b.y-10}" fill="#9db6ff" font-family="${mono}" font-size="${fs}" text-anchor="middle">평균 ${st.avg}</text>`})()}
  <line x1="${rqa.x}" y1="${rqa.y}" x2="${rqb.x}" y2="${rqb.y}" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4"/><circle cx="${rqb.x}" cy="${rqb.y}" r="3" fill="#fff"/>
  <text x="${rqb.x+8}" y="${rqb.y+fs*1.2}" fill="#fff" font-family="${mono}" font-size="${fs}" text-anchor="middle">요구 ${S.req}</text>
- <g id="dotg">${dots}</g><g>${hits}</g>`;
+ <g id="dotg">${dots}</g>${geo3.me?`<circle cx="${geo3.me.x}" cy="${geo3.me.y}" r="6" fill="none" stroke="#fff" stroke-width="1.2"><animate attributeName="r" values="6;${Math.max(22,w*.014)}" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="${geo3.me.x}" cy="${geo3.me.y}" r="${Math.max(16,w*.011)}" fill="#7d93ff" opacity=".35" filter="url(#g1)"/>`:''}<g>${hits}</g>`;
  const lh=h*.15;me.style.left=geo3.me.x+'px';me.style.top=(geo3.me.y-lh)+'px';meln.style.height=(lh-6)+'px';
  sv3.querySelectorAll('.hit').forEach(c=>{const i=+c.dataset.i;
   c.addEventListener('pointerenter',()=>{const r=c.getBoundingClientRect(),rk=1+st.mem.filter(o=>o.s>POOL[i]).length;
@@ -841,15 +846,17 @@ function paint4(){const chk=checks();
  $('#chk').querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{setFocus(+b.dataset.ev);go(1)});
  $('#chk').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>addQ(+b.dataset.q));
  $('#qn').textContent=`${S.basket.length}개`;
- $('#qs').innerHTML=S.basket.length?S.basket.map((b,i)=>`<div class="q"><em>${COMP[b.c].k}</em><span>${esc(b.q)}</span><button data-d="${i}" title="빼기">×</button></div>`).join(''):'<div class="q-empty">확인할 것에서 질문을 담아요.</div>';
+ const sug=COMP.map((c,i)=>({i,g:c.s-S.req,q:nextQ(i)})).filter(o=>o.q).sort((a,b)=>a.g-b.g).slice(0,Math.max(0,3-Math.floor(S.basket.length/2)));
+ $('#qs').innerHTML=S.basket.map((b,i)=>`<div class="q"><em>${COMP[b.c].k}</em><span>${esc(b.q)}</span><button data-d="${i}" title="빼기">×</button></div>`).join('')+
+  (sug.length?`<div class="q-sh">추천</div>`+sug.map(o=>`<button class="q sg" data-a="${o.i}"><em>${COMP[o.i].k}${o.g<0?` ${o.g}`:''}</em><span>${esc(o.q)}</span><i>+</i></button>`).join(''):'');
+ $('#qs').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>addQ(+b.dataset.a));
  $('#qs').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>delQ(+b.dataset.d));
  const v=S.verdict,o=v&&VOPT.find(o=>o.id===v.v);
  $('#vform').style.display=v?'none':'block';
  const rec=$('#rec');rec.classList.toggle('on',!!v);
  if(v){rec.style.setProperty('--vc',o.c);rec.innerHTML=`<div class="r1"><b>${o.n}</b><span>${v.time} 기록</span></div><p>${v.memo?esc(v.memo):'메모 없음'}</p><div class="r2"><span>2차 질문 ${S.basket.length}개 · 요구 ${v.req} 기준</span><button id="vedit">판정 고치기</button></div>`;
   $('#vedit').onclick=()=>{S.pick=v.v;$('#memo').value=v.memo;S.verdict=null;save();s4from=s4p;s4t0=performance.now();emit('verdict');vEls.forEach(x=>x.classList.toggle('on',x.dataset.v===S.pick));$('#vsave').disabled=false}}
- $('#oth').classList.toggle('lock',!v);
- $('#othl').innerHTML=OTHERS.map(p=>{const po=VOPT.find(o=>o.id===p.v);return`<div class="row"><span class="av" style="background:${p.col}">${p.n[0]}</span><div><b>${p.n} · ${p.r}</b><p>${v?p.m:'판정 이유가 여기 보여요'}</p></div><span class="vv" style="--vc:${v?po.c:'#666'}"><i></i>${v?po.n:'비공개'}</span></div>`}).join('');
+ $('#othl').innerHTML=OTHERS.map(p=>{const po=VOPT.find(o=>o.id===p.v);return`<div class="row"><span class="av" style="background:${p.col}">${p.n[0]}</span><div><b>${p.n} · ${p.r}</b><p>${p.m}</p></div><span class="vv" style="--vc:${po.c}"><i></i>${po.n}</span></div>`}).join('');
  const vc=$('#vchip');vc.classList.toggle('on',!!v);if(v){vc.style.setProperty('--vc',o.c);vc.querySelector('span').textContent=`내 판정 · ${o.n}`}
  tabs[3].classList.toggle('done',!!v&&cur!==3);
  paint4bg()}
