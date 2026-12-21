@@ -19,7 +19,8 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:1rem clamp(1.25rem,2.4vw,3.5rem);background:rgba(233,237,242,.82);backdrop-filter:blur(14px);border-bottom:1px solid #dde2e8}
 .top h1{font-size:1.125rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
 .top h1 em{font-style:normal;color:var(--g2);font-weight:600;margin-left:.5rem}
-.nav{display:flex;gap:.375rem;flex-wrap:wrap}
+.nav{display:flex;gap:.375rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav a{white-space:nowrap;flex:none}
 .nav a{display:inline-flex;align-items:center;gap:.5rem;height:2.125rem;padding:0 .875rem;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #dfe4ea;font-size:.8rem;font-weight:700;color:var(--g1);text-decoration:none;transition:.2s}
 .nav a:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .nav a b{font-weight:800;color:var(--g3)}
@@ -343,6 +344,29 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 .memo strong small{font-size:.75rem;color:var(--g2);font-weight:650;margin-left:.1rem}
 .memo span{font-size:.75rem;color:var(--g2);font-weight:550}
 .memo p{grid-column:1/-1;margin-top:.6rem;font-size:.85rem;font-weight:600;line-height:1.5}
+
+/* ══ 시각화 컨셉 색인 ══ */
+.hero{display:grid;grid-template-columns:clamp(170px,15vw,400px) 1fr;gap:clamp(1.25rem,2vw,3rem);padding:clamp(1.5rem,2.4vw,3.5rem) clamp(1.25rem,2.4vw,3.5rem) .5rem}
+.hero h2{font-size:clamp(1.6rem,2.2vw,3rem);font-weight:800;letter-spacing:-.05em;line-height:1.12}
+.hero h2 b{display:block;font-size:2.4em;letter-spacing:-.06em;background:linear-gradient(90deg,#ff9a5c,#ffc985 35%,#8fe39a 75%,#22a05a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.hero p{margin-top:.75rem;font-size:.85rem;color:var(--g2);font-weight:600;line-height:1.5}
+.cx{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;container-type:inline-size}
+.cg{background:#fff;border-radius:1.1rem;padding:.85rem .7rem .7rem;box-shadow:inset 0 0 0 1px #e3e8ee,0 1rem 2rem -1.8rem #15181c88;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.cg h4{display:flex;align-items:baseline;gap:.4rem;font-size:.8rem;font-weight:800;letter-spacing:-.03em;padding:0 .3rem .35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg h4 em{font-style:normal;color:var(--g3);font-weight:800}
+.cm{display:grid;grid-template-columns:1.6rem 1fr;align-items:center;gap:.5rem;padding:.4rem .4rem;border-radius:.7rem;text-align:left;transition:background .2s,transform .3s var(--sp)}
+.cm:hover{background:var(--ink);color:#fff;transform:translateX(.2rem)}
+.cm i{width:1.6rem;height:1.6rem;border-radius:.5rem;display:grid;place-items:center;font-style:normal;font-size:.68rem;font-weight:800;background:var(--c);color:#15181c}
+.cm span{min-width:0}
+.cm b{display:block;font-size:.76rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm small{display:block;font-size:.64rem;color:var(--g2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm:hover small{color:#aeb4bc}
+@container (max-width:1100px){.cx{grid-template-columns:repeat(3,1fr)}}
+/* 패널 질감: 가리키면 살짝 떠요 */
+.stage>.pn{transition:transform .45s var(--sp),box-shadow .35s}
+.stage>.pn:hover{transform:translateY(-.18em);box-shadow:0 1.6em 3em -2em rgba(21,24,28,.45)}
+.pn.flash{animation:flash 1.6s var(--e)}
+@keyframes flash{0%,40%{box-shadow:0 0 0 .3em #2468F2,0 1.6em 3em -2em rgba(21,24,28,.45)}100%{box-shadow:0 0 0 0 rgba(36,104,242,0)}}
 </style>
 </head>
 <body>
@@ -350,6 +374,7 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
   <h1>패널 시각화 아이디어<em>레퍼런스를 역검 패널로</em></h1>
   <nav class="nav" id="nav"></nav>
 </header>
+<section class="hero" id="top"><div><h2><b>30</b>가지로 보는<br>역검 결과표</h2><p>한 장은 결과표의 질문 하나에 답해요.<br>위치 · 크기 · 색 · 거리로 보여 줘요.</p></div><div class="cx" id="cx"></div></section>
 <main id="lib"></main>
 
 <div id="tip"></div>
@@ -617,7 +642,7 @@ const IDEAS=[
   from:[['막대','역량 범위'],['꽃','꽃 나란히'],['점 격자','영상 흐름'],['목록','질문 바구니'],['들린 줄','면접관 평가'],['링','응시 신뢰']],
   body:()=>`<div class="stage">${q1()}${q2()}${q3()}${q4()}${q5()}${q6()}</div>`}
 ];
-const navItem=d=>`<a href="#${d.id}"><b>${d.no}</b>${d.name}${d.isNew?'<span class="new">새로</span>':''}</a>`;
+const navItem=d=>`<a href="#${d.id}"><b>${d.no}</b>${d.name.split(' · ')[0]}${d.isNew?'<span class="new">새로</span>':''}</a>`;
 const ideaHTML=d=>`<section class="idea" id="${d.id}"><aside class="ref"><div class="no">${d.no}</div><h2>${d.name}${d.isNew?'<span class="new">새로</span>':''}</h2><p>${d.desc}</p>${d.img?`<button class="th" data-img="${d.img}"><img src="${d.img}" alt="레퍼런스 ${d.no}"></button><small>레퍼런스 · 누르면 크게</small>`:`<div class="from">${(d.from||[]).map(f=>`<span><b>${f[0]}</b>→ ${f[1]}</span>`).join('')}</div>`}</aside><div class="stw">${d.body()}</div></section>`;
 $('#nav').innerHTML=IDEAS.map(navItem).join('');
 $('#lib').innerHTML=IDEAS.map(ideaHTML).join('');
@@ -656,12 +681,22 @@ function addCSS(c){const st=document.createElement('style');st.textContent=c;doc
 function addIdea(d){try{IDEAS.push(d);$('#nav').insertAdjacentHTML('beforeend',navItem(d));$('#lib').insertAdjacentHTML('beforeend',ideaHTML(d));
   const sec=$('#'+d.id);$$('.dots i,.fdots i',sec).forEach((x,i)=>x.style.transitionDelay=(i%72)*9+'ms');$$('.pn',sec).forEach(pn=>io.observe(pn));if(d.init)d.init(sec);
   if(location.hash==='#'+d.id)sec.scrollIntoView()}catch(err){console.error('세트 '+d.no+' 오류',err)}}
+
+// ══ 시각화 컨셉 색인: 세트가 다 붙은 뒤 30개 패널을 모아요
+const M01={p1:'목표 막대',p2:'순위 목록',p3:'들린 사람 줄',p4:'꽃잎 히트'};
+function buildIndex(){let n=0;const pal=['#ffd6bf','#ffe6b8','#e6f5c8','#c9efd2','#dbe7ff','#ece4ff'];
+  $('#cx').innerHTML=IDEAS.filter(d=>d.no!=='00').map((d,gi)=>{const pns=$$('#'+d.id+' .pn');
+    return `<div class="cg"><h4><em>${d.no}</em>${d.name.split(' · ')[0]}</h4>${pns.map((pn,i)=>{n++;const m=d.from?d.from[i]?.[0]:M01[pn.dataset.p];
+      return `<button class="cm" data-go="${pn.dataset.p}" style="--c:${pal[gi%pal.length]}"><i>${n}</i><span><b>${m||''}</b><small>${pn.querySelector('h3')?.textContent||''}</small></span></button>`}).join('')}</div>`}).join('');
+  $('.hero h2 b').textContent=n}
+addEventListener('load',buildIndex);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const pn=$(`.pn[data-p="${g.dataset.go}"]`);pn.scrollIntoView({behavior:'smooth',block:'center'});pn.classList.remove('flash');void pn.offsetWidth;pn.classList.add('flash')});
 // 역량 찾기
 document.addEventListener('input',e=>{if(e.target.id!=='cq')return;const q=e.target.value.trim();$$('#rkl .rk').forEach(r=>r.style.opacity=!q||r.textContent.includes(q)?'':'.2')});
 </script>
-<script src="sets/03.js"></script>
-<script src="sets/04.js"></script>
-<script src="sets/05.js"></script>
-<script src="sets/06.js"></script>
+<script src="sets/03.js?r=4"></script>
+<script src="sets/04.js?r=4"></script>
+<script src="sets/05.js?r=4"></script>
+<script src="sets/06.js?r=4"></script>
 </body>
 </html>

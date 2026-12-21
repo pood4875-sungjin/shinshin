@@ -6,7 +6,8 @@ addCSS(`
 .c5-hd{margin-top:.9em}
 .c5-hd span{display:flex;align-items:center;gap:.55em;font-size:.6em;font-weight:600;color:var(--g2)}
 .c5-hd span i{width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.95em;font-weight:700;color:var(--ink);background:var(--soft)}
-.c5-ch{height:18em;margin-top:.5em}
+.c5-ch{height:19.5em;margin-top:.5em;grid-template-rows:minmax(0,1fr)}
+.c5-ch>svg.c5-lk{width:100%;height:100%;min-height:0}
 .c5-col{display:grid;min-width:0}
 .c5-j{grid-template-rows:repeat(3,1fr)}
 .c5-s,.c5-q{grid-template-rows:repeat(4,1fr)}
@@ -51,13 +52,13 @@ addCSS(`
 .pn.in .c5-sc{animation:c5-in .6s var(--sp) backwards calc(.2s + var(--i)*70ms)}
 .pn.in .c5-qt{animation:c5-in .6s var(--sp) backwards calc(.4s + var(--i)*70ms)}
 .pn:not(.in) .c5-jc,.pn:not(.in) .c5-sc,.pn:not(.in) .c5-qt{opacity:0!important}
-.c5-tw{margin-top:1.1em;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8em}
+.c5-tw{margin-top:1.6em;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8em}
 .c5-tw>small{font-size:.56em;font-weight:600;color:var(--g3);font-variant-numeric:tabular-nums}
 .c5-tr{position:relative;height:1.5em;border-radius:99px;background:linear-gradient(180deg,#f6f8fa,#e9edf1);box-shadow:inset 0 .1em .25em rgba(21,24,28,.07)}
 .c5-tr span{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:.7em;border-left:1px solid #fff}
 .c5-tr span:first-child{border-left:0}
 .c5-tr em{font-style:normal;font-size:.52em;font-weight:600;color:var(--g2);white-space:nowrap}
-.c5-tr i{position:absolute;top:50%;width:.95em;height:.95em;margin:-.475em 0 0 -.475em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .2em #fff,0 .35em .7em -.2em rgba(21,24,28,.55);transition:transform .3s var(--sp),opacity .25s}
+.c5-tr i{position:absolute;top:0;width:.75em;height:.75em;margin:-.375em 0 0 -.375em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .2em #fff,0 .35em .7em -.2em rgba(21,24,28,.55);transition:transform .3s var(--sp),opacity .25s}
 .pn.in .c5-tr i{animation:c5-pop .5s var(--sp) backwards}
 .pn:not(.in) .c5-tr i{transform:scale(0)}
 .c5-tr i.c5-hot{transform:scale(1.25)}
@@ -96,7 +97,7 @@ addCSS(`
 .pn[data-p="u3"]:not(.in) .c5-c{transform:scale(0)}
 .pn[data-p="u3"] .c5-c.hv:hover{transform:scale(1.35)}
 .pn[data-p="u3"][data-ty]:not([data-ty=""]) .c5-c,.pn[data-p="u3"][data-ty]:not([data-ty=""]) .c5-pr{opacity:.16}
-.pn[data-p="u3"][data-ty="n"] .c5-c.n,.pn[data-p="u3"][data-ty="f"] .c5-c.f,.pn[data-p="u3"][data-ty="x"] .c5-c.x,.pn[data-p="u3"][data-ty="x"] .c5-pr,.pn[data-p="u3"][data-ty="m"] .c5-c.m{opacity:1}
+.pn[data-p="u3"][data-ty="n"] .c5-c.c5-kn,.pn[data-p="u3"][data-ty="f"] .c5-c.c5-kf,.pn[data-p="u3"][data-ty="x"] .c5-c.c5-kx,.pn[data-p="u3"][data-ty="x"] .c5-pr,.pn[data-p="u3"][data-ty="m"] .c5-c.c5-km{opacity:1}
 .c5-pl{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--e) 1s}
 .pn:not(.in) .c5-pl{stroke-dashoffset:1}
 .c5-pr .c5-pb{transition:opacity .4s 1.6s}
@@ -136,10 +137,8 @@ addCSS(`
 .pn:not(.in) .c5-gb{transform:scaleX(0)}
 .c5-gb::before{content:'';position:absolute;left:0;top:.35em;bottom:.35em;width:.22em;border-radius:1em;background:var(--fg)}
 .c5-gb b{font-size:.6em;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.c5-gb span{display:flex;gap:.2em;margin-left:auto}
-.c5-gb span i{width:.45em;height:.45em;border-radius:50%;background:var(--fg);opacity:.55}
-.c5-gb em{font-style:normal;font-size:.54em;font-weight:700;font-variant-numeric:tabular-nums}
-.c5-gb.c5-n b,.c5-gb.c5-n span{display:none}
+.c5-gb em{margin-left:auto;font-style:normal;font-size:.54em;font-weight:700;font-variant-numeric:tabular-nums}
+.c5-gb.c5-n b{display:none}
 .c5-gb:not(.c5-z)::after{content:'';position:absolute;right:.9em;top:100%;height:.65em;border-left:1.5px dashed #c5ccd4}
 .c5-gs{position:relative;height:1.1em;border-radius:99px;background:#eef1f4;overflow:hidden;box-shadow:inset 0 .1em .2em rgba(21,24,28,.06)}
 .c5-gs i{position:absolute;top:0;bottom:0;border-right:1px solid #fff;transform-origin:left;transition:transform .9s var(--e) calc(.8s + var(--i)*90ms)}
@@ -169,8 +168,8 @@ addCSS(`
 .c5-vbl small{display:block;font-size:.66rem;font-weight:600;color:var(--g3);margin-top:.15rem}
 .c5-vr{position:relative;display:flex;align-items:flex-end;gap:1px;height:8rem;border-bottom:1px solid var(--ln)}
 .c5-vr i{flex:1;border-radius:1px 1px 0 0;background:#d5dce4;animation:grow .5s var(--e) both;transform-origin:bottom}
-.c5-vr i.f{background:linear-gradient(0deg,#ff9f6b,#ffd29a)}
-.c5-vr i.x{background:var(--ink)}
+.c5-vr i.c5-kf{background:linear-gradient(0deg,#ff9f6b,#ffd29a)}
+.c5-vr i.c5-kx{background:var(--ink)}
 .c5-vr .c5-th2{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(229,72,77,.7)}
 .c5-vr .c5-th2 em{position:absolute;right:0;top:-1.3rem;font-style:normal;font-size:.68rem;font-weight:700;color:#e5484d}
 .c5-vg{position:relative;height:3.2rem;border-radius:.875rem;background:repeating-linear-gradient(135deg,#e3e8ee 0 .35rem,#f3f5f8 .35rem .7rem);overflow:hidden;margin-bottom:.4rem}
@@ -260,7 +259,7 @@ const U5_cnt=t=>U5_W.filter(x=>x===t).length;
 function u3(){
   const p=13,c=10.5,cx=i=>(i%20)*p,cy=i=>Math.floor(i/20)*p;
   const cells=U5_W.map((t,i)=>{const tip=t==='n'?`<b>${i+1}번</b>정상 · ${U5_RT[i]}초`:t==='f'?`<b>${i+1}번</b>빠른 응답 · ${U5_RT[i]}초`:(()=>{const k=U5_PR.findIndex(q=>q[0]===i||q[1]===i),q=U5_PR[k];return `<b>${i+1}번</b>${q[0]===i?q[2]+' · '+q[3]:q[4]+' · '+q[5]} · ${q[0]===i?q[1]+1:q[0]+1}번과 어긋나요`})();
-    return `<rect class="c5-c ${t}${t==='n'?'':' hv'}" x="${cx(i)}" y="${cy(i)}" width="${c}" height="${c}" rx="2.4" fill="${t==='n'?'url(#c5-wn)':t==='f'?'url(#c5-wf)':'#15181c'}" style="--i:${i}"${T(tip)}${t==='n'?'':` data-d="u3:${t}"`}/>`}).join('');
+    return `<rect class="c5-c c5-k${t}${t==='n'?'':' hv'}" x="${cx(i)}" y="${cy(i)}" width="${c}" height="${c}" rx="2.4" fill="${t==='n'?'url(#c5-wn)':t==='f'?'url(#c5-wf)':'#15181c'}" style="--i:${i}"${T(tip)}${t==='n'?'':` data-d="u3:${t}"`}/>`}).join('');
   const pairs=U5_PR.map((q,k)=>{const ax=cx(q[0])+c/2,ay=cy(q[0])+c/2,bx=cx(q[1])+c/2,by=cy(q[1])+c/2,mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy),o=d*.28,nx=dy/d,ny=-dx/d,s=ny>0?-1:1,qx=U5_f(mx+nx*o*s),qy=U5_f(my+ny*o*s),dd=`M${ax} ${ay} Q${qx} ${qy} ${bx} ${by}`,tx=U5_f((ax+2*qx+bx)/4),ty=U5_f((ay+2*qy+by)/4);
     return `<g class="c5-pr hv" data-d="u3:p${k}"${T(`<b>${q[0]+1}번 ↔ ${q[1]+1}번</b>같은 뜻을 반대로 답했어요`)}><path d="${dd}" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".95"/><path class="c5-pl" pathLength="1" d="${dd}"/><path d="${dd}" fill="none" stroke="transparent" stroke-width="7"/>
      <circle cx="${ax}" cy="${ay}" r="1.7" fill="#fff"/><circle cx="${bx}" cy="${by}" r="1.7" fill="#fff"/><g class="c5-pb"><rect x="${tx-6}" y="${ty-4.5}" width="12" height="9" rx="4.5" fill="#15181c" stroke="#fff" stroke-width="1.2"/><text x="${tx}" y="${ty+2.3}" text-anchor="middle" font-size="6" font-weight="700" fill="#fff">${k+1}</text></g></g>`}).join('');
@@ -285,29 +284,29 @@ const U5_cr=p=>p.map((q,i)=>{if(!i)return `M${U5_f(q[0])} ${U5_f(q[1])}`;const a
 const U5_avg=(a,q)=>{const s=a.slice(q*12,q*12+13);return s.reduce((x,y)=>x+y,0)/s.length};
 const U5_at=(a,sec)=>{const t=sec/15,i=Math.floor(t),f=t-i;return a[i]+(a[Math.min(72,i+1)]-a[i])*f};
 function u4(){
-  const [SP,VO]=U5_V,ySp=v=>72-(v-3)/3*52,yVo=v=>150-(v+30)/24*48;
+  const [SP,VO]=U5_V,ySp=v=>112-(v-3)/3*88,yVo=v=>228-(v+30)/24*82;
   const ps=SP.map((v,i)=>[i*5,ySp(v)]),pv=VO.map((v,i)=>[i*5,yVo(v)]);
   const lS=U5_cr(ps),lV=U5_cr(pv);
   const mS=SP.reduce((a,b)=>a+b,0)/SP.length,mV=VO.reduce((a,b)=>a+b,0)/VO.length;
-  const grid=[3,4.5,6].map(v=>`<line x1="0" x2="360" y1="${U5_f(ySp(v))}" y2="${U5_f(ySp(v))}" stroke="#eef1f4"/><text x="366" y="${U5_f(ySp(v)+2)}" font-size="5.4" font-weight="600" fill="#adb4bc">${v}</text>`).join('')
-    +[-30,-18,-6].map(v=>`<line x1="0" x2="360" y1="${U5_f(yVo(v))}" y2="${U5_f(yVo(v))}" stroke="#eef1f4"/><text x="366" y="${U5_f(yVo(v)+2)}" font-size="5.4" font-weight="600" fill="#adb4bc">${v}dB</text>`).join('');
-  const qb=[1,2,3,4,5].map(k=>`<line x1="${k*60}" x2="${k*60}" y1="16" y2="150" stroke="#dfe4ea" stroke-dasharray="2 2"/>`).join('')
-    +QS.map((q,i)=>`<text x="${i*60+30}" y="10" text-anchor="middle" font-size="6" font-weight="700" fill="#50575f">Q${i+1} <tspan font-weight="500" fill="#858c96">${q}</tspan></text>`).join('');
-  const ax=`<line x1="0" x2="360" y1="150" y2="150" stroke="#cfd5dc"/>`+[...Array(19)].map((_,m)=>`<line x1="${m*20}" x2="${m*20}" y1="150" y2="${m%3?152.5:154}" stroke="${m%3?'#cfd5dc':'#858c96'}"/>${m%3?'':`<text x="${m*20}" y="162" text-anchor="${m?m===18?'end':'middle':'start'}" font-size="5.6" font-weight="600" fill="#adb4bc">${m}분</text>`}`).join('');
-  const qz=QS.map((q,i)=>`<rect class="c5-qz hv" x="${i*60}" y="16" width="60" height="134" data-d="u4:${i}"${T(`<b>Q${i+1}</b>${q} · 말 속도 ${U5_f(U5_avg(SP,i))}음절/초 · 크기 ${U5_f(U5_avg(VO,i))}dB`)}/>`).join('');
+  const grid=[3,4.5,6].map(v=>`<line x1="0" x2="360" y1="${U5_f(ySp(v))}" y2="${U5_f(ySp(v))}" stroke="#eef1f4"/><text x="366" y="${U5_f(ySp(v)+2)}" font-size="7.5" font-weight="600" fill="#adb4bc">${v}</text>`).join('')
+    +[-30,-18,-6].map(v=>`<line x1="0" x2="360" y1="${U5_f(yVo(v))}" y2="${U5_f(yVo(v))}" stroke="#eef1f4"/><text x="366" y="${U5_f(yVo(v)+2)}" font-size="7.5" font-weight="600" fill="#adb4bc">${v}dB</text>`).join('');
+  const qb=[1,2,3,4,5].map(k=>`<line x1="${k*60}" x2="${k*60}" y1="20" y2="228" stroke="#dfe4ea" stroke-dasharray="2 2"/>`).join('')
+    +QS.map((q,i)=>`<text x="${i*60+30}" y="7" text-anchor="middle" font-size="8" font-weight="700" fill="#50575f">Q${i+1}</text><text x="${i*60+30}" y="16" text-anchor="middle" font-size="6.6" font-weight="500" fill="#858c96">${q}</text>`).join('');
+  const ax=`<line x1="0" x2="360" y1="228" y2="228" stroke="#cfd5dc"/>`+[...Array(19)].map((_,m)=>`<line x1="${m*20}" x2="${m*20}" y1="228" y2="${m%3?230.5:232.5}" stroke="${m%3?'#cfd5dc':'#858c96'}"/>${m%3?'':`<text x="${m*20}" y="242" text-anchor="${m?m===18?'end':'middle':'start'}" font-size="7.5" font-weight="600" fill="#adb4bc">${m}분</text>`}`).join('');
+  const qz=QS.map((q,i)=>`<rect class="c5-qz hv" x="${i*60}" y="20" width="60" height="208" data-d="u4:${i}"${T(`<b>Q${i+1}</b>${q} · 말 속도 ${U5_f(U5_avg(SP,i))}음절/초 · 크기 ${U5_f(U5_avg(VO,i))}dB`)}/>`).join('');
   const em=U5_S.map((s,j)=>{const x=U5_f(s[2]/3),a=U5_f(ySp(U5_at(SP,s[2]))),b=U5_f(yVo(U5_at(VO,s[2])));
-    return `<g class="c5-em hv" data-d="u4:e${j}"${T(`<b>${U5_t(s[2])}</b>${s[3]}`)}><line x1="${x}" x2="${x}" y1="18" y2="150" stroke="#15181c" stroke-opacity=".35" stroke-dasharray="1.5 1.5"/><rect x="${x-9}" y="81" width="18" height="8" rx="4" fill="#15181c"/><text x="${x}" y="86.8" text-anchor="middle" font-size="5" font-weight="700" fill="#fff">${U5_t(s[2])}</text><circle cx="${x}" cy="${a}" r="3.2" fill="#15181c" stroke="#fff" stroke-width="1.5"/><circle cx="${x}" cy="${b}" r="2.6" fill="#15181c" stroke="#fff" stroke-width="1.3"/><rect x="${x-6}" y="16" width="12" height="134" fill="transparent"/></g>`}).join('');
+    return `<g class="c5-em hv" data-d="u4:e${j}"${T(`<b>${U5_t(s[2])}</b>${s[3]}`)}><line x1="${x}" x2="${x}" y1="22" y2="228" stroke="#15181c" stroke-opacity=".35" stroke-dasharray="1.5 1.5"/><rect x="${x-12}" y="117" width="24" height="10" rx="5" fill="#15181c"/><text x="${x}" y="124.4" text-anchor="middle" font-size="6.6" font-weight="700" fill="#fff">${U5_t(s[2])}</text><circle cx="${x}" cy="${a}" r="3.2" fill="#15181c" stroke="#fff" stroke-width="1.5"/><circle cx="${x}" cy="${b}" r="2.6" fill="#15181c" stroke="#fff" stroke-width="1.3"/><rect x="${x-6}" y="20" width="12" height="208" fill="transparent"/></g>`}).join('');
   return `<section class="pn" data-p="u4">
    <div class="ph">${si('<path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 11v2"/>','i ic')}<h3>목소리 곡선</h3><div class="r"><span class="c5-ref">${si('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>')}참고용 · 점수에 안 들어가요</span></div></div>
    <div class="c5-vl"><span><i style="background:linear-gradient(180deg,rgba(36,104,242,.55),rgba(36,104,242,.08));box-shadow:inset 0 .12em 0 #2468F2"></i>말 속도 · 음절/초</span><span><i style="background:linear-gradient(180deg,rgba(21,24,28,.35),rgba(21,24,28,.04));box-shadow:inset 0 .12em 0 #50575f"></i>목소리 크기</span><span><i class="dh"></i>18분 평균</span><span><i class="dt"></i>근거 장면</span></div>
-   <div class="c5-vw"><svg viewBox="-2 0 388 166"><defs>
+   <div class="c5-vw"><svg viewBox="-2 -2 392 250"><defs>
      <linearGradient id="c5-as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2468F2" stop-opacity=".38"/><stop offset="1" stop-color="#2468F2" stop-opacity=".02"/></linearGradient>
      <linearGradient id="c5-av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15181c" stop-opacity=".24"/><stop offset="1" stop-color="#15181c" stop-opacity=".02"/></linearGradient>
      <filter id="c5-ls" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#2468F2" flood-opacity=".25"/></filter></defs>
      ${grid}${qb}${ax}${qz}
-     <path d="${lS} L360 72 L0 72Z" fill="url(#c5-as)" pointer-events="none"/><path d="${lS}" fill="none" stroke="#2468F2" stroke-width="1.5" stroke-linejoin="round" filter="url(#c5-ls)" pointer-events="none"/>
+     <path d="${lS} L360 112 L0 112Z" fill="url(#c5-as)" pointer-events="none"/><path d="${lS}" fill="none" stroke="#2468F2" stroke-width="1.5" stroke-linejoin="round" filter="url(#c5-ls)" pointer-events="none"/>
      <line x1="0" x2="360" y1="${U5_f(ySp(mS))}" y2="${U5_f(ySp(mS))}" stroke="#2468F2" stroke-width=".8" stroke-dasharray="3 2.5" opacity=".7" pointer-events="none"/>
-     <path d="${lV} L360 150 L0 150Z" fill="url(#c5-av)" pointer-events="none"/><path d="${lV}" fill="none" stroke="#50575f" stroke-width="1.3" stroke-linejoin="round" pointer-events="none"/>
+     <path d="${lV} L360 228 L0 228Z" fill="url(#c5-av)" pointer-events="none"/><path d="${lV}" fill="none" stroke="#50575f" stroke-width="1.3" stroke-linejoin="round" pointer-events="none"/>
      <line x1="0" x2="360" y1="${U5_f(yVo(mV))}" y2="${U5_f(yVo(mV))}" stroke="#50575f" stroke-width=".8" stroke-dasharray="3 2.5" opacity=".7" pointer-events="none"/>
      ${em}</svg></div>
   </section>`;
@@ -323,7 +322,7 @@ const U5_GT=[['시작 가이드','공통',0,2,'#eef1f5','#50575f',['오늘은 �
 const U5_USE=U5_GT.reduce((a,b)=>a+b[3],0);
 function u5(){
   const ax=[...Array(21)].map((_,m)=>`<i class="${m%5?'':'mj'}" style="left:${m*5}%"></i>${m%5?'':`<em style="left:${m*5}%">${m}분</em>`}`).join('');
-  const rows=U5_GT.map((b,i)=>`<div class="c5-gr"><div class="c5-gn"><b>${b[0]}</b><small>${b[1]} · 질문 ${b[6].length}개</small></div><div class="c5-gk"><div class="c5-gb hv ${b[3]<3?'c5-n':''} ${i===U5_GT.length-1?'c5-z':''}" data-d="u5:${i}" style="left:${b[2]*5}%;width:${b[3]*5}%;--bg:${b[4]};--fg:${b[5]};--i:${i}"${T(`<b>${b[2]}~${b[2]+b[3]}분</b>${b[6].join('<br>')}`)}><b>${b[1]==='공통'?b[0]:b[1]}</b><span>${b[6].map(()=>'<i></i>').join('')}</span><em>${b[3]}분</em></div></div></div>`).join('');
+  const rows=U5_GT.map((b,i)=>`<div class="c5-gr"><div class="c5-gn"><b>${b[0]}</b><small>${b[1]} · 질문 ${b[6].length}개</small></div><div class="c5-gk"><div class="c5-gb hv ${b[3]<5?'c5-n':''} ${i===U5_GT.length-1?'c5-z':''}" data-d="u5:${i}" style="left:${b[2]*5}%;width:${b[3]*5}%;--bg:${b[4]};--fg:${b[5]};--i:${i}"${T(`<b>${b[2]}~${b[2]+b[3]}분</b>${b[6].join('<br>')}`)}><b>${b[1]==='공통'?b[0]:b[1]}</b><em>${b[3]}분</em></div></div></div>`).join('');
   const sum=U5_GT.map((b,i)=>`<i style="left:${b[2]*5}%;width:${b[3]*5}%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0)),${b[5]};opacity:${b[1]==='공통'?.45:.85};--i:${i}"></i>`).join('');
   return `<section class="pn" data-p="u5">
    <div class="ph">${si(IC.cal,'i ic')}<h3>2차 면접 순서</h3><div class="r"><button class="blk hv" data-d="u5:all"${T(`<b>${U5_USE} / 20분</b>질문 ${U5_GT.reduce((a,b)=>a+b[6].length,0)}개 순서`)}><span>순서 보기</span></button></div></div>
@@ -369,7 +368,7 @@ Object.assign(VZ,{
    <div class="c5-vb">${QS.map((q,i)=>{const v=w[3][i+1]||0;return `<div><b style="height:${v?v/mx*100:2}%;background:${v?`linear-gradient(180deg,${cc[0]},${cc[1]}55)`:'#eef1f4'};color:${cc[1]};animation-delay:${i*60}ms">${v||''}</b></div>`}).join('')}</div>
    <div class="c5-vbl">${QS.map((q,i)=>`<div><span>Q${i+1}</span><small>${q}</small></div>`).join('')}</div></div>`},
  u3:k=>`<div class="vz"><h4>문항별 응답 시간<small>막대 하나 = 1문항 · 빨간 점선 2초</small></h4>
-   <div class="c5-vr">${U5_RT.map((v,i)=>`<i class="${U5_W[i]}" style="height:${v/13*100}%;animation-delay:${i*4}ms"></i>`).join('')}<span class="c5-th2" style="bottom:${2/13*100}%"><em>2초</em></span></div>
+   <div class="c5-vr">${U5_RT.map((v,i)=>`<i class="c5-k${U5_W[i]}" style="height:${v/13*100}%;animation-delay:${i*4}ms"></i>`).join('')}<span class="c5-th2" style="bottom:${2/13*100}%"><em>2초</em></span></div>
    <div class="wl"><span>1번</span><span>50번</span><span>100번</span><span>150번</span><span>214번</span></div></div>`,
  u4:k=>{const q=k[0]==='e'?U5_S[+k.slice(1)][1]:+k,[SP,VO]=U5_V,s0=q*12,
    ps=SP.slice(s0,s0+13).map((v,i)=>[i*50,90-(v-3)/3*70]),pv=VO.slice(s0,s0+13).map((v,i)=>[i*50,195-(v+30)/24*70]),lS=U5_cr(ps),lV=U5_cr(pv),

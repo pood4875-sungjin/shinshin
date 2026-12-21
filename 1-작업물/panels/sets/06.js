@@ -82,7 +82,9 @@ addCSS(`
 .d6-sv img{width:1.55em;height:1.55em;flex:none}
 .d6-sv span{font-size:.58em;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d6-sv.no{background:transparent;box-shadow:none;outline:.1em dashed #b9c0c8;outline-offset:-.1em}
-.d6-sv.no span{color:var(--g2);font-weight:550}
+.d6-sv.no span{color:var(--g2);font-weight:550;overflow:visible;letter-spacing:-.03em}
+.d6-sv.no{gap:.25em;padding:0 .25em}
+.d6-sv.no img{width:1.3em;height:1.3em;opacity:.75}
 .d6-ag{display:flex;flex-direction:column;align-items:center;gap:.25em;min-width:0}
 .d6-ag>div{position:relative;width:2.5em;height:2.5em}
 .d6-ag svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
