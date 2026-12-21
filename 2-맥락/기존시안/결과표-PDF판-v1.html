@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>신신 결과표 · PDF판 v1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1a1a1a}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:#141414;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--e:cubic-bezier(.65,0,.2,1);--dur:.9s}
+
+/* ── 배경: 메시 그라데이션 ── */
+.mesh{position:fixed;inset:0;overflow:hidden;background:var(--b0,#c9cdc2);transition:background-color .8s ease}
+.mesh .blur{position:absolute;inset:-12%;filter:blur(min(9vw,150px)) saturate(1.05)}
+.mesh i{position:absolute;border-radius:50%;width:var(--w);height:var(--w);left:var(--x);top:var(--y);
+  transition:background-color .8s ease,translate .8s var(--e),scale .8s var(--e);
+  animation:drift var(--t) ease-in-out infinite alternate}
+.mesh i:nth-child(1){--w:62vmax;--x:-14%;--y:-22%;--t:26s}
+.mesh i:nth-child(2){--w:54vmax;--x:52%;--y:-26%;--t:31s;animation-delay:-8s}
+.mesh i:nth-child(3){--w:58vmax;--x:-8%;--y:46%;--t:29s;animation-delay:-15s}
+.mesh i:nth-child(4){--w:60vmax;--x:48%;--y:44%;--t:34s;animation-delay:-4s}
+.mesh i:nth-child(5){--w:40vmax;--x:26%;--y:18%;--t:23s;animation-delay:-11s}
+.mesh i:nth-child(6){--w:34vmax;--x:72%;--y:12%;--t:27s;animation-delay:-19s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,-4vh) scale(1.08)}100%{transform:translate(-5vw,5vh) scale(.94)}}
+.mesh:after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── 상단 ── */
+.chip{position:fixed;left:28px;top:24px;z-index:20;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;background:#141414;color:#f4f4f0;font:500 12.5px/1 var(--mono);letter-spacing:0}
+.chip svg{width:16px;height:16px}
+.acts{position:fixed;right:28px;top:24px;z-index:20;display:flex;gap:6px}
+.acts button{height:34px;padding:0 16px;font:500 12.5px/1 var(--mono);letter-spacing:0;transition:transform .2s,background .2s}
+.acts button:hover{transform:translateY(-1px)}
+.acts .dl{background:#3dfc6e;color:#0c1a10}
+.acts .send{background:#f6f5f1;color:#141414}
+.acts .all{background:#14141412;color:#141414;backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #14141426}
+.acts .all.on{background:#141414;color:#f4f4f0}
+
+/* ── 왼쪽 목차 ── */
+.toc{position:fixed;left:28px;top:50%;translate:0 -50%;z-index:20;list-style:none;font:400 12px/1 var(--mono);letter-spacing:0}
+.toc li button{display:flex;align-items:center;gap:10px;height:26px;color:#14141480;transition:color .3s}
+.toc li button:hover{color:#141414}
+.toc li em{font-style:normal;width:10px;font-size:10px;opacity:0;transition:opacity .3s}
+.toc li.on button{color:#141414;font-weight:700}
+.toc li.on em{opacity:1}
+.toc li span{opacity:.7}
+
+/* ── 무대 ── */
+.stage{position:fixed;inset:0;z-index:5;perspective:calc(var(--ph) * 2.1);perspective-origin:50% 40%}
+.page{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);margin:calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2);
+  transform-origin:50% 100%;will-change:transform,opacity,filter;
+  transition:transform var(--dur) var(--e),opacity var(--dur) var(--e),filter var(--dur) var(--e),box-shadow .4s}
+.page.notr{transition:none!important}
+.page{opacity:0;pointer-events:none;visibility:hidden}
+.page.vis{visibility:visible}
+.page.cur{opacity:1;pointer-events:auto}
+.over .page{cursor:pointer;pointer-events:auto;transform-origin:50% 50%}
+.paper{width:794px;height:1123px;transform:scale(var(--s));transform-origin:0 0;background:#f7f6f2;position:relative;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(20,20,20,.28),0 0 0 1px rgba(20,20,20,.04)}
+
+/* ── 페이지 공통 ── */
+.pd{position:absolute;inset:0;padding:52px 60px 0}
+.mt{font:400 10.5px/1.6 var(--mono);letter-spacing:0;color:#14141499}
+.mt b{color:#141414;font-weight:500}
+.sq{position:absolute;right:60px;top:52px;width:196px;height:196px;background:#141414;display:grid;place-items:center}
+.sq svg{width:96px;height:96px;stroke:#f4f4f0;stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sq:before,.sq:after,.sq i:before,.sq i:after{content:"";position:absolute;width:3px;height:3px;background:#f4f4f0}
+.sq:before{left:7px;top:7px}.sq:after{right:7px;top:7px}.sq i:before{left:7px;bottom:7px}.sq i:after{right:7px;bottom:7px}
+.ti{margin-top:186px;max-width:560px}
+.no{font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:#14141499;display:flex;gap:10px}
+.no b{color:#141414;font-weight:700}
+.ti h2{font-size:34px;font-weight:700;letter-spacing:-.045em;line-height:1.25;margin-top:14px;word-break:keep-all}
+.ti p{font-size:15px;line-height:1.65;color:#14141499;margin-top:10px;word-break:keep-all;font-weight:500}
+.ft{position:absolute;left:60px;right:60px;bottom:36px;display:flex;justify-content:space-between;font:400 10px/1 var(--mono);letter-spacing:0;color:#14141480;padding-top:12px;border-top:1px solid #1414141a}
+.bd{margin-top:40px}
+.lab{font:500 10.5px/1 var(--mono);letter-spacing:.06em;color:#14141480;margin-bottom:14px}
+hr.r{border:0;height:1px;background:#1414141f}
+
+/* 1 표지 */
+.cov .sq{width:300px;height:300px}
+.cov .sq img{width:250px;height:250px;object-fit:contain;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+.cov .ti{margin-top:420px;max-width:none}
+.cov h1{font-size:84px;font-weight:700;letter-spacing:-.06em;line-height:1;margin-top:22px}
+.cov .role{font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-.03em}
+.cov .one{font-size:25px;font-weight:600;line-height:1.45;letter-spacing:-.04em;margin-top:52px;max-width:560px;word-break:keep-all}
+.cov .grid3{position:absolute;left:60px;right:60px;bottom:86px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid #141414}
+.cov .grid3 div{padding:16px 0 0}
+.cov .grid3 small{display:block;font:500 10px/1 var(--mono);letter-spacing:.06em;color:#14141480;margin-bottom:10px}
+.cov .grid3 b{font-size:22px;font-weight:700;letter-spacing:-.04em}
+
+/* 2 요약 */
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grade div{height:84px;background:#1414140d;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.grade div span{font:500 10.5px/1 var(--mono);color:#14141480}
+.grade div b{font-size:14px;font-weight:600;color:#14141480}
+.grade div.on{background:#141414}
+.grade div.on span{color:#f4f4f099}.grade div.on b{color:#f4f4f0;font-weight:700}
+.grade div.fill{background:#14141426}
+.big1{font-size:24px;font-weight:650;line-height:1.5;letter-spacing:-.04em;margin:40px 0 40px;word-break:keep-all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two ul{list-style:none}
+.two li{display:flex;gap:12px;font-size:15px;line-height:1.55;font-weight:550;padding:14px 0;border-top:1px solid #1414141f;word-break:keep-all}
+.two li:before{content:"+";font:500 13px/1.7 var(--mono);color:#14141466;flex:none}
+.two .ck li:before{content:"?"}
+
+/* 3 역량 */
+.bars{display:flex;flex-direction:column;gap:50px}
+.bar .tp{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.bar .tp b{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.bar .tp span{font:500 12px/1 var(--mono);color:#14141499}
+.bar .tp strong{font:700 30px/1 var(--mono);letter-spacing:-.04em;margin-left:16px}
+.bar .tp em{font:500 12px/1 var(--mono);font-style:normal;margin-left:8px}
+.bar .tk{position:relative;height:16px;background:#1414140f}
+.bar .tk i{position:absolute;left:0;top:0;bottom:0;background:#141414}
+.bar.lo .tk i{background:repeating-linear-gradient(-45deg,#141414 0 3px,#14141499 3px 6px)}
+.bar .tk u{position:absolute;top:100%;margin-top:4px;translate:-50% 0;text-decoration:none;font:500 10px/1 var(--mono);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
+.bar .tk u:before{content:"";position:absolute;top:-20px;left:50%;width:1px;height:20px;background:#141414;translate:-.5px 0}
+.bar .tk u s{text-decoration:none;font-size:11px;line-height:1}
+.scale{display:flex;justify-content:space-between;font:400 10px/1 var(--mono);color:#14141466;margin-top:20px;border-top:1px solid #1414141f;padding-top:8px}
+
+/* 4 근거 장면 */
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.scn figure{display:flex;flex-direction:column}
+.scn .ph{position:relative;aspect-ratio:4/5;background:#141414 center/cover no-repeat}
+.scn .ph em{position:absolute;left:10px;top:10px;background:#141414;color:#f4f4f0;font:500 10.5px/1 var(--mono);font-style:normal;padding:6px 8px}
+.scn .ph s{position:absolute;left:10px;right:10px;bottom:10px;height:3px;background:#ffffff4d}
+.scn .ph s i{position:absolute;left:var(--a);width:var(--w);top:0;bottom:0;background:#3dfc6e}
+.scn figcaption{padding-top:16px}
+.scn figcaption b{display:block;font-size:18px;font-weight:700;letter-spacing:-.035em}
+.scn figcaption p{font-size:13.5px;line-height:1.65;color:#141414b3;margin-top:8px;word-break:keep-all;font-weight:500}
+
+/* 5 면접 */
+.qs{list-style:none}
+.qs li{display:grid;grid-template-columns:44px 1fr;padding:32px 0;border-top:1px solid #1414141f}
+.qs li>span{font:500 12px/1.9 var(--mono);color:#14141480}
+.qs b{display:block;font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.45;word-break:keep-all}
+.qs .sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.qs .sg div{font-size:14.5px;line-height:1.55;font-weight:550;padding-left:14px;position:relative;word-break:keep-all}
+.qs .sg div:before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:#2fbf5a}
+.qs .sg div.bad:before{background:none;box-shadow:inset 0 0 0 1.5px #e0573c}
+.qs .sg small{display:block;font:500 10px/1 var(--mono);letter-spacing:.05em;color:#14141480;margin-bottom:6px}
+
+/* 6 팀 궁합 */
+.map{position:relative;height:380px;border:1px solid #1414141f;background:linear-gradient(#1414141a,#1414141a) 50% 0/1px 100% no-repeat,linear-gradient(#1414141a,#1414141a) 0 50%/100% 1px no-repeat}
+.map .ax{position:absolute;font:400 10px/1 var(--mono);color:#14141480}
+.map .d{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.map .d i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.map .d span{font-size:12px;font-weight:600;white-space:nowrap}
+.map .d.me i{width:30px;height:30px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 0 7px #141414}
+.map .d.me span{font-weight:800}
+.lg{display:flex;gap:18px;margin-top:14px;font:400 10.5px/1 var(--mono);color:#14141499}
+.lg span{display:flex;align-items:center;gap:6px}.lg i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.pair>div{border-top:1.5px solid #141414;padding-top:14px}
+.pair b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+.pair b i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pair p{font-size:13.5px;line-height:1.6;color:#141414b3;margin-top:8px;font-weight:500;word-break:keep-all}
+
+/* 7 비교 */
+.cmp{display:grid;grid-template-columns:120px repeat(3,1fr);font-size:14px}
+.cmp>div{padding:14px 12px 14px 0;border-top:1px solid #1414141f;font-weight:550;word-break:keep-all;line-height:1.5}
+.cmp .h{border-top:0;padding-bottom:16px}
+.cmp .h img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.cmp .h.sel img{filter:none}
+.cmp .h b{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;margin-top:10px;letter-spacing:-.03em}
+.cmp .h b em{font:700 10px/1 var(--mono);font-style:normal;background:#3dfc6e;padding:4px 6px}
+.cmp .k{font:500 10.5px/1.5 var(--mono);color:#14141480;letter-spacing:.03em}
+.cmp .m{font-family:var(--mono);font-weight:500}
+.cmp .sel{background:linear-gradient(#14141408,#14141408)}
+.why{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1.5px solid #141414;padding-top:16px}
+.why span{font:500 10.5px/1 var(--mono);color:#14141480}
+.why p{font-size:14.5px;line-height:1.55;font-weight:600;margin-top:10px;word-break:keep-all}
+
+/* 8 결정 */
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid #141414}
+.dec div{padding:16px 0;border-bottom:1px solid #1414141f}
+.dec small{display:block;font:500 10px/1 var(--mono);letter-spacing:.05em;color:#14141480;margin-bottom:8px}
+.dec b{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.dec .w{grid-column:1/-1}
+.dec .w p{font-size:14.5px;line-height:1.6;font-weight:550;word-break:keep-all}
+.stamp{display:inline-flex;align-items:center;gap:8px}
+.stamp i{width:10px;height:10px;background:#3dfc6e;box-shadow:0 0 0 1px #141414}
+.sign{position:absolute;left:60px;right:60px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sign div{height:118px;border-bottom:1.5px solid #141414;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px}
+.sign small{font:500 10px/1 var(--mono);letter-spacing:.05em;color:#14141480}
+.sign b{font-size:15px;font-weight:700}
+.sign span{font:400 10.5px/1 var(--mono);color:#14141466}
+
+@media print{
+  @page{size:A4;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .mesh,.chip,.acts,.toc{display:none!important}
+  .stage{position:static;perspective:none}
+  .page{position:static;margin:0;width:210mm;height:297mm;transform:none!important;opacity:1!important;filter:none!important;visibility:visible!important;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .paper{width:210mm;height:297mm;transform:none;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (min-width:1800px){
+  .chip,.acts button{height:clamp(34px,1.9vw,46px);font-size:clamp(12.5px,.68vw,16px)}
+  .chip{left:clamp(28px,1.6vw,44px);top:clamp(24px,1.4vw,36px)}.acts{right:clamp(28px,1.6vw,44px);top:clamp(24px,1.4vw,36px)}
+  .acts button{padding:0 clamp(16px,.9vw,22px)}
+  .toc{left:clamp(28px,1.6vw,44px);font-size:clamp(12px,.66vw,16px)}.toc li button{height:clamp(26px,1.45vw,36px)}
+}
+</style>
+</head>
+<body>
+<div class="mesh"><div class="blur"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="1.5" width="11" height="13"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>신신 결과표</div>
+<div class="acts">
+  <button class="all" id="allBtn">전체 보기</button>
+  <button class="send">보내기</button>
+  <button class="dl" id="dlBtn">PDF 받기</button>
+</div>
+<ol class="toc" id="toc"></ol>
+
+<div class="stage" id="stage">
+
+<!-- 1 표지 -->
+<section class="page" data-t="표지"><div class="paper"><div class="pd cov">
+  <div class="mt"><b>신신 결과표</b><br>신입 공채 · 데이터 분석가</div>
+  <div class="sq"><i></i><img src="assets/characters/beaver.png" alt=""></div>
+  <div class="ti">
+    <div class="no"><b>01</b><span>표지</span></div>
+    <h1>문서아</h1>
+    <div class="role">신입 공채 · 데이터 분석가</div>
+    <div class="one">숫자는 꼼꼼한데,<br>말할 때 결론이 늦게 나와요.</div>
+  </div>
+  <div class="grid3">
+    <div><small>종합</small><b>4 / 5 추천</b></div>
+    <div><small>성향</small><b>정직 · 꼼꼼</b></div>
+    <div><small>최종</small><b>3명 중 1명</b></div>
+  </div>
+  <div class="ft"><span>2026.12.18</span><span>01 / 08</span></div>
+</div></div></section>
+
+<!-- 2 요약 -->
+<section class="page" data-t="요약"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40"/><circle cx="48" cy="48" r="27"/><circle cx="48" cy="48" r="14"/><path d="M48 2v18M48 76v18M2 48h18M76 48h18"/></svg></div>
+  <div class="ti"><div class="no"><b>02</b><span>요약</span></div><h2>추천해요. 분석은 기준 위, 속도는 확인이 필요해요.</h2></div>
+  <div class="bd">
+    <div class="lab">종합 등급</div>
+    <div class="grade">
+      <div class="fill"><span>1</span><b>재검토</b></div>
+      <div class="fill"><span>2</span><b>보류</b></div>
+      <div class="fill"><span>3</span><b>보통</b></div>
+      <div class="on"><span>4</span><b>추천</b></div>
+      <div><span>5</span><b>강력 추천</b></div>
+    </div>
+    <div class="big1">“틀린 숫자 하나가 제일 무서워요. 그래서 두 번 봐요.”</div>
+    <div class="two">
+      <div><div class="lab">확실한 것</div><ul>
+        <li>분석력 88점, 요구 수준 80을 넘어요</li>
+        <li>검증을 두 번 거쳐 실수가 적어요</li>
+        <li>정직 응답이 처음부터 끝까지 일관돼요</li></ul></div>
+      <div class="ck"><div class="lab">확인할 것</div><ul>
+        <li>실행 속도 61점, 요구 수준 65에 4점 모자라요</li>
+        <li>보고할 때 결론을 끝에 말해요</li></ul></div>
+    </div>
+  </div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>02 / 08</span></div>
+</div></div></section>
+
+<!-- 3 역량 -->
+<section class="page" data-t="역량"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><path d="M14 82h68"/><path d="M22 82V50M40 82V30M58 82V58M76 82V40"/><path d="M16 26l8-8 8 8M52 18l8-8 8 8" /></svg></div>
+  <div class="ti"><div class="no"><b>03</b><span>역량</span></div><h2>네 가지 중 셋은 요구 수준을 넘었어요.</h2><p>▲ 표시가 이 직무의 요구 수준이에요.</p></div>
+  <div class="bd bars" id="bars"></div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>03 / 08</span></div>
+</div></div></section>
+
+<!-- 4 근거 장면 -->
+<section class="page" data-t="근거 장면"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><path d="M10 28V10h18M68 10h18v18M86 68v18H68M28 86H10V68"/><circle cx="48" cy="48" r="14"/><path d="M48 30v-6M48 72v-6M30 48h-6M72 48h-6"/></svg></div>
+  <div class="ti"><div class="no"><b>04</b><span>근거 장면</span></div><h2>판단의 근거가 된 20초 두 장면이에요.</h2></div>
+  <div class="bd scn">
+    <figure><div class="ph" style="background-image:url(assets/scene/09.jpg);background-position:62% 30%"><em>02:14 — 02:34</em><s><i style="--a:22%;--w:9%"></i></s></div>
+      <figcaption><b>같은 숫자를 두 번 맞춰 봐요</b><p>합계가 맞지 않자 원본 표로 돌아가 다시 셌어요. 고친 뒤에야 다음 문항으로 넘어갔어요.</p></figcaption></figure>
+    <figure><div class="ph" style="background-image:url(assets/scene/09.jpg);background-position:66% 40%;background-size:auto 135%"><em>11:40 — 12:00</em><s><i style="--a:71%;--w:9%"></i></s></div>
+      <figcaption><b>결론이 마지막에 나와요</b><p>결과를 설명할 때 과정부터 차례로 말했어요. 결론은 1분 40초 뒤에 나왔어요.</p></figcaption></figure>
+  </div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>04 / 08</span></div>
+</div></div></section>
+
+<!-- 5 면접 -->
+<section class="page" data-t="면접 질문"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><path d="M12 18h72v46H44L26 80V64H12z"/><path d="M28 36h40M28 48h24"/></svg></div>
+  <div class="ti"><div class="no"><b>05</b><span>면접 질문</span></div><h2>속도와 보고 방식을 확인할 세 질문이에요.</h2></div>
+  <div class="bd"><ol class="qs">
+    <li><span>Q1</span><div><b>최근 분석 하나를 골라, 결론부터 30초 안에 말해 보세요.</b>
+      <div class="sg"><div><small>좋은 신호</small>첫 문장에 숫자와 결론이 함께 나와요</div><div class="bad"><small>주의 신호</small>데이터를 모은 과정부터 말해요</div></div></div></li>
+    <li><span>Q2</span><div><b>마감이 하루 남았는데 검증이 덜 끝났다면 어떻게 하나요?</b>
+      <div class="sg"><div><small>좋은 신호</small>범위를 줄여 확인한 것만 먼저 공유해요</div><div class="bad"><small>주의 신호</small>마감을 넘겨도 전부 확인하겠다고 해요</div></div></div></li>
+    <li><span>Q3</span><div><b>틀린 숫자를 이미 보냈다는 걸 알았을 때 어떻게 했나요?</b>
+      <div class="sg"><div><small>좋은 신호</small>바로 알리고 고친 값을 함께 보내요</div><div class="bad"><small>주의 신호</small>조용히 고치고 넘어가요</div></div></div></li>
+  </ol></div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>05 / 08</span></div>
+</div></div></section>
+
+<!-- 6 팀 궁합 -->
+<section class="page" data-t="팀 궁합"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><circle cx="48" cy="22" r="8"/><circle cx="20" cy="70" r="8"/><circle cx="76" cy="70" r="8"/><circle cx="48" cy="54" r="5"/><path d="M48 30v19M44 57L26 66M52 57l18 9M28 70h40"/></svg></div>
+  <div class="ti"><div class="no"><b>06</b><span>팀 궁합</span></div><h2>빠른 팀에 검증 역할이 생겨요.</h2></div>
+  <div class="bd">
+    <div class="map">
+      <span class="ax" style="left:10px;top:50%;translate:0 -140%">빠르게</span>
+      <span class="ax" style="right:10px;top:50%;translate:0 -140%">신중하게</span>
+      <span class="ax" style="left:50%;top:10px;translate:8px 0">혼자</span>
+      <span class="ax" style="left:50%;bottom:10px;translate:8px 0">함께</span>
+      <div class="d" style="left:22%;top:34%;--c:#ef7d4f"><i></i><span>박도윤 · 팀장</span></div>
+      <div class="d" style="left:34%;top:70%;--c:#ef7d4f"><i></i><span>이하람</span></div>
+      <div class="d" style="left:16%;top:76%;--c:#5b8def"><i></i><span>정유나</span></div>
+      <div class="d" style="left:58%;top:24%;--c:#9b7be0"><i></i><span>최민규</span></div>
+      <div class="d" style="left:44%;top:56%;--c:#f2c14e"><i></i><span>강예린</span></div>
+      <div class="d me" style="left:78%;top:40%;--c:#2fbf5a"><i></i><span>문서아</span></div>
+    </div>
+    <div class="lg"><span style="--c:#ef7d4f"><i></i>추진</span><span style="--c:#9b7be0"><i></i>분석</span><span style="--c:#2fbf5a"><i></i>꼼꼼</span><span style="--c:#f2c14e"><i></i>조율</span><span style="--c:#5b8def"><i></i>소통</span></div>
+    <div class="pair">
+      <div><div class="lab">잘 맞아요</div><b style="--c:#9b7be0"><i></i>최민규</b><p>가설은 최민규, 검증은 문서아. 둘이 나누면 보고서 오류가 줄어요.</p></div>
+      <div><div class="lab">부딪힐 수 있어요</div><b style="--c:#ef7d4f"><i></i>박도윤 · 팀장</b><p>결론부터 듣는 팀장이에요. 첫 달에 보고 순서를 맞춰야 해요.</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>06 / 08</span></div>
+</div></div></section>
+
+<!-- 7 최종 비교 -->
+<section class="page" data-t="최종 비교"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><rect x="10" y="30" width="20" height="54"/><rect x="38" y="12" width="20" height="72"/><rect x="66" y="40" width="20" height="44"/><path d="M44 24l4 4 7-8" /></svg></div>
+  <div class="ti"><div class="no"><b>07</b><span>최종 비교</span></div><h2>세 명 중 숫자를 믿고 맡길 사람은 문서아예요.</h2></div>
+  <div class="bd cmp">
+    <div class="h"></div>
+    <div class="h sel"><img src="assets/scene/09.jpg" style="object-position:60% 20%" alt=""><b>문서아<em>선택</em></b></div>
+    <div class="h"><img src="assets/scene/21.jpg" style="object-position:62% 25%" alt=""><b>한지우</b></div>
+    <div class="h"><img src="assets/scene/34.jpg" style="object-position:55% 25%" alt=""><b>오세린</b></div>
+    <div class="k">종합</div><div class="sel m">4 / 5</div><div class="m">4 / 5</div><div class="m">3 / 5</div>
+    <div class="k">분석력</div><div class="sel m">88</div><div class="m">84</div><div class="m">71</div>
+    <div class="k">실행 속도</div><div class="sel m">61</div><div class="m">72</div><div class="m">58</div>
+    <div class="k">성향</div><div class="sel">정직 · 꼼꼼</div><div>분석 · 독립</div><div>차분 · 정확</div>
+    <div class="k">걸리는 점</div><div class="sel">결론이 늦어요</div><div>협업 장면에서 혼자 결론을 내요</div><div>시간 제한 과제를 다 못 풀었어요</div>
+  </div>
+  <div class="why">
+    <div><span>01</span><p>분석력이 셋 중 가장 높아요</p></div>
+    <div><span>02</span><p>팀에 없는 검증 역할을 채워요</p></div>
+    <div><span>03</span><p>속도는 보고 방식 코칭으로 보완할 수 있어요</p></div>
+  </div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>07 / 08</span></div>
+</div></div></section>
+
+<!-- 8 결정 -->
+<section class="page" data-t="결정 기록"><div class="paper"><div class="pd">
+  <div class="mt"><b>신신 결과표</b><br>문서아 · 데이터 분석가</div>
+  <div class="sq"><i></i><svg viewBox="0 0 96 96"><path d="M64 12l20 20-44 44H20V56z"/><path d="M56 20l20 20"/><path d="M12 88h72"/></svg></div>
+  <div class="ti"><div class="no"><b>08</b><span>결정 기록</span></div><h2>최종 합격으로 결정했어요.</h2></div>
+  <div class="bd">
+    <div class="dec">
+      <div><small>결정</small><b class="stamp"><i></i>최종 합격</b></div>
+      <div><small>결정일</small><b>2026.12.18</b></div>
+      <div class="w"><small>근거</small><p>분석력 88로 요구 수준을 넘고, 근거 장면에서 검증 습관이 두 번 확인됐어요.</p></div>
+      <div class="w"><small>조건</small><p>입사 후 3개월 동안 결론 먼저 보고하기를 팀장과 함께 연습해요.</p></div>
+    </div>
+    <div class="sign">
+      <div><small>면접관</small><b>김현우</b><span>서명 ______ / 날짜 ______</span></div>
+      <div><small>팀장</small><b>박도윤</b><span>서명 ______ / 날짜 ______</span></div>
+      <div><small>HR</small><b>이소정</b><span>서명 ______ / 날짜 ______</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>문서아 · 데이터 분석가 · 2026.12.18</span><span>08 / 08</span></div>
+</div></div></section>
+
+</div>
+
+<script>
+// 역량 막대
+const BARS=[['분석력',88,80],['꼼꼼함',92,75],['실행 속도',61,65],['협업',74,70]];
+document.getElementById('bars').innerHTML=BARS.map(([n,v,r])=>{const d=v-r;return `<div class="bar${d<0?' lo':''}"><div class="tp"><div><b>${n}</b></div><div><span>요구 ${r}</span><strong>${v}</strong><em>${d>0?'+':''}${d}</em></div></div><div class="tk"><i style="width:${v}%"></i><u style="left:${r}%"><s>▲</s></u></div></div>`}).join('')+'<div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>';
+
+// 페이지별 팔레트 (성향 5색에서 파생, 회색이 섞인 파스텔) [바탕, 덩어리 6개]
+const PAL=[
+ ['#c3c9b6',['#8fc27e','#e6dc6c','#b9bdb5','#a9d28a','#f2e48a','#c8c3bc']], // 표지 초록·노랑
+ ['#c7c6bd',['#9fcf9a','#d9d2c4','#efc6c9','#b9c0b2','#e8de8f','#d7b7be']], // 요약 초록·회색·분홍
+ ['#d9a481',['#ea8a5b','#e2553e','#f0c35a','#b9aca6','#f19a5c','#d8c1b3']], // 역량 주황·빨강
+ ['#cdbcbe',['#e5a9b6','#bdb6ba','#f0cfae','#d38f9f','#c9c3c6','#ebb9c3']], // 근거 분홍·회색
+ ['#bcc2cc',['#9db6e3','#c9c4d8','#b7bcc3','#a7c6dc','#d8c9de','#e4d6c4']], // 면접 파랑·회색
+ ['#d4c39b',['#f1c55a','#ef9b5d','#c9c2b0','#f4dc87','#e6ae7a','#b9c49a']], // 팀 노랑·주황
+ ['#c7bfcf',['#b9a5e0','#e7b3c6','#c3bfc6','#a99bd4','#efc9b8','#d2c6dc']], // 비교 보라·분홍
+ ['#c2c8b4',['#8ec98b','#f0d870','#bcc0b6','#e9a57a','#b7d69a','#d0c7bb']]  // 결정 초록·노랑
+];
+// 페이지마다 덩어리 위치를 조금씩 흘려요
+const SHIFT=[[0,0],[8,6],[-10,8],[6,-10],[-6,-6],[10,4],[-8,10],[4,-4]];
+const mesh=document.querySelector('.mesh'),blobs=[...document.querySelectorAll('.mesh i')];
+function paint(i){
+  const [b,c]=PAL[i];mesh.style.backgroundColor=b;
+  blobs.forEach((el,k)=>{el.style.backgroundColor=c[k];const [sx,sy]=SHIFT[(i+k)%8];el.style.translate=`${sx}vw ${sy}vh`;el.style.scale=String(1+((i+k)%3)*.06)});
+}
+
+const pages=[...document.querySelectorAll('.page')],N=pages.length,stage=document.getElementById('stage');
+const toc=document.getElementById('toc');
+toc.innerHTML=pages.map((p,i)=>`<li><button data-i="${i}"><em>▸</em>${String(i+1).padStart(2,'0')}<span>${p.dataset.t}</span></button></li>`).join('');
+const tocLis=[...toc.children];
+
+let cur=0,busy=false,over=false;
+function size(){
+  const H=innerHeight,W=innerWidth;
+  let ph=Math.round(H*.86),pw=Math.round(ph*794/1123);
+  const maxW=W-2*240; if(pw>maxW){pw=maxW;ph=Math.round(pw*1123/794)}
+  document.documentElement.style.setProperty('--ph',ph+'px');
+  document.documentElement.style.setProperty('--pw',pw+'px');
+  document.documentElement.style.setProperty('--s',(ph/1123).toFixed(4));
+  if(over) layoutOver();
+}
+const FLAT='translate3d(0,0,0) rotateX(0deg) scale(1)';
+const BACK='translate3d(0,-18%,-260px) rotateX(55deg) scale(.82)';   // 뒤로 눕기
+const BELOW='translate3d(0,70%,0) rotateX(-38deg) scale(.9)';         // 아래에서 일어서기 전
+const BELOW_IN='translate3d(0,70%,0) rotateX(55deg) scale(.86)';
+function setState(p,t,o,f){p.style.transform=t;p.style.opacity=o;p.style.filter=f}
+function mark(){tocLis.forEach((li,i)=>li.classList.toggle('on',i===cur))}
+
+function go(n){
+  if(over){openFromOver(n);return}
+  if(busy||n===cur||n<0||n>=N)return;
+  busy=true;const fwd=n>cur,a=pages[cur],b=pages[n];
+  // 들어올 판을 출발 위치로
+  b.classList.add('notr','vis');
+  if(fwd) setState(b,BELOW_IN,'0','blur(6px)'); else setState(b,BACK,'0','blur(6px)');
+  b.style.zIndex=2;a.style.zIndex=1;
+  b.offsetWidth;b.classList.remove('notr');
+  requestAnimationFrame(()=>{
+    if(fwd) setState(a,BACK,'0','blur(5px)'); else setState(a,BELOW_IN,'0','blur(5px)');
+    a.classList.remove('cur');
+    setState(b,FLAT,'1','blur(0px)');b.classList.add('cur');
+  });
+  cur=n;mark();paint(n);
+  setTimeout(()=>{a.classList.remove('vis');busy=false},950);
+}
+
+// ── 전체 보기 ──
+function overT(i){
+  const pw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw'));
+  const k=i-(N-1)/2, W=innerWidth;
+  const step=Math.min(pw*.31,(W-360-pw*.7)/(N-1));
+  const x=k*step+pw*.04, y=-k*pw*.06;
+  return `translate3d(${x}px,${y}px,0) rotateX(52deg) rotateZ(-34deg) scale(.5)`;
+}
+function layoutOver(){pages.forEach((p,i)=>{p.classList.add('vis');p.style.zIndex=N-i;setState(p,overT(i),'1','blur(0px)')})}
+function openOver(){
+  if(busy)return;over=true;document.body.classList.add('over');allBtn.classList.add('on');
+  pages.forEach((p,i)=>{if(!p.classList.contains('vis')){p.classList.add('notr','vis');setState(p,BELOW_IN,'0','blur(6px)');p.offsetWidth;p.classList.remove('notr')}});
+  requestAnimationFrame(layoutOver);
+}
+function openFromOver(n){
+  over=false;busy=true;document.body.classList.remove('over');allBtn.classList.remove('on');
+  pages.forEach((p,i)=>{p.classList.toggle('cur',i===n);
+    if(i===n){p.style.zIndex=N+1;setState(p,FLAT,'1','blur(0px)')}
+    else{setState(p,i<n?BACK:BELOW_IN,'0','blur(6px)')}});
+  cur=n;mark();paint(n);
+  setTimeout(()=>{pages.forEach((p,i)=>{if(i!==n)p.classList.remove('vis')});busy=false},950);
+}
+const allBtn=document.getElementById('allBtn');
+allBtn.onclick=()=>over?openFromOver(cur):openOver();
+stage.addEventListener('click',e=>{if(!over)return;const p=e.target.closest('.page');if(p)openFromOver(pages.indexOf(p))});
+pages.forEach((p,i)=>{
+  p.addEventListener('mouseenter',()=>{if(over)p.style.transform=overT(i).replace('rotateX','translateZ(40px) rotateX')});
+  p.addEventListener('mouseleave',()=>{if(over)p.style.transform=overT(i)});
+});
+
+// ── 입력 ──
+toc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+let wl=0;
+addEventListener('wheel',e=>{if(over)return;const t=Date.now();if(t-wl<1000||Math.abs(e.deltaY)<12)return;wl=t;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);
+  else if(e.key==='o'||e.key==='O'||e.key==='ㅐ')over?openFromOver(cur):openOver();
+  else if(e.key==='Escape'&&over)openFromOver(cur);
+});
+document.getElementById('dlBtn').onclick=()=>window.print();
+addEventListener('resize',size);
+
+// 시작
+size();paint(0);
+pages[0].classList.add('notr','vis','cur');setState(pages[0],FLAT,'1','blur(0px)');pages[0].offsetWidth;pages[0].classList.remove('notr');
+pages.slice(1).forEach(p=>setState(p,BELOW_IN,'0','blur(6px)'));
+mark();
+window.__go=go;window.__over=openOver;
+</script>
+</body>
+</html>

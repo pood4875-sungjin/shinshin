@@ -1146,8 +1146,8 @@ setTimeout(()=>typeof XBOOT==='function'?XBOOT():go('hi'),500);
 .xim{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px 0 13px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #dfe2e8;font-size:13.5px;font-weight:700;color:#15181c;transition:box-shadow .2s}
 .xim:hover{box-shadow:inset 0 0 0 1.5px #15181c}.xim svg{width:16px;height:16px}
 .xhr .mo{font-size:13.5px;font-weight:700;color:#15181c;border-bottom:1.5px solid #15181c;padding-bottom:1px}
-.xd1 .xs1{font-size:clamp(26px,2.1vw,34px);font-weight:750;max-width:26em;margin:30px 0 6px;min-height:2.9em}
-.xmid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);margin-top:auto;padding-top:20px;align-items:start}
+.xd1 .xs1{font-size:clamp(26px,2.1vw,34px);font-weight:750;max-width:26em;margin:30px 0 6px;min-height:0}
+.xmid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);margin-top:clamp(20px,2.4vw,44px);padding-top:0;align-items:start}
 .xmid dl{margin:0!important}.xmid dd{font-size:16px}
 .op .xmid{grid-template-columns:1fr;gap:12px}
 .xkg{display:flex;flex-direction:column;gap:2px}
@@ -1243,15 +1243,28 @@ setTimeout(()=>typeof XBOOT==='function'?XBOOT():go('hi'),500);
 .op .xexg{grid-template-columns:1fr}
 /* ===== 구 인트로: 결과가 처음 도착했을 때만 ===== */
 #bd.xpi{display:flex}
-.xgl{position:relative;flex:1;height:100%;min-height:0;border-radius:16px;overflow:hidden;background:#f6f7f9;box-shadow:0 0 0 1px #15181c0d}
-.xgl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .2s}
-.xgl.nogl{background:#f6f7f9 center 30%/cover url(assets/scene/09.jpg)}
-.xglt{position:absolute;left:0;right:0;bottom:0;padding:140px 24px clamp(36px,6vh,64px);text-align:center;background:linear-gradient(0deg,#f6f7f9 0%,#f6f7f9f0 38%,#f6f7f900);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.1,1)}
-.xglt small{font-size:14.5px;font-weight:650;color:#5a616a}
-.xglt h2{margin-top:8px;font-size:clamp(40px,3.4vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
-.xglt .yes{margin-top:24px;height:54px;padding:0 26px 0 30px;border-radius:99px;background:#15181c;color:#fff;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:transform .3s,background .2s}
-.xglt .yes:hover{transform:translateY(-2px);background:#000}.xglt .yes svg{width:17px;height:17px}
-.xglt.out{opacity:0;transform:translateY(24px)}
+.xio{position:relative;flex:1;height:100%;min-height:0;border-radius:16px;background:#f6f7f9;box-shadow:0 0 0 1px #15181c0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.4vh,56px);padding:clamp(28px,5vh,64px) clamp(28px,4vw,80px);overflow:hidden}
+.xiot{text-align:center;flex:0 0 auto}.xig,.xiob{flex:0 0 auto}
+.xiot small{font-size:14.5px;font-weight:650;color:#5a616a}
+.xiot h2{position:relative;margin-top:10px;height:1.15em;font-size:clamp(38px,3.2vw,60px);font-weight:800;letter-spacing:-.05em;line-height:1.15;min-width:12em}
+.xiot h2 span{position:absolute;left:0;right:0;top:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.1,1)}
+.xiot h2 .b{opacity:0;transform:translateY(.4em)}.xiot h2 em{font-style:normal;color:#2563eb}
+.xiot p{margin-top:14px;font-size:clamp(15px,1.05vw,18px);font-weight:600;color:#5a616a;opacity:0;transition:opacity .5s .15s}
+.xio.sort .xiot h2 .a{opacity:0;transform:translateY(-.4em)}.xio.sort .xiot h2 .b{opacity:1;transform:none}.xio.sort .xiot p{opacity:1}
+.xig{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(6px,.6vw,12px);width:min(100%,calc((100vh - 400px) * 3))}
+.xit{position:relative;aspect-ratio:1;border-radius:22%;overflow:hidden;background:#dfe3e8;opacity:0;transform:scale(.6);transition:opacity .5s calc(var(--d)*18ms),transform .7s cubic-bezier(.2,1.2,.4,1) calc(var(--d)*18ms),filter .6s,box-shadow .5s}
+.xit img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.xio.in .xit{opacity:1;transform:none}
+.xio.sort .xit{transition-delay:0s;transition-duration:.6s}
+.xio.sort .xit:not(.on){opacity:.3;filter:grayscale(1);transform:scale(.8)}
+.xio.sort .xit.on{overflow:visible;transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--pc),0 18px 30px -16px var(--pc)}
+.xio.sort .xit.on img{border-radius:22%}
+.xiob{opacity:0;transform:translateY(10px);transition:opacity .5s .35s,transform .6s cubic-bezier(.2,.7,.1,1) .35s}
+.xio.sort .xiob{opacity:1;transform:none}
+.xiob .yes{height:54px;padding:0 26px 0 30px;border-radius:99px;background:#15181c;color:#fff;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:transform .3s,background .2s}
+.xiob .yes:hover{transform:translateY(-2px);background:#000}.xiob .yes svg{width:17px;height:17px}
+.xio.out .xiot,.xio.out .xiob,.xio.out .xit:not(.on){opacity:0!important;transition:opacity .3s}
+.xfly{position:fixed;inset:0;pointer-events:none;z-index:60}.xfly img{position:fixed;object-fit:cover;object-position:50% 20%;transform-origin:0 0;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--pc)}
 /* ===== 몰입해서 보기 ===== */
 #ximm{position:fixed;inset:0;z-index:95;background:#0b0d12;color:#fff;opacity:0;transition:opacity .32s;display:grid;grid-template-rows:auto 1fr auto;font-family:Pretendard Variable,Pretendard,system-ui,sans-serif;letter-spacing:-.02em}
 #ximm.on{opacity:1}
@@ -1281,22 +1294,103 @@ setTimeout(()=>typeof XBOOT==='function'?XBOOT():go('hi'),500);
 .imac{position:relative;z-index:2;display:flex;justify-content:center;gap:12px;padding:clamp(18px,3vh,36px)}
 .imb{height:50px;min-width:124px;padding:0 22px;border-radius:99px;background:#ffffff14;color:#fff;font-size:15px;font-weight:750;box-shadow:inset 0 0 0 1px #ffffff2e;transition:background .2s}
 .imb:hover{background:#ffffff26}.imb.on{background:#fff;color:#15181c}
-@media (prefers-reduced-motion:reduce){#ximm,.xglt,.hf::after,#hvb .hb{transition:none!important}.hv.lit .hf::after,.hv.lit.hf::after,#hvb .hb.on .bx,.xb i.hf{animation:none!important}}
-.vc #bd .xsnd .ac .yes,.vc #bd .xld .ac .yes,.vc #bd .xopen,.vc #bd .xglt .yes{background:#15181c;color:#fff;border-radius:99px}.vc #bd .xsnd .ac .yes:hover,.vc #bd .xld .ac .yes:hover,.vc #bd .xopen:hover,.vc #bd .xglt .yes:hover{background:#000}.vc #bd .xld .ac .yes:disabled{background:#c3c8d0}
-.xev{display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);margin:auto 0;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;max-width:min(100%,980px)}
-.xevt{position:relative;flex:none;width:clamp(160px,11vw,232px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0f1530;box-shadow:0 14px 30px -18px rgba(20,24,40,.55)}
-.xevt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.xevt:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,14,30,.42))}
-.xevt i{position:absolute;left:50%;top:50%;z-index:1;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.7,.1,1)}
-.xevt i svg{width:16px;height:16px;fill:var(--ink);margin-left:2px}
-.xev:hover .xevt img{transform:scale(1.05)}.xev:hover .xevt i{transform:scale(1.08)}
-.xev:focus-visible{outline:2px solid var(--pc);outline-offset:6px;border-radius:18px}
-.xevq{display:flex;flex-direction:column;gap:8px;min-width:0}
-.xevq b{font-size:clamp(17px,1.3vw,22px);font-weight:650;letter-spacing:-.03em;line-height:1.5;color:#2b3036;word-break:keep-all}
-.xevq small{font-size:13.5px;font-weight:600;color:#858c96}
-.xd1 .xev+.xmid{margin-top:0}
-.vc.athome[data-pg="res"] #toasts .toast{top:22px;bottom:auto}
-@media (prefers-reduced-motion:reduce){.xevt img,.xevt i{transition:none}}
+@media (prefers-reduced-motion:reduce){#ximm,.xit,.xiot h2 span,.xiob,.hf::after,#hvb .hb{transition:none!important}.hv.lit .hf::after,.hv.lit.hf::after,#hvb .hb.on .bx,.xb i.hf{animation:none!important}}
+.vc #bd .xsnd .ac .yes,.vc #bd .xld .ac .yes,.vc #bd .xopen,.vc #bd .xiob .yes{background:#15181c;color:#fff;border-radius:99px}.vc #bd .xsnd .ac .yes:hover,.vc #bd .xld .ac .yes:hover,.vc #bd .xopen:hover,.vc #bd .xiob .yes:hover{background:#000}.vc #bd .xld .ac .yes:disabled{background:#c3c8d0}
+
+/* 토스트: 아래 확정 띠와 겹치지 않게 위로 */
+.vc.athome:has(.xcf) #toasts .toast{top:18px;bottom:auto}
+
+/* 2차: 역량 막대를 이름 아래 한 줄로 넓게 */
+.xd2 .xn2{flex-wrap:wrap}.xd2 .xkg.h{flex:0 0 100%;width:100%;margin:14px 0 0;gap:10px}
+.xd2 .xkg.h .xkr{padding:11px 14px 12px}.xd2 .xkg.h .xkr em{display:block;grid-area:n;font-style:normal;font-size:13px;font-weight:700;color:#5a616a}
+.xd2 .xkg.h .xsg5 i{height:8px}
+/* 결과 주 버튼: 검정 알약 */
+.vc #bd #xh,.vc #bd #xsend{background:#15181c;color:#fff;border-radius:99px;padding-left:26px;padding-right:26px}.vc #bd #xh:hover,.vc #bd #xsend:hover{background:#000}
+
+/* 리더 기준: 왼쪽 편집 + 오른쪽 우리 팀 */
+.xldg{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.62fr);gap:clamp(32px,4vw,80px);flex:1;min-height:0;margin-top:6px}
+.xldm .xldl{max-width:none}
+.xldt{align-self:start;margin-top:30px;padding:clamp(22px,2vw,32px);border-radius:16px;background:#f6f7f9}
+.xldt h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.xltm{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xltm li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #eceef2}
+.xltm i{width:10px;height:10px;border-radius:50%;background:var(--pc);flex:none}
+.xltm b{font-size:14px;font-weight:750}.xltm small{margin-left:auto;font-size:12px;font-weight:650;color:#858c96}
+.xlta{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:16px}
+.xlta li{display:grid;grid-template-columns:76px 1fr;grid-template-areas:"b t" ". e";gap:6px 12px;align-items:center}
+.xlta b{grid-area:b;font-size:13.5px;font-weight:750}
+.xlta .tr{grid-area:t;position:relative;height:8px;border-radius:99px;background:#e3e6eb}
+.xlta .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#9aa2ad;transition:width .15s}
+.xlta .tr u{position:absolute;top:-4px;width:2.5px;height:16px;margin-left:-1px;border-radius:2px;background:#15181c;transition:left .15s}
+.xlta li.up .tr i{background:#c3c8d0}.xlta li.up .tr u{background:#2563eb}
+.xlta em{grid-area:e;font-style:normal;font-size:12.5px;font-weight:650;color:#5a616a;font-variant-numeric:tabular-nums}
+.xltg{margin-top:22px;padding-top:16px;border-top:1px solid #e3e6eb;font-size:14.5px;font-weight:650;line-height:1.55;color:#2c3139;word-break:keep-all}
+.xltg b{color:#2563eb}
+/* HR 주 버튼도 검정 알약 */
+.vc #bd #xnt,.vc #bd #xrm{background:#15181c;color:#fff;border-radius:99px}.vc #bd #xnt:hover,.vc #bd #xrm:hover{background:#000}
+
+/* 1차 상세: 답변 한 줄과 과제 결과 */
+.xev{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:clamp(22px,2.4vw,36px)}
+.xevq,.xevf{margin:0;padding:18px 20px 20px;border-radius:14px;background:#f6f7f9}
+.xevq figcaption,.xevf h6{font-size:12.5px;font-weight:700;color:#858c96}
+.xevq blockquote{margin:8px 0 0;font-size:clamp(16px,1.15vw,19px);font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#15181c;word-break:keep-all;border-left:3px solid var(--pc);padding-left:12px}
+.xevf p{margin-top:8px;font-size:15.5px;font-weight:650;line-height:1.5;color:#2c3139;word-break:keep-all}
+.op .xev{grid-template-columns:1fr}
+.vc #bd .xevf h6{margin:0;padding:0;border:0;font-size:12.5px;font-weight:700;color:#858c96;letter-spacing:0}
+/* 판정 버튼: 호버는 테두리만, 고른 것만 채워요 */
+.vc #bd .xdt .ac .bt:not(.on):hover{background:#fff!important;color:#15181c!important;box-shadow:inset 0 0 0 1.5px #15181c!important}
+
+/* 도입: 남은 10명 이름 */
+.xit b{position:absolute;left:50%;bottom:7%;translate:-50% 6px;padding:3px 8px;border-radius:99px;background:#15181ce0;color:#fff;font-size:clamp(10px,.72vw,13px);font-weight:700;white-space:nowrap;opacity:0;transition:opacity .4s .5s,translate .5s cubic-bezier(.2,.7,.1,1) .5s;pointer-events:none}
+.xio.sort .xit.on b{opacity:1;translate:-50% 0}
+.xio.out .xit b{opacity:0;transition:opacity .15s}
+.xio:not(.sort){cursor:pointer}
+
+/* 정보는 가리지 않아요: 다른 판정·다른 선택·점수 모두 처음부터 */
+.xo b{filter:none!important}
+
+/* 도입 v2: 세 묶음으로 나뉘어요 */
+.xis{width:min(100%,calc((100vh - 400px) * 3));flex:0 0 auto}
+.xis .xig{width:100%}
+.xzs{display:none;grid-template-columns:.8fr 5.4fr 3.9fr;gap:clamp(20px,3vw,48px);align-items:end}
+.xio.sort .xis .xig{display:none}.xio.sort .xzs{display:grid}
+.xz{display:flex;flex-direction:column;gap:clamp(12px,1.6vh,20px);min-width:0}
+.xzt{display:grid;gap:clamp(5px,.55vw,10px);align-content:end}
+.xz-p .xzt{grid-template-columns:1fr}
+.xz-m .xzt{grid-template-columns:repeat(5,1fr);gap:clamp(10px,1vw,18px)}
+.xz-x .xzt{grid-template-columns:repeat(9,1fr);gap:clamp(3px,.3vw,6px)}
+.xio.sort .xit{transform:none!important;transition:opacity .6s,filter .6s,box-shadow .5s!important}
+.xio.sort .xz-p .xit{opacity:1;filter:saturate(.55);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #22c55e99}
+.xio.sort .xz-x .xit{opacity:.42;filter:grayscale(1);border-radius:24%}
+.xio.sort .xz-m .xit{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--pc),0 18px 30px -16px var(--pc)}
+.xzl{display:flex;flex-direction:column;gap:3px;padding-top:12px;border-top:1.5px solid #15181c14;opacity:0;transform:translateY(6px);transition:opacity .5s .75s,transform .6s cubic-bezier(.2,.7,.1,1) .75s}
+.xio.sort .xzl{opacity:1;transform:none}
+.xzl b{font-size:clamp(14px,1vw,17px);font-weight:800;letter-spacing:-.02em;color:#15181c;white-space:nowrap}
+.xzl em{font-style:normal;font-variant-numeric:tabular-nums;color:#5a616a;margin-left:2px}
+.xz-m .xzl{border-top-color:#2563eb}.xz-m .xzl em{color:#2563eb}
+.xz-p .xzl{border-top-color:#22c55e}
+.xzl small{font-size:clamp(12px,.82vw,14px);font-weight:600;color:#858c96;word-break:keep-all}
+.xio.out .xzl{opacity:0!important;transition:opacity .25s!important}
+@media (prefers-reduced-motion:reduce){.xzl{transition:none!important}}
+
+/* 1차 진행: 10칸이 판정 색으로 차요 */
+.xpg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:2px 0 10px}
+.xpg i{height:5px;border-radius:3px;background:#15181c12;transition:background .4s}
+.xpg i.v{background:#15181c}.xpg i.v.i{background:#2468F2}.xpg i.v.x{background:#ef4444}.xpg i.v.g{background:#9aa2ad}
+.xz-p .xzl small{white-space:nowrap}
+
+/* HR 1차: 점 지도와 리더 기준 */
+.xdm{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:18px;padding-top:16px;border-top:1px solid #eceef2}
+.xdm i{aspect-ratio:1;border-radius:50%;transition:background .4s}
+.xdm i.e.i{background:#22c55e}.xdm i.e.s{background:#2468F2}.xdm i.e.x{background:#d6dae0}
+.xlb{margin-top:18px;padding-top:16px;border-top:1px solid #eceef2}
+.xlb p{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14.5px}
+.xlb p b{font-weight:750}
+.xlb ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.xlb li{display:flex;justify-content:space-between;font-size:13.5px;font-weight:650;color:#434954}
+.xlb li strong{font-weight:800;color:#15181c;font-variant-numeric:tabular-nums}
+.xlb small{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:#858c96}
+.xd2 .xkg.h .xkr{grid-template-columns:1fr auto auto!important;grid-template-areas:"b e n" "s s s"!important;column-gap:6px}.xd2 .xkg.h .xkr em{grid-area:e!important}.xd2 .xkg.h .xkr strong{grid-area:n!important}
 </style>
 <script>'use strict';
 /* ================= 7 · 결과 페이지: C 홈 셸 안의 결과표 ================= */
@@ -1340,7 +1434,7 @@ const VP={통과:'i',보류:'g',탈락:'x'};
 const xPill=v=>v?`<em class="pill e ${VP[v]}">${v}</em>`:'';
 const xRing=(c,cls='')=>`<img class="xav ${cls}" style="--pc:${PC[c.c]}" src="assets/scene/${c.ph}.jpg" alt="">`;
 const xGrade=c=>`<div class="xg"><b>${GW[c.g]}</b><span>${[1,2,3,4,5].map(i=>`<i class="${i<=c.g?'on':''}"></i>`).join('')}</span><strong>${c.sc}</strong></div>`;
-const xOth=(o,on)=>`<div class="xo ${on?'on':''}"><h6>다른 판정</h6>${o.map((v,i)=>`<span>${OJ[i]}<b>${v}</b></span>`).join('')}</div>`;
+const xOth=(o,on)=>`<div class="xo on"><h6>다른 판정</h6>${o.map((v,i)=>`<span>${OJ[i]}<b>${v}</b></span>`).join('')}</div>`;
 const vbtn=cur=>VD.map(v=>`<button class="bt ${cur===v?'on':''}" data-j="${v}" aria-pressed="${cur===v}">${v}</button>`).join('');
 const xSub=()=>WHO==='경영진'?'신입 공채 데이터 분석 · 링크로 받은 리캡':WHO==='실무 리더'&&XP==='x1'?(XLS.saved?'2차부터 이 기준으로 봐요':'1차는 면접관이 봐요. 리더는 직무 기준만 정해요'):WHO==='HR'?HSUB():({x1:()=>{const n=X1.v.filter(Boolean).length;return n?`애매한 10명 중 ${n}명을 봤어요`:'확실한 38명은 묶어 두고, 애매한 10명만 모았어요'},
  x2:()=>who()==='실무 리더'?'만날 분 5명, 우리 팀에서 자주 생기는 장면으로 물어요':'만날 분 5명, 물어볼 것 7개예요',
@@ -1360,30 +1454,29 @@ const swapIn=e=>!CALM&&e&&e.animate([{opacity:0,transform:'translateY(14px)'},{o
 const XKN=['분석력','실행','협업','성실'],KO={p:[8,1,-13,3],g:[4,-9,1,9],b:[-10,9,3,-2],o:[-2,9,-12,2],y:[-5,-8,10,4]},REQ={x1:75,x2:78};
 const comps=c=>XKN.map((k,i)=>{const v=Math.max(40,Math.min(96,c.sc+KO[c.c][i]));return{k,v,g:v>=88?5:v>=80?4:v>=72?3:v>=64?2:1,ev:1+((c.sc+i*3)%3)}});
 const evL=n=>n>=3?'여러 번 확인':n===2?'한 번 확인':'확인 안 됨';
-const opened=(c,st)=>WHO==='HR'||(st==='x2'?!!X2.v[c.n]:!!X1.v[C1.indexOf(c)]);
+const opened=()=>true;
 const seg=g=>`<span class="xsg5">${[1,2,3,4,5].map(i=>`<i class="${i<=g?'on hf':''}"></i>`).join('')}</span>`;
 /* 등급 칸 + 역량 막대: 평소 회색, 가리킨 것 하나만 성향 색으로 켜져요 */
 function xKgrid(c,st,h){const K=comps(c),op=opened(c,st);
  return `<div class="xkg ${h?'h':''}" style="--pc:${PC[c.c]}"><div class="xkr xk0 hv" tabindex="0" data-tip="g:${c.n}:${st}"><b>종합</b>${seg(c.g)}<em>${GW[c.g]}</em><strong>${op?c.sc:''}</strong></div>
  ${K.map((k,i)=>`<div class="xkr hv" tabindex="0" data-tip="k:${c.n}:${st}:${i}"><b>${k.k}</b>${seg(k.g)}<em>${GW[k.g]}</em><strong>${op?k.v:''}</strong></div>`).join('')}</div>`}
-const xTm=c=>`0${1+c.sc%4}:${String(c.sc*7%60).padStart(2,'0')}`;
 function P1(){if(WHO==='실무 리더')return XLD();const c=C1[X1.sel],cur=X1.v[X1.sel];return `<div class="two">
- <section class="cd"><h6>애매한 10명${left1()?`<i>${left1()}</i>`:''}</h6><ul class="pk xpk">${C1.map((p,i)=>`<li><button data-s="${i}" class="${i===X1.sel?'on':''} ${X1.v[i]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${p.n}<i></i></b><small>${GW[p.g]}${X1.v[i]?' · '+p.sc:''}</small></span>${xPill(X1.v[i])}</button></li>`).join('')}</ul></section>
+ <section class="cd"><h6>애매한 10명${left1()?`<i>${left1()}</i>`:''}</h6><div class="xpg" aria-hidden="true">${C1.map((p,i)=>`<i class="${X1.v[i]?'v '+VP[X1.v[i]]:''}"></i>`).join('')}</div><ul class="pk xpk">${C1.map((p,i)=>`<li><button data-s="${i}" class="${i===X1.sel?'on':''} ${X1.v[i]?'done':''}" style="--pc:${PC[p.c]}">${xRing(p)}<span><b>${p.n}<i></i></b><small>${GW[p.g]} · ${p.sc}</small></span>${xPill(X1.v[i])}</button></li>`).join('')}</ul></section>
  <section class="cd dt xdt xd1" style="--pc:${PC[c.c]}"><div class="xd1b">
   <div class="xhd">${xRing(c,'xl')}<div><h2>${c.n}</h2><p class="m"><i style="background:${PC[c.c]}"></i>${PN[c.c]}</p></div>
    <div class="xhr"><button class="xim" id="xim">${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}몰입해서 보기</button><button class="mo" id="xmore">자세히</button></div></div>
   <p class="xs1" aria-label="${esc(c.s)}"></p>
-  <button class="xev" id="xev" aria-label="${esc(c.n)} 님 답변 장면 보기"><span class="xevt"><img src="assets/scene/${c.ph}.jpg" alt=""><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></i></span><span class="xevq"><b>${esc(c.q)}</b><small>면접 답변 ${xTm(c)}</small></span></button>
-  <div class="xmid">${xKgrid(c,'x1')}<dl><div><dt>확실한 것</dt><dd>${esc(c.ok)}</dd></div><div><dt>확인할 것</dt><dd>${esc(c.ck)}</dd></div></dl></div></div>
+  <div class="xmid">${xKgrid(c,'x1')}<dl><div><dt>확실한 것</dt><dd>${esc(c.ok)}</dd></div><div><dt>확인할 것</dt><dd>${esc(c.ck)}</dd></div></dl></div>
+  <div class="xev"><figure class="xevq"><figcaption>답변에서</figcaption><blockquote>${esc(c.q)}</blockquote></figure><div class="xevf"><h6>과제에서</h6><p>${esc(c.fit)}</p></div></div></div>
   <div class="ac">${vbtn(cur)}${xOth(c.o,!!cur)}</div></section></div>`}
 function B1(){if(WHO==='실무 리더')return XLDB();const c=C1[X1.sel];typeIn($('.xs1',BD),c.s);
  $$('[data-s]',BD).forEach(b=>b.onclick=()=>{X1.sel=+b.dataset.s;RPAGE();swapIn($('.xd1b',BD))});
  $$('.xdt [data-j]',BD).forEach(b=>b.onclick=()=>j1(b.dataset.j));
- $('#xim').onclick=()=>imOpen();$('#xev').onclick=()=>imOpen();
+ $('#xim').onclick=()=>imOpen();
  $('#xmore').onclick=()=>xSheet(c)}
 function j1(v){if(BD.dataset.lock)return;BD.dataset.lock=1;const i=X1.sel;X1.v[i]=v;
  $$('.xdt [data-j]',BD).forEach(b=>{b.classList.toggle('on',b.dataset.j===v);b.setAttribute('aria-pressed',b.dataset.j===v)});$('.xdt .xo',BD).classList.add('on');
- const li=$(`[data-s="${i}"]`,BD);li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));$('small',li).textContent=GW[C1[i].g]+' · '+C1[i].sc;const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(C1[i],'x1');const h=$('h6 i',BD);left1()?h&&(h.textContent=left1()):h&&h.remove();$('#hd p').textContent=xSub();xbadge();
+ const pg=$$('.xpg i',BD)[i];if(pg)pg.className='v '+VP[v];const li=$(`[data-s="${i}"]`,BD);li.classList.add('done');$('.pill',li)?.remove();li.insertAdjacentHTML('beforeend',xPill(v));$('small',li).textContent=GW[C1[i].g]+' · '+C1[i].sc;const kg=$('.xkg',BD);if(kg)kg.outerHTML=xKgrid(C1[i],'x1');const h=$('h6 i',BD);left1()?h&&(h.textContent=left1()):h&&h.remove();$('#hd p').textContent=xSub();xbadge();
  const t=TOK;setTimeout(()=>{delete BD.dataset.lock;if(t!==TOK||PG!=='res'||XP!=='x1')return;const n=C1.findIndex((x,k)=>k>i&&!X1.v[k]),m=n<0?C1.findIndex(x=>!X1.v[C1.indexOf(x)]):n;if(m<0){toast('1차 거르기를 끝냈어요');XP='x2';return RPAGE(1)}X1.sel=m;RPAGE();swapIn($('.xd1b',BD))},CALM?0:1300)}
 /* 자세히: C의 오른쪽 상세(DR)에서 기존 역검 위젯 4개가 열려요 */
 function xMore(c){const R=[['분석력',Math.min(96,c.sc+8),c.ok],['실행',c.sc+1,''],['협업',c.sc-13,c.ck],['성실',c.sc+3,'']];DRK='xd';
@@ -1393,7 +1486,7 @@ function xMore(c){const R=[['분석력',Math.min(96,c.sc+8),c.ok],['실행',c.sc
 
 /* 자세히: 지원자 시트(결과표-한명시트-v1.html)를 iframe 오버레이로 띄워요. Esc나 닫기로 돌아와요 */
 function xSheet(c){xSheetClose(true);try{const k='sheetVJ',o=JSON.parse(sessionStorage.getItem(k)||'{}');C1.forEach((p,i)=>{const q='1|면접관|'+p.n;X1.v[i]?o[q]=X1.v[i]:delete o[q]});MEET.forEach(n=>{const q='2|면접관|'+n;X2.v[n]?o[q]=X2.v[n]:delete o[q]});sessionStorage.setItem(k,JSON.stringify(o))}catch(_){}const st=XP==='x2'?2:1,v=WHO==='실무 리더'?(st===2?'실무리더':'면접관'):WHO==='HR'?'HR':'면접관';
- const o=document.createElement('div');o.id='xsheet';o.innerHTML=`<iframe title="${c.n} 지원자 시트" src="결과표-한명시트-v1.html#p=${encodeURIComponent(c.n)}&l=2&v=${encodeURIComponent(v)}&s=${st}&embed=1"></iframe>`;
+ const o=document.createElement('div');o.id='xsheet';o.innerHTML=`<iframe title="${c.n} 지원자 시트" src="결과표-한명시트-v1.html?v=1221#p=${encodeURIComponent(c.n)}&l=2&v=${encodeURIComponent(v)}&s=${st}&embed=1"></iframe>`;
  document.body.append(o);o.onclick=e=>{if(e.target===o)xSheetClose()};const f=$('iframe',o);f.onload=()=>{try{f.contentWindow.focus()}catch(_){}};
  requestAnimationFrame(()=>o.classList.add('on'))}
 function xSheetClose(now){const o=$('#xsheet');if(!o)return;if(now||CALM){o.remove();return}o.classList.remove('on');setTimeout(()=>o.remove(),380);$('#xmore')?.focus({preventScroll:true})}
@@ -1417,7 +1510,7 @@ function j2(v){if(BD.dataset.lock)return;BD.dataset.lock=1;const i=X2.sel,n=MEET
 /* ================= 최종: 나란히 → 확정 → 보고 ================= */
 function P3(){const F=F3.map(f=>({...f,c:P(f.n)})),hi=j=>Math.max(...F.map(f=>f.k[j][0])),mine=who()==='면접관';
  const card=f=>`<section class="cd xc ${X3.pick&&X3.pick!==f.n?'dim':''} ${X3.pick===f.n?'pk1':''}" data-c="${f.n}" style="--pc:${PC[f.c.c]}">
-  <div class="xn2">${xRing(f.c,'md')}<div><h2>${f.n}</h2><p class="m"><i style="background:${PC[f.c.c]}"></i>${PN[f.c.c]}${mine?` · 내 1차 판정 ${X1.v[C1.indexOf(f.c)]||'없음'}`:''}</p></div></div>
+  <div class="xn2">${xRing(f.c,'md')}<div><h2>${f.n}</h2><p class="m"><i style="background:${PC[f.c.c]}"></i>${PN[f.c.c]}${mine&&X1.v[C1.indexOf(f.c)]?` · 내 1차 판정 ${X1.v[C1.indexOf(f.c)]}`:''}</p></div></div>
   ${K3.map(([k,req],j)=>`<div class="xk hv" tabindex="0" data-grp="k${j}" data-val="${f.k[j][0]}" data-tip="f:${f.n}:${j}"><h6>${k}<span>▲ ${req}</span></h6><div><strong class="${f.k[j][0]===hi(j)?'hi':''}">${f.k[j][0]}</strong><small>근거 ${f.k[j][1]}번</small></div><span class="xb"><i class="hf" style="width:${f.k[j][0]}%"></i><u style="left:${req}%"></u></span></div>`).join('')}
   <div class="xt"><h6>팀 궁합<em>예측</em></h6><div class="xcl">${TEAM3.map(([c,x,y])=>`<i style="--c:${PC[c]};left:${x}%;top:${y}%"></i>`).join('')}<b class="xbch" style="left:${f.fx}%;top:50%"><i></i>${f.n}</b></div><p><b>${f.ft}</b>${esc(f.fd)}</p></div>
   <dl class="xx"><div><dt>얻는 것</dt><dd>${esc(f.gain)}</dd></div><div><dt>감수할 것</dt><dd>${esc(f.cost)}</dd></div></dl>
@@ -1451,7 +1544,7 @@ addEventListener('hashchange',()=>{if(AT!=='home')return XBOOT();if(/^#intro|[?&
 const IV=[['한상우','면접관',10],['오은비','면접관',7],['정태경','실무 리더',4]];
 const PASS2=[['고은채',91],['남윤호',89]],EDGE=[['서지안',64],['노현우',63],['배수민',62],['임도현',61]],CUT=65;
 const SUBM={오세린:['보류','통과',''],문서아:['통과','통과','통과'],박시우:['통과','보류','통과'],정다은:['보류','탈락',''],윤채원:['통과','','']};
-const RSN={오세린:['협업 근거가 한 번뿐이에요','반대 의견을 들은 장면이 있었어요',''],문서아:['검증 기준이 분명해요','결론부터 말하는 연습이 보여요','팀 결과 잘 맞아요'],박시우:['문제를 먼저 정의해요','듣는 장면이 적어요','일을 빨리 굴려요'],정다은:['정리는 좋지만 의견이 약해요','끝까지 자기 생각을 말하지 않았어요',''],윤채원:['줄일 것과 지킬 것을 나눴어요','','']};
+const RSN={오세린:['협업 근거가 한 번뿐이에요','반대 의견을 들은 장면이 있었어요',''],문서아:['검증 기준이 분명해요','결론부터 말하는 연습이 보여요','팀과 결이 잘 맞아요'],박시우:['문제를 먼저 정의해요','듣는 장면이 적어요','일을 빨리 굴려요'],정다은:['정리는 좋지만 의견이 약해요','끝까지 자기 생각을 말하지 않았어요',''],윤채원:['줄일 것과 지킬 것을 나눴어요','','']};
 const WHY={문서아:['분석력 88로 셋 중 가장 높고, 근거가 세 번 확인됐어요','2차 면접관 세 명이 모두 통과를 줬어요','꼼꼼한 팀 결에 빨리 섞일 것으로 보여요'],오세린:['분석력 84에 새 가설을 많이 내요','협업 근거는 2차에서 한 번 더 확인했어요','탐색하는 팀원과 결이 같아요'],박시우:['실행 속도 86으로 셋 중 가장 빨라요','2차에서 문제를 먼저 정의하는 힘이 보였어요','팀에 없던 주도를 채울 것으로 보여요']};
 let HX={bun:'x',mv:[],nt:0,rm:0,w:50,ok:0};
 const xIni=n=>`<span class="xav xini">${n[0]}</span>`;
@@ -1466,15 +1559,16 @@ function XH1(){const m=HX.mv.length,B=[['p','확실 통과',2,'i'],['a','애매'
   a:()=>`<h6>애매</h6><p class="m">면접관이 한 명씩 보고 있어요</p><ul class="xel">${[...C1.map(c=>[c.n,c.sc,c]),...HX.mv.map(n=>[n,EDGE.find(e=>e[0]===n)[1]])].map(([n,s,c])=>`<li>${c?xRing(c):xIni(n)}<b>${n}</b><span class="xb hv" tabindex="0" data-tip="e:${n}:${s}" style="--pc:${c?PC[c.c]:'#2468F2'}"><i class="hf" style="width:${s}%"></i><u style="left:${CUT}%"></u></span><strong>${s}</strong>${xPill(c?X1.v[C1.indexOf(c)]:'')||'<em class="pill e g">대기</em>'}</li>`).join('')}</ul>`,
   p:()=>`<h6>확실 통과</h6><p class="m">세 과제 모두 기준을 넉넉히 넘었어요</p><ul class="xel">${PASS2.map(([n,s])=>`<li>${xIni(n)}<b>${n}</b><span class="xb hv" tabindex="0" data-tip="e:${n}:${s}" style="--pc:#22c55e"><i class="hf" style="width:${s}%"></i><u style="left:${CUT}%"></u></span><strong>${s}</strong><em class="pill e i">통과</em></li>`).join('')}</ul>`}[HX.bun]();
  return `<div class="xhw"><section class="cd xsum"><div class="xsn"><b>48</b><span>명</span></div><div class="xsr"><div class="xsb">${B.map(([k,n,c,e],i)=>`<i class="e ${e} hv hf" tabindex="0" data-tip="b:${k}:${c}" style="flex:${c};--pc:var(--f)"></i>`).join('')}</div><ul class="xlg">${B.map(([k,n,c,e])=>`<li><i class="e ${e}"></i>${n}<b>${c}</b></li>`).join('')}</ul></div></section>
- <div class="xg3"><section class="cd"><h6>묶음</h6><ul class="pk xpk">${B.map(([k,n,c,e])=>`<li><button data-bn="${k}" class="${HX.bun===k?'on':''}"><i class="e ${e} xdot"></i><span><b>${n}</b><small>${{p:'바로 2차로 가요',a:'면접관이 직접 봐요',x:'경계 후보 4명'}[k]}</small></span><em class="xct">${c}</em></button></li>`).join('')}</ul></section>
+ <div class="xg3"><section class="cd"><h6>묶음</h6><ul class="pk xpk">${B.map(([k,n,c,e])=>`<li><button data-bn="${k}" class="${HX.bun===k?'on':''}"><i class="e ${e} xdot"></i><span><b>${n}</b><small>${{p:'바로 2차로 가요',a:'면접관이 직접 봐요',x:'경계 후보 4명'}[k]}</small></span><em class="xct">${c}</em></button></li>`).join('')}</ul><div class="xdm" aria-label="48명 묶음 지도">${Array.from({length:48},(_,k)=>{const g=k<2?'i':k<12+m?'s':'x';return `<i class="e ${g}"></i>`}).join('')}</div></section>
  <section class="cd xbn">${body}</section>
- <section class="cd"><h6>면접관 배정</h6><ul class="xiv">${IV.map(([n,r,d])=>`<li><b>${n}</b><small>${r}</small><span class="pb"><i style="width:${d*10}%"></i></span><em>${d} / 10</em></li>`).join('')}</ul><div class="ac"><button class="yes" id="xnt" ${HX.nt?'disabled':''}>${HX.nt?'알렸어요':'알림 보내기'}</button></div></section></div></div>`}
+ <section class="cd"><h6>면접관 배정</h6><ul class="xiv">${IV.filter(v=>v[1]==='면접관').map(([n,r,d])=>`<li><b>${n}</b><small>${r}</small><span class="pb"><i style="width:${d*10}%"></i></span><em>${d} / 10</em></li>`).join('')}</ul>
+ <div class="xlb"><h6>실무 리더 기준</h6><p><b>정태경</b><em class="pill e ${XLS.saved?'i':'g'}">${XLS.saved?'정했어요':'정하는 중'}</em></p><ul>${XLS.pick.map(([k,v])=>`<li><span>${k}</span><strong>▲ ${v}</strong></li>`).join('')}</ul><small>2차부터 이 기준으로 함께 봐요</small></div><div class="ac"><button class="yes" id="xnt" ${HX.nt?'disabled':''}>${HX.nt?'알렸어요':'알림 보내기'}</button></div></section></div></div>`}
 function XHB1(){$$('[data-bn]',BD).forEach(b=>b.onclick=()=>{HX.bun=b.dataset.bn;RPAGE();swapIn($('.xbn',BD))});
  $$('[data-mv]',BD).forEach(b=>b.onclick=()=>{HX.mv.push(b.dataset.mv);toast(`${b.dataset.mv} 님을 애매로 옮겼어요`);RPAGE()});
- $('#xnt').onclick=()=>{HX.nt=1;toast('오은비 · 정태경 님께 알렸어요');RPAGE()}}
+ $('#xnt').onclick=()=>{HX.nt=1;toast('오은비 님께 알렸어요');RPAGE()}}
 
 /* ----- HR 2차: 진행 ----- */
-function XH2(){const W=wait2();return `<section class="cd xt2"><h6>면접 제출</h6><table class="xtb"><thead><tr><th>지원자</th>${IV.map(([n,r])=>`<th>${n}<small>${r}</small></th>`).join('')}<th></th></tr></thead><tbody>${MEET.map(n=>{const c=P(n);return `<tr data-rw="${n}"><td><span class="xwho">${xRing(c)}<b>${n}</b></span></td>${SUBM[n].map(v=>`<td>${v?'<em class="pill e i">제출</em>':`<em class="pill e g">${HX.rm?'알림 보냄':'대기'}</em>`}</td>`).join('')}<td>${split2(n)?'<em class="pill e x">의견 갈림</em>':''}</td></tr>`}).join('')}</tbody></table>
+function XH2(){const W=wait2();return `<section class="cd xt2"><h6>면접 제출</h6><table class="xtb"><thead><tr><th>지원자</th>${IV.map(([n,r])=>`<th>${n}<small>${r}</small></th>`).join('')}<th>상태</th></tr></thead><tbody>${MEET.map(n=>{const c=P(n);return `<tr data-rw="${n}"><td><span class="xwho">${xRing(c)}<b>${n}</b></span></td>${SUBM[n].map(v=>`<td>${v?'<em class="pill e i">제출</em>':`<em class="pill e g">${HX.rm?'알림 보냄':'대기'}</em>`}</td>`).join('')}<td>${split2(n)?'<em class="pill e x">의견 갈림</em>':''}</td></tr>`}).join('')}</tbody></table>
  <div class="xln"><p><i>✓</i>다섯 분 모두 같은 질문 7개로 봤어요</p><p class="w"><i>!</i>정태경 님은 윤채원 님 질문 1개를 바꿔 물었어요</p></div>
  <div class="ac"><button class="yes" id="xrm" ${HX.rm||!W?'disabled':''}>${HX.rm?'알렸어요':`대기 ${W}건 리마인드`}</button></div></section>`}
 function XHB2(){$('#xrm').onclick=()=>{HX.rm=1;toast('대기 중인 면접관에게 알렸어요');RPAGE()};
@@ -1588,13 +1682,18 @@ addEventListener('resize',()=>hvClear());
 /* ===== 실무 리더 1차: 직무 적합 기준 정하기 ===== */
 const XLC=['분석력','실행 속도','협업','성실','소통','학습 속도'];
 const XLS={pick:[['분석력',80],['실행 속도',65],['협업',70]],saved:false};
+const XTM=[['김하늘','g'],['이준서','g'],['박소율','y'],['정민재','p']],XTA={'분석력':82,'실행 속도':58,'협업':74,'성실':80,'소통':70,'학습 속도':72};
+function XLT(){const gap=XLS.pick.filter(([k,v])=>v>XTA[k]).sort((a,b)=>(b[1]-XTA[b[0]])-(a[1]-XTA[a[0]]))[0];
+ return `<h3>우리 팀 지금</h3><ul class="xltm">${XTM.map(([n,c])=>`<li style="--pc:${PC[c]}"><i></i><b>${n}</b><small>${PN[c]}</small></li>`).join('')}</ul>
+ <ul class="xlta">${XLS.pick.map(([k,v])=>{const a=XTA[k],d=v-a;return `<li class="${d>0?'up':''}"><b>${k}</b><span class="tr"><i style="width:${a}%"></i><u style="left:${v}%"></u></span><em>팀 ${a} · ▲ ${v}</em></li>`}).join('')}</ul>
+ <p class="xltg">${gap?`<b>${gap[0]}</b>을 팀 평균보다 높게 잡았어요. 새로 올 분이 채울 자리예요.`:'모든 기준이 팀 평균 이하예요. 팀과 비슷한 분을 찾게 돼요.'}</p>`}
 function XLD(){const n=XLS.pick.length,has=k=>XLS.pick.find(p=>p[0]===k);
  return `<section class="cd xld"><div class="xldh"><h2>직무 적합 기준 정하기</h2><p>데이터 분석가에게 꼭 필요한 역량 3개와 요구 수준 ▲을 정해요. 1차 판정은 면접관이 해요.</p></div>
- <div class="xldc" role="group" aria-label="필요한 역량 고르기">${XLC.map(k=>`<button data-lc="${k}" class="${has(k)?'on':''}" aria-pressed="${!!has(k)}" ${!has(k)&&n>=3?'aria-disabled="true"':''}>${has(k)?'✓ ':''}${k}</button>`).join('')}<span>${n} / 3</span></div>
- <ul class="xldl">${XLS.pick.map(([k,v],i)=>`<li><b>${k}</b><div class="xldb"><span class="tr"><i style="width:${v}%"></i><u style="left:${v}%">▲</u></span><input type="range" min="50" max="95" step="5" value="${v}" data-li="${i}" aria-label="${k} 요구 수준"></div><strong>${v}</strong></li>`).join('')}${n<3?`<li class="emp"><b>역량을 하나 더 골라요</b></li>`:''}</ul>
+ <div class="xldg"><div class="xldm"><div class="xldc" role="group" aria-label="필요한 역량 고르기">${XLC.map(k=>`<button data-lc="${k}" class="${has(k)?'on':''}" aria-pressed="${!!has(k)}" ${!has(k)&&n>=3?'aria-disabled="true"':''}>${has(k)?'✓ ':''}${k}</button>`).join('')}<span>${n} / 3</span></div>
+ <ul class="xldl">${XLS.pick.map(([k,v],i)=>`<li><b>${k}</b><div class="xldb"><span class="tr"><i style="width:${v}%"></i><u style="left:${v}%">▲</u></span><input type="range" min="50" max="95" step="5" value="${v}" data-li="${i}" aria-label="${k} 요구 수준"></div><strong>${v}</strong></li>`).join('')}${n<3?`<li class="emp"><b>역량을 하나 더 골라요</b></li>`:''}</ul></div><aside class="xldt" aria-live="polite">${XLT()}</aside></div>
  <div class="ac">${XLS.saved?`<span class="fin">${CK} 2차부터 이 기준으로 봐요</span><button class="lnk" id="xlde">다시 고치기</button>`:`<button class="yes" id="xlds" ${n<3?'disabled':''}>이 기준으로 저장</button>`}</div></section>`}
 function XLDB(){$$('[data-lc]',BD).forEach(b=>b.onclick=()=>{const k=b.dataset.lc,i=XLS.pick.findIndex(p=>p[0]===k);if(i>=0)XLS.pick.splice(i,1);else{if(XLS.pick.length>=3)return toast('3개까지 골라요. 하나를 먼저 빼 주세요');XLS.pick.push([k,70])}XLS.saved=false;RPAGE()});
- $$('[data-li]',BD).forEach(r=>r.oninput=()=>{const i=+r.dataset.li,v=+r.value,li=r.closest('li');XLS.pick[i][1]=v;$('.tr i',li).style.width=v+'%';$('.tr u',li).style.left=v+'%';$('strong',li).textContent=v;if(XLS.saved){XLS.saved=false;const ac=$('.xld .ac',BD);ac.innerHTML='<button class="yes" id="xlds">이 기준으로 저장</button>';hookS()}});
+ $$('[data-li]',BD).forEach(r=>r.oninput=()=>{const i=+r.dataset.li,v=+r.value,li=r.closest('li');XLS.pick[i][1]=v;$('.tr i',li).style.width=v+'%';$('.tr u',li).style.left=v+'%';$('strong',li).textContent=v;const T=$('.xldt',BD);if(T)T.innerHTML=XLT();if(XLS.saved){XLS.saved=false;const ac=$('.xld .ac',BD);ac.innerHTML='<button class="yes" id="xlds">이 기준으로 저장</button>';hookS()}});
  const hookS=()=>{const s=$('#xlds');if(s)s.onclick=()=>{XLS.saved=true;toast('직무 기준을 저장했어요. 2차부터 이 기준으로 봐요');RPAGE()}};hookS();
  const e=$('#xlde');if(e)e.onclick=()=>{XLS.saved=false;RPAGE()}}
 
@@ -1603,52 +1702,39 @@ const XSEEN='sinsin-result-intro-seen-v1';
 let XI=0,XIF=0;
 const xSeen=()=>{try{return localStorage.getItem(XSEEN)==='1'}catch(e){return false}};
 const _pg2=page;
-page=function(k,keep){ROOT.dataset.pg=k;if(k==='res'&&PG!=='res'){XI=XIF||!xSeen()?1:0;XIF=0}return _pg2(k,keep)};
+page=function(k,keep){if(k==='res'&&PG!=='res'){XI=XIF||!xSeen()?1:0;XIF=0}return _pg2(k,keep)};
 const _fin2=fin;
 fin=function(k){if(k==='rx'){close1();return page('res')}return _fin2(k)};
 function INTRO(){head('결과','1차 결과가 도착했어요');BD.className='pg xpi';
- BD.innerHTML=`<section class="xgl"><canvas aria-hidden="true"></canvas><div class="xglt"><small>2026 하반기 신입 공채 · 1차 결과</small><h2>48명을 만나러 가요</h2><button class="yes" id="xglgo">보러 가기${ic('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>`;
- menu();xbadge();const go=$('#xglgo');go.focus({preventScroll:true});const G=GLOBE($('.xgl canvas',BD));
- go.onclick=()=>{try{localStorage.setItem(XSEEN,'1')}catch(e){}go.disabled=true;$('.xglt',BD).classList.add('out');const t=TOK;
-  G.dive(()=>{if(t!==TOK||PG!=='res')return;XI=0;RPAGE(1)})}}
-/* 사진 타일이 흐르는 구. 원본(관리자/결과표-컨셉/globe)을 줄였어요: 끌기·고르기는 빼고 흐름과 들어가기만 */
-function GLOBE(cv){const PH=['21','09','04','15','12','07','02','11','34','23','28','31'],gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:false});
- let N=3.2,Kk=1,M=.25,O=[0,0],raf=0,dv=null;const t0=performance.now();
- const fit=()=>{const d=Math.min(devicePixelRatio,2),r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width*d);cv.height=Math.max(2,r.height*d);gl&&gl.viewport(0,0,cv.width,cv.height)};
- if(!gl){cv.parentNode.classList.add('nogl');return{dive:f=>f()}}
- const FS=`#extension GL_OES_standard_derivatives : enable
-precision highp float;uniform vec2 R,O;uniform float N,K,M;uniform sampler2D T;
-float cidx(vec2 id){return mod(id.x*5.+id.y*7.+id.x*id.y*3.+40.,12.);}
-float colH(float cx){float v=mod(cx,3.);return v<.5?1.25:(v<1.5?.95:1.12);}
-float colS(float cx){return fract(cx*.618)*2.;}
-float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-void main(){float m=min(R.x,R.y);vec2 p=(gl_FragCoord.xy-.5*R)/m*2.;vec2 ax=vec2(R.x/m,R.y/m*1.08)*M;vec2 q=p/ax;float r=length(q);
- float edge=smoothstep(1.,.985,r);float rr=min(r,.9999);vec2 sp=q*(asin(rr)/max(rr,1e-4))/1.5708;vec2 s=mix(q,sp,K)*ax;vec2 w=s*N+O;
- float cx=floor(w.x);float h=colH(cx);float yy=w.y+colS(cx);float row=floor(yy/h);vec2 f=vec2(fract(w.x),fract(yy/h));vec2 id=vec2(cx,row);
- float g=.045*N/3.2+.02;vec2 lp=(f-.5)*vec2(1.,h);float d=rbox(lp,vec2(.5,.5*h)-g,.13);float aa=fwidth(d)*1.2+.002;float tile=smoothstep(aa,-aa,d);
- float k=cidx(id);vec2 cuv=vec2(f.x,1.-f.y);cuv.x=.5+(cuv.x-.5)/max(h,1.);cuv.y=.5+(cuv.y-.5)*min(h,1.);cuv=.08+cuv*.84;
- vec2 auv=(vec2(mod(k,4.),floor(k/4.))+cuv)/vec2(4.,3.);vec3 col=texture2D(T,auv).rgb;
- float shade=mix(1.,.55,pow(clamp(r,0.,1.),2.6)*K);vec3 bg=vec3(.965,.969,.976);
- gl_FragColor=vec4(mix(bg,col*shade,tile*edge),1.);}`;
- const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};gl.getExtension('OES_standard_derivatives');
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.parentNode.classList.add('nogl');return{dive:f=>f()}}gl.useProgram(pr);
- const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
- const U={};['R','O','N','K','M','T'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
- const A=document.createElement('canvas');A.width=1024;A.height=768;const ag=A.getContext('2d');ag.fillStyle='#dfe3e8';ag.fillRect(0,0,1024,768);
- const tex=gl.createTexture();const up=()=>{if(gl.isContextLost())return;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,A);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,v])=>gl.texParameteri(gl.TEXTURE_2D,a,v))};up();
- PH.forEach((p,i)=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height)*.95;ag.drawImage(im,(im.width-s)/2,im.height*.04,s,s,(i%4)*256,Math.floor(i/4)*256,256,256);up()};im.src=`assets/scene/${p}.jpg`});
- fit();const ro=new ResizeObserver(fit);ro.observe(cv);
- const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const frame=now=>{if(!cv.isConnected){ro.disconnect();try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}return}
-  const it=Math.min(1,(now-t0)/1600),ie=1-Math.pow(1-it,3);
-  if(dv){const u=Math.min(1,(now-dv.t)/900),k=ease(u);N=3.2+(1.1-3.2)*k;Kk=1-k;M=1+.7*k;cv.style.opacity=String(1-Math.max(0,(u-.55)/.45));if(u>=1){const f=dv.f;dv=null;f();return}}
-  else{M=CALM?1:.25+.75*ie;if(!CALM){O[0]+=.0025;O[1]+=.0012}}
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.O,O[0],O[1]);gl.uniform1f(U.N,N);gl.uniform1f(U.K,Kk);gl.uniform1f(U.M,M);gl.uniform1i(U.T,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  raf=requestAnimationFrame(frame)};
- raf=requestAnimationFrame(frame);
- return{dive:f=>{if(CALM)return f();dv={t:performance.now(),f}}}}
+ const PH=['21','09','04','15','12','07','02','11','34','23','28','31'],AT10=[2,9,13,19,22,28,31,37,40,46],PASS=[5,33],m=new Map(AT10.map((k,i)=>[k,i]));
+ const tiles=Array.from({length:48},(_,k)=>{const i=m.get(k);if(i!=null){const c=C1[i];return `<i class="xit on" data-g="m" data-i="${i}" style="--pc:${PC[c.c]};--d:${k}"><img src="assets/scene/${c.ph}.jpg" alt=""><b>${c.n}</b></i>`}
+  return `<i class="xit" data-g="${PASS.includes(k)?'p':'x'}" style="--d:${k}"><img src="assets/scene/${PH[(k*5+3)%12]}.jpg" alt=""></i>`}).join('');
+ const zone=(g,n,t,s)=>`<div class="xz xz-${g}"><div class="xzt" data-z="${g}"></div><p class="xzl"><b>${t} <em>${n}</em></b><small>${s}</small></p></div>`;
+ BD.innerHTML=`<section class="xio"><div class="xiot"><small>2026 하반기 신입 공채 · 1차 결과</small><h2><span class="a">48명의 결과가 왔어요</span><span class="b">직접 볼 사람은 <em>10명</em>이에요</span></h2><p>확실한 38명은 묶어 두고, 애매한 10명만 모았어요</p></div>
+ <div class="xis"><div class="xig" aria-hidden="true">${tiles}</div><div class="xzs" aria-hidden="true">${zone('p',2,'확실 통과','바로 2차로 가요')}${zone('m',10,'애매','면접관이 직접 봐요')}${zone('x',36,'확실 탈락','경계 4명은 HR이 다시 봐요')}</div></div>
+ <div class="xiob"><button class="yes" id="xglgo">보러 가기${ic('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button></div></section>`;
+ menu();xbadge();const S0=$('.xio',BD),go=$('#xglgo'),t=TOK,G=$('.xig',S0);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>S0.classList.add('in')));
+ /* 묶기: 타일을 세 묶음 자리로 옮기고, 원래 자리에서 날아가게(FLIP) 해요 */
+ const sort=()=>{if(S0.classList.contains('sort'))return;const T=$$('.xit',S0),F=new Map(T.map(e=>[e,e.getBoundingClientRect()]));
+  T.forEach(e=>$(`[data-z="${e.dataset.g}"]`,S0).appendChild(e));S0.classList.add('sort');go.focus({preventScroll:true});
+  if(CALM)return;const ord={m:0,p:1,x:2};
+  T.forEach((e,n)=>{const a=F.get(e),b=e.getBoundingClientRect();if(!b.width)return;const s=a.width/b.width;
+   e.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${s})`},{transform:'none'}],{duration:e.dataset.g==='x'?820:980,delay:ord[e.dataset.g]*70+(+e.style.getPropertyValue('--d'))*6,easing:'cubic-bezier(.65,0,.15,1)',fill:'backwards'})})};
+ S0.onclick=e=>{if(!e.target.closest('button'))sort()};
+ setTimeout(()=>{if(t===TOK&&S0.isConnected)sort()},CALM?0:1700);
+ go.onclick=()=>{try{localStorage.setItem(XSEEN,'1')}catch(e){}go.disabled=true;sort();
+  const from=$$('.xit.on',S0).map(e=>({i:+e.dataset.i,r:e.getBoundingClientRect(),pc:e.style.getPropertyValue('--pc'),src:$('img',e).src}));
+  S0.classList.add('out');
+  setTimeout(()=>{if(t!==TOK||PG!=='res')return;XI=0;RPAGE(1);if(CALM)return;
+   const fl=document.createElement('div');fl.className='xfly';document.body.appendChild(fl);let left=0;
+   from.forEach((f,n)=>{const to=$(`[data-s="${f.i}"] .xav`,BD);if(!to)return;const r=to.getBoundingClientRect();left++;
+    const e=document.createElement('img');e.src=f.src;e.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--pc:${f.pc}`;fl.appendChild(e);to.style.opacity='0';
+    const dx=f.r.left-r.left,dy=f.r.top-r.top,s=f.r.width/r.width;
+    e.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`,borderRadius:'22%'},{transform:'none',borderRadius:'50%'}],{duration:760,delay:n*35,easing:'cubic-bezier(.65,0,.2,1)',fill:'both'}).onfinish=()=>{to.style.opacity='';e.style.display='none';if(--left<=0)fl.parentNode&&fl.parentNode.removeChild(fl)}});
+   if(!left)fl.parentNode.removeChild(fl);
+   $$('.xpk li span',BD).forEach((e,n)=>e.animate([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:420,delay:420+n*24,easing:'cubic-bezier(.2,.7,.1,1)',fill:'backwards'}));
+   const d=$('.xd1',BD);d&&d.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:620,delay:460,easing:'cubic-bezier(.2,.7,.1,1)',fill:'backwards'})},CALM?0:380)}}
 
 /* ===== 시트에서 남긴 판정을 C셸 목록에 반영해요 ===== */
 addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='sheet-verdict'||!d.p)return;

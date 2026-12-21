@@ -530,7 +530,7 @@ function reveal(){document.body.classList.remove('pre');const B=$('#back');
  $$('.op>div',B).forEach((d,i)=>d.animate([{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],{duration:560,delay:260+i*110,easing:XE,fill:'backwards'}));
  const sc=$('.sc',B);if(sc)sc.animate([{transform:'scale(.94)'},{transform:'none'}],{duration:700,easing:XE})}
 function countUp(el,n){const t0=performance.now(),d=1300;const f=t=>{const p=Math.min(1,(t-t0)/d),q=1-Math.pow(1-p,3);el.textContent=Math.round(n*q);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function sync(){document.body.classList.toggle('pre',S.v!=='HR'&&!myV(S.p));front();if(S.l===3)deepHead();try{parent!==window&&parent.postMessage({type:'sheet-verdict',p:S.p,s:S.s,v:S.v,j:myV(S.p)||''},'*')}catch(e){}}
+function sync(){document.body.classList.toggle('pre',false&&!myV(S.p));front();if(S.l===3)deepHead();try{parent!==window&&parent.postMessage({type:'sheet-verdict',p:S.p,s:S.s,v:S.v,j:myV(S.p)||''},'*')}catch(e){}}
 
 /* ===== 근거 영상: 파일이 없어 장면 사진으로 20초를 재생해요 ===== */
 const V={t:0,on:false,last:0,raf:0,si:-1};
@@ -624,7 +624,7 @@ async function go(p,dir=0,fresh=0){if(BUSY)return;BUSY=true;vToggle(false);const
  if(wasL!==1&&!dir&&!fresh){}
  $$('.ghost').forEach(g=>g.animate([{opacity:0},{opacity:.42}],{duration:600,easing:XE}))}
 function fadeIn(){const el=S.l===1?$('#front'):$('#back');el.animate([{opacity:.2},{opacity:1}],{duration:420,easing:XE});if(S.l===3)$('.db').animate([{opacity:.2},{opacity:1}],{duration:420})}
-function render(){unlit();document.body.classList.toggle('pre',S.v!=='HR'&&!myV(S.p));apply();topBar();front();if(S.l>=2)back();if(S.l===3)deep();writeHash()}
+function render(){unlit();document.body.classList.toggle('pre',false&&!myV(S.p));apply();topBar();front();if(S.l>=2)back();if(S.l===3)deep();writeHash()}
 
 /* ===== 키보드 ===== */
 addEventListener('keydown',e=>{const tg=e.target&&e.target.closest?e.target:document.body;if(tg.matches('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -641,7 +641,7 @@ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').oncli
 /* ===== 호버 문법: 가리킨 것 하나만 켜져요 ===== */
 const evL=n=>n>=3?'여러 번 확인':n===2?'한 번 확인':'확인 안 됨';
 let PIN=null,CUR=null;
-function tipHTML(sp){const c=P(S.p),e=EX[c.n],K=comps(c),req=REQ[S.s],open=S.v==='HR'||!!myV(c.n),[t,a,b]=sp.split(':');
+function tipHTML(sp){const c=P(S.p),e=EX[c.n],K=comps(c),req=REQ[S.s],open=true,[t,a,b]=sp.split(':');
  const hd=x=>`<h6><i></i>${x}</h6>`,lock=`<div class="lk2">${IC.lock}내 판정 뒤에 점수가 보여요</div>`,df=d=>`<small class="${d>=0?'up':'dn'}">▲ ${d>=0?'+':''}${d}</small>`;
  if(t==='cmp'){const k=K[+a];return `<div class="bx">${hd(k.k)}<div class="v">${open?`${k.v}${df(k.v-req)}`:GW[k.g]}</div><div class="r">${open?GW[k.g]+' · ':''}${evL(k.ev)}</div>${open?'':lock}</div>`}
  if(t==='rng'){const r=rngOf(c);return open?`<div class="bx">${hd('AI 종합 범위')}<div class="v">${c.sc-r}~${c.sc+r}${df(c.sc-req)}</div><div class="r">기준 ${req} · ${evL(Math.min(3,e.cv.filter(x=>x[1]).length))}</div></div>`:''}

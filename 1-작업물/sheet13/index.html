@@ -206,6 +206,59 @@
   .sub { font-size: .74rem; font-weight: 600; color: var(--g1); margin: .85rem 0 0; }
   .rule .k { font-weight: 700; color: var(--ink); }
 
+  /* 비중 분배: 한 줄 막대 */
+  .mix { margin-top: .9rem; }
+  .mh { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .45rem; }
+  .mh b { font-size: .8rem; font-weight: 700; }
+  .mh small { font-size: .72rem; font-weight: 600; color: var(--g2); }
+  .mh small.up { color: var(--pri-deep); }
+  .mbar { display: flex; gap: 3px; height: 2.6rem; }
+  .mseg {
+    position: relative; min-width: 0; border-radius: .7rem; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; padding: 0 .55rem;
+    background: var(--c); color: var(--t); cursor: pointer;
+    transition: flex-grow .55s var(--ease), background-color .3s, box-shadow .2s, transform .25s var(--ease);
+  }
+  .mbar:not(.ready) .mseg { transition: none; }
+  .mseg b { font-size: .68rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+  .mseg span { font-size: .92rem; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+  .mseg.sm b { display: none; }
+  .mseg.xs span { font-size: .72rem; }
+  .mseg:hover, .mseg.hl { box-shadow: 0 0 0 2px var(--ink); transform: translateY(-1px); }
+  .row.hl { background: linear-gradient(90deg, rgba(36,104,242,.06), transparent 70%); border-radius: .8rem; }
+
+  /* 비중 고르기: 막대 4칸 */
+  .wl { display: inline-flex; align-items: center; gap: .55rem; height: 2.1rem; padding: 0 .3rem 0 .55rem; border-radius: .7rem; border: 1px solid var(--line); }
+  .wl .lv { display: inline-flex; align-items: flex-end; gap: 3px; height: 1.3rem; }
+  .wl .lv button { width: .55rem; border-radius: .2rem; background: #e3e7ed; transition: background-color .2s, transform .2s var(--ease); }
+  .wl .lv button:nth-child(1) { height: 35%; } .wl .lv button:nth-child(2) { height: 58%; }
+  .wl .lv button:nth-child(3) { height: 80%; } .wl .lv button:nth-child(4) { height: 100%; }
+  .wl .lv button.on { background: var(--pri); }
+  .wl .lv button:hover { transform: scaleY(1.12); }
+  .wl .wn { min-width: 3.6rem; text-align: right; line-height: 1.1; }
+  .wl .wn b { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); }
+  .wl .wn small { font-size: .66rem; font-weight: 600; color: var(--g2); }
+  .wl.up { border-color: rgba(36,104,242,.35); background: #f6f9ff; }
+  .wl.up .wn b { color: var(--pri-deep); }
+  .wl.down .lv button.on { background: #9db6e6; }
+
+  /* 비중 효과: 균등 평균 → 가중 평균 */
+  .wfx { margin: 1.1rem -2rem 0; padding: .9rem 2rem .2rem; border-top: 1px solid rgba(21,24,28,.06); display: flex; align-items: center; gap: 2rem; }
+  .wl2 { flex: none; display: flex; flex-direction: column; gap: .15rem; min-width: 9.5rem; }
+  .wfx .lb { flex: none; font-size: .78rem; font-weight: 600; color: var(--g1); }
+  .wfx .fm { flex: none; font-size: .95rem; color: var(--g1); white-space: nowrap; }
+  .wfx .fm b { font-weight: 700; color: var(--ink); }
+  .wfx .fm i { font-style: normal; color: var(--g3); margin-inline: .35rem; }
+  .ctr { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .ct1 { min-width: 0; }
+  .ct1 .bx { position: relative; height: .5rem; border-radius: .25rem; background: rgba(21,24,28,.06); }
+  .ct1 .bx::before { content: ''; position: absolute; left: 50%; top: -.2rem; bottom: -.2rem; width: 1px; background: rgba(21,24,28,.18); }
+  .ct1 .bx i { position: absolute; top: 0; bottom: 0; border-radius: .25rem; transition: left .5s var(--ease), width .5s var(--ease), background-color .3s; }
+  .ct1 .tx { display: flex; justify-content: space-between; gap: .3rem; margin-bottom: .35rem; font-size: .76rem; white-space: nowrap; }
+  .ct1 .tx span { color: var(--g1); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .ct1 .tx b { font-weight: 700; }
+  .ct1 .tx b.p { color: var(--pri-deep); } .ct1 .tx b.m { color: var(--red-deep); } .ct1 .tx b.z { color: var(--g3); }
+
   /* ───────── 가운데: 판정 ───────── */
   .hero {
     padding: 1.55rem 2rem 0; overflow: hidden;
@@ -364,6 +417,7 @@
         <button type="button" data-preset="co" aria-pressed="false">협업 중시</button>
       </div>
       <div class="gate" id="gate"></div>
+      <div class="mix"><div class="mh"><b>비중 분배</b><small id="mixNote"></small></div><div class="mbar" id="mbar"></div></div>
       <div class="rows" id="rows"></div>
       <div class="foot">
         <button type="button" class="save" id="save">기준 저장</button>
@@ -387,6 +441,7 @@
           <div><dt>순위</dt><dd>48명 중 <span class="big" id="rk">6</span>등<span class="dl" id="rkd">기본과 같아요</span></dd></div>
         </dl>
       </div>
+      <div class="wfx" id="wfx"><div class="wl2"><span class="lb">비중 효과</span><span class="fm" id="wfm"></span></div><div class="ctr" id="ctr"></div></div>
       <div class="chg"><span class="cl">무엇이 바뀌었나</span><span class="ct" id="chg"><span class="none">아직 없어요</span></span></div>
     </section>
 
@@ -514,21 +569,21 @@
     row.innerHTML =
       `<div class="rh"><span class="nm">${name}</span><span class="sc">윤태오 <b>${ME[i]}</b></span>
          <span class="rv"><span class="v"></span><span class="m"></span></span>
-         ${stepHTML('', name + ' 비중')}</div>
+         <span class="wl" role="radiogroup" aria-label="${name} 비중"><span class="lv">${WS.map((w, l) => `<button type="button" role="radio" data-l="${l}" aria-label="${name} 비중 ×${w}"></button>`).join('')}</span><span class="wn"><b></b><small></small></span></span></div>
        ${trackHTML(MIN, MAX, [60, 70, 80], name + ' 요구 수준')}`;
     rowsEl.appendChild(row);
     const el = {
       row, trk: row.querySelector('.trk'), input: row.querySelector('input'),
       v: row.querySelector('.rv .v'), m: row.querySelector('.rv .m'),
-      wt: row.querySelector('.wt'), wv: row.querySelector('.wv'),
-      dn: row.querySelector('[data-d="-1"]'), up: row.querySelector('[data-d="1"]')
+      wt: row.querySelector('.wl'), wb: row.querySelectorAll('.wl .lv button'),
+      wn: row.querySelector('.wl .wn b'), ws: row.querySelector('.wl .wn small')
     };
     el.trk.style.setProperty('--ps', (ME[i] - MIN) / (MAX - MIN));
     el.input.addEventListener('input', () => { begin('r' + i); S.req[i] = Math.round(+el.input.value); schedule(); });
     el.wt.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || b.disabled) return;
-      const k = WS.indexOf(S.w[i]) + +b.dataset.d; if (k < 0 || k >= WS.length) return;
-      begin('w' + i); S.w[i] = WS[k]; schedule();
+      const b = e.target.closest('[data-l]'); if (!b) return;
+      const w = WS[+b.dataset.l]; if (w === S.w[i]) return;
+      begin('w' + i); S.w[i] = w; schedule();
     });
     return el;
   });
@@ -709,6 +764,7 @@
     G.nwt.classList.toggle('diff', !!saved && saved.n !== S.n);
     document.getElementById('gMiss').textContent = ev.miss;
     // 역량 행
+    const wSum = S.w.reduce((a, b) => a + b, 0);
     R.forEach((el, i) => {
       const req = S.req[i], short = ME[i] < req;
       setTrack(el.trk, el.input, req, MIN, MAX, saved ? saved.req[i] : null);
@@ -718,11 +774,12 @@
       el.m.textContent = m === 0 ? '딱 맞음' : (m > 0 ? '+' + m : '미달 −' + -m);
       el.input.setAttribute('aria-valuetext', `${req}점, 윤태오 ${ME[i]}점 ${m >= 0 ? (m ? m + '점 여유' : '딱 맞음') : -m + '점 미달'}`);
       const k = WS.indexOf(S.w[i]);
-      el.wv.innerHTML = '<i>비중</i>' + fmtW(S.w[i]);
+      el.wb.forEach((b, l) => { b.classList.toggle('on', l <= k); b.setAttribute('aria-checked', l === k ? 'true' : 'false'); });
+      el.wn.textContent = fmtW(S.w[i]);
+      el.ws.textContent = Math.round(S.w[i] / wSum * 100) + '%';
       el.wt.classList.toggle('up', S.w[i] > 1); el.wt.classList.toggle('down', S.w[i] < 1);
-      el.dn.disabled = k <= 0; el.up.disabled = k >= WS.length - 1;
-      el.wt.setAttribute('aria-label', `${NAMES[i]} 비중 ${fmtW(S.w[i])}`);
     });
+    renderMix(wSum, ev);
     document.querySelectorAll('[data-preset]').forEach(b =>
       b.setAttribute('aria-pressed', same(S, PRESETS[b.dataset.preset]) ? 'true' : 'false'));
 
@@ -776,6 +833,54 @@
     last = ev;
   }
 
+  /* ── 비중 분배 막대 · 비중 효과 ── */
+  const SEGC = { 0.5: ['#e6ebf2', '#50575f'], 1: ['#c9d9f8', '#1a3f8f'], 1.5: ['#6f9bf2', '#fff'], 2: ['#2468F2', '#fff'] };
+  const mbar = document.getElementById('mbar');
+  mbar.innerHTML = NAMES.map((n, i) => `<div class="mseg" data-i="${i}"><b>${n}</b><span></span></div>`).join('');
+  const SEG = [...mbar.children];
+  const ctrEl = document.getElementById('ctr');
+  ctrEl.innerHTML = NAMES.map(n => `<div class="ct1"><div class="tx"><span>${n}</span><b></b></div><div class="bx"><i></i></div></div>`).join('');
+  const CT = [...ctrEl.children];
+  function renderMix(wSum, ev) {
+    const eq = ME.reduce((a, b) => a + b, 0) / 6;
+    const W = mbar.clientWidth || 400;
+    SEG.forEach((g, i) => {
+      const sh = S.w[i] / wSum, c = SEGC[S.w[i]];
+      g.style.flexGrow = S.w[i]; g.style.flexBasis = 0;
+      g.style.setProperty('--c', c[0]); g.style.setProperty('--t', c[1]);
+      g.querySelector('span').textContent = Math.round(sh * 100) + '%';
+      const px = W * sh; g.classList.toggle('sm', px < 50); g.classList.toggle('xs', px < 34);
+      g.title = `${NAMES[i]} · 비중 ×${S.w[i]} · 전체의 ${Math.round(sh * 100)}%`;
+    });
+    const allSame = S.w.every(v => v === S.w[0]);
+    const note = document.getElementById('mixNote');
+    note.textContent = allSame ? '여섯 역량을 똑같이 봐요' : `${NAMES[S.w.indexOf(Math.max(...S.w))]}에 가장 무게를 둬요`;
+    note.className = allSame ? '' : 'up';
+    // 효과: (가중 몫 − 균등 몫) × 점수
+    const d = ME.map((v, i) => (S.w[i] / wSum - 1 / 6) * (v - eq));
+    const mx = Math.max(.6, ...d.map(Math.abs));
+    document.getElementById('wfm').innerHTML = allSame
+      ? `균등 평균 <b>${eq.toFixed(1)}</b> 그대로`
+      : `균등 <b>${eq.toFixed(1)}</b><i>→</i>가중 <b>${ev.me.ov.toFixed(1)}</b>`;
+    CT.forEach((c, i) => {
+      const v = d[i], bar = c.querySelector('i'), w = Math.abs(v) / mx * 50;
+      bar.style.left = (v >= 0 ? 50 : 50 - w) + '%'; bar.style.width = w + '%';
+      bar.style.background = v >= 0 ? 'var(--pri)' : 'var(--red)';
+      c.title = `${NAMES[i]} 점수 ${ME[i]} (평균보다 ${signed(ME[i] - eq, 1)}) · 비중 몫 ${Math.round(S.w[i] / wSum * 100)}%`;
+      const t = c.querySelector('b'), r = Math.round(v * 10) / 10;
+      t.textContent = r === 0 ? '0' : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1);
+      t.className = r > 0 ? 'p' : r < 0 ? 'm' : 'z';
+    });
+  }
+  // 분배 막대 ↔ 역량 줄 함께 켜기
+  const hl = i => { SEG.forEach((g, k) => g.classList.toggle('hl', k === i)); R.forEach((el, k) => el.row.classList.toggle('hl', k === i)); };
+  mbar.addEventListener('mouseover', e => { const g = e.target.closest('.mseg'); hl(g ? +g.dataset.i : -1); });
+  mbar.addEventListener('mouseleave', () => hl(-1));
+  mbar.addEventListener('click', e => { const g = e.target.closest('.mseg'); if (!g) return; const i = +g.dataset.i;
+    const k = (WS.indexOf(S.w[i]) + 1) % WS.length; begin('w' + i); S.w[i] = WS[k]; schedule(); });
+  rowsEl.addEventListener('mouseover', e => { const r = e.target.closest('.row'); hl(r ? R.findIndex(el => el.row === r) : -1); });
+  rowsEl.addEventListener('mouseleave', () => hl(-1));
+
   /* ── 저장 / 되돌리기 / 처음 값 ── */
   const saveBtn = document.getElementById('save'), undoBtn = document.getElementById('undo'),
         resetBtn = document.getElementById('reset'), stEl = document.getElementById('st');
@@ -805,6 +910,7 @@
 
   /* 처음 그리기 */
   render(true);
+  requestAnimationFrame(() => requestAnimationFrame(() => mbar.classList.add('ready')));
   /* 점검용: ?act=r5:62 (기준) · w0:2 (비중) · cut:72 · n:1 · p:an · click:save — 화면 표시 없음 */
   (q.get('act') || '').split(',').filter(Boolean).forEach(a => {
     const [k, v] = a.split(':');

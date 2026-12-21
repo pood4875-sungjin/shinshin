@@ -8,3 +8,6 @@
 - [결과표는 C 연장](feedback-result-report-c-extension.md) — C 디자인 그대로, T5는 정보 정리만 참고
 - [레퍼런스 그대로 구현](feedback-exact-replica.md) — 이미지만 교체, 나머지 전부 원본과 동일, 에셋은 프로젝트 먼저
 - [결과표 플로우 확정 12/18](result-report-flow-1218.md) — 인트로 첫 도착만, 1차 목록+상세, 리더 2차부터, 경영진 웹 리캡
+- [패널 시각화 라이브러리](panel-viz-library.md) — 패널 레퍼런스는 계속 모아 panels/에 역검 패널로 구현해 쌓기
+- [정보 가리지 않기](feedback-no-blind-info.md) — 다른 판정·AI 점수 판정 전에도 보여요, 흐림·잠금 금지
+- [작업 끝나면 링크](feedback-always-link.md) — 보고마다 바로 열 수 있는 주소를 붙이기

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60초 지원자 · 빠른 판단 프로토타입</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#15171c;--sub:#5b6270;--mute:#8a919d;--line:#e6e9ee;--ac:#2f6bff;--pass:#1f9d6b;--hold:#b97f0c;--fail:#d6455d;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#181b21;--ink:#eef0f4;--sub:#a7adb8;--mute:#727987;--line:#2a2e36;--chip:#232730}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{height:100%;display:flex;gap:20px;justify-content:center;align-items:stretch;padding:16px}
+/* phone */
+.phone{position:relative;flex:0 1 400px;min-width:300px;max-width:420px;display:flex;flex-direction:column;background:#0b0c0f;color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.bars{display:flex;gap:4px;padding:10px 12px 0}
+.bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.head{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:14px}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:15px}
+.who span{font-size:12.5px;color:rgba(255,255,255,.65)}
+.pill{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.pill[aria-pressed=true]{background:rgba(255,255,255,.9);color:#111}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.scene{position:absolute;inset:0;transition:transform .35s ease,opacity .35s ease}
+.scene.out{transform:translateY(-12%);opacity:0}
+.scene.in{transform:translateY(12%);opacity:0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.blind .fig{filter:blur(14px)}
+.blindtag{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.45);display:none}
+.blind .blindtag{display:block}
+.talking .fig{animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scale(1.012)}}
+.q{position:absolute;left:14px;right:14px;top:10px;font-size:13px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.tag{position:absolute;left:14px;top:40px;display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.92);color:#111}
+.tag .lv{font-weight:700}
+.lv.g{color:var(--pass)}.lv.m{color:#6b7280}.lv.b{color:var(--fail)}
+.wave{position:absolute;left:0;right:0;bottom:118px;height:26px;display:flex;gap:3px;justify-content:center;align-items:center;opacity:.8}
+.wave i{width:3px;border-radius:2px;background:rgba(255,255,255,.8);height:4px;transition:height .08s}
+.sub{position:absolute;left:14px;right:14px;bottom:52px;font-size:17px;line-height:1.45;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7);min-height:50px}
+.sub .w{opacity:.28;transition:opacity .15s}.sub .w.on{opacity:1}
+.src{position:absolute;right:12px;bottom:14px;font-size:12.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.range{position:absolute;left:14px;bottom:18px;font-size:12px;color:rgba(255,255,255,.6)}
+.tap{position:absolute;top:70px;bottom:110px;width:32%}
+.tap.l{left:0}.tap.r{right:0}
+.paused{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
+.paused span{background:rgba(0,0,0,.5);padding:8px 14px;border-radius:999px;font-size:13px}
+.isPaused .paused{display:grid}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px}
+.act{padding:12px 6px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.act small{font-weight:500;font-size:11.5px;color:rgba(255,255,255,.55)}
+.act.hold{color:#f3c35b}.act.fail{color:#ff8a9c}.act.pass{background:#fff;color:#111}
+.act.pass small{color:#666}
+.act:focus-visible,.pill:focus-visible,.src:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);color:var(--ink);border-radius:18px 18px 0 0;padding:18px 16px 16px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;z-index:5}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
+.sheet h3{font-size:16px;margin-bottom:4px}
+.sheet p{font-size:13.5px;color:var(--sub);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:7px 12px;border-radius:999px;background:var(--chip);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.sheet input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;margin-bottom:12px}
+.row{display:flex;gap:8px}
+.btn{flex:1;padding:11px;border-radius:10px;background:var(--chip);font-weight:600}
+.btn.pri{background:var(--ink);color:var(--panel)}
+.btn:disabled{opacity:.35;cursor:default}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.scrim.open{opacity:1;pointer-events:auto}
+.tl{position:relative;height:10px;border-radius:5px;background:var(--chip);margin:8px 0 6px}
+.tl b{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--ac)}
+.tl em{position:absolute;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--ac) 25%,transparent)}
+.tlx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:12px}
+.toast{position:absolute;left:12px;right:12px;top:62px;background:rgba(20,22,27,.94);color:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(-8px);transition:.2s;pointer-events:none;z-index:6}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast span{flex:1}
+.toast button{font-weight:700;color:#9db8ff}
+/* end */
+.end{position:absolute;inset:0;background:var(--panel);color:var(--ink);padding:22px 18px;display:none;flex-direction:column;gap:12px;z-index:7;overflow:auto}
+.end.show{display:flex}
+.end .btn{flex:none;margin-top:auto}
+.end h2{font-size:20px}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cnt div{background:var(--chip);border-radius:12px;padding:10px;text-align:center}
+.cnt b{display:block;font-size:22px}
+.cnt span{font-size:12.5px;color:var(--sub)}
+.res{display:flex;flex-direction:column;gap:6px}
+.res div{display:flex;gap:10px;align-items:baseline;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.res b{min-width:62px}
+.res em{font-style:normal;color:var(--sub);flex:1}
+.flag{font-size:12px;color:var(--hold)}
+.v-pass{color:var(--pass)}.v-hold{color:var(--hold)}.v-fail{color:var(--fail)}
+/* side */
+.side{flex:0 1 340px;min-width:260px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h4{font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.card .big{font-size:15.5px;font-weight:600}
+.segs{display:flex;flex-direction:column;gap:4px}
+.seg{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;text-align:left;width:100%}
+.seg:hover{background:var(--chip)}
+.seg[aria-current=true]{background:var(--chip)}
+.seg .n{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--sub);flex:none}
+.seg.seen .n{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.seg div{flex:1;min-width:0;font-size:14px}
+.seg small{display:block;color:var(--mute);font-size:12px}
+.note{font-size:12.5px;color:var(--sub)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;color:var(--sub)}
+kbd{font:12px ui-monospace,monospace;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--ink)}
+@media (max-width:760px){.side{display:none}.app{padding:0}.phone{border-radius:0;max-width:none;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.scene,.sheet,.toast,.sub .w{transition:none}.talking .fig{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="phone" id="phone" aria-label="60초 지원자">
+    <div class="bars" id="bars"></div>
+    <div class="head">
+      <div class="av" id="av">A</div>
+      <div class="who"><b id="name">지원자 A</b><span id="meta">데이터 분석가 · 1차 · 1/5</span></div>
+      <button class="pill" id="blindBtn" aria-pressed="true">블라인드</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="scene blind" id="scene">
+        <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="bgG" cx="50%" cy="35%" r="75%"><stop offset="0" id="g0" stop-color="#3a4252"/><stop offset="1" stop-color="#101217"/></radialGradient></defs>
+          <rect width="300" height="420" fill="url(#bgG)"/>
+          <rect x="0" y="330" width="300" height="90" fill="rgba(255,255,255,.04)"/>
+          <g class="fig" fill="rgba(225,230,240,.55)">
+            <circle cx="150" cy="160" r="52"/>
+            <path d="M44 420 C44 300 100 250 150 250 C200 250 256 300 256 420Z"/>
+          </g>
+        </svg>
+        <div class="blindtag">얼굴 가림</div>
+      </div>
+      <div class="q" id="q"></div>
+      <div class="tag" id="tag"></div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="sub" id="sub" aria-live="polite"></div>
+      <div class="range" id="range"></div>
+      <button class="src" id="srcBtn">원본 보기</button>
+      <button class="tap l" id="tapL" aria-label="이전 구간"></button>
+      <button class="tap r" id="tapR" aria-label="다음 구간"></button>
+      <div class="paused"><span id="pausedTxt">일시정지 · 스페이스로 재생</span></div>
+    </div>
+    <div class="actions">
+      <button class="act hold" data-v="hold">보류<small>←</small></button>
+      <button class="act fail" data-v="fail">탈락<small>↓</small></button>
+      <button class="act pass" data-v="pass">통과<small>→</small></button>
+    </div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="reasonSheet" role="dialog" aria-label="판정 이유">
+      <h3 id="rsTitle">보류 이유</h3>
+      <p>한 줄 이유는 꼭 남겨요. 합의와 통보 때 근거가 돼요.</p>
+      <div class="chips" id="rsChips"></div>
+      <input id="rsText" placeholder="직접 쓰기 (선택)">
+      <div class="row"><button class="btn" id="rsCancel">취소</button><button class="btn pri" id="rsOk" disabled>판정하기</button></div>
+    </div>
+    <div class="sheet" id="srcSheet" role="dialog" aria-label="원본 구간">
+      <h3>이 장면은 답변 원본의 일부예요</h3>
+      <p id="ssQ"></p>
+      <div class="tl" id="ssTl"><em></em><b></b></div>
+      <div class="tlx"><span>0:00</span><span id="ssClip"></span><span id="ssLen"></span></div>
+      <p>앞뒤 맥락이 궁금하면 구간 전후 30초를 함께 봐요. 편집이 인상을 바꾸지 않도록, 모든 장면은 원본 위치를 보여 줘요.</p>
+      <div class="row"><button class="btn" id="ssClose">닫기</button><button class="btn pri" id="ssPlay">전후 30초 보기</button></div>
+    </div>
+    <div class="toast" id="toast"><span id="toastTxt"></span><button id="undoBtn">되돌리기</button></div>
+    <div class="end" id="end">
+      <h2>오늘 판단 끝</h2>
+      <div class="cnt"><div><b id="cPass" class="v-pass">0</b><span>통과</span></div><div><b id="cHold" class="v-hold">0</b><span>보류</span></div><div><b id="cFail" class="v-fail">0</b><span>탈락</span></div></div>
+      <div class="res" id="res"></div>
+      <p class="note" id="endNote"></p>
+      <button class="btn pri" id="restart">처음부터 다시</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card"><h4>AI 한 줄 요약</h4><div class="big" id="sum"></div></div>
+    <div class="card"><h4>확인할 점</h4><div id="check"></div></div>
+    <div class="card"><h4>이 사람의 60초 · 근거 구간</h4><div class="segs" id="segs"></div></div>
+    <div class="card">
+      <h4>조작</h4>
+      <div class="keys"><kbd>→</kbd><span>통과</span><kbd>←</kbd><span>보류 (이유 필수)</span><kbd>↓</kbd><span>탈락 (이유 필수)</span><kbd>↑</kbd><span>나중에 보기 (맨 뒤로)</span><kbd>Space</kbd><span>멈춤 / 재생</span><kbd>화면 좌우</kbd><span>이전 / 다음 구간</span></div>
+    </div>
+    <p class="note">AI는 판정하지 않아요. 근거 구간을 고르고 엮을 뿐, 통과·보류·탈락은 면접관이 정해요. 시연용 가상 데이터예요.</p>
+  </aside>
+</div>
+
+<script>
+const C=[
+ {id:'A',role:'데이터 분석가',hue:'#3a4a66',sum:'응시 로그로 이탈 구간을 찾아 고친 경험이 탄탄해요.',check:'이해관계자 요구의 우선순위를 정한 기준은 답변에 없어요.',segs:[
+  {q:'Q1. 서비스 문제를 데이터로 찾은 경험',c:'문제 해결',l:'우수',t:'로그를 문항 단위로 쪼개 보니까, 비슷한 문항이 이어지는 구간에서 이탈이 몰려 있었어요.',at:72,d:15,len:185},
+  {q:'Q3. 분석 방법을 고른 이유',c:'데이터 분석',l:'우수',t:'평균만 보면 안 보여서, 응시 시간 분포를 구간별로 나눠 다시 봤습니다.',at:40,d:13,len:150},
+  {q:'Q5. 협업 중 갈등 경험',c:'협업',l:'보통',t:'개발 쪽엔 말로 먼저 전했는데, 문서로 안 남겨서 재작업이 한 번 생겼어요.',at:95,d:14,len:170},
+  {q:'Q2. 지원 동기',c:'동기',l:'우수',t:'숫자로 개선이 보이는 일을 할 때 제일 재밌었어요.',at:20,d:10,len:90}]},
+ {id:'B',role:'데이터 분석가',hue:'#4a3f5e',sum:'사람을 모으고 합의를 이끄는 힘이 좋아요.',check:'분석을 직접 해 본 깊이가 얕고, 꼬리질문에서 수치 근거가 없었어요.',segs:[
+  {q:'Q1. 서비스 문제를 데이터로 찾은 경험',c:'문제 해결',l:'보통',t:'일단 사용자 인터뷰부터 했고요, 그다음에 가설을 세 개 정도 세웠어요.',at:30,d:12,len:160},
+  {q:'Q3. 분석 방법을 고른 이유',c:'데이터 분석',l:'미흡',t:'SQL은 기본 조회 정도는 할 수 있고, 복잡한 건 분석팀에 요청했어요.',at:55,d:12,len:120},
+  {q:'Q5. 협업 중 갈등 경험',c:'협업',l:'우수',t:'의견이 갈리면 각자 걱정을 먼저 적어 보자고 했어요. 그러면 대부분 같은 얘기더라고요.',at:80,d:16,len:175},
+  {q:'Q4. 꼬리질문 · 효과를 어떻게 확인했나요',c:'검증',l:'보통',t:'그 부분은… 솔직히 수치로 확인하진 못했습니다.',at:10,d:9,len:60}]},
+ {id:'C',role:'데이터 분석가',hue:'#2f5450',sum:'실험 설계와 검증이 정확한 분석가예요.',check:'협업 상황에서 자기 분석을 밀어붙인 경험을 스스로 말했어요.',segs:[
+  {q:'Q1. 서비스 문제를 데이터로 찾은 경험',c:'문제 해결',l:'우수',t:'A/B 테스트를 2주 돌렸고, 전환율이 3.1에서 4.4퍼센트로 올랐어요.',at:48,d:13,len:140},
+  {q:'Q3. 분석 방법을 고른 이유',c:'데이터 분석',l:'우수',t:'표본이 작아서 결과를 바로 믿지 않고 한 번 더 돌렸어요.',at:66,d:11,len:130},
+  {q:'Q5. 협업 중 갈등 경험',c:'협업',l:'미흡',t:'제 분석이 맞다고 봐서, 그때는 그냥 밀어붙였던 것 같아요.',at:102,d:11,len:150},
+  {q:'Q2. 지원 동기',c:'동기',l:'보통',t:'데이터 일을 계속하고 싶어서 지원했습니다.',at:5,d:8,len:50}]},
+ {id:'D',role:'데이터 분석가',hue:'#5a4a36',sum:'지표를 정의하고 팀과 맞추는 데 강해요.',check:'결측치·이상치 처리 방식이 단순해요. 대면에서 확인해 볼 만해요.',segs:[
+  {q:'Q1. 서비스 문제를 데이터로 찾은 경험',c:'문제 해결',l:'보통',t:'대시보드를 새로 만들어서 매주 팀에 공유했어요.',at:25,d:9,len:110},
+  {q:'Q3. 분석 방법을 고른 이유',c:'데이터 분석',l:'보통',t:'결측치는 평균으로 채웠고, 이상치는 따로 표시만 해 뒀어요.',at:44,d:11,len:100},
+  {q:'Q5. 협업 중 갈등 경험',c:'협업',l:'우수',t:'디자이너랑 같이 지표 정의서를 만들어서 회의 때마다 그걸 기준으로 봤어요.',at:70,d:14,len:160},
+  {q:'Q4. 꼬리질문 · 다시 한다면',c:'성찰',l:'우수',t:'다시 한다면 처음부터 지표 정의를 합의하고 시작할 거예요.',at:12,d:10,len:70}]},
+ {id:'E',role:'데이터 분석가',hue:'#3d4b3a',sum:'반복 작업을 자동화하는 실행력이 있어요.',check:'문제를 직접 정의해 본 경험은 답변에 거의 없어요.',segs:[
+  {q:'Q1. 서비스 문제를 데이터로 찾은 경험',c:'문제 해결',l:'미흡',t:'문제를 찾는 건 주로 기획팀이 하고, 저는 요청받은 데이터를 뽑았어요.',at:15,d:12,len:90},
+  {q:'Q3. 분석 방법을 고른 이유',c:'데이터 분석',l:'보통',t:'파이썬으로 전처리 자동화를 해서 하루 걸리던 걸 한 시간으로 줄였어요.',at:38,d:13,len:120},
+  {q:'Q5. 협업 중 갈등 경험',c:'협업',l:'보통',t:'회의에서는 주로 듣는 편이고, 끝나고 정리해서 공유했어요.',at:50,d:11,len:100},
+  {q:'Q2. 지원 동기',c:'동기',l:'보통',t:'회사 서비스를 직접 써 보고 데이터가 많을 것 같아서요.',at:8,d:10,len:60}]}
+];
+const REASONS={hold:['근거가 더 필요해요','대면에서 확인할래요','역량 경계선이에요'],fail:['핵심 역량이 부족해요','직무 경험이 부족해요','답변 근거가 약해요']};
+const VL={pass:'통과',hold:'보류',fail:'탈락'};
+const SEG_MS=5200; // 시연용: 구간 하나를 약 5초로 압축
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const $=id=>document.getElementById(id);
+let queue,pos,si,t,playing,blind=true,seen,verdicts,lastSub=-1,pending=null,toastTimer=0,sheetOpen=false;
+
+function fmt(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function lvCls(l){return l==='우수'?'g':l==='미흡'?'b':'m'}
+function cur(){return C[queue[pos]]}
+
+function reset(){queue=C.map((_,i)=>i);pos=0;verdicts=[];seen={};C.forEach(c=>seen[c.id]=new Set());$('end').classList.remove('show');loadCand(false)}
+function loadCand(anim){$('phone').scrollTop=0;
+  const c=cur();si=0;t=0;playing=!reduce.matches;
+  const sc=$('scene');
+  const apply=()=>{
+    $('g0').setAttribute('stop-color',c.hue);
+    $('av').textContent=c.id;
+    $('name').textContent=blind?'지원자 '+c.id:'지원자 '+c.id+' (실명)';
+    $('meta').textContent=c.role+' · 1차 · '+(verdicts.length+1)+'/'+C.length+' · 마감 D-2';
+    $('sum').textContent=c.sum;$('check').textContent=c.check;
+    $('bars').innerHTML=c.segs.map(()=>'<div class="bar"><i></i></div>').join('');
+    $('segs').innerHTML='';
+    c.segs.forEach((s,i)=>{const b=document.createElement('button');b.className='seg';b.innerHTML='<span class="n"></span><div><b></b><small></small></div>';
+      b.querySelector('.n').textContent=i+1;b.querySelector('b').textContent=s.c+' · '+s.l;b.querySelector('small').textContent=s.q;
+      b.onclick=()=>goSeg(i);$('segs').appendChild(b)});
+    loadSeg();
+  };
+  if(anim&&!reduce.matches){sc.classList.add('out');setTimeout(()=>{apply();sc.classList.remove('out');sc.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>sc.classList.remove('in')))},300)}
+  else apply();
+}
+function loadSeg(){
+  const c=cur(),s=c.segs[si];
+  seen[c.id].add(si);
+  $('q').textContent=s.q;
+  $('tag').innerHTML='';const a=document.createElement('span');a.textContent='#'+s.c;const b=document.createElement('span');b.className='lv '+lvCls(s.l);b.textContent=s.l;$('tag').append(a,b);
+  $('range').textContent='원본 '+fmt(s.at)+'–'+fmt(s.at+s.d);
+  const sub=$('sub');sub.innerHTML='';s.t.split(' ').forEach(w=>{const e=document.createElement('span');e.className='w';e.textContent=w+' ';sub.appendChild(e)});
+  lastSub=-1;
+  [...$('segs').children].forEach((el,i)=>{el.setAttribute('aria-current',i===si);el.classList.toggle('seen',seen[c.id].has(i))});
+  paint();
+}
+function goSeg(i){const c=cur();if(i<0)i=0;if(i>=c.segs.length){si=c.segs.length-1;t=SEG_MS;playing=false;paint();return}si=i;t=0;loadSeg()}
+function paint(){
+  const c=cur(),p=Math.min(1,t/SEG_MS);
+  [...$('bars').children].forEach((b,i)=>b.firstChild.style.width=(i<si?100:i>si?0:p*100)+'%');
+  const words=$('sub').children,n=reduce.matches?words.length:Math.ceil(words.length*Math.min(1,p/.85));
+  if(n!==lastSub){[...words].forEach((w,i)=>w.classList.toggle('on',i<n));lastSub=n}
+  $('stage').classList.toggle('isPaused',!playing&&!sheetOpen&&!reduce.matches);
+  $('scene').classList.toggle('talking',playing&&p<.9);
+}
+// waveform
+const wave=$('wave');for(let i=0;i<28;i++)wave.appendChild(document.createElement('i'));
+let wt=0;
+function tick(ts){
+  const dt=Math.min(64,ts-(tick.l||ts));tick.l=ts;
+  if(playing&&!sheetOpen){t+=dt;if(t>=SEG_MS){if(si<cur().segs.length-1){si++;t=0;loadSeg()}else{t=SEG_MS;playing=false}}paint()}
+  wt+=dt;if(wt>80){wt=0;const on=playing&&!sheetOpen&&t/SEG_MS<.9;[...wave.children].forEach(b=>b.style.height=(on?4+Math.random()*20:4)+'px')}
+  requestAnimationFrame(tick);
+}
+// verdicts
+function decide(v){
+  if(sheetOpen||$('end').classList.contains('show'))return;
+  if(v==='pass')commit('pass','');
+  else openReason(v);
+}
+function openReason(v){
+  pending={v,reason:''};sheetOpen=true;
+  $('rsTitle').textContent=VL[v]+' 이유';$('rsText').value='';$('rsOk').disabled=true;
+  $('rsOk').textContent=VL[v]+'으로 판정';
+  $('rsChips').innerHTML='';REASONS[v].forEach(r=>{const b=document.createElement('button');b.className='chip';b.textContent=r;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{[...$('rsChips').children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pending.reason=r;$('rsOk').disabled=false};$('rsChips').appendChild(b)});
+  $('reasonSheet').classList.add('open');$('scrim').classList.add('open');paint();
+  setTimeout(()=>$('rsChips').firstChild.focus({preventScroll:true}),50);
+}
+function closeSheets(){sheetOpen=false;if(document.activeElement&&document.activeElement.closest('.sheet'))document.activeElement.blur();$('phone').scrollTop=0;$('reasonSheet').classList.remove('open');$('srcSheet').classList.remove('open');$('scrim').classList.remove('open');paint()}
+$('rsOk').onclick=()=>{const extra=$('rsText').value.trim();const r=pending.reason+(extra?' · '+extra:'');const v=pending.v;closeSheets();commit(v,r)};
+$('rsCancel').onclick=closeSheets;$('scrim').onclick=closeSheets;
+function commit(v,reason){
+  const c=cur(),watched=seen[c.id].size;
+  verdicts.push({id:c.id,v,reason,watched,total:c.segs.length,qpos:pos,queue:queue.slice()});
+  let msg='지원자 '+c.id+' · '+VL[v];
+  if(watched<2)msg+=' · 근거 '+watched+'개만 보고 판정(기록돼요)';
+  toast(msg);
+  next();
+}
+function next(){
+  queue.splice(pos,1);
+  if(!queue.length){showEnd();return}
+  if(pos>=queue.length)pos=0;
+  loadCand(true);
+}
+$('undoBtn').onclick=()=>{
+  const last=verdicts.pop();if(!last)return;
+  queue=last.queue;pos=last.qpos;$('end').classList.remove('show');hideToast();loadCand(true);
+};
+function toast(m){$('toastTxt').textContent=m;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,4500)}
+function hideToast(){$('toast').classList.remove('show')}
+function later(){
+  if(sheetOpen||queue.length<2)return;
+  const id=queue.splice(pos,1)[0];queue.push(id);if(pos>=queue.length)pos=0;
+  toast('지원자 '+C[id].id+'는 맨 뒤로 보냈어요');$('undoBtn').style.display='none';setTimeout(()=>$('undoBtn').style.display='',4600);
+  loadCand(true);
+}
+function showEnd(){
+  hideToast();
+  const k={pass:0,hold:0,fail:0};verdicts.forEach(x=>k[x.v]++);
+  $('cPass').textContent=k.pass;$('cHold').textContent=k.hold;$('cFail').textContent=k.fail;
+  $('res').innerHTML='';verdicts.forEach(x=>{const d=document.createElement('div');const b=document.createElement('b');b.className='v-'+x.v;b.textContent=x.id+' · '+VL[x.v];
+    const e=document.createElement('em');e.textContent=x.reason||'—';d.append(b,e);
+    if(x.watched<2){const f=document.createElement('span');f.className='flag';f.textContent='근거 '+x.watched+'/'+x.total;d.appendChild(f)}
+    $('res').appendChild(d)});
+  const few=verdicts.filter(x=>x.watched<2).length;
+  $('endNote').textContent=(few?'근거를 1개 이하로 보고 판정한 건이 '+few+'건 있어요. HR 공정성 점검에 쓰여요. ':'')+'보류는 단계 확정 때 통과·탈락·예비 후보로 정리돼요.';
+  $('end').classList.add('show');
+}
+$('restart').onclick=reset;
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>decide(b.dataset.v));
+$('tapL').onclick=()=>{if(t>1200||si===0){t=0;paint()}else goSeg(si-1)};
+$('tapR').onclick=()=>goSeg(si+1);
+$('blindBtn').onclick=()=>{blind=!blind;$('blindBtn').setAttribute('aria-pressed',blind);$('scene').classList.toggle('blind',blind);$('name').textContent=blind?'지원자 '+cur().id:'지원자 '+cur().id+' (실명)'};
+$('srcBtn').onclick=()=>{
+  const s=cur().segs[si];sheetOpen=true;
+  $('ssQ').textContent=s.q+' · 전체 답변 '+fmt(s.len)+' 중 '+s.d+'초';
+  const L=s.len,em=$('ssTl').querySelector('em'),b=$('ssTl').querySelector('b');
+  const a0=Math.max(0,s.at-30),a1=Math.min(L,s.at+s.d+30);
+  em.style.left=a0/L*100+'%';em.style.width=(a1-a0)/L*100+'%';b.style.left=s.at/L*100+'%';b.style.width=s.d/L*100+'%';
+  $('ssClip').textContent='이 장면 '+fmt(s.at)+'–'+fmt(s.at+s.d);$('ssLen').textContent=fmt(L);
+  $('srcSheet').classList.add('open');$('scrim').classList.add('open');paint();
+};
+$('ssClose').onclick=closeSheets;
+$('ssPlay').onclick=()=>{$('ssPlay').textContent='시연에서는 생략했어요';setTimeout(()=>$('ssPlay').textContent='전후 30초 보기',1600)};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'){if(e.key==='Escape')closeSheets();if(e.key==='Enter'&&!$('rsOk').disabled)$('rsOk').click();return}
+  if(e.key==='Escape'){closeSheets();return}
+  if(sheetOpen)return;
+  const m={ArrowRight:'pass',ArrowLeft:'hold',ArrowDown:'fail'};
+  if(m[e.key]){e.preventDefault();decide(m[e.key])}
+  else if(e.key==='ArrowUp'){e.preventDefault();later()}
+  else if(e.key===' '){e.preventDefault();if(t>=SEG_MS&&si===cur().segs.length-1){si=0;t=0;loadSeg()}playing=!playing;paint()}
+});
+// swipe up = 나중에
+let sy=null;$('stage').addEventListener('pointerdown',e=>sy=e.clientY);
+$('stage').addEventListener('pointerup',e=>{if(sy!==null&&sy-e.clientY>70)later();sy=null});
+reset();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

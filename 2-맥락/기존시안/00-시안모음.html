@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신신역검 결과표 · 시안 모음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--p1:#2468F2;--e:cubic-bezier(.2,.7,.1,1);--ink:#15181c;--g1:#666d76;--g2:#858c96;--g3:#9da4ae;--hl:rgba(21,24,28,.07);
+  --pad:clamp(24px,4.4vw,96px);--gap:clamp(16px,1.6vw,32px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.015em;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(80% 60% at 20% 0%,#eef3fb,#fff 70%) fixed;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:-1}
+.b1{width:40vw;height:40vw;left:-10vw;top:-12vw;background:#cfe0ff}
+.b2{width:32vw;height:32vw;right:-8vw;top:30vh;background:#e4ecff}
+header{padding:clamp(40px,7vh,96px) var(--pad) clamp(24px,4vh,48px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.eyebrow{font-size:13px;color:var(--g2);font-weight:500;display:flex;gap:8px;align-items:center}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--p1);display:inline-block}
+h1{font-size:clamp(34px,3.6vw,72px);font-weight:600;letter-spacing:-.035em;line-height:1.12;margin-top:14px}
+h1 em{font-style:normal;color:var(--g3)}
+.lead{margin-top:16px;color:var(--g1);font-size:clamp(15px,1.05vw,19px);line-height:1.6;max-width:56ch}
+.stats{display:flex;gap:clamp(20px,2.4vw,48px)}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:clamp(28px,2.4vw,48px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--g2)}
+nav.tabs{position:sticky;top:0;z-index:5;padding:14px var(--pad);display:flex;gap:8px;align-items:center;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hl)}
+nav.tabs a{height:36px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:var(--g1);
+  box-shadow:inset 0 0 0 1px #dee3ea;transition:.25s var(--e)}
+nav.tabs a:hover{color:var(--ink);box-shadow:inset 0 0 0 1px #c4cbd4}
+nav.tabs a.on{background:var(--ink);color:#fff;box-shadow:none}
+nav.tabs .sp{flex:1}
+nav.tabs small{font-size:13px;color:var(--g3)}
+section{padding:clamp(32px,5vh,64px) var(--pad) 0}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(18px,2.4vh,28px);border-bottom:1px solid var(--hl);padding-bottom:14px}
+.sh h2{font-size:clamp(20px,1.5vw,28px);font-weight:600;letter-spacing:-.025em}
+.sh span{color:var(--g2);font-size:14px}
+.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(clamp(300px,24vw,520px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;border-radius:20px;background:rgba(255,255,255,.8);
+  box-shadow:0 1px 2px rgba(21,24,28,.04),0 0 0 1px var(--hl);overflow:hidden;
+  opacity:0;transform:translateY(16px);transition:transform .6s var(--e),box-shadow .35s var(--e),opacity .6s var(--e)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(21,24,28,.22),0 0 0 1px rgba(21,24,28,.1)}
+.th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eef1f5}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .9s var(--e)}
+.card:hover .th img{transform:scale(1.035)}
+.no{position:absolute;left:14px;top:14px;height:28px;padding:0 12px;border-radius:99px;background:rgba(21,24,28,.82);color:#fff;
+  font-size:12px;font-weight:600;display:flex;align-items:center;backdrop-filter:blur(8px)}
+.open{position:absolute;right:14px;bottom:14px;height:36px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(6px);transition:.35s var(--e)}
+.card:hover .open{opacity:1;transform:none}
+.bd{padding:clamp(16px,1.3vw,24px);display:flex;flex-direction:column;gap:10px;flex:1}
+.bd h3{font-size:clamp(17px,1.15vw,21px);font-weight:600;letter-spacing:-.02em}
+.bd p{color:var(--g1);font-size:clamp(14px,.9vw,16px);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{height:26px;padding:0 10px;border-radius:99px;font-size:12px;color:var(--g1);box-shadow:inset 0 0 0 1px #dee3ea;display:inline-flex;align-items:center}
+.fn{font-size:12px;color:var(--g3);font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:0}
+.old .card{background:rgba(255,255,255,.6)}
+.old .th{aspect-ratio:16/9}
+.old .th img{filter:saturate(.85)}
+.docs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(clamp(260px,20vw,400px),1fr))}
+.doc{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--hl);transition:.3s var(--e)}
+.doc:hover{box-shadow:0 0 0 1px rgba(21,24,28,.16);transform:translateY(-2px)}
+.doc b{font-size:15px;font-weight:600}
+.doc span{font-size:13px;color:var(--g2);line-height:1.5}
+footer{padding:clamp(48px,8vh,96px) var(--pad) 48px;color:var(--g3);font-size:13px}
+@media (max-width:900px){header{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="00-최종모음.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;background:#15181c;color:#fff;font-size:14px;font-weight:650;letter-spacing:-.015em;text-decoration:none;position:relative;z-index:50"><i style="width:6px;height:6px;border-radius:50%;background:#2468F2;display:inline-block"></i>최종 모음으로 가기 →</a>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<header>
+  <div>
+    <div class="eyebrow"><i></i>신신역검 · PC 결과표 · 12월 18일</div>
+    <h1>결과표 시안 모음<br><em>하이파이 7개, 탐색 6개</em></h1>
+    <p class="lead">같은 이야기(월요일 09:00 HR → 1장~5장 → PDF)를 서로 다른 공간과 모션으로 풀었어요. 톤은 모두 초기세팅형 C를 따르고, 화면 크기에 맞춰 꽉 차요.</p>
+  </div>
+  <div class="stats">
+    <div><b>7</b><span>하이파이 시안</span></div>
+    <div><b>6</b><span>초기 탐색</span></div>
+    <div><b>77</b><span>정리한 아이디어</span></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <a href="#now" class="on">지금 방향</a>
+  <a href="#v2">제품형 v2</a>
+  <a href="#final">하이파이 시안</a>
+  <a href="#explore">초기 탐색</a>
+  <a href="#docs">기획·기준 문서</a>
+  <a href="00-아이디어보드.html" target="_blank" rel="noopener">아이디어 보드 ↗</a>
+  <span class="sp"></span>
+  <small>카드를 누르면 새 탭으로 열려요</small>
+</nav>
+
+<section id="now">
+  <div class="sh"><h2>지금 방향 · C 셸 안 결과</h2><span>12월 18일 오후 · 초기세팅형 C 최종 홈 SNB의 '결과' 메뉴 안에서 확인</span></div>
+  <div class="grid" id="g-now"></div>
+</section>
+
+<section id="poc">
+  <div class="sh"><h2>레퍼런스 실험 · POC 보드와 모션</h2><span>Pinterest 레퍼런스 29장을 한 장씩 결과표 화면으로 · 파일 안에서 ← →로 넘겨요</span></div>
+  <div class="grid" id="g-poc"></div>
+</section>
+
+<section id="v2" class="old">
+  <div class="sh"><h2>제품형 v2 · 5안</h2><span>12월 18일 낮 · T5 겉모습이라 방향 폐기 · 인터랙션 참고용 · 1차 거르기 → 2차 면접 → 최종 → 확정 → 보고</span></div>
+  <div class="grid" id="g-v2"></div>
+</section>
+
+<section id="final">
+  <div class="sh"><h2>하이파이 시안</h2><span>12월 17~18일 · C 기준 톤 · 1280~2560 대응</span></div>
+  <div class="grid" id="g-final"></div>
+</section>
+
+<section id="explore" class="old">
+  <div class="sh"><h2>초기 탐색</h2><span>12월 17일 오전 · 컨셉 잡기용</span></div>
+  <div class="grid" id="g-old"></div>
+</section>
+
+<section id="docs">
+  <div class="sh"><h2>기획·기준 문서</h2><span>마크다운 원문</span></div>
+  <div class="docs" id="g-docs"></div>
+</section>
+
+<footer>로컬 서버(localhost:8787)에서 여는 걸 기준으로 만들었어요. 영상 자리는 아직 사진 줌인으로 대신하고 있어요.</footer>
+
+<script>
+const NOW=[
+ ["결과표-C셸-v3","현재","C 셸 · 페르소나 4","v2에 HR·경영진 화면과 성향 캐릭터 카드 스와이프를 더했어요. HR은 묶음·배정·가중치·확정, 경영진은 한 장 리캡과 승인이에요.",["페르소나 4","캐릭터 카드","가중치 재정렬","경영진 승인"]],
+ ["결과표-C셸-v2","기준","C 셸 · 결과 메뉴","C 홈의 파랑 SNB는 그대로 두고 '결과'에서 본문만 결과표로 바뀌어요. 1차·2차는 목록+상세, 최종은 3명 비교 후 길게 눌러 확정해요.",["SNB 고정","목록+상세","드로어 위젯","길게 눌러 확정"]],
+ ["결과표-C연장-v1","이전","C 연장 · 단계 페이지","C 처음 설정 뒤에 결과표를 이어 붙인 안이에요. 단계마다 파랑 여는 화면과 빈칸이 채워지는 문장이 있어요. 셸 밖으로 나뉘어 있어 v2로 바뀌었어요.",["파랑 여는 화면","빈칸 채움","분할 화면"]]
+];
+const POC=[
+ ["결과표-패널-v1","패널","패널 결과표","큰 혼합 서체 이름과 선화 캐릭터 아래 메뉴 4칸이 있어요. 호버하면 검은 띠가 열리고, 누르면 화면 전체가 바뀌며 요약·근거·비교·결정 패널이 올라와요.",["메뉴 띠","전체 와이프","가로 카드 줄"]],
+ ["결과표-한명씩-v1","모션","한 명씩 보기","48명이 한 모양으로 모였다가 3D 공간에 흩어지고, 한 명씩 앞으로 나와 카드로 서요. 판정하면 그 방향으로 날아가요.",["모임→흩어짐","한 명 카드","판정 비행"]],
+ ["결과표-PDF판-v1","PDF","PDF 결과표 판","메시 그라데이션 위에 A4 결과표가 판처럼 떠요. 넘기면 판이 눕고 배경색이 함께 흘러요. 전체 보기와 A4 인쇄가 돼요.",["메시 배경","판 눕기","A4 8장"]],
+ ["결과표-수배서리캡-v1","리캡","수배서 리캡","수배서에서 시작해 탐정단, 발표, 단서 6개를 거쳐 길게 눌러 확정하는 11장면 리캡이에요.",["11장면","소품 3D","길게 눌러 확정"]],
+ ["결과표-POC-P1-에디토리얼","P1","에디토리얼 · ref 1 2 19 24","인쇄본 표지, 점 48개 레터헤드, 역량 블록이 쌓이는 매거진 표지, 초성으로 찾는 색인 서랍이에요.",["인쇄본","점 분포","색인 검색"]],
+ ["결과표-POC-P2-타임라인","P2","타임라인 · ref 4 5 6 7 10","채용 회고판, 48→1 원 흐름, 면접 주간 간트, 한 사람 여정, 지금 단계 알약 바예요.",["간트","인원 흐름","단계 바"]],
+ ["결과표-POC-P3-그래프","P3","그래프 · ref 9 11 12 16","거르기 규칙 노드 흐름, 역량 레벨 계단, 흩어진 의견이 결정으로 모이는 화면, 지원자 사실 포스터예요.",["규칙 노드","레벨 계단","의견→결정"]],
+ ["결과표-POC-P4-데이터","P4","다크 데이터 · ref 8 13 15 22","면접 몰입 곡선, 경영진 지표 대시, 명령으로 찾는 결과표 CLI, 날아와 정렬되는 위젯 조립이에요.",["몰입 곡선","CLI 검색","위젯 조립"]],
+ ["결과표-POC-P5-카드","P5","카드 · ref 3 14 17 18","성향 아이콘 카드, 첫 진입 일러스트, 팀 궁합 곡선, 면접 입장권과 합격 티켓이에요.",["성향 카드","팀 궁합","티켓"]],
+ ["결과표-POC-P6-아카이브","P6","3D 아카이브 · ref 20 21 27 28 29","답변 스택, 쇼츠 아카이브, 48명 일렬에서 10명 빠지기, 단계 섹터로 도는 원통과 이름으로 찾는 원통이에요.",["CSS 3D","원통","일렬 분리"]],
+ ["결과표-POC-P7-컬렉션","P7","컬렉션 · ref 23 25 26","눌러 보는 결과표 부품 라이브러리, 성향 캐릭터 도감, 끌어서 묶는 후보 무드보드예요.",["부품 라이브러리","도감","무드보드"]]
+];
+const V2=[
+ ["결과표-v2-1-기본","1안","기본","T5에 가장 가까운 기준안이에요. 가운데 큰 문장과 결과 머리, 얼굴 띠에서 다음 사람이 앞으로 나와요.",["T5 문법","결과 머리","장 전환"]],
+ ["결과표-v2-2-카드덱","2안","카드 덱","가운데 쇼츠 카드를 좌우로 넘겨 판정해요. 사람이 바뀌면 바탕이 그 사람 성향 색으로 번져요.",["스와이프","성향 색 번짐","질문 카드 덱"]],
+ ["결과표-v2-3-위젯","3안","위젯","결과 머리 아래 위젯 4개가 차올라요. 보는 사람을 바꾸면 위젯이 다시 놓이고, 기존 역검 위젯을 더할 수 있어요.",["링·목표 막대","FLIP 재배치","위젯 추가"]],
+ ["결과표-v2-4-공간","4안","공간","얼굴 띠가 휜 벽이 돼요. 판정하면 얼굴이 묶음으로 날아가 붙고, 단계마다 카메라가 벽을 따라 돌아요.",["원통 벽","카메라 이동","묶음 비행"]],
+ ["결과표-v2-5-대화","5안","대화","묻고 답하며 결과표가 펼쳐져요. 자인 답이 큰 문장으로 뜨고, 지난 답은 위로 접혀요. 근거 영상은 오른쪽 띠에 있어요.",["묻기 바 중심","접히는 기록","근거 패널"]]
+];
+const FINAL=[
+ ["결과표-C-자인-v2","T1","버블 · 자인과 대화","왼쪽에 자인과 큰 문장, 오른쪽에 일어서는 유리 패널이 있어요. 장 사이를 노드 선으로 카메라가 이동하고, 1차 묶음은 안쪽에서 보는 곡면 벽으로 펼쳐요.",["유리 틸트업","노드 카메라","곡면 벽","PDF 스캔"]],
+ ["결과표-T2-카드덱-v1","T2","카드 덱","인물이 화면을 채우고 카드가 나선으로 감겨 들어와요. 한 장씩 넘기는 스택 스와이프, 사람 색으로 번지는 오라 글로우가 특징이에요.",["나선 카드","스택 스와이프","필 모핑"]],
+ ["결과표-T3-시네마틱-v1","T3","시네마틱","흰 바탕에 큰 제목과 장면이 순서대로 지어져요. 인물 히어로, 유리 신호 카드, 강점 아치, 360° 볼록 원통 벽과 코멘트 캐러셀로 이어져요.",["랜딩 빌드인","원통 벽","캐러셀"]],
+ ["결과표-T4-룸-v1","T4","룸","풍경 위 방 타일에서 시작해 48 → 10 → 3 → 확정으로 좁혀 가요. 묶음을 펼치면 원통 벽이 화면 전체를 채우고, 최종 판정 패널이 오른쪽에 떠요.",["4×2 그리드","풀스크린 벽","떠 있는 패널"]],
+ ["결과표-T5-메트리아-v1","T5","Metria 톤","밝은 회색 바탕에 반투명 유리 위젯과 점 숫자, 라임 점 하나로 포인트를 줘요. 48명 얼굴이 곡선 띠로 흘러가고, 깊이 보기와 비교 4가지를 담았어요.",["글래스 위젯","도트 숫자","길게 눌러 확정"]],
+ ["결과표-리캡-스크롤모션-v1","리캡","스크롤 리캡","스크롤 한 번으로 이번 채용 7비트를 돌아봐요. 보라 원반, 히어로, 흰 마퀴, '판단이 익었어요', 크롬 별로 끝나요.",["스크롤 모션","7비트","PDF 미리보기"]],
+ ["결과표-쇼츠월-v1","쇼츠","쇼츠 월","어두운 영상 벽에서 지원자 쇼츠를 골라 확대해요. 원통 캐러셀을 관성으로 넘기고, 확대하면 필이 플레이어로 모핑돼요.",["영상 벽","원통 캐러셀","관성"]]
+];
+const OLD=[
+ ["결과표-전형보드-S1S2-v1","S1·S2","전형 보드","S1 단계 보드와 S2 판단 화면 하이파이 v1이에요.",["보드"]],
+ ["결과표-60초지원자-v1","60초","60초 지원자","한 사람을 60초 안에 판단하는 빠른 판단 프로토타입이에요.",["빠른 판단"]],
+ ["결과표-장면결과표-v1","장면","장면 결과표","2차 면접을 장면 단위로 보여 주는 첫 프로토타입이에요.",["장면"]],
+ ["결과표-A-편집실-v1","A","편집실","결과를 편집실처럼 자르고 붙여 보는 컨셉 A예요.",["컨셉 A"]],
+ ["결과표-B-방-v1","B","방","2차 면접을 방 공간으로 보는 컨셉 B예요. T4 룸의 출발점이에요.",["컨셉 B"]],
+ ["결과표-C-대화-v1","C","대화","자인과 대화하며 읽는 컨셉 C예요. T1 버블의 출발점이에요.",["컨셉 C"]]
+];
+const DOCS=[
+ ["결과표-진행정리-261218.md","진행 정리 · 12/18","지금 방향, 바뀐 과정, 가져갈 것, 남은 일"],
+ ["base/C연장-결과표-플로우.md","C 연장 플로우","단계별 화면 문장과 흐름 (C셸 v2의 내용 기준)"],
+ ["base/제품형-설계.md","제품형 설계","단계 × 페르소나, 최종 후보 데이터 가공 4가지"],
+ ["refs-figma/기존역검-결과표-분석.md","기존 역검 결과표 분석","기존 위젯 약 45개 목록과 새 배치"],
+ ["결과표_의견정리_아이디어지도_261217.md","의견 정리 · 아이디어 지도","아이디어 77개, 정해야 할 질문 9개, 시안과 겹쳐 보기"],
+ ["결과표_제품화_기획_v4_통합정리.md","제품화 기획 v4 · 통합 정리","스토리라인과 장 구성의 최신본"],
+ ["결과표_제품화_기획_v3_자인쇼츠.md","제품화 기획 v3 · 자인 쇼츠","쇼츠 월과 자인 대화 흐름"],
+ ["base/디자인기준.md","디자인 기준","초기세팅형 C에서 뽑은 토큰과 컴포넌트"],
+ ["base/고도화-공통지시.md","고도화 공통 지시","전체 화면 대응과 검수 규칙"],
+ ["refs-pinterest/pinterest-영상분석.md","Pinterest 영상 분석","레퍼런스 모션 7개의 수치"],
+ ["refs-behance/metria-톤분석.md","Metria 톤 분석","T5에 쓴 톤 정리"]
+];
+const enc=p=>p.split("/").map(encodeURIComponent).join("/");
+function card([f,no,t,d,tg]){const a=document.createElement("a");a.className="card";a.href=enc(f+".html");a.target="_blank";a.rel="noopener";
+ a.innerHTML=`<div class="th"><img loading="lazy" src="${enc("시안모음-썸네일/"+f+".png")}?v=4" alt="${t} 첫 화면"><span class="no">${no}</span><span class="open">열기 ↗</span></div>
+ <div class="bd"><h3>${t}</h3><p>${d}</p><div class="tags">${tg.map(x=>`<span>${x}</span>`).join("")}</div><div class="fn">${f}.html</div></div>`;return a}
+document.getElementById("g-now").append(...NOW.map(card));
+document.getElementById("g-poc").append(...POC.map(card));
+document.getElementById("g-v2").append(...V2.map(card));
+document.getElementById("g-final").append(...FINAL.map(card));
+document.getElementById("g-old").append(...OLD.map(card));
+document.getElementById("g-docs").append(...DOCS.map(([f,t,d])=>{const a=document.createElement("a");a.className="doc";a.href=enc(f);a.target="_blank";a.innerHTML=`<b>${t}</b><span>${d}</span>`;return a}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...e.target.parentNode.children].indexOf(e.target);e.target.style.transitionDelay=(i%4)*90+"ms";e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+const tabs=[...document.querySelectorAll("nav.tabs a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>so.observe(s));
+</script>
+</body>
+</html>

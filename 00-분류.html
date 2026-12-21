@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결과표 작업 분류</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--p1:#2468F2;--ink:#15181c;--g1:#50575f;--g2:#858c96;--g3:#adb4bc;--ln:#eceff3;--bg:#f6f7f9;--e:cubic-bezier(.2,.7,.1,1);--sp:cubic-bezier(.34,1.25,.4,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(13px,calc(6px + .55vw),20px)}
+body{font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:1rem 3rem;background:rgba(246,247,249,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+.top h1{font-size:1.15rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.tabs{display:flex;gap:.25rem;padding:.25rem;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.tabs a{display:flex;align-items:center;gap:.4rem;height:2.1rem;padding:0 1rem;border-radius:99px;font-size:.82rem;font-weight:700;color:var(--g1);white-space:nowrap;transition:.2s}
+.tabs a i{font-style:normal;font-size:.7rem;color:var(--g3);font-weight:700}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--ink);color:#fff}
+.tabs a.on i{color:#9aa0a8}
+.top .sp{flex:1}
+.fbn{font-size:.78rem;font-weight:700;color:var(--g2);white-space:nowrap}
+.fbn b{color:var(--ink)}
+.cp{height:2.4rem;padding:0 1.1rem;border-radius:99px;background:var(--p1);color:#fff;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 .5rem 1rem -.5rem var(--p1)}
+.cp:hover{filter:brightness(1.08)}
+
+/* 첫 화면: 세 갈래 지도 */
+.hero{padding:3.5rem 3rem 2rem}
+.hero h2{font-size:2.6rem;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.hero p{margin-top:.75rem;font-size:1rem;color:var(--g1);font-weight:550}
+.map{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:1rem;margin-top:2rem}
+.mc{position:relative;padding:1.5rem;border-radius:1.5rem;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden;transition:transform .35s var(--sp),box-shadow .25s}
+.mc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #dfe3e9,0 1.5rem 2.5rem -1.75rem #15181c80}
+.mc small{font-size:.75rem;font-weight:800;color:var(--p1);letter-spacing:.02em}
+.mc h3{margin-top:.35rem;font-size:1.35rem;font-weight:800;letter-spacing:-.035em}
+.mc p{margin-top:.35rem;font-size:.85rem;color:var(--g1);font-weight:550;line-height:1.5}
+.mc .n{position:absolute;right:1.5rem;top:1.25rem;font-size:2.6rem;font-weight:300;letter-spacing:-.05em;color:var(--ink)}
+.mc .bar{display:flex;gap:3px;margin-top:1.25rem}
+.mc .bar i{flex:1;height:.5rem;border-radius:99px;background:var(--p1)}
+.mc .bar i.f{background:#e3e7ee}
+.mc.thin .n{color:#e5484d}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.1rem}
+.steps a{padding:.75rem .9rem;border-radius:1rem;background:var(--bg);transition:background .2s}
+.steps a:hover{background:#eef3ff}
+.steps b{display:block;font-size:.88rem;font-weight:800}
+.steps span{font-size:.72rem;font-weight:650;color:var(--g2)}
+.steps em{float:right;font-style:normal;font-size:1.3rem;font-weight:300}
+.note{display:flex;gap:1rem;margin-top:1rem}
+.note div{flex:1;display:flex;gap:.75rem;align-items:flex-start;padding:1rem 1.25rem;border-radius:1.25rem;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;line-height:1.55}
+.note div i{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-style:normal;font-size:.75rem;font-weight:800}
+.note div b{color:#9cc6ff}
+
+.new{margin-top:2rem}
+.nh{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.9rem}
+.nh b{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.nh span{font-size:.82rem;font-weight:600;color:var(--g2)}
+.nr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.ni{display:flex;flex-direction:column;gap:.2rem;transition:transform .35s var(--sp)}
+.ni:hover{transform:translateY(-4px)}
+.nt{position:relative;display:block;aspect-ratio:16/10;border-radius:1rem;overflow:hidden;background:#eef0f3;box-shadow:0 1rem 2rem -1.5rem #15181c80;margin-bottom:.45rem}
+.nt img{width:100%;height:100%;object-fit:cover;object-position:top}
+.nt em{position:absolute;left:.6rem;top:.6rem;height:1.45rem;padding:0 .55rem;border-radius:99px;background:var(--ink);color:#fff;font-style:normal;font-size:.68rem;font-weight:800;display:flex;align-items:center}
+.ni:first-child .nt em{background:var(--p1)}
+.ni b{font-size:.9rem;font-weight:800;letter-spacing:-.02em}
+.ni small{font-size:.72rem;font-weight:650;color:var(--g2)}
+.bd h4 time{float:right;font-size:.7rem;font-weight:700;color:var(--g3);margin-top:.2rem}
+@media (max-width:1500px){.nr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 묶음 */
+section{padding:2.5rem 3rem 1rem;scroll-margin-top:4.5rem}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:.35rem}
+.sh small{font-size:.8rem;font-weight:800;color:var(--p1)}
+.sh h2{font-size:1.8rem;font-weight:800;letter-spacing:-.04em}
+.sh .c{font-size:1rem;font-weight:300;color:var(--g2)}
+.sd{font-size:.92rem;color:var(--g1);font-weight:550;margin-bottom:1.25rem}
+.sub{display:flex;align-items:center;gap:.6rem;margin:1.75rem 0 .9rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.sub i{font-style:normal;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.78rem}
+.sub span{font-size:.8rem;font-weight:600;color:var(--g2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+
+/* 카드 */
+.cd{display:flex;flex-direction:column;border-radius:1.375rem;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden;transition:box-shadow .25s,transform .35s var(--sp)}
+.cd:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #dfe3e9,0 1.5rem 2.5rem -1.75rem #15181c80}
+.cd.main{box-shadow:inset 0 0 0 2px var(--p1)}
+.th{position:relative;display:block;aspect-ratio:16/10;background:#eef0f3;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--e)}
+.cd:hover .th img{transform:scale(1.04)}
+.th .op{position:absolute;right:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.3rem;height:1.9rem;padding:0 .8rem;border-radius:99px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;opacity:0;transform:translateY(.3rem);transition:.25s var(--e)}
+.cd:hover .th .op{opacity:1;transform:none}
+.th .tg{position:absolute;left:.75rem;top:.75rem;display:flex;gap:.3rem}
+.th .tg span{height:1.5rem;padding:0 .6rem;border-radius:99px;background:rgba(255,255,255,.92);font-size:.68rem;font-weight:800;display:flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.th .tg span.m{background:var(--p1);color:#fff}
+.th .tg span.w{background:#f59e0b;color:#fff}
+.th .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--g2);font-size:.82rem;font-weight:700;background:repeating-linear-gradient(135deg,#eef0f3 0 12px,#e8ebef 12px 24px)}
+.bd{flex:1;display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.15rem 1.1rem}
+.bd h4{font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.bd p{font-size:.82rem;color:var(--g1);font-weight:550;line-height:1.5}
+.bd code{font-family:inherit;font-size:.68rem;font-weight:650;color:var(--g3)}
+.fb{display:flex;align-items:center;gap:.3rem;margin-top:.5rem}
+.fb button{height:1.8rem;padding:0 .7rem;border-radius:99px;font-size:.72rem;font-weight:700;color:var(--g1);box-shadow:inset 0 0 0 1px #dee3ea;transition:.2s}
+.fb button:hover{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.fb button.on[data-r="좋아요"]{background:var(--p1);color:#fff;box-shadow:none}
+.fb button.on[data-r="다듬기"]{background:#f59e0b;color:#fff;box-shadow:none}
+.fb button.on[data-r="빼기"]{background:#e5484d;color:#fff;box-shadow:none}
+.fb .mm{margin-left:auto;width:1.8rem;padding:0;display:grid;place-items:center}
+.fb .mm.has{background:var(--ink);color:#fff;box-shadow:none}
+.memo{display:none;margin-top:.4rem}
+.memo.open{display:block}
+.memo textarea{width:100%;min-height:4.5rem;padding:.6rem .75rem;border-radius:.75rem;background:var(--bg);font-size:.8rem;line-height:1.5;resize:vertical;outline:0}
+.memo textarea:focus{box-shadow:inset 0 0 0 1.5px var(--p1);background:#fff}
+
+/* 밖 */
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.out>div{padding:1.25rem;border-radius:1.375rem;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.out h5{font-size:.95rem;font-weight:800;margin-bottom:.75rem}
+.out a{display:flex;align-items:center;gap:.6rem;padding:.5rem .35rem;border-top:1px solid var(--ln);font-size:.82rem;font-weight:650;transition:color .2s}
+.out a:first-of-type{border-top:0}
+.out a:hover{color:var(--p1)}
+.out a img{width:3.6rem;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:.4rem;background:#eef0f3}
+.out a span{margin-left:auto;color:var(--g3);font-size:.75rem}
+footer{height:4rem}
+.toast{position:fixed;left:50%;bottom:2rem;translate:-50% 1rem;padding:.75rem 1.25rem;border-radius:99px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s var(--e);z-index:20}
+.toast.on{opacity:1;translate:-50% 0}
+@media (max-width:1500px){.map{grid-template-columns:1fr 1fr}.map .mc:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top">
+ <h1>결과표 작업 분류</h1>
+ <nav class="tabs" id="tabs">
+  <a href="#A">A 패널 디자인 <i id="nA"></i></a>
+  <a href="#B">B 패널 커스텀 <i id="nB"></i></a>
+  <a href="#C">C 평가 단계 <i id="nC"></i></a>
+  <a href="#X">그 밖</a>
+ </nav>
+ <span class="sp"></span>
+ <span class="fbn">피드백 <b id="fbc">0</b>건</span>
+ <button class="cp" id="copy">피드백 복사</button>
+</header>
+
+<div class="hero">
+ <h2>지금까지 만든 것을<br>세 갈래로 나눴어요</h2>
+ <p>카드를 눌러 열어 보고, 좋아요 · 다듬기 · 빼기와 메모를 남겨 주세요. 모아서 복사하면 다음 작업 지시가 돼요.</p>
+ <div class="new"><div class="nh"><b>최근에 만든 것</b><span>새로 만든 순서예요</span></div><div class="nr" id="gN"></div></div>
+ <div class="map">
+  <a class="mc" href="#A"><small>A</small><h3>패널 디자인</h3><p>패널 하나가 데이터를 어떻게 보여 주나</p><b class="n" id="mA"></b><div class="bar" id="bA"></div></a>
+  <a class="mc thin" href="#B"><small>B</small><h3>패널 커스텀</h3><p>패널을 어떻게 고르고 배치하나</p><b class="n" id="mB"></b><div class="bar" id="bB"></div></a>
+  <div class="mc"><small>C</small><h3>평가 단계</h3><p>얼마나 깊이 보나</p><b class="n" id="mC"></b>
+   <div class="steps"><a href="#C1"><em id="m1"></em><b>1 쉽게</b><span>빨리 거르기</span></a><a href="#C2"><em id="m2"></em><b>2 비교</b><span>나란히 놓고 고르기</span></a><a href="#C3"><em id="m3"></em><b>3 심층</b><span>근거까지 파고들기</span></a></div></div>
+ </div>
+ <div class="note">
+  <div><i>1</i><span><b>B 커스텀과 2단계 비교가 얇아요.</b> B는 사실상 sheet2 안에만 있고, 비교만 다룬 시안은 C셸 v3 최종 정도예요.</span></div>
+  <div><i>2</i><span><b>축이 두 개예요.</b> 쉽게 → 비교 → 심층은 깊이, 1차 → 2차 → 최종은 전형 순서예요. 1차≈쉽게, 2차 준비≈심층, 최종≈비교라 순서가 달라요.</span></div>
+ </div>
+</div>
+
+<section id="A"><div class="sh"><small>A</small><h2>패널 디자인</h2><span class="c" id="cA"></span></div><p class="sd">패널 하나가 여러 데이터를 어떻게 가공해 한눈에 보여 주는지</p><div class="grid" id="gA"></div></section>
+<section id="B"><div class="sh"><small>B</small><h2>패널 커스텀</h2><span class="c" id="cB"></span></div><p class="sd">HR이 패널을 고르고, 순서와 크기를 바꾸고, 양식으로 저장하는 방식</p><div class="grid" id="gB"></div></section>
+<section id="C"><div class="sh"><small>C</small><h2>평가 단계</h2><span class="c" id="cC"></span></div><p class="sd">쉽게 거르고, 나란히 비교하고, 근거까지 깊이 보기</p>
+ <div class="sub" id="C1"><i>1</i>쉽게<span>빨리 거르기 · 통과 · 보류 · 탈락</span></div><div class="grid" id="g1"></div>
+ <div class="sub" id="C2"><i>2</i>비교<span>후보를 나란히 놓고 고르기</span></div><div class="grid" id="g2"></div>
+ <div class="sub" id="C3"><i>3</i>심층<span>근거와 장면까지 파고들기</span></div><div class="grid" id="g3"></div>
+</section>
+<section id="X"><div class="sh"><small>그 밖</small><h2>세 갈래 밖</h2></div><p class="sd">흐름을 감싸는 화면과 모음</p><div class="out" id="gX"></div></section>
+<footer></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const S='1-작업물/', K='2-맥락/기존시안/', TH='00-분류-썸네일/';
+// [id, 묶음, 제목, 설명, 링크, 썸네일, 태그]
+const L=[
+ // A 패널 디자인
+ ['sheet2','A','한 명 결과표 · 위젯 12종','refs-v4로 다시 그린 위젯. 누르면 깊이 보기가 열리고 직접 만져 볼 수 있어요.',S+'sheet2/index.html','sheet2','메인'],
+ ['sheet','A','컨셉 5 테마','같은 패널 13종을 벤토 · 글로우 · 편집 · 오라 · 포스터로 입혔어요.',S+'sheet/index.html','sheet'],
+ ['sheet3','A','대시보드형 (라임 → 라벤더)','검정 레일, 그라데이션 큰 카드 2장, 질문 구슬. 한 화면에 다 보여요.',S+'sheet3/index.html','sheet3'],
+ ['sheet4','A','Intellecta형','라임 노치 탭, 채팅 · 근거 타임라인 · 할 일 · 역량 곡선.',S+'sheet4/index.html','sheet4'],
+ ['sheet5','A','MediFlex형','파란 알약 내비, 지원자 넘기기, 반원 게이지.',S+'sheet5/index.html','sheet5'],
+ ['sheet6','A','헬스케어 대시형','남색 탭, 레이더, 질문 띠 담기.',S+'sheet6/index.html','sheet6'],
+ ['sheet7','A','무지개 유리','입자 구슬과 채팅이 있는 유리 화면.',S+'sheet7/index.html','sheet7'],
+ ['sheet9','A','표지판','판정을 표지판 버튼으로 고르는 화면.',S+'sheet9/index.html','sheet9'],
+ ['jp1','A','제품형 v1','sheet2 스타일의 원본. 윤태오 슬라이드오버 시트.',K+'결과표-제품형-v1.html','결과표-제품형-v1'],
+ ['hs1','A','한 명 시트 v1','지원자 시트 하나에 결과를 모은 화면.',K+'결과표-한명시트-v1.html','결과표-한명시트-v1'],
+ ['pn1','A','패널 v1','요약 · 근거 · 비교 · 결정 패널, 메뉴 검은 띠, 화면 와이프.',K+'결과표-패널-v1.html','결과표-패널-v1'],
+ ['jp3','A','제품형 3 · 위젯 벤토','위젯을 벤토로 모은 초기 시안.',K+'결과표-제품형-3-위젯벤토.html','결과표-제품형-3-위젯벤토'],
+ ['v23','A','v2-3 위젯형','T5 뼈대에 위젯을 얹은 시안.',K+'결과표-v2-3-위젯.html','결과표-v2-3-위젯'],
+ ['t5','A','T5 메트리아','"정리가 잘됐다"는 평가를 받은 정보 정리 기준.',K+'결과표-T5-메트리아-v1.html','결과표-T5-메트리아-v1'],
+ ['p4','A','POC P4 데이터','몰입 곡선 · 경영진 지표 · CLI · 위젯 조립.',K+'결과표-POC-P4-데이터.html','결과표-POC-P4-데이터'],
+ ['p5','A','POC P5 카드','성향 아이콘 카드 · 첫 진입 · 팀 궁합 곡선 · 입장권.',K+'결과표-POC-P5-카드.html','결과표-POC-P5-카드'],
+ ['type','A','인재 성향 카드','성향 색을 카드로 보여 주는 컨셉.',S+'type/index.html','type'],
+ ['s15','A','3D 데이터 시각화','파장 3D 그래프 · S자 여정 곡선 · 지평선 호 카드.',S+'sheet15/index.html','sheet15','새로'],
+ // B 커스텀
+ ['sheet2b','B','구성 편집 5가지','목차로 정리 · 서랍에서 꺼내기 · 말로 바꾸기 · 그 자리에서 · 양식 고르기.',S+'sheet2/index.html','sheet2','메인'],
+ ['sheetb','B','렌즈 · 도크 편집','30초 판단 · 근거 먼저 같은 렌즈 4개, 트레이에서 끌어 넣기, 모서리로 크기 조절.',S+'sheet/index.html','sheet'],
+ ['p4b','B','위젯 조립 (POC P4 #3)','위젯을 조립해 결과표를 만드는 아이디어.',K+'결과표-POC-P4-데이터.html','화면-p4-3'],
+ ['p7','B','부품 라이브러리 (POC P7 #23)','위젯을 부품처럼 꺼내 쓰는 라이브러리.',K+'결과표-POC-P7-컬렉션.html','화면-p7-23'],
+ ['ed','B','A · 편집실','결과표를 편집실처럼 꾸미는 컨셉.',K+'결과표-A-편집실-v1.html','결과표-A-편집실-v1'],
+ ['s13','B','기준 슬라이더','패널이 아니라 평가 기준을 커스텀. 실무 리더가 1차 전에 기준을 정해요.',S+'sheet13/index.html','sheet13','기준'],
+ // C1 쉽게
+ ['v3a','C1','C셸 v3 · 1차','목록 + 캐릭터 카드. 지금 기준 셸이에요.',K+'결과표-C셸-v3.html','결과표-C셸-v3','기준'],
+ ['s12','C1','잠긴 판정 버튼','확인할 것 5개를 풀어야 판정이 열려요.',S+'sheet12/index.html','sheet12'],
+ ['s14','C1','폴더 · 시네마 아크 캐러셀','3D 유리 폴더로 지원자를 넘겨 봐요. 폴더 / 아크 보기 전환.',S+'sheet14/index.html','sheet14','새로'],
+ ['60','C1','60초 지원자','빠른 판단 프로토타입.',K+'결과표-60초지원자-v1.html','결과표-60초지원자-v1'],
+ ['one','C1','한 명씩','48명 모임 → 3D 흩어짐 → 한 명 카드, 판정 비행.',K+'결과표-한명씩-v1.html','결과표-한명씩-v1'],
+ ['bd','C1','전형 보드 S1 · S2','단계 보드와 판단 화면.',K+'결과표-전형보드-S1S2-v1.html','결과표-전형보드-S1S2-v1'],
+ ['jp2','C1','카드 덱 (제품형 2)','카드를 넘기며 판단해요. T2 · v2-2도 같은 계열이에요.',K+'결과표-제품형-2-카드덱.html','결과표-제품형-2-카드덱'],
+ ['cand','C1','지원자 보기','흩어진 카드로 지원자를 훑어요.',S+'cand/index.html','cand'],
+ ['pin','C1','꼭 볼 지원자 6명','핀 보드에 꼭 볼 사람만 꽂아요.',S+'pin/index.html','pin'],
+ ['p6','C1','48명 일렬 · 원통 (POC P6)','답변 스택 · 쇼츠 아카이브 · 48명 일렬 · 원통.',K+'결과표-POC-P6-아카이브.html','결과표-POC-P6-아카이브'],
+ ['sw','C1','쇼츠 월','짧은 답변 영상을 벽처럼 훑어요.',K+'결과표-쇼츠월-v1.html','결과표-쇼츠월-v1'],
+ // C2 비교
+ ['v3c','C2','C셸 v3 · 최종 비교','3명 비교 카드. 갈리는 역량만 크게, ▲ 기준, 팀 궁합.',K+'결과표-C셸-v3.html','화면-v3-x1','기준'],
+ ['pz','C2','우리 팀의 마지막 한 조각','팀 퍼즐에 맞는 사람을 고르는 컨셉.',S+'puzzle/index.html','puzzle'],
+ ['p3','C2','흩어진 의견 → 결정 (POC P3)','거르기 규칙 노드 · 역량 계단 · 의견 → 결정 · 사실 포스터.',K+'결과표-POC-P3-그래프.html','화면-p3-s12'],
+ ['p5c','C2','팀 궁합 곡선 (POC P5 #3)','팀에 넣었을 때 궁합을 곡선으로 비교해요.',K+'결과표-POC-P5-카드.html','화면-p5-3'],
+ ['p7c','C2','후보 무드보드 (POC P7 #26)','후보를 무드보드처럼 나란히 놓아요.',K+'결과표-POC-P7-컬렉션.html','화면-p7-26'],
+ // C3 심층
+ ['sheet2c','C3','깊이 보기','원자료 → 가공 → 결과. 슬라이더 · 요구 수준 선 · 타임라인 재생.',S+'sheet2/index.html','sheet2','메인'],
+ ['s11','C3','2차 면접 질문지 작업대','근거 → 추천 질문 → A4 질문지. 순서 끌기, 40분 예산.',S+'sheet11/index.html','sheet11'],
+ ['s8','C3','2차 면접 근거 (주간 캘린더)','시간 × 역량 칸, 판정 팝오버.',S+'sheet8/index.html','sheet8'],
+ ['s10','C3','면접에서 한 말','증언 카드, 주황 번짐, 2차 담기.',S+'sheet10/index.html','sheet10'],
+ ['sc','C3','장면 결과표','면접 장면 단위로 보는 결과표.',K+'결과표-장면결과표-v1.html','결과표-장면결과표-v1'],
+ ['br','C3','방 (컨셉 B)','2차 면접을 방에 들어가듯 봐요.',K+'결과표-B-방-v1.html','결과표-B-방-v1'],
+ ['cv','C3','대화 (컨셉 C)','대화로 근거를 묻고 답해요.',K+'결과표-C-대화-v1.html','결과표-C-대화-v1'],
+ ['cz','C3','자인이 소개하는 결과표','자인 캐릭터가 결과를 안내해요.',K+'결과표-C-자인-v2.html','결과표-C-자인-v2'],
+ ['jp5','C3','제품형 5 · 대화형','대화형 근거 패널.',K+'결과표-제품형-5-대화형.html','결과표-제품형-5-대화형'],
+ ['t3','C3','T3 시네마틱 인물','인물 중심 시네마틱 연출.',K+'결과표-T3-시네마틱-v1.html','결과표-T3-시네마틱-v1'],
+ ['t4','C3','T4 룸','공간형 결과표.',K+'결과표-T4-룸-v1.html','결과표-T4-룸-v1'],
+ ['jp4','C3','제품형 4 · 공간 여정','공간을 따라 걷는 여정형.',K+'결과표-제품형-4-공간여정.html','결과표-제품형-4-공간여정'],
+ ['p2','C3','한 사람 여정 (POC P2)','채용 회고판 · 48→1 흐름 · 면접 간트 · 한 사람 여정.',K+'결과표-POC-P2-타임라인.html','화면-p2-s07'],
+];
+const X=[
+ ['진입 · 셸',[['C셸 v3 (지금 기준)',K+'결과표-C셸-v3.html','결과표-C셸-v3'],['C셸 v2',K+'결과표-C셸-v2.html','결과표-C셸-v2'],['C 연장 v1',K+'결과표-C연장-v1.html','결과표-C연장-v1'],['구 인트로 · 48명을 만나러 가요',S+'globe/index.html','globe']]],
+ ['보고 · 공유',[['경영진 리캡',K+'결과표-경영진리캡-v1.html','결과표-경영진리캡-v1'],['스크롤 리캡',K+'결과표-리캡-스크롤모션-v1.html','결과표-리캡-스크롤모션-v1'],['수배서 리캡',K+'결과표-수배서리캡-v1.html','결과표-수배서리캡-v1'],['PDF판',K+'결과표-PDF판-v1.html','결과표-PDF판-v1'],['POC P1 에디토리얼',K+'결과표-POC-P1-에디토리얼.html','결과표-POC-P1-에디토리얼']]],
+ ['모음 · 설계',[['플로우 설계 (확정 4가지)',K+'결과표-플로우설계-v1.html','결과표-플로우설계-v1'],['최종 모음',K+'00-최종모음.html',''],['시안 모음',K+'00-시안모음.html',''],['아이디어 보드',K+'00-아이디어보드.html','']]],
+];
+const MT={"../신역검/결과표/결과표-경영진리캡-v1.html": 1797582978, "../신역검/결과표/00-아이디어보드.html": 1797579963, "1-작업물/sheet11/index.html": 1797645000, "1-작업물/sheet/index.html": 1797581919, "../신역검/결과표/결과표-제품형-5-대화형.html": 1797563741, "../신역검/결과표/결과표-v2-3-위젯.html": 1797565204, "1-작업물/sheet8/index.html": 1797643200, "../신역검/결과표/결과표-C-대화-v1.html": 1797497426, "../신역검/결과표/결과표-한명시트-v1.html": 1797582541, "1-작업물/type/index.html": 1797575687, "../신역검/결과표/결과표-A-편집실-v1.html": 1797497227, "1-작업물/sheet3/index.html": 1797640200, "1-작업물/sheet15/index.html": 1797819177, "../신역검/결과표/결과표-한명씩-v1.html": 1797578416, "../신역검/결과표/결과표-제품형-2-카드덱.html": 1797563702, "../신역검/결과표/결과표-C-자인-v2.html": 1797505743, "../신역검/결과표/결과표-플로우설계-v1.html": 1797580282, "../신역검/결과표/결과표-POC-P4-데이터.html": 1797577817, "1-작업물/cand/index.html": 1797575687, "../신역검/결과표/결과표-POC-P6-아카이브.html": 1797577994, "../신역검/결과표/결과표-POC-P7-컬렉션.html": 1797577887, "../신역검/결과표/00-시안모음.html": 1797579963, "../신역검/결과표/결과표-PDF판-v1.html": 1797578000, "../신역검/결과표/결과표-리캡-스크롤모션-v1.html": 1797506234, "1-작업물/sheet14/index.html": 1797818763, "../신역검/결과표/결과표-T4-룸-v1.html": 1797505443, "../신역검/결과표/결과표-C셸-v3.html": 1797582944, "../신역검/결과표/결과표-C셸-v2.html": 1797575074, "1-작업물/puzzle/index.html": 1797575687, "../신역검/결과표/결과표-POC-P5-카드.html": 1797577932, "../신역검/결과표/결과표-C연장-v1.html": 1797566713, "1-작업물/sheet13/index.html": 1797646200, "1-작업물/sheet7/index.html": 1797642600, "1-작업물/sheet4/index.html": 1797640800, "../신역검/결과표/결과표-장면결과표-v1.html": 1797494791, "../신역검/결과표/결과표-수배서리캡-v1.html": 1797577084, "../신역검/결과표/결과표-POC-P2-타임라인.html": 1797577876, "1-작업물/sheet5/index.html": 1797641400, "../신역검/결과표/결과표-제품형-v1.html": 1797563196, "../신역검/결과표/결과표-T5-메트리아-v1.html": 1797505352, "1-작업물/pin/index.html": 1797575687, "../신역검/결과표/결과표-POC-P1-에디토리얼.html": 1797577948, "../신역검/결과표/결과표-전형보드-S1S2-v1.html": 1797493020, "1-작업물/sheet12/index.html": 1797645600, "../신역검/결과표/결과표-POC-P3-그래프.html": 1797577975, "../신역검/결과표/결과표-60초지원자-v1.html": 1797492057, "../신역검/결과표/결과표-B-방-v1.html": 1797497427, "1-작업물/globe/index.html": 1797575687, "../신역검/결과표/결과표-제품형-3-위젯벤토.html": 1797563760, "1-작업물/sheet2/index.html": 1797583485, "../신역검/결과표/00-최종모음.html": 1797580416, "1-작업물/sheet6/index.html": 1797642000, "../신역검/결과표/결과표-패널-v1.html": 1797579228, "../신역검/결과표/결과표-T3-시네마틱-v1.html": 1797505446, "../신역검/결과표/결과표-제품형-4-공간여정.html": 1797563749, "1-작업물/sheet9/index.html": 1797643800, "../신역검/결과표/결과표-쇼츠월-v1.html": 1797506761, "1-작업물/sheet10/index.html": 1797644400};
+const ST=JSON.parse(localStorage.getItem('cls-fb')||'{}');
+const save=()=>{ localStorage.setItem('cls-fb',JSON.stringify(ST)); cnt(); };
+const card=x=>{ const [id,g,t,d,href,th,tag]=x, f=ST[id]||{};
+ return `<article class="cd ${tag==='메인'?'main':''}" data-id="${id}"><a class="th" href="${href}" target="_blank">${th?`<img src="${TH}${th}.jpg" alt="" loading="lazy" onerror="this.remove()">`:`<span class="ph">아직 만드는 중이에요</span>`}${tag?`<span class="tg"><span class="${tag==='메인'?'m':tag==='진행 중'?'w':''}">${tag}</span></span>`:''}<span class="op">열기 ↗</span></a>
+ <div class="bd"><h4>${t}<time>${dl(x)}</time></h4><p>${d}</p><code>${href.replace(/^\.\.\/신역검\/결과표\//,'결과표/').replace(/^1-작업물\//,'')}</code>
+ <div class="fb">${['좋아요','다듬기','빼기'].map(r=>`<button data-r="${r}" class="${f.r===r?'on':''}">${r}</button>`).join('')}<button class="mm ${f.m?'has':''}" title="메모">✎</button></div>
+ <div class="memo ${f.m?'open':''}"><textarea placeholder="이 시안에 남길 말">${f.m||''}</textarea></div></div></article>`; };
+const mt=x=>MT[x[4]]||0; const dl=x=>{ const t=mt(x); if(!t) return ''; const d=new Date(t*1000); return (d.getMonth()+1)+'.'+d.getDate(); };
+const put=(el,g)=>{ const a=L.filter(x=>x[1]===g).sort((p,q)=>mt(q)-mt(p)); document.getElementById(el).innerHTML=a.map(card).join(''); return a.length; };
+const nA=put('gA','A'), nB=put('gB','B'), n1=put('g1','C1'), n2=put('g2','C2'), n3=put('g3','C3');
+{ const seen=new Set(), top=[...L].sort((p,q)=>mt(q)-mt(p)).filter(x=>{ if(!x[5]&&!MT[x[4]]) return false; if(seen.has(x[4])) return false; seen.add(x[4]); return true; }).slice(0,6);
+ document.getElementById('gN').innerHTML=top.map(x=>`<a class="ni" href="${x[4]}" target="_blank"><span class="nt">${x[5]?`<img src="${TH}${x[5]}.jpg" alt="">`:''}<em>${dl(x)}</em></span><b>${x[2]}</b><small>${({A:'A 패널 디자인',B:'B 커스텀',C1:'C 1 쉽게',C2:'C 2 비교',C3:'C 3 심층'})[x[1]]}</small></a>`).join(''); }
+const set=(id,v)=>document.getElementById(id).textContent=v;
+set('nA',nA);set('nB',nB);set('nC',n1+n2+n3);set('mA',nA);set('mB',nB);set('mC',n1+n2+n3);set('m1',n1);set('m2',n2);set('m3',n3);
+set('cA',nA+'개');set('cB',nB+'개');set('cC',(n1+n2+n3)+'개');
+const mx=Math.max(nA,nB,n1+n2+n3); ['A','B'].forEach((k,i)=>{ const n=[nA,nB][i]; document.getElementById('b'+k).innerHTML=Array.from({length:mx},(_,j)=>`<i class="${j<n?'':'f'}"></i>`).join(''); });
+document.getElementById('gX').innerHTML=X.map(([h,a])=>`<div><h5>${h}</h5>${a.map(([t,href,th])=>`<a href="${href}" target="_blank">${th?`<img src="${TH}${th}.jpg" alt="" loading="lazy">`:'<img alt="">'}${t}<span>↗</span></a>`).join('')}</div>`).join('');
+
+document.addEventListener('click',e=>{ const c=e.target.closest('.cd'); if(!c) return; const id=c.dataset.id; ST[id]=ST[id]||{};
+ const r=e.target.closest('[data-r]'); if(r){ ST[id].r=ST[id].r===r.dataset.r?null:r.dataset.r; c.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===ST[id].r)); save(); return; }
+ if(e.target.closest('.mm')){ const m=c.querySelector('.memo'); m.classList.toggle('open'); if(m.classList.contains('open')) m.querySelector('textarea').focus(); } });
+document.addEventListener('input',e=>{ const t=e.target.closest('textarea'); if(!t) return; const c=t.closest('.cd'), id=c.dataset.id; ST[id]=ST[id]||{}; ST[id].m=t.value.trim(); c.querySelector('.mm').classList.toggle('has',!!ST[id].m); save(); });
+function cnt(){ set('fbc',Object.values(ST).filter(f=>f&&(f.r||f.m)).length); }
+cnt();
+const G={A:'A 패널 디자인',B:'B 패널 커스텀',C1:'C1 쉽게',C2:'C2 비교',C3:'C3 심층'};
+document.getElementById('copy').onclick=()=>{ const out=[]; Object.keys(G).forEach(g=>{ const rows=L.filter(x=>x[1]===g&&ST[x[0]]&&(ST[x[0]].r||ST[x[0]].m)).map(x=>`- ${x[2]} (${x[4].split('/').slice(-2).join('/')})${ST[x[0]].r?` · ${ST[x[0]].r}`:''}${ST[x[0]].m?` — ${ST[x[0]].m}`:''}`); if(rows.length) out.push(`## ${G[g]}\n`+rows.join('\n')); });
+ const txt=out.length?`# 결과표 분류 피드백\n\n`+out.join('\n\n'):'';
+ const t=document.getElementById('toast');
+ if(!txt){ t.textContent='아직 남긴 피드백이 없어요'; } else { navigator.clipboard.writeText(txt).then(()=>{},()=>{}); t.textContent='피드백을 복사했어요. 대화창에 붙여 주세요'; }
+ t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2200); };
+// 탭 켜짐
+const secs=['A','B','C','X'].map(i=>document.getElementById(i)), tabs=[...document.querySelectorAll('#tabs a')];
+addEventListener('scroll',()=>{ let k=-1; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<innerHeight*.35) k=i; }); tabs.forEach((a,i)=>a.classList.toggle('on',i===k)); },{passive:true});
+</script>
+</body>
+</html>
